@@ -1,0 +1,511 @@
+from datetime import date, datetime, timezone
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Column,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    JSON,
+    String,
+    Table,
+    Text,
+    UniqueConstraint,
+    text,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from .database import Base
+
+
+def now():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+class Record:
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class CaseTracking:
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+    hold_reason: Mapped[str | None] = mapped_column(String(40))
+    hold_explanation: Mapped[str] = mapped_column(Text, default="")
+    next_actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    next_action: Mapped[str] = mapped_column(String(500), default="")
+    follow_up_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class ProblemTracking(CaseTracking):
+    resolution_status: Mapped[str] = mapped_column(String(40), default="open")
+    confirmation_due_at: Mapped[datetime | None] = mapped_column(DateTime)
+    control_inspection_id: Mapped[int | None] = mapped_column(
+        ForeignKey("inspections.id"), use_existing_column=True
+    )
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+
+
+class User(Record, Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("role in ('admin','client','technician')", name="user_role"),
+    )
+    email: Mapped[str] = mapped_column(String(254), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    role: Mapped[str] = mapped_column(String(20))
+    phone: Mapped[str] = mapped_column(String(30), default="")
+    specialty: Mapped[str] = mapped_column(String(120), default="")
+    password_hash: Mapped[str | None] = mapped_column(String(255))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    activated: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class AuthSession(Record, Base):
+    __tablename__ = "auth_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class ActionToken(Record, Base):
+    __tablename__ = "action_tokens"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    purpose: Mapped[str] = mapped_column(String(20))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime)
+    development_token: Mapped[str | None] = mapped_column(String(128))
+
+
+class Residence(Record, Base):
+    __tablename__ = "residences"
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    address: Mapped[str] = mapped_column(String(300))
+    description: Mapped[str] = mapped_column(Text, default="")
+    address_line: Mapped[str] = mapped_column(String(300), default="")
+    city: Mapped[str] = mapped_column(String(120), default="")
+    postal_code: Mapped[str] = mapped_column(String(30), default="")
+    region: Mapped[str] = mapped_column(String(120), default="")
+    country: Mapped[str] = mapped_column(String(100), default="")
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+
+
+class Building(Record, Base):
+    __tablename__ = "buildings"
+    __table_args__ = (UniqueConstraint("residence_id", "name"),)
+    residence_id: Mapped[int] = mapped_column(ForeignKey("residences.id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    description: Mapped[str] = mapped_column(Text, default="")
+    residence: Mapped[Residence] = relationship()
+    reference: Mapped[str | None] = mapped_column(String(80), unique=True)
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+
+
+class Zone(Record, Base):
+    __tablename__ = "zones"
+    __table_args__ = (UniqueConstraint("building_id", "name"),)
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
+    name: Mapped[str] = mapped_column(String(160))
+    kind: Mapped[str] = mapped_column(String(30))
+    floor: Mapped[int | None] = mapped_column(Integer)
+    description: Mapped[str] = mapped_column(Text, default="")
+    building: Mapped[Building] = relationship()
+
+
+class Apartment(Record, Base):
+    __tablename__ = "apartments"
+    __table_args__ = (
+        CheckConstraint("surface > 0 AND rooms > 0", name="apartment_dimensions"),
+    )
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    floor: Mapped[int] = mapped_column(Integer, default=0)
+    surface: Mapped[float] = mapped_column(Float)
+    rooms: Mapped[int] = mapped_column(Integer)
+    description: Mapped[str] = mapped_column(Text, default="")
+    building: Mapped[Building] = relationship()
+
+
+class Purchase(Record, Base):
+    __tablename__ = "purchases"
+    __table_args__ = (
+        Index(
+            "uq_current_owner",
+            "apartment_id",
+            unique=True,
+            postgresql_where=text("ended_at IS NULL"),
+            sqlite_where=text("ended_at IS NULL"),
+        ),
+    )
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    apartment_id: Mapped[int] = mapped_column(ForeignKey("apartments.id"), index=True)
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    purchase_date: Mapped[date] = mapped_column(Date)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime)
+    client: Mapped[User] = relationship()
+    apartment: Mapped[Apartment] = relationship()
+
+
+inspection_apartments = Table(
+    "inspection_apartments",
+    Base.metadata,
+    Column(
+        "inspection_id",
+        ForeignKey("inspections.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("apartment_id", ForeignKey("apartments.id"), primary_key=True),
+)
+anomaly_apartments = Table(
+    "anomaly_apartments",
+    Base.metadata,
+    Column(
+        "anomaly_id", ForeignKey("anomalies.id", ondelete="CASCADE"), primary_key=True
+    ),
+    Column("apartment_id", ForeignKey("apartments.id"), primary_key=True),
+)
+anomaly_recipients = Table(
+    "anomaly_recipients",
+    Base.metadata,
+    Column(
+        "anomaly_id", ForeignKey("anomalies.id", ondelete="CASCADE"), primary_key=True
+    ),
+    Column("apartment_id", ForeignKey("apartments.id"), primary_key=True),
+)
+intervention_recipients = Table(
+    "intervention_recipients",
+    Base.metadata,
+    Column(
+        "intervention_id",
+        ForeignKey("interventions.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("apartment_id", ForeignKey("apartments.id"), primary_key=True),
+)
+
+
+class Inspection(CaseTracking, Record, Base):
+    __tablename__ = "inspections"
+    __table_args__ = (
+        CheckConstraint(
+            "status in ('planned','in_progress','completed','cancelled')",
+            name="inspection_status",
+        ),
+    )
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    title: Mapped[str] = mapped_column(String(200))
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
+    target_type: Mapped[str] = mapped_column(String(20))
+    location: Mapped[str] = mapped_column(String(200), default="")
+    responsible_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    scheduled_date: Mapped[date] = mapped_column(Date)
+    completed_date: Mapped[date | None] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(20), default="planned", index=True)
+    observations: Mapped[str] = mapped_column(Text, default="")
+    conclusion: Mapped[str] = mapped_column(Text, default="")
+    published: Mapped[bool] = mapped_column(Boolean, default=False)
+    zone_id: Mapped[int | None] = mapped_column(ForeignKey("zones.id"), index=True)
+    review_status: Mapped[str] = mapped_column(String(30), default="draft", index=True)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reviewed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    review_reason: Mapped[str] = mapped_column(Text, default="")
+    source: Mapped[str] = mapped_column(String(40), default="manual")
+    external_reference: Mapped[str | None] = mapped_column(String(200))
+    source_metadata: Mapped[dict] = mapped_column(JSON, default=dict)
+    apartments: Mapped[list[Apartment]] = relationship(secondary=inspection_apartments)
+    building: Mapped[Building] = relationship()
+    responsible: Mapped[User] = relationship(foreign_keys=[responsible_id])
+    zone: Mapped[Zone | None] = relationship()
+
+
+class Anomaly(ProblemTracking, Record, Base):
+    __tablename__ = "anomalies"
+    __table_args__ = (
+        CheckConstraint(
+            "severity in ('low','medium','high','critical')", name="anomaly_severity"
+        ),
+        CheckConstraint(
+            "status in ('to_review','confirmed','in_progress','resolved','on_hold')",
+            name="anomaly_status",
+        ),
+    )
+    inspection_id: Mapped[int] = mapped_column(ForeignKey("inspections.id"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str] = mapped_column(Text)
+    severity: Mapped[str] = mapped_column(String(20))
+    location: Mapped[str] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(20), default="to_review")
+    zone_id: Mapped[int | None] = mapped_column(ForeignKey("zones.id"), index=True)
+    source: Mapped[str] = mapped_column(String(40), default="manual")
+    external_reference: Mapped[str | None] = mapped_column(String(200))
+    source_metadata: Mapped[dict] = mapped_column(JSON, default=dict)
+    apartments: Mapped[list[Apartment]] = relationship(secondary=anomaly_apartments)
+    inspection: Mapped[Inspection] = relationship(foreign_keys=[inspection_id])
+    recipients: Mapped[list[Apartment]] = relationship(secondary=anomaly_recipients)
+    zone: Mapped[Zone | None] = relationship()
+
+
+class Ticket(ProblemTracking, Record, Base):
+    __tablename__ = "tickets"
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    apartment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("apartments.id"), index=True
+    )
+    zone_id: Mapped[int | None] = mapped_column(ForeignKey("zones.id"), index=True)
+    reference: Mapped[str | None] = mapped_column(String(80), unique=True)
+    submission_key: Mapped[str | None] = mapped_column(String(100), unique=True)
+    rejection_reason: Mapped[str] = mapped_column(Text, default="")
+    title: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str] = mapped_column(Text)
+    availability: Mapped[str] = mapped_column(String(400), default="")
+    status: Mapped[str] = mapped_column(String(20), default="new")
+    client: Mapped[User] = relationship(foreign_keys=[client_id])
+    apartment: Mapped[Apartment | None] = relationship()
+    zone: Mapped[Zone | None] = relationship()
+
+
+class Intervention(CaseTracking, Record, Base):
+    __tablename__ = "interventions"
+    __table_args__ = (
+        CheckConstraint(
+            "status in ('to_schedule','planned','in_progress','on_hold','completed','closed','cancelled')",
+            name="intervention_status",
+        ),
+        CheckConstraint(
+            "priority in ('low','medium','high','critical')",
+            name="intervention_priority",
+        ),
+    )
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    title: Mapped[str] = mapped_column(String(200))
+    apartment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("apartments.id"), index=True
+    )
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
+    location: Mapped[str] = mapped_column(String(200), default="")
+    zone_id: Mapped[int | None] = mapped_column(ForeignKey("zones.id"), index=True)
+    reopen_request_id: Mapped[int | None] = mapped_column(
+        ForeignKey("reopen_requests.id"), index=True
+    )
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"), index=True)
+    anomaly_id: Mapped[int | None] = mapped_column(
+        ForeignKey("anomalies.id"), index=True
+    )
+    technician_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), index=True
+    )
+    description: Mapped[str] = mapped_column(Text)
+    priority: Mapped[str] = mapped_column(String(20), default="medium")
+    scheduled_date: Mapped[date | None] = mapped_column(Date)
+    scheduled_start: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    scheduled_end: Mapped[datetime | None] = mapped_column(DateTime)
+    due_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    appointment_status: Mapped[str] = mapped_column(String(30), default="not_proposed")
+    client_availability: Mapped[str] = mapped_column(String(1000), default="")
+    access_instructions: Mapped[str] = mapped_column(Text, default="")
+    appointment_reason: Mapped[str] = mapped_column(Text, default="")
+    cancellation_reason: Mapped[str] = mapped_column(Text, default="")
+    started_at: Mapped[datetime | None] = mapped_column(DateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+    status: Mapped[str] = mapped_column(String(20), default="to_schedule", index=True)
+    completion_report: Mapped[str] = mapped_column(Text, default="")
+    technician: Mapped[User | None] = relationship(foreign_keys=[technician_id])
+    apartment: Mapped[Apartment | None] = relationship()
+    building: Mapped[Building] = relationship()
+    anomaly: Mapped[Anomaly | None] = relationship()
+    ticket: Mapped[Ticket | None] = relationship()
+    zone: Mapped[Zone | None] = relationship()
+    recipients: Mapped[list[Apartment]] = relationship(
+        secondary=intervention_recipients
+    )
+
+
+class StatusChange(Record, Base):
+    __tablename__ = "status_changes"
+    intervention_id: Mapped[int] = mapped_column(
+        ForeignKey("interventions.id"), index=True
+    )
+    actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    previous_status: Mapped[str | None] = mapped_column(String(20))
+    new_status: Mapped[str] = mapped_column(String(20))
+    actor: Mapped[User] = relationship()
+
+
+class Attachment(Record, Base):
+    __tablename__ = "attachments"
+    # Explicit optional foreign keys retain referential integrity for private files.
+    __table_args__ = (
+        CheckConstraint(
+            "(CASE WHEN apartment_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN inspection_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN anomaly_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN ticket_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN intervention_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN reopen_id IS NOT NULL THEN 1 ELSE 0 END) = 1",
+            name="attachment_one_parent",
+        ),
+    )
+    apartment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("apartments.id"), index=True
+    )
+    inspection_id: Mapped[int | None] = mapped_column(
+        ForeignKey("inspections.id"), index=True
+    )
+    anomaly_id: Mapped[int | None] = mapped_column(
+        ForeignKey("anomalies.id"), index=True
+    )
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"), index=True)
+    intervention_id: Mapped[int | None] = mapped_column(
+        ForeignKey("interventions.id"), index=True
+    )
+    uploader_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    reopen_id: Mapped[int | None] = mapped_column(
+        ForeignKey("reopen_requests.id"), index=True
+    )
+    comment_id: Mapped[int | None] = mapped_column(ForeignKey("comments.id"))
+    visibility: Mapped[str] = mapped_column(String(20), default="public")
+    filename: Mapped[str] = mapped_column(String(200))
+    storage_key: Mapped[str] = mapped_column(String(100), unique=True)
+    content_type: Mapped[str] = mapped_column(String(80))
+    size: Mapped[int] = mapped_column(Integer)
+    phase: Mapped[str] = mapped_column(String(20), default="general")
+    include_in_report: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class Comment(Record, Base):
+    __tablename__ = "comments"
+    __table_args__ = (
+        CheckConstraint(
+            "(ticket_id IS NOT NULL AND intervention_id IS NULL) OR (ticket_id IS NULL AND intervention_id IS NOT NULL)",
+            name="comment_one_parent",
+        ),
+    )
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"), index=True)
+    intervention_id: Mapped[int | None] = mapped_column(
+        ForeignKey("interventions.id"), index=True
+    )
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    body: Mapped[str] = mapped_column(Text)
+    visibility: Mapped[str] = mapped_column(String(20), default="public")
+    author: Mapped[User] = relationship()
+
+
+class Report(Record, Base):
+    __tablename__ = "reports"
+    __table_args__ = (
+        UniqueConstraint("inspection_id", "version", name="uq_report_version"),
+    )
+    inspection_id: Mapped[int] = mapped_column(ForeignKey("inspections.id"), index=True)
+    generated_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    published_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    inspection: Mapped[Inspection] = relationship()
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    recipients: Mapped[list["ReportRecipient"]] = relationship(
+        cascade="all, delete-orphan"
+    )
+
+
+class ReportRecipient(Base):
+    __tablename__ = "report_recipients"
+    report_id: Mapped[int] = mapped_column(
+        ForeignKey("reports.id", ondelete="CASCADE"), primary_key=True
+    )
+    purchase_id: Mapped[int] = mapped_column(
+        ForeignKey("purchases.id"), primary_key=True
+    )
+    apartment_id: Mapped[int] = mapped_column(ForeignKey("apartments.id"))
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+
+
+class Notification(Record, Base):
+    __tablename__ = "notifications"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text)
+    resource_type: Mapped[str | None] = mapped_column(String(30))
+    resource_id: Mapped[int | None] = mapped_column(Integer)
+    apartment_id: Mapped[int | None] = mapped_column(ForeignKey("apartments.id"))
+    building_id: Mapped[int | None] = mapped_column(ForeignKey("buildings.id"))
+    read_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class AuditLog(Record, Base):
+    __tablename__ = "audit_logs"
+    actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    action: Mapped[str] = mapped_column(String(200))
+    resource_type: Mapped[str] = mapped_column(String(30))
+    resource_id: Mapped[int] = mapped_column(Integer)
+    detail: Mapped[str] = mapped_column(Text, default="")
+    actor: Mapped[User | None] = relationship()
+
+
+class LoginAttempt(Record, Base):
+    __tablename__ = "login_attempts"
+    key: Mapped[str] = mapped_column(String(64), index=True)
+
+
+class ReopenRequest(Record, Base):
+    __tablename__ = "reopen_requests"
+    __table_args__ = (
+        CheckConstraint(
+            "(CASE WHEN ticket_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN anomaly_id IS NOT NULL THEN 1 ELSE 0 END + CASE WHEN intervention_id IS NOT NULL THEN 1 ELSE 0 END) = 1",
+            name="reopen_one_parent",
+        ),
+    )
+    reference: Mapped[str] = mapped_column(String(80), unique=True)
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"), index=True)
+    anomaly_id: Mapped[int | None] = mapped_column(
+        ForeignKey("anomalies.id"), index=True
+    )
+    intervention_id: Mapped[int | None] = mapped_column(
+        ForeignKey("interventions.id", use_alter=True, name="fk_reopen_intervention"),
+        index=True,
+    )
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    reason: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    decision_reason: Mapped[str] = mapped_column(Text, default="")
+    decided_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime)
+    client: Mapped[User] = relationship(foreign_keys=[client_id])
+
+
+class CaseEvent(Record, Base):
+    __tablename__ = "case_events"
+    resource_type: Mapped[str] = mapped_column(String(30), index=True)
+    resource_id: Mapped[int] = mapped_column(Integer, index=True)
+    actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    action: Mapped[str] = mapped_column(String(100))
+    visibility: Mapped[str] = mapped_column(String(20), default="public")
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    actor: Mapped[User | None] = relationship()
+
+
+class ResolutionDecision(Record, Base):
+    __tablename__ = "resolution_decisions"
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"), index=True)
+    anomaly_id: Mapped[int | None] = mapped_column(
+        ForeignKey("anomalies.id"), index=True
+    )
+    actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    decision: Mapped[str] = mapped_column(String(40))
+    reason: Mapped[str] = mapped_column(Text)
+    actor: Mapped[User] = relationship()
+
+
+class EmailDelivery(Record, Base):
+    __tablename__ = "email_deliveries"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    action_token_id: Mapped[int | None] = mapped_column(ForeignKey("action_tokens.id"))
+    encrypted_link: Mapped[str] = mapped_column(Text)
+    purpose: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    last_error_code: Mapped[str] = mapped_column(String(80), default="")
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime)
+    user: Mapped[User] = relationship()

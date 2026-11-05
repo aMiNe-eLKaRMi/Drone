@@ -1,0 +1,6 @@
+# Override used only for browser verification with separate volumes and ports.
+services:
+  api:
+    image: residia-api:latest
+  web:
+    image: residia-web:latest
