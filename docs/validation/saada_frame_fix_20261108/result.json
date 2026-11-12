@@ -1,0 +1,222 @@
+{
+  "status": "flight_acceptance_failed_campaign_not_started",
+  "changed_files": [
+    {
+      "file": "docker/launch_obstacle_stack.sh",
+      "before": "bef1a5b58a368b444af6e05d33bcf1c9239fea39416cbc576767392ba554a771",
+      "after": "cff10f70aa65c52536e25242fe043bdb82f4eed541b31d06a0f251196eedf924"
+    },
+    {
+      "file": "scripts/navigation/navigation_frames.py",
+      "before": "7153d9856bb0e95ff16f76f4628f185c0aafafc2d4ca88b1fe92212b36a6d699",
+      "after": "236ef2606f2fb94f5c9d949ed32e9e647776fffd371bd7cd5e641d0a2d43c6e4"
+    },
+    {
+      "file": "scripts/navigation/path_follower.py",
+      "before": "45a455f9423ab9091a0b5cd6184faf5c81c44875d5c9de45091975ee6cf45477",
+      "after": "c87a7082034945c4b4f3eb344ca0dcf85334184cb7975b871cf2a769a319a4fc"
+    },
+    {
+      "file": "scripts/navigation/safety/ros_guard.py",
+      "before": "6561dc5aed07fbc718a826f47dc9d31061ac53531a09153cb193d1de782cd886",
+      "after": "86fab4d9b99c6628537fd8bc147878c0d9b7224c4d4bdf04fed15d2782521224"
+    },
+    {
+      "file": "scripts/navigation/tf_bridge_node.py",
+      "before": "72a39f3441d8e2a3c5e0a85e120cd203e014c6a6340106baacbcd3726bfa41fe",
+      "after": "1a75e60f53afb4db70430cf461cf5f10f47cab7524e4413f539bcc7aa06e61d2"
+    },
+    {
+      "file": "scripts/run_full_inspection.sh",
+      "before": "079f4e266098113bc380c7b356c8b13cf350ecdba9b6265c320701a43e0f8aaa",
+      "after": "bbf41b686022043727d26c391db7f9c5b7856a37ee53883530ef252f847080ed"
+    },
+    {
+      "file": "scripts/simulation/align_navigation_frame.py",
+      "before": "2367ad6020ddb26862001752fe31df766ae36dfdbdfb73712a1144f6ff74bd4e",
+      "after": "05084661155b5eed95a5f79d557123d396169c5bdd53c8bd328b108ef4ae2bb6"
+    },
+    {
+      "file": "scripts/simulation/camera_bridge_native.sh",
+      "before": "69ca16ec2ef8787681d8adb37e999bcd267f6715ab8112aa973c840c1afdd6c1",
+      "after": "271c7822b32c025d0a0fa1e728cd5df2b1ce7a692822f7e5e58e4c583e7d4e27"
+    },
+    {
+      "file": "scripts/simulation/cleanup_runtime.sh",
+      "before": "8850b169a9cf0ba90b8336b947cb69706dcbbf5d9e350285c036379fc3e10a77",
+      "after": "b2a5aa01aeeaae1da71c964b638718eb905a657f5cf174a25d114b780aaa3a27"
+    },
+    {
+      "file": "scripts/simulation/run_mavros.sh",
+      "before": "80bb18e8c6ae55653c32b5f1ccb05bae0d5fa35cfeae9bcd2b465f0bd5bfdb3d",
+      "after": "d08cd26ef63f8fc43e460f4f8156aa1f682cd8c9887886ccc0007c51e4f78cc2"
+    },
+    {
+      "file": "scripts/simulation/run_obstacle_flight.sh",
+      "before": "1e6c35341bc234cef070b866af31cb3f145ede3d08cd38ca46237de84d1badff",
+      "after": "52ef8d64f4edc99fd7bcd206de1a584de5ec08fd4ef540165cc4717ea9fe3863"
+    },
+    {
+      "file": "tests/navigation/test_launch_parameters.py",
+      "before": "0156f341bd8b1506e4b6762a56355d7a325ce40085708778cd97c4a7a4df8c6e",
+      "after": "996875ce800a34e31e369dbf333c11272abd45bced092e2922d097226539d301"
+    },
+    {
+      "file": "tests/navigation/test_navigation_frames.py",
+      "before": "29092eb0da9eef9d71ffd1fb9fe5a2e98c9be53bf641e6b0d1666aee12172630",
+      "after": "71cf3966ca842730507c85a245edf6a32e351e1578b4a122f4f6ee38a0c173bf"
+    },
+    {
+      "file": "tests/navigation/test_takeoff_frame_lock.py",
+      "before": "637bab0f3e851fed19223181b2beb1074994de36ceed4e927c8cf9945823f31f",
+      "after": "e7844519e11480b7086d51fd5b42aef5afeda261a38e734a63defade1e31b16e"
+    },
+    {
+      "file": "docker/mavros_sim_time.yaml",
+      "before": null,
+      "after": "9afda2747a03bc881e47079097b0f8100541a9ea581baea54fecb5fb4e5ef1da"
+    },
+    {
+      "file": "scripts/navigation/frame_sync.py",
+      "before": null,
+      "after": "27e589bd2c6dc24709b658990188e69af9d0e45a4afdee545f8e19b8734c6cae"
+    },
+    {
+      "file": "scripts/navigation/simulation_clock.py",
+      "before": null,
+      "after": "a181061861b858768f783e160b35272a15cee0f2244d3596166811d3e5ec2207"
+    },
+    {
+      "file": "scripts/simulation/gazebo_pose_bridge.py",
+      "before": null,
+      "after": "39716d55377ba6a4c6564a154a4a76ecbb44e4598bfa9b5cda1505d8928f85d5"
+    },
+    {
+      "file": "scripts/simulation/prepare_px4_startup.py",
+      "before": null,
+      "after": "bd21550aa81c9fb72ad525d37bc1b5a2b52b001f40c50f9e4fdfabae98e93e69"
+    },
+    {
+      "file": "scripts/analysis/archive_px4_log.py",
+      "before": null,
+      "after": "e282f7117426ab570ea8c59fca222a23504e02258a6db563cd52f06a7e711f9d"
+    },
+    {
+      "file": "scripts/analysis/audit_frame_diagnostics.py",
+      "before": null,
+      "after": "e2e9d6d507001db246d3eed16a1d466cd2d55431149c301d77d8eaf094ce79c2"
+    },
+    {
+      "file": "scripts/analysis/replay_frame_policy.py",
+      "before": null,
+      "after": "4054ef86b86019f0b6834364f691029172cef384f475ac043c68c73149aae02c"
+    },
+    {
+      "file": "tests/navigation/test_frame_sync.py",
+      "before": null,
+      "after": "b7773e3f6b51cdba323a614cf53b4e591e716683ffd53b162c34274b83ae9076"
+    },
+    {
+      "file": "tests/navigation/test_gazebo_acquisition_bridge.py",
+      "before": null,
+      "after": "f7c24df9f7a46e5118d181adccd3a24575436219529b013f4a6627f0b780b954"
+    },
+    {
+      "file": "tests/navigation/test_simulation_clock.py",
+      "before": null,
+      "after": "c29880991b7f5105c43c7e450a3d15173468126f5272a018eb6cae432a74b409"
+    },
+    {
+      "file": "tests/navigation/test_px4_startup_reference.py",
+      "before": null,
+      "after": "3531cad8e769ae1cc480aeff17a3fa294b107f3f67b691cb01a0bcc2f59c8c64"
+    },
+    {
+      "file": "tests/navigation/test_px4_log_archive.py",
+      "before": null,
+      "after": "7fce7f36c2c0d8eab1394d86c11cf31fa3c69e49511e46a3a6b2e23180a0d21c"
+    }
+  ],
+  "runs": [
+    {
+      "run": "rosbags/full_inspection_20261108_171644_38465",
+      "exit_code": 1,
+      "stop_reason": "frame_sync_invalid: physical:no_fresh_acquisition",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "returned",
+        "reason": null,
+        "horizontal_error_m": 0.1552596655077807,
+        "horizontal_limit_m": 0.5
+      }
+    },
+    {
+      "run": "rosbags/full_inspection_20261108_172540_41324",
+      "exit_code": 1,
+      "stop_reason": "landing_outside_H",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "failed",
+        "reason": "landing_outside_H",
+        "horizontal_error_m": 4.87677996118831,
+        "horizontal_limit_m": 0.5
+      }
+    },
+    {
+      "run": "rosbags/full_inspection_20261108_174230_44618",
+      "exit_code": 1,
+      "stop_reason": "frame_sync_invalid: estimator_reset_during_armed_epoch",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "returned",
+        "reason": null,
+        "horizontal_error_m": 0.1652988791400695,
+        "horizontal_limit_m": 0.5
+      }
+    },
+    {
+      "run": "rosbags/full_inspection_20261108_175934_47035",
+      "exit_code": 1,
+      "stop_reason": "frame_sync_invalid: frame_discontinuity_or_drift:translation=0.750242 yaw=0.008844",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "returned",
+        "reason": null,
+        "horizontal_error_m": 0.13938477603594665,
+        "horizontal_limit_m": 0.5
+      }
+    },
+    {
+      "run": "rosbags/full_inspection_20261108_182300_50573",
+      "exit_code": 1,
+      "stop_reason": "landing_outside_H",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "failed",
+        "reason": "landing_outside_H",
+        "horizontal_error_m": 4.9641331220808045,
+        "horizontal_limit_m": 0.5
+      }
+    }
+  ]
+}

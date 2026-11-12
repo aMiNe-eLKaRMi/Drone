@@ -1,0 +1,155 @@
+{
+  "run": "full_inspection_20261105_192543_27571",
+  "loaded_visual_uri": "file:///home/uas/rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v3_4096.glb",
+  "map_pose": [
+    0.0,
+    0.0,
+    0.0,
+    1.5707963267948966,
+    0.0,
+    0.0
+  ],
+  "ground_plane_visual_count": 0,
+  "source": {
+    "terrain_bounds": {
+      "min": [
+        -81.8506851196289,
+        -81.8506851196289,
+        -0.3550000041723433
+      ],
+      "max": [
+        81.8506851196289,
+        81.8506851196289,
+        -0.005000010132771437
+      ]
+    },
+    "roads": [
+      {
+        "node": "Rue_courbe_0",
+        "sample_xy": [
+          0.0,
+          -29.5
+        ],
+        "surface_z": 0.012000000104314679,
+        "terrain_z": -0.0050000101327830615,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": -1
+      },
+      {
+        "node": "Rue_courbe_1",
+        "sample_xy": [
+          0.0,
+          0.0
+        ],
+        "surface_z": 0.012000000104308128,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": -1
+      },
+      {
+        "node": "Rue_courbe_2",
+        "sample_xy": [
+          0.0,
+          29.5
+        ],
+        "surface_z": 0.012000000104301578,
+        "terrain_z": -0.005000010132796162,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": -1
+      },
+      {
+        "node": "Voie_transversale",
+        "sample_xy": [
+          -48.0,
+          0.0
+        ],
+        "surface_z": 0.027499999850988388,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.032500009983778,
+        "normal_z_sign": 1
+      },
+      {
+        "node": "Voie_transversale.001",
+        "sample_xy": [
+          48.0,
+          0.0
+        ],
+        "surface_z": 0.027499999850988388,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.032500009983778,
+        "normal_z_sign": 1
+      }
+    ]
+  },
+  "prepared": {
+    "terrain_bounds": {
+      "min": [
+        -81.8506851196289,
+        -81.8506851196289,
+        -0.3550000041723433
+      ],
+      "max": [
+        81.8506851196289,
+        81.8506851196289,
+        -0.005000010132771437
+      ]
+    },
+    "roads": [
+      {
+        "node": "Rue_courbe_0",
+        "sample_xy": [
+          0.0,
+          -29.5
+        ],
+        "surface_z": 0.012000000104314679,
+        "terrain_z": -0.0050000101327830615,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": 1
+      },
+      {
+        "node": "Rue_courbe_1",
+        "sample_xy": [
+          0.0,
+          0.0
+        ],
+        "surface_z": 0.012000000104308128,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": 1
+      },
+      {
+        "node": "Rue_courbe_2",
+        "sample_xy": [
+          0.0,
+          29.5
+        ],
+        "surface_z": 0.012000000104301578,
+        "terrain_z": -0.005000010132796162,
+        "height_above_terrain": 0.01700001023709774,
+        "normal_z_sign": 1
+      },
+      {
+        "node": "Voie_transversale",
+        "sample_xy": [
+          -48.0,
+          0.0
+        ],
+        "surface_z": 0.027499999850988388,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.032500009983778,
+        "normal_z_sign": 1
+      },
+      {
+        "node": "Voie_transversale.001",
+        "sample_xy": [
+          48.0,
+          0.0
+        ],
+        "surface_z": 0.027499999850988388,
+        "terrain_z": -0.005000010132789612,
+        "height_above_terrain": 0.032500009983778,
+        "normal_z_sign": 1
+      }
+    ]
+  }
+}

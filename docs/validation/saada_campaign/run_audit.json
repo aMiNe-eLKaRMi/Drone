@@ -1,0 +1,503 @@
+[
+  {
+    "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151019_6019",
+    "frame_id": "odom",
+    "safe_low": [
+      -107.05950698076467,
+      -12.251467421652308,
+      2.3577410003345203
+    ],
+    "safe_high": [
+      5.940493019235326,
+      103.74853257834769,
+      16.35774100033452
+    ],
+    "world_to_odom": [
+      -54.059506980764674,
+      43.74853257834769,
+      0.3577410003345202
+    ],
+    "collision_volumes": 408,
+    "launch_and_approach_corridor_free": true,
+    "H_xy_safe": true,
+    "validated_route_segments": 3,
+    "invalid_segments": [],
+    "sim_seconds_per_wall_second": 0.9638057817599176,
+    "recovery_triggers": [
+      {
+        "violations": {
+          "z": {
+            "value": 2.351508104866375,
+            "low": 2.3577410003345203,
+            "high": 16.35774100033452
+          }
+        },
+        "position": [
+          -4.903707385562264,
+          -5.481850367948397,
+          2.351508104866375
+        ],
+        "wall_time": 1794064384.6210792,
+        "mode": "OFFBOARD",
+        "battery_percent": 67.00000166893005,
+        "virtual_ground_floor": 2.317740993778018,
+        "collision_volumes": 408,
+        "target": [
+          -4.903707385562264,
+          -5.481850367948397,
+          2.6077410003345203
+        ],
+        "waypoint": "WP_0001",
+        "physical_velocity_nearest": {
+          "values": {
+            "time_s": 85.016517169,
+            "vx_mps": -0.03875818803873454,
+            "vy_mps": -0.07007693047516567,
+            "vz_mps": -0.2691129413629856,
+            "speed_mps": 0.2807752633938838
+          },
+          "receipt_skew_s": 0.004420273779544459
+        },
+        "local_pose_nearest": {
+          "values": {
+            "time_s": 85.0350228,
+            "x_m": -5.003089427947998,
+            "y_m": -5.517704963684082,
+            "z_m": 1.310565710067749
+          },
+          "receipt_skew_s": 0.01408535722045201
+        },
+        "last_logged_command": "[python3-3] [INFO] [1794064382.733256541] [path_follower]: [COMMAND] odom_target=(-5.006, -5.428, 2.808) odom_yaw=-3.1210 px4_enu_target=(-4.986, -5.533, 1.153) px4_enu_yaw=-3.1320"
+      },
+      {
+        "violations": {
+          "z": {
+            "value": 2.357049601080832,
+            "low": 2.3577410003345203,
+            "high": 16.35774100033452
+          }
+        },
+        "position": [
+          -5.069455881075932,
+          -3.362608081210915,
+          2.357049601080832
+        ],
+        "wall_time": 1794064412.5642502,
+        "mode": "OFFBOARD",
+        "battery_percent": 66.00000262260437,
+        "virtual_ground_floor": 2.317740993778018,
+        "collision_volumes": 408,
+        "target": [
+          -5.069455881075932,
+          -3.362608081210915,
+          2.6077410003345203
+        ],
+        "waypoint": "WP_0002",
+        "physical_velocity_nearest": {
+          "values": {
+            "time_s": 112.955687975,
+            "vx_mps": 0.010878542021059891,
+            "vy_mps": 0.03047777421585673,
+            "vz_mps": -0.07556779989841737,
+            "speed_mps": 0.08220541210372925
+          },
+          "receipt_skew_s": 0.008420492102047206
+        },
+        "local_pose_nearest": {
+          "values": {
+            "time_s": 112.954956774,
+            "x_m": -4.904707431793213,
+            "y_m": -3.6052396297454834,
+            "z_m": 2.122187852859497
+          },
+          "receipt_skew_s": 0.009151693102054992
+        },
+        "last_logged_command": "[python3-3] [INFO] [1794064411.748643912] [path_follower]: [COMMAND] odom_target=(-5.006, -3.578, 2.808) odom_yaw=3.1100 px4_enu_target=(-4.929, -3.578, 2.15) px4_enu_yaw=3.0990"
+      }
+    ],
+    "verified_observations": [
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.07142857]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151019_6019",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0000_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151019_6019/inspection_frames/initial_0000_1.jpg",
+        "image_sha256": "df480f8d3fd28325c279e49ae1de2b552a7b827baef7f940133ded390ab32849",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151019_6019/inspection_frames/initial_0000_1.json",
+        "sidecar_sha256": "48d7da9b01fc29fee3361a5019a054c6c615293cb3e4b696ce177ab18df57641",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 91752000000,
+          "position": [
+            -5.086014702848859,
+            -5.383219678245653,
+            3.1687340426796946
+          ],
+          "orientation_xyzw": [
+            0.0019961500586070974,
+            -0.0026551790394079462,
+            0.999990997271262,
+            -0.0026402245433477084
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.15652720591922967,
+        "validation": "accepted_exposure_and_decoded_image"
+      }
+    ],
+    "rejected_evidence": [],
+    "return_result": {
+      "status": "outside_H",
+      "horizontal_error_m": 5.82021515379376,
+      "vertical_error_m": 0.03808892579684894,
+      "position_world": [
+        49.23453472780411,
+        -47.341443576651486,
+        -0.018088925096484576
+      ],
+      "pad_center_world_m": [
+        54.0,
+        -44.0,
+        0.02500000000000977
+      ]
+    }
+  },
+  {
+    "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+    "frame_id": "odom",
+    "safe_low": [
+      -107.0034674911918,
+      -12.02738539595299,
+      1.9130509218375873
+    ],
+    "safe_high": [
+      5.996532508808194,
+      103.97261460404701,
+      15.913050921837588
+    ],
+    "world_to_odom": [
+      -54.003467491191806,
+      43.97261460404701,
+      -0.08694907816241276
+    ],
+    "collision_volumes": 408,
+    "launch_and_approach_corridor_free": true,
+    "H_xy_safe": true,
+    "validated_route_segments": 9,
+    "invalid_segments": [],
+    "sim_seconds_per_wall_second": 0.9797290107760002,
+    "recovery_triggers": [
+      {
+        "violations": {
+          "z": {
+            "value": 1.9016243580114633,
+            "low": 1.9130509218375873,
+            "high": 15.913050921837588
+          }
+        },
+        "position": [
+          -5.167713721345521,
+          -2.2114878842187196,
+          1.9016243580114633
+        ],
+        "wall_time": 1794064827.19308,
+        "mode": "OFFBOARD",
+        "battery_percent": 67.00000166893005,
+        "virtual_ground_floor": 1.8730509152810846,
+        "collision_volumes": 408,
+        "target": [
+          -5.167713721345521,
+          -2.2114878842187196,
+          2.1630509218375873
+        ],
+        "waypoint": "WP_0003",
+        "physical_velocity_nearest": {
+          "values": {
+            "time_s": 137.980133599,
+            "vx_mps": 0.0027110074900276136,
+            "vy_mps": 1.0185558070749787,
+            "vz_mps": -0.10633622365696441,
+            "speed_mps": 1.0240950513255087
+          },
+          "receipt_skew_s": 0.014306002898194947
+        },
+        "local_pose_nearest": {
+          "values": {
+            "time_s": 138.000760698,
+            "x_m": -5.045647144317627,
+            "y_m": -1.4025095701217651,
+            "z_m": 2.653106212615967
+          },
+          "receipt_skew_s": 0.006321096101800094
+        },
+        "last_logged_command": "[python3-3] [INFO] [1794064825.618568901] [path_follower]: [COMMAND] odom_target=(-4.95, -1.505, 2.363) odom_yaw=2.7482 px4_enu_target=(-5.001, -1.425, 2.621) px4_enu_yaw=2.7528"
+      },
+      {
+        "violations": {
+          "z": {
+            "value": 1.9101720602705536,
+            "low": 1.9130509218375873,
+            "high": 15.913050921837588
+          }
+        },
+        "position": [
+          -4.874348049981926,
+          -1.5614298715901214,
+          1.9101720602705536
+        ],
+        "wall_time": 1794064860.0756214,
+        "mode": "OFFBOARD",
+        "battery_percent": 66.00000262260437,
+        "virtual_ground_floor": 1.8730509152810846,
+        "collision_volumes": 408,
+        "target": [
+          -4.874348049981926,
+          -1.5614298715901214,
+          2.1630509218375873
+        ],
+        "waypoint": "WP_0003",
+        "physical_velocity_nearest": {
+          "values": {
+            "time_s": 170.854811034,
+            "vx_mps": -0.032361084765394545,
+            "vy_mps": 0.09511613003720823,
+            "vz_mps": -0.13197046438697538,
+            "speed_mps": 0.1658629599125799
+          },
+          "receipt_skew_s": 0.022169985973761186
+        },
+        "local_pose_nearest": {
+          "values": {
+            "time_s": 170.892852433,
+            "x_m": -4.950962066650391,
+            "y_m": -1.309936285018921,
+            "z_m": 3.078433036804199
+          },
+          "receipt_skew_s": 0.015871413026246728
+        },
+        "last_logged_command": "[python3-3] [INFO] [1794064858.825042931] [path_follower]: [COMMAND] odom_target=(-4.95, -1.505, 2.363) odom_yaw=3.1052 px4_enu_target=(-4.929, -1.327, 3.045) px4_enu_yaw=3.1099"
+      },
+      {
+        "violations": {
+          "z": {
+            "value": 1.9114100127434055,
+            "low": 1.9130509218375873,
+            "high": 15.913050921837588
+          }
+        },
+        "position": [
+          -4.968702905600622,
+          3.9991273176988145,
+          1.9114100127434055
+        ],
+        "wall_time": 1794064923.1158707,
+        "mode": "OFFBOARD",
+        "battery_percent": 66.00000262260437,
+        "virtual_ground_floor": 1.8730509152810846,
+        "collision_volumes": 408,
+        "target": [
+          -4.968702905600622,
+          3.9991273176988145,
+          2.1630509218375873
+        ],
+        "waypoint": "WP_0006",
+        "physical_velocity_nearest": {
+          "values": {
+            "time_s": 233.907343817,
+            "vx_mps": -0.0842318392735957,
+            "vy_mps": -0.10546038010354977,
+            "vz_mps": -0.024395530966065025,
+            "speed_mps": 0.1371569774022244
+          },
+          "receipt_skew_s": 0.009886550660525018
+        },
+        "local_pose_nearest": {
+          "values": {
+            "time_s": 233.919203269,
+            "x_m": -4.928687572479248,
+            "y_m": 4.019964218139648,
+            "z_m": 3.387836217880249
+          },
+          "receipt_skew_s": 0.0019729013394851336
+        },
+        "last_logged_command": "[python3-3] [INFO] [1794064922.350955404] [path_follower]: [COMMAND] odom_target=(-4.95, 4.044, 2.363) odom_yaw=-3.1361 px4_enu_target=(-4.898, 4.03, 3.392) px4_enu_yaw=-3.1315"
+      }
+    ],
+    "verified_observations": [
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.07142857]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0000_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0000_1.jpg",
+        "image_sha256": "de9390bb8d3c9251359d54269aac85261dded4e878d2d8633f86890d2343a877",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0000_1.json",
+        "sidecar_sha256": "2cb164cf2aa0c5720f831f6b4e5f78823b0da3e39ed51b78e519b04c85e74bf9",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 88128000000,
+          "position": [
+            -5.010651820744952,
+            -5.203954842723559,
+            3.003375929419703
+          ],
+          "orientation_xyzw": [
+            -0.006643739818986253,
+            0.000563910603446534,
+            0.9999573766518671,
+            -0.00638651748331557
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.1614395560681037,
+        "validation": "accepted_exposure_and_decoded_image"
+      },
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.21428571]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0001_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0001_1.jpg",
+        "image_sha256": "c96edaea47d0315652317e3e31e0b36eb11eb50f765d9e973322ee650f913051",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0001_1.json",
+        "sidecar_sha256": "aed7e48d11574b454a6ac6ee6277ca076ed85ddd6aac0dbe69b751172923df3b",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 141500000000,
+          "position": [
+            -5.012345453764267,
+            -3.3675112418979127,
+            2.9517902428042175
+          ],
+          "orientation_xyzw": [
+            -0.005845898755893716,
+            -0.0005300336075356071,
+            0.999827548723687,
+            0.017618664685330392
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.11836385948744386,
+        "validation": "accepted_exposure_and_decoded_image"
+      },
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.35714286]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0002_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0002_1.jpg",
+        "image_sha256": "4cb985bf134bf37e1588dbde68e82a6e36c9c4654e4c42c60037f5928d06db75",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0002_1.json",
+        "sidecar_sha256": "a11c4acdb3506bdd31a4de523e344ccd4610202f829bfb3e126288d28d411271",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 206628000000,
+          "position": [
+            -5.235612168522446,
+            -1.5518512158302549,
+            3.1010120591239483
+          ],
+          "orientation_xyzw": [
+            0.0015824221516904913,
+            0.000494873932190022,
+            0.9998467282806971,
+            0.017429027118888177
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.28789861569931047,
+        "validation": "accepted_exposure_and_decoded_image"
+      },
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.5]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0003_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0003_1.jpg",
+        "image_sha256": "af809a58a32b66ba5a7c26aaf13960eaaf6251aa826b9f698075edb503fc621d",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0003_1.json",
+        "sidecar_sha256": "3bd12c0d7a49863c29a414da22041c7bbe05f28304b4d2ca31b0c02bc4a6f3cb",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 219128000000,
+          "position": [
+            -5.163474801886884,
+            0.5574388453248885,
+            2.722604543716797
+          ],
+          "orientation_xyzw": [
+            0.00030576131774824,
+            -0.003100762484372578,
+            0.9999819513593479,
+            0.005136996942075783
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.2695414324865158,
+        "validation": "accepted_exposure_and_decoded_image"
+      },
+      {
+        "coverage_key": "[\"SAADA-PREVIEW-42-B13\",\"SAADA-PREVIEW-42-B13-FAC4\",\"SAADA-PREVIEW-42-B13-E00\",0.64285714]",
+        "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810",
+        "mission_id": "saada_all_exterior_v1",
+        "request_id": "initial_0004_1",
+        "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0004_1.jpg",
+        "image_sha256": "89161e02f51fd2ff0a55508aa1c28c5572ce746ba4d44b9ff20bc26e2c1ae3e7",
+        "sidecar": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_151650_8810/inspection_frames/initial_0004_1.json",
+        "sidecar_sha256": "00ea124fdcdede278c21c315c52a1d6bd7beac04ea47c8c12d0e36ba0370eccc",
+        "camera_pose": {
+          "frame_id": "odom",
+          "stamp_ns": 232376000000,
+          "position": [
+            -5.041792633724451,
+            2.2888334970874102,
+            2.5839519924619485
+          ],
+          "orientation_xyzw": [
+            0.001494407563759797,
+            -0.0011851832786594389,
+            0.9998188628591296,
+            0.018936830719697845
+          ]
+        },
+        "building_ref": "SAADA-PREVIEW-42-B13",
+        "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+        "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+        "apartment_association": "to_confirm",
+        "pose_error_m": 0.29714137275967684,
+        "validation": "accepted_exposure_and_decoded_image"
+      }
+    ],
+    "rejected_evidence": [],
+    "return_result": {
+      "status": "outside_H",
+      "horizontal_error_m": 6.506719146653396,
+      "vertical_error_m": 0.038004613087578486,
+      "position_world": [
+        48.924099983250656,
+        -39.92905010183251,
+        -0.018004612387214125
+      ],
+      "pad_center_world_m": [
+        54.0,
+        -44.0,
+        0.02500000000000977
+      ]
+    }
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "mission": "navigation_failed",
+  "stop_reason": "frame_sync_invalid: frame_discontinuity_or_drift:translation=0.752789 yaw=0.016779",
+  "inspection_result": {
+    "status": "completed",
+    "completed_points": 2,
+    "planned_points": 2
+  },
+  "return_result": {
+    "status": "returned",
+    "reason": null,
+    "horizontal_error_m": 0.07962305637262378,
+    "horizontal_limit_m": 0.5
+  },
+  "buildings_visited": 0,
+  "buildings_inspected": 0,
+  "buildings_completely_covered": 0,
+  "exit_code": 1,
+  "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261108_185917_61442",
+  "simulation_time": {
+    "requested_factor": 1.0,
+    "achieved_factor": 0.9992347182574675,
+    "average_factor": 0.9993358080833159,
+    "sim_elapsed_s": 169.96,
+    "wall_elapsed_s": 170.07296108599985,
+    "topics": {
+      "camera": {
+        "count": 1368,
+        "stamp": 179.376,
+        "first_stamp": 8.5,
+        "max_gap_sim_s": 0.1280000000000001,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": 0.07200000000000273,
+        "hz_sim": 7.999953182424682
+      },
+      "imu": {
+        "count": 8501,
+        "stamp": 179.448,
+        "first_stamp": 9.448,
+        "max_gap_sim_s": 0.036000000000001364,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": 0.0,
+        "hz_sim": 50.0
+      },
+      "px4_pose": {
+        "count": 5101,
+        "stamp": 179.464,
+        "first_stamp": 9.468,
+        "max_gap_sim_s": 0.04800000000000182,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": -0.015999999999991132,
+        "hz_sim": 30.000705898962327
+      },
+      "truth_pose": {
+        "count": 7324,
+        "stamp": 179.452,
+        "first_stamp": 34.828,
+        "max_gap_sim_s": 0.2560000000000002,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": -0.003999999999990678,
+        "hz_sim": 50.63474941918354
+      },
+      "setpoint": {
+        "count": 2576,
+        "stamp": 171.204,
+        "first_stamp": 37.908,
+        "max_gap_sim_s": 0.1599999999999966,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.1599999999999966,
+        "previous_offboard": true,
+        "stamp_age_sim_s": 8.244,
+        "hz_sim": 19.31790901452407
+      },
+      "capture_results": {
+        "count": 2,
+        "stamp": null,
+        "first_stamp": null,
+        "max_gap_sim_s": 0.0,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": null,
+        "hz_sim": null
+      },
+      "inference_results": {
+        "count": 2,
+        "stamp": null,
+        "first_stamp": null,
+        "max_gap_sim_s": 0.0,
+        "backwards": 0,
+        "max_offboard_gap_sim_s": 0.0,
+        "previous_offboard": false,
+        "stamp_age_sim_s": null,
+        "hz_sim": null
+      }
+    },
+    "below_requested": false
+  },
+  "initial_return_reason": "all_inspection_waypoints_and_revisits_completed",
+  "landing_result": {
+    "status": "landed_on_H",
+    "horizontal_error_m": 0.07962305637262378,
+    "vertical_error_m": 0.00048679679308812757,
+    "position_world": [
+      54.0309965521563,
+      -44.07334197202516,
+      0.019513203907276233
+    ],
+    "pad_center_world_m": [
+      54.0,
+      -44.0,
+      0.02500000000000977
+    ]
+  },
+  "coverage_keys_photographed": [],
+  "sortie": {
+    "failed_keys": [],
+    "total_keys": []
+  },
+  "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+  "source_configuration_sha256": "b246f567fce9506c36be7c1f368f41a07f97023405eaeb2a3a6144ca7757dd14",
+  "export": "succeeded",
+  "video_quality": {
+    "topic": "/camera/color/image_raw",
+    "frames": 1363,
+    "readable_frames": 1363,
+    "encoded_video_valid": true,
+    "changed_frames": 918,
+    "camera_stream_stationary": false,
+    "physical_motion_available": true,
+    "motion_distance_m": 27.37932259768243,
+    "warning": null
+  },
+  "video_path": "analysis/camera_color_image_raw.mp4",
+  "navigation_failure_reason": "frame_sync_invalid: frame_discontinuity_or_drift:translation=0.752789 yaw=0.016779"
+}

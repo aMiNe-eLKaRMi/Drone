@@ -1,0 +1,5 @@
+# SITL only. PX4 ENABLE_LOCKSTEP_SCHEDULER HRT = Gazebo simulation time.
+# Keep time_boot_ms in that domain; do not fit another offset to ROS callbacks.
+/**/time:
+  ros__parameters:
+    timesync_mode: PASSTHROUGH

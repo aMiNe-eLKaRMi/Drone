@@ -1,0 +1,9 @@
+{
+  "scripts/navigation/navigation_frames.py": "7153d9856bb0e95ff16f76f4628f185c0aafafc2d4ca88b1fe92212b36a6d699",
+  "scripts/navigation/path_follower.py": "45a455f9423ab9091a0b5cd6184faf5c81c44875d5c9de45091975ee6cf45477",
+  "scripts/navigation/safety/obstacles.py": "60f76e42f4d2e80693202dbe2698fdbef83cccdca5e468c67eec6e601772c603",
+  "scripts/navigation/safety/ros_guard.py": "6561dc5aed07fbc718a826f47dc9d31061ac53531a09153cb193d1de782cd886",
+  "tests/navigation/test_navigation_frames.py": "29092eb0da9eef9d71ffd1fb9fe5a2e98c9be53bf641e6b0d1666aee12172630",
+  "tests/navigation/test_safety.py": "afae5c192bc97f272065f4468d0a452af5e0c4af593527eae53bec1d5b70a7ec",
+  "tests/navigation/test_takeoff_frame_lock.py": "637bab0f3e851fed19223181b2beb1074994de36ceed4e927c8cf9945823f31f"
+}

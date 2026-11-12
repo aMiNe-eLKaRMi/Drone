@@ -1,0 +1,14 @@
+{
+  "inventory": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "total_points": 1628,
+  "unavailable_views": 0,
+  "normal_preliminary_sortie_points": 25,
+  "remaining_before": 1623,
+  "test_points": 2,
+  "flight_budget_s": 600
+}

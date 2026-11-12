@@ -1,0 +1,20 @@
+[
+  {
+    "node": "Rue_courbe_0",
+    "z": 0.012000000104315012,
+    "triangle": 0,
+    "normal_z_sign": -1
+  },
+  {
+    "node": "Terrain",
+    "z": -0.35500000417231825,
+    "triangle": 0,
+    "normal_z_sign": -1
+  },
+  {
+    "node": "Terrain",
+    "z": -0.005000010132782728,
+    "triangle": 3,
+    "normal_z_sign": 1
+  }
+]

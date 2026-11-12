@@ -1,0 +1,44 @@
+{
+  "run": "rosbags/full_inspection_20261106_182046_20519",
+  "initial_trigger": {
+    "kind": "lower_geofence_breach",
+    "log_line": 218,
+    "z": 1.977329971304862,
+    "threshold": 2.008844834024806,
+    "battery_percent": 78.0,
+    "return_battery_threshold": 15.0,
+    "mode": "OFFBOARD"
+  },
+  "initial_return_reason": {
+    "message": "Return corridor obstructed",
+    "log_line": 219,
+    "cause": "virtual ground clearance rejects the initial point of the recovery climb",
+    "virtual_floor_z": 1.9688448274683032,
+    "later_z": 1.8036071614845417,
+    "static_intersections": []
+  },
+  "premature_landing_verdict": {
+    "log_line": 253,
+    "horizontal_error_m": 0.5487895389049416,
+    "world_position": [
+      54.548788171907546,
+      -44.001224902392934,
+      1.292347832260383
+    ]
+  },
+  "final_physical_landing": {
+    "status": "landed_on_H",
+    "horizontal_error_m": 0.3005336338873516,
+    "world_position": [
+      54.27743847437075,
+      -43.88446490560713,
+      0.018965306201433718
+    ],
+    "receipt": 1793989538.6009524
+  },
+  "new_dynamic_validation": {
+    "status": "blocked_before_Gazebo",
+    "reason": "Docker socket permission denied",
+    "captures_verified": 0
+  }
+}

@@ -1,0 +1,611 @@
+[
+  {
+    "run": "full_inspection_20261107_180227_52536",
+    "status": {
+      "mission": "navigation_failed",
+      "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+      "inspection_result": {
+        "status": "completed",
+        "completed_points": 2,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "returned",
+        "reason": null,
+        "horizontal_error_m": 0.39671325176511696,
+        "horizontal_limit_m": 0.5
+      },
+      "buildings_visited": 0,
+      "buildings_inspected": 0,
+      "buildings_completely_covered": 0,
+      "exit_code": 1,
+      "run": "/home/uas/rosbags/full_inspection_20261107_180227_52536",
+      "simulation_time": {
+        "requested_factor": 1.0,
+        "achieved_factor": 0.9723962838886968,
+        "average_factor": 0.9937231192842857,
+        "sim_elapsed_s": 169.052,
+        "wall_elapsed_s": 170.1198218289992,
+        "topics": {
+          "camera": {
+            "count": 1360,
+            "stamp": 177.628,
+            "first_stamp": 7.752,
+            "max_gap_sim_s": 0.1280000000000001,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0800000000000125,
+            "hz_sim": 7.999952906826157
+          },
+          "imu": {
+            "count": 8502,
+            "stamp": 177.708,
+            "first_stamp": 8.608,
+            "max_gap_sim_s": 0.13599999999999568,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0,
+            "hz_sim": 50.27202838557067
+          },
+          "px4_pose": {
+            "count": 5101,
+            "stamp": 177.708,
+            "first_stamp": 8.628,
+            "max_gap_sim_s": 0.15200000000000102,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0,
+            "hz_sim": 30.16323633782825
+          },
+          "truth_pose": {
+            "count": 7304,
+            "stamp": 177.708,
+            "first_stamp": 34.664,
+            "max_gap_sim_s": 0.0799999999999983,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0,
+            "hz_sim": 51.054221078828895
+          },
+          "setpoint": {
+            "count": 2241,
+            "stamp": 172.456,
+            "first_stamp": 36.552,
+            "max_gap_sim_s": 0.23999999999999488,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.21600000000000819,
+            "previous_offboard": true,
+            "stamp_age_sim_s": 5.2520000000000095,
+            "hz_sim": 16.48222274546739
+          },
+          "capture_results": {
+            "count": 2,
+            "stamp": null,
+            "first_stamp": null,
+            "max_gap_sim_s": 0.0,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": null,
+            "hz_sim": null
+          },
+          "inference_results": {
+            "count": 2,
+            "stamp": null,
+            "first_stamp": null,
+            "max_gap_sim_s": 0.0,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": null,
+            "hz_sim": null
+          }
+        },
+        "below_requested": false
+      },
+      "initial_return_reason": "all_inspection_waypoints_and_revisits_completed",
+      "landing_result": {
+        "status": "landed_on_H",
+        "horizontal_error_m": 0.39671325176511696,
+        "vertical_error_m": 0.004298970063110773,
+        "position_world": [
+          54.32546210035478,
+          -43.773161234885414,
+          0.015701030637253588
+        ],
+        "pad_center_world_m": [
+          54.0,
+          -44.0,
+          0.02500000000000977
+        ]
+      },
+      "coverage_keys_photographed": [],
+      "sortie": {
+        "failed_keys": [],
+        "total_keys": []
+      },
+      "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+      "source_configuration_sha256": "b246f567fce9506c36be7c1f368f41a07f97023405eaeb2a3a6144ca7757dd14",
+      "export": "succeeded",
+      "video_quality": {
+        "topic": "/camera/color/image_raw",
+        "frames": 1329,
+        "readable_frames": 1329,
+        "encoded_video_valid": true,
+        "changed_frames": 915,
+        "camera_stream_stationary": false,
+        "physical_motion_available": true,
+        "motion_distance_m": 29.665780869582004,
+        "warning": null
+      },
+      "video_path": "analysis/camera_color_image_raw.mp4"
+    },
+    "simulation_time": {
+      "requested_factor": 1.0,
+      "achieved_factor": 0.9723962838886968,
+      "average_factor": 0.9937231192842857,
+      "sim_elapsed_s": 169.052,
+      "wall_elapsed_s": 170.1198218289992,
+      "topics": {
+        "camera": {
+          "count": 1360,
+          "stamp": 177.628,
+          "first_stamp": 7.752,
+          "max_gap_sim_s": 0.1280000000000001,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0800000000000125,
+          "hz_sim": 7.999952906826157
+        },
+        "imu": {
+          "count": 8502,
+          "stamp": 177.708,
+          "first_stamp": 8.608,
+          "max_gap_sim_s": 0.13599999999999568,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0,
+          "hz_sim": 50.27202838557067
+        },
+        "px4_pose": {
+          "count": 5101,
+          "stamp": 177.708,
+          "first_stamp": 8.628,
+          "max_gap_sim_s": 0.15200000000000102,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0,
+          "hz_sim": 30.16323633782825
+        },
+        "truth_pose": {
+          "count": 7304,
+          "stamp": 177.708,
+          "first_stamp": 34.664,
+          "max_gap_sim_s": 0.0799999999999983,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0,
+          "hz_sim": 51.054221078828895
+        },
+        "setpoint": {
+          "count": 2241,
+          "stamp": 172.456,
+          "first_stamp": 36.552,
+          "max_gap_sim_s": 0.23999999999999488,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.21600000000000819,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 5.2520000000000095,
+          "hz_sim": 16.48222274546739
+        },
+        "capture_results": {
+          "count": 2,
+          "stamp": null,
+          "first_stamp": null,
+          "max_gap_sim_s": 0.0,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": null,
+          "hz_sim": null
+        },
+        "inference_results": {
+          "count": 2,
+          "stamp": null,
+          "first_stamp": null,
+          "max_gap_sim_s": 0.0,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": null,
+          "hz_sim": null
+        }
+      },
+      "below_requested": false
+    },
+    "topics": {
+      "/clock": {
+        "count": 41343,
+        "hz_sim": 248.89226027067377,
+        "max_gap_sim_s": 0.064,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/local_position/pose": {
+        "count": 5019,
+        "hz_sim": 30.211443984201907,
+        "max_gap_sim_s": 0.152,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/camera/color/camera_info": {
+        "count": 1329,
+        "hz_sim": 8.0,
+        "max_gap_sim_s": 0.128,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/imu/data": {
+        "count": 8363,
+        "hz_sim": 50.36621211391124,
+        "max_gap_sim_s": 0.136,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/state": {
+        "count": 176,
+        "hz_sim": 0.9759525296689568,
+        "max_gap_sim_s": 7.436,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/navigation/vehicle_pose": {
+        "count": 7421,
+        "hz_sim": 51.047084399680784,
+        "max_gap_sim_s": 0.084,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.016
+      },
+      "/uas1/setpoint_position/local": {
+        "count": 2241,
+        "hz_sim": 16.48222274546739,
+        "max_gap_sim_s": 0.24,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.016
+      },
+      "/inspection/captured_depth": {
+        "count": 2,
+        "hz_sim": 0.12309207287050714,
+        "max_gap_sim_s": 8.124,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.194
+      },
+      "/inspection/captured_frame": {
+        "count": 2,
+        "hz_sim": 0.12309207287050714,
+        "max_gap_sim_s": 8.124,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.194
+      }
+    },
+    "max_armed_offboard_setpoint_gap_sim_s": 0.216,
+    "captures": [
+      {
+        "accepted": true,
+        "stamp": 82252000000,
+        "camera_pose_stamp": 82252000000,
+        "camera_pose_status": "exposure_tf"
+      },
+      {
+        "accepted": true,
+        "stamp": 90376000000,
+        "camera_pose_stamp": 90376000000,
+        "camera_pose_status": "exposure_tf"
+      }
+    ],
+    "captured_rgb_depth_stamps_match": true,
+    "video": {
+      "fps": 8.002,
+      "frames": 1329.0,
+      "duration_s": 166.08347913021743
+    },
+    "planned_world_points": [
+      [
+        49.053789623966594,
+        -43.62790635973215,
+        4.5
+      ],
+      [
+        49.053789623966594,
+        -43.62790635973215,
+        6.5
+      ]
+    ],
+    "inspection_speed_mps": 1.0,
+    "rgb_recording": {
+      "frames": 1329,
+      "bag_delivery_duration_s": 165.908,
+      "exposure_duration_s": 166.0,
+      "hz_sim": 8.004436193553055
+    },
+    "bag_sim_duration_s": 166.092
+  },
+  {
+    "run": "full_inspection_20261107_180708_56230",
+    "status": {
+      "mission": "navigation_failed",
+      "stop_reason": "landing_outside_H",
+      "inspection_result": {
+        "status": "incomplete",
+        "completed_points": 0,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "failed",
+        "reason": "landing_outside_H",
+        "horizontal_error_m": 0.6301294481787262,
+        "horizontal_limit_m": 0.5
+      },
+      "buildings_visited": 0,
+      "buildings_inspected": 0,
+      "buildings_completely_covered": 0,
+      "exit_code": 1,
+      "run": "/home/uas/rosbags/full_inspection_20261107_180708_56230",
+      "simulation_time": {
+        "requested_factor": 2.0,
+        "achieved_factor": 1.8851166123554493,
+        "average_factor": 1.7343692275845268,
+        "sim_elapsed_s": 173.508,
+        "wall_elapsed_s": 100.04098160900048,
+        "topics": {
+          "camera": {
+            "count": 934,
+            "stamp": 191.876,
+            "first_stamp": 16.628,
+            "max_gap_sim_s": 1.8760000000000048,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.12000000000000455,
+            "hz_sim": 5.32388386743358
+          },
+          "imu": {
+            "count": 9183,
+            "stamp": 191.996,
+            "first_stamp": 18.376,
+            "max_gap_sim_s": 1.8199999999999932,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0,
+            "hz_sim": 52.88561225665246
+          },
+          "px4_pose": {
+            "count": 5512,
+            "stamp": 191.996,
+            "first_stamp": 18.38,
+            "max_gap_sim_s": 1.8319999999999936,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.0,
+            "hz_sim": 31.742466132153716
+          },
+          "truth_pose": {
+            "count": 2044,
+            "stamp": 191.96,
+            "first_stamp": 62.8,
+            "max_gap_sim_s": 1.804000000000002,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 0.0,
+            "previous_offboard": false,
+            "stamp_age_sim_s": 0.036000000000001364,
+            "hz_sim": 15.817590585320529
+          },
+          "setpoint": {
+            "count": 2364,
+            "stamp": 165.5,
+            "first_stamp": 64.18,
+            "max_gap_sim_s": 1.7879999999999967,
+            "backwards": 0,
+            "max_offboard_gap_sim_s": 1.724000000000018,
+            "previous_offboard": true,
+            "stamp_age_sim_s": 26.49600000000001,
+            "hz_sim": 23.322147651006713
+          }
+        },
+        "below_requested": true
+      },
+      "initial_return_reason": "takeoff_timeout: launch pose not settled within 60 seconds",
+      "landing_result": {
+        "status": "outside_H",
+        "horizontal_error_m": 0.6301294481787262,
+        "vertical_error_m": 0.008010707787873793,
+        "position_world": [
+          54.14882133389648,
+          -44.6123033006928,
+          0.011989292912490568
+        ],
+        "pad_center_world_m": [
+          54.0,
+          -44.0,
+          0.02500000000000977
+        ],
+        "reason": "landing_outside_H",
+        "horizontal_limit_m": 0.5
+      },
+      "coverage_keys_photographed": [],
+      "sortie": {
+        "failed_keys": [],
+        "total_keys": []
+      },
+      "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+      "source_configuration_sha256": "b246f567fce9506c36be7c1f368f41a07f97023405eaeb2a3a6144ca7757dd14",
+      "export": "succeeded",
+      "video_quality": {
+        "topic": "/camera/color/image_raw",
+        "frames": 837,
+        "readable_frames": 837,
+        "encoded_video_valid": true,
+        "changed_frames": 210,
+        "camera_stream_stationary": false,
+        "physical_motion_available": true,
+        "motion_distance_m": 13.452563456434222,
+        "warning": null
+      },
+      "video_path": "analysis/camera_color_image_raw.mp4"
+    },
+    "simulation_time": {
+      "requested_factor": 2.0,
+      "achieved_factor": 1.8851166123554493,
+      "average_factor": 1.7343692275845268,
+      "sim_elapsed_s": 173.508,
+      "wall_elapsed_s": 100.04098160900048,
+      "topics": {
+        "camera": {
+          "count": 934,
+          "stamp": 191.876,
+          "first_stamp": 16.628,
+          "max_gap_sim_s": 1.8760000000000048,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.12000000000000455,
+          "hz_sim": 5.32388386743358
+        },
+        "imu": {
+          "count": 9183,
+          "stamp": 191.996,
+          "first_stamp": 18.376,
+          "max_gap_sim_s": 1.8199999999999932,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0,
+          "hz_sim": 52.88561225665246
+        },
+        "px4_pose": {
+          "count": 5512,
+          "stamp": 191.996,
+          "first_stamp": 18.38,
+          "max_gap_sim_s": 1.8319999999999936,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.0,
+          "hz_sim": 31.742466132153716
+        },
+        "truth_pose": {
+          "count": 2044,
+          "stamp": 191.96,
+          "first_stamp": 62.8,
+          "max_gap_sim_s": 1.804000000000002,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.036000000000001364,
+          "hz_sim": 15.817590585320529
+        },
+        "setpoint": {
+          "count": 2364,
+          "stamp": 165.5,
+          "first_stamp": 64.18,
+          "max_gap_sim_s": 1.7879999999999967,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 1.724000000000018,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 26.49600000000001,
+          "hz_sim": 23.322147651006713
+        }
+      },
+      "below_requested": true
+    },
+    "topics": {
+      "/camera/color/camera_info": {
+        "count": 837,
+        "hz_sim": 5.176470588235294,
+        "max_gap_sim_s": 1.876,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.004
+      },
+      "/clock": {
+        "count": 25942,
+        "hz_sim": 160.54585963609355,
+        "max_gap_sim_s": 1.768,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/imu/data": {
+        "count": 8624,
+        "hz_sim": 53.3865775136206,
+        "max_gap_sim_s": 1.82,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/local_position/pose": {
+        "count": 5176,
+        "hz_sim": 32.04016939498254,
+        "max_gap_sim_s": 1.832,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/state": {
+        "count": 183,
+        "hz_sim": 1.0643523825118715,
+        "max_gap_sim_s": 2.388,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/navigation/vehicle_pose": {
+        "count": 2025,
+        "hz_sim": 10.676456935477065,
+        "max_gap_sim_s": 62.8,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.016
+      },
+      "/uas1/setpoint_position/local": {
+        "count": 2364,
+        "hz_sim": 23.322147651006713,
+        "max_gap_sim_s": 1.788,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      }
+    },
+    "max_armed_offboard_setpoint_gap_sim_s": 1.724,
+    "captures": [],
+    "captured_rgb_depth_stamps_match": null,
+    "video": {
+      "fps": 5.186,
+      "frames": 837.0,
+      "duration_s": 161.39606633243346
+    },
+    "planned_world_points": [
+      [
+        49.053789623966594,
+        -43.62790635973215,
+        4.5
+      ],
+      [
+        49.053789623966594,
+        -43.62790635973215,
+        6.5
+      ]
+    ],
+    "inspection_speed_mps": 1.0,
+    "rgb_recording": {
+      "frames": 838,
+      "bag_delivery_duration_s": 161.26,
+      "exposure_duration_s": 161.376,
+      "hz_sim": 5.190375790648642
+    },
+    "bag_sim_duration_s": 161.584
+  }
+]

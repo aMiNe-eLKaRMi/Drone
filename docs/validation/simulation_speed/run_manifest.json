@@ -1,0 +1,177 @@
+[
+  {
+    "run": "full_inspection_20261107_170523_11048",
+    "role": "initial_reference",
+    "requested_factor": 1.0,
+    "achieved_factor": 0.9972052746465861,
+    "mission": "succeeded",
+    "inspection": {
+      "status": "completed",
+      "completed_points": 2,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "returned",
+      "reason": null,
+      "horizontal_error_m": 0.015749852816669824,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "all_inspection_waypoints_and_revisits_completed"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_171227_16579",
+    "role": "diagnostic_intermediate_implementation",
+    "requested_factor": 2.0,
+    "achieved_factor": 1.6454686123228315,
+    "mission": "operator_stop",
+    "inspection": {
+      "status": "incomplete",
+      "completed_points": 0,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "failed",
+      "reason": "landing_outside_H",
+      "horizontal_error_m": 5.272985945608346,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "operator_or_shutdown_abort"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_171945_22791",
+    "role": "diagnostic_intermediate_implementation",
+    "requested_factor": 2.0,
+    "achieved_factor": 1.7662953220427895,
+    "mission": "timeout",
+    "inspection": {
+      "status": "completed",
+      "completed_points": 2,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "pending",
+      "reason": null
+    },
+    "logged_stop_reasons": [
+      "all_inspection_waypoints_and_revisits_completed"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_173112_30812",
+    "role": "diagnostic_intermediate_implementation",
+    "requested_factor": 1.0,
+    "achieved_factor": 0.9814526855846777,
+    "mission": "navigation_failed",
+    "inspection": {
+      "status": "completed",
+      "completed_points": 2,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "returned",
+      "reason": null,
+      "horizontal_error_m": 0.2187553841833242,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "all_inspection_waypoints_and_revisits_completed",
+      "home_descent_corridor_unsafe: position=(0.03326706900158882, 0.22388919255909911, 4.768148232450553), frame=odom"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_173627_34787",
+    "role": "diagnostic_intermediate_implementation",
+    "requested_factor": 2.0,
+    "achieved_factor": 1.7432539774012477,
+    "mission": "navigation_failed",
+    "inspection": {
+      "status": "incomplete",
+      "completed_points": 1,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "failed",
+      "reason": "landing_outside_H",
+      "horizontal_error_m": 2.248657869595951,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "work_blocked_after_retries: failed_waypoints=1, unresolved=0",
+      "home_approach_velocity_stale_or_invalid"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_174714_43225",
+    "role": "discarded_shared_ROS_domain_test_interference",
+    "requested_factor": 2.0,
+    "achieved_factor": 1.743215095262661,
+    "mission": "operator_stop",
+    "inspection": {
+      "status": "incomplete",
+      "completed_points": 1,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "returned",
+      "reason": null,
+      "horizontal_error_m": 0.3826115066118284,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "work_blocked_after_retries: failed_waypoints=1, unresolved=0"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_180227_52536",
+    "role": "final_isolated_validation",
+    "requested_factor": 1.0,
+    "achieved_factor": 0.9937231192842857,
+    "mission": "navigation_failed",
+    "inspection": {
+      "status": "completed",
+      "completed_points": 2,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "returned",
+      "reason": null,
+      "horizontal_error_m": 0.39671325176511696,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [
+      "all_inspection_waypoints_and_revisits_completed",
+      "home_descent_corridor_unsafe: position=(0.7072370587939716, 0.15943073979858013, 0.2722946482673909), frame=odom"
+    ],
+    "export": "succeeded"
+  },
+  {
+    "run": "full_inspection_20261107_180708_56230",
+    "role": "final_isolated_validation",
+    "requested_factor": 2.0,
+    "achieved_factor": 1.7343692275845268,
+    "mission": "navigation_failed",
+    "inspection": {
+      "status": "incomplete",
+      "completed_points": 0,
+      "planned_points": 2
+    },
+    "return_result": {
+      "status": "failed",
+      "reason": "landing_outside_H",
+      "horizontal_error_m": 0.6301294481787262,
+      "horizontal_limit_m": 0.5
+    },
+    "logged_stop_reasons": [],
+    "export": "succeeded"
+  }
+]

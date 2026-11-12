@@ -1,0 +1,4268 @@
+{
+  "zones": [
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B13",
+      "facade_ref": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B09",
+      "facade_ref": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B05",
+      "facade_ref": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B01",
+      "facade_ref": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B02",
+      "facade_ref": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B03",
+      "facade_ref": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B04",
+      "facade_ref": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B08",
+      "facade_ref": "SAADA-PREVIEW-42-B08-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B12",
+      "facade_ref": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B16",
+      "facade_ref": "SAADA-PREVIEW-42-B16-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B11",
+      "facade_ref": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "planned": 7,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B15",
+      "facade_ref": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "planned": 9,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B07",
+      "facade_ref": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B06",
+      "facade_ref": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B10",
+      "facade_ref": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC1",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC4",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "planned": 8,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    },
+    {
+      "building_ref": "SAADA-PREVIEW-42-B14",
+      "facade_ref": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "planned": 6,
+      "visited": 0,
+      "photographed": 0,
+      "inaccessible": 0,
+      "failed": 0,
+      "reasons": []
+    }
+  ],
+  "apartments": [
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B01-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B02-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B03-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B04-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B05-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B06-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B07-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B08-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B09-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B10-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B11-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B12-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B13-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B14-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B15-E03",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E00",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E01",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A01",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A02",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A03",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A04",
+      "floor_ref": "SAADA-PREVIEW-42-B16-E02",
+      "exterior_only": true,
+      "coverage": "to_confirm",
+      "facade_floor_photographed": false,
+      "reason": "Apartment marker does not establish an exterior opening or window association"
+    }
+  ],
+  "planned": 1628,
+  "visited": 0,
+  "photographed": 0,
+  "inaccessible": 0,
+  "apartment_coverage_to_confirm": 224,
+  "flight_validated": false
+}

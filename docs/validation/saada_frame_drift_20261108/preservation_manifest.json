@@ -1,0 +1,271 @@
+{
+  "checkpoint": {
+    "path": "rosbags/saada_campaign_d72376fbab3ef62a/coverage_checkpoint.json",
+    "sha256": "0ee816663642b585e31b5ae0412fd71b0b2baf54c27e6a7962bc97711effdbb7",
+    "completed": 16,
+    "observations": 16,
+    "sorties": 23
+  },
+  "preservation_check": {
+    "observations": 16,
+    "existing_images": 16,
+    "verified_images": 16,
+    "all_sides_present": true
+  },
+  "acquisitions": [
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0000_1.jpg",
+      "exists": true,
+      "expected_sha256": "1527a18af8b2a77a90cffc119b34600a6f2012581004ba5100e6fd18579b87df",
+      "actual_sha256": "1527a18af8b2a77a90cffc119b34600a6f2012581004ba5100e6fd18579b87df"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0000_1.json",
+      "exists": true,
+      "expected_sha256": "ee7f67ebc39f2ec8fd8e1096ed6fe330b69caed51c6e6027d0c449927e58f049",
+      "actual_sha256": "ee7f67ebc39f2ec8fd8e1096ed6fe330b69caed51c6e6027d0c449927e58f049"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0001_1.jpg",
+      "exists": true,
+      "expected_sha256": "26b19a276389ff3881a6013b071f537da335ebec77e6eceb45e0fedfe012ef69",
+      "actual_sha256": "26b19a276389ff3881a6013b071f537da335ebec77e6eceb45e0fedfe012ef69"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0001_1.json",
+      "exists": true,
+      "expected_sha256": "1823ce609878ebeab51ef28b9e13e15db00cf1fd73ccd808316e1dbeb9d39a84",
+      "actual_sha256": "1823ce609878ebeab51ef28b9e13e15db00cf1fd73ccd808316e1dbeb9d39a84"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0002_1.jpg",
+      "exists": true,
+      "expected_sha256": "8ee78119ba4e41a8253ca30025c0eaf0fb8fd180b282bfcc632a1319e395c2df",
+      "actual_sha256": "8ee78119ba4e41a8253ca30025c0eaf0fb8fd180b282bfcc632a1319e395c2df"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0002_1.json",
+      "exists": true,
+      "expected_sha256": "9d0856590c385afa1e7d535faaa1bf7db676dbd5931b69e31fa219aafcef0bc8",
+      "actual_sha256": "9d0856590c385afa1e7d535faaa1bf7db676dbd5931b69e31fa219aafcef0bc8"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0003_1.jpg",
+      "exists": true,
+      "expected_sha256": "bca86b4bbd2af6a5380a5ca9f2cac68cf9e3fe9788854cac5953ea558f259c5a",
+      "actual_sha256": "bca86b4bbd2af6a5380a5ca9f2cac68cf9e3fe9788854cac5953ea558f259c5a"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0003_1.json",
+      "exists": true,
+      "expected_sha256": "26899a1685dced5787f1d341a790d69c7d68f78ed53852b4bdff59c797d933bc",
+      "actual_sha256": "26899a1685dced5787f1d341a790d69c7d68f78ed53852b4bdff59c797d933bc"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0004_1.jpg",
+      "exists": true,
+      "expected_sha256": "556d8380533916feeeb11ddf26892c6d15b04236d656f3f52714942133db39d5",
+      "actual_sha256": "556d8380533916feeeb11ddf26892c6d15b04236d656f3f52714942133db39d5"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_190631_64877/inspection_frames/initial_0004_1.json",
+      "exists": true,
+      "expected_sha256": "956b7e66bf4a1c71a48dcc4242e8f0139e5f01be33527b807bb39921a2a65e0c",
+      "actual_sha256": "956b7e66bf4a1c71a48dcc4242e8f0139e5f01be33527b807bb39921a2a65e0c"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0000_1.jpg",
+      "exists": true,
+      "expected_sha256": "62a6be3d2a1ecceeec1a151e19f04fdfc1b06b60c1bb4a771a6777c93704aa81",
+      "actual_sha256": "62a6be3d2a1ecceeec1a151e19f04fdfc1b06b60c1bb4a771a6777c93704aa81"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0000_1.json",
+      "exists": true,
+      "expected_sha256": "413c123fbcda530f1a6a7f90327c871f6babca45a02a3580dda44076d12b42f0",
+      "actual_sha256": "413c123fbcda530f1a6a7f90327c871f6babca45a02a3580dda44076d12b42f0"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0001_1.jpg",
+      "exists": true,
+      "expected_sha256": "a26e82590d90f1f0f656272752e0ff2614e86843fe942335a749c00166260297",
+      "actual_sha256": "a26e82590d90f1f0f656272752e0ff2614e86843fe942335a749c00166260297"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0001_1.json",
+      "exists": true,
+      "expected_sha256": "83cf81f1095d4bc90656c24f453efacbc7ccacd67c0f35178673bdd1b8406dbd",
+      "actual_sha256": "83cf81f1095d4bc90656c24f453efacbc7ccacd67c0f35178673bdd1b8406dbd"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0002_1.jpg",
+      "exists": true,
+      "expected_sha256": "1740232aa4141dc93f7b232286a492efdb847f65d271249b1cc9085758bdc6ac",
+      "actual_sha256": "1740232aa4141dc93f7b232286a492efdb847f65d271249b1cc9085758bdc6ac"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0002_1.json",
+      "exists": true,
+      "expected_sha256": "d7cbf58b7527f949e16cfaf9da1ab2e45a48b4b3e98634d1727772c73d89dc47",
+      "actual_sha256": "d7cbf58b7527f949e16cfaf9da1ab2e45a48b4b3e98634d1727772c73d89dc47"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0003_1.jpg",
+      "exists": true,
+      "expected_sha256": "cef43abdd0b0c3a87e2aa25f8745ccac87d2b9e210f3faa547d75b928c46c461",
+      "actual_sha256": "cef43abdd0b0c3a87e2aa25f8745ccac87d2b9e210f3faa547d75b928c46c461"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0003_1.json",
+      "exists": true,
+      "expected_sha256": "6edb24bffc7215934426028da000cda75b1191dc6df4bf993bccb5436f6267aa",
+      "actual_sha256": "6edb24bffc7215934426028da000cda75b1191dc6df4bf993bccb5436f6267aa"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0004_1.jpg",
+      "exists": true,
+      "expected_sha256": "96f0fb8c396c0f15068383d7a9a82d3294ee43b54f99e2a9518caa90a2fcfc43",
+      "actual_sha256": "96f0fb8c396c0f15068383d7a9a82d3294ee43b54f99e2a9518caa90a2fcfc43"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0004_1.json",
+      "exists": true,
+      "expected_sha256": "dd447963240cb46e4a00d670ff389934989ea60ebbfb568565c17679c356b0d3",
+      "actual_sha256": "dd447963240cb46e4a00d670ff389934989ea60ebbfb568565c17679c356b0d3"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0005_1.jpg",
+      "exists": true,
+      "expected_sha256": "710b73b8c504695908c3035985820dbfccee695fcee5fb7c520fc59e3702dcab",
+      "actual_sha256": "710b73b8c504695908c3035985820dbfccee695fcee5fb7c520fc59e3702dcab"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0005_1.json",
+      "exists": true,
+      "expected_sha256": "06af125f0d2f5849a08415a0016f6ab6d279e9ad68698f4bcccfd3ec91e344fa",
+      "actual_sha256": "06af125f0d2f5849a08415a0016f6ab6d279e9ad68698f4bcccfd3ec91e344fa"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0006_1.jpg",
+      "exists": true,
+      "expected_sha256": "2345fa34657b8d6bf287b24579c3f2bfb1d599e5ca9fc968dffd0028893af24b",
+      "actual_sha256": "2345fa34657b8d6bf287b24579c3f2bfb1d599e5ca9fc968dffd0028893af24b"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0006_1.json",
+      "exists": true,
+      "expected_sha256": "1188fc178ece43c6a0a8c4d443f22ce794d1dcec55848abac7c5481f281477a6",
+      "actual_sha256": "1188fc178ece43c6a0a8c4d443f22ce794d1dcec55848abac7c5481f281477a6"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0007_1.jpg",
+      "exists": true,
+      "expected_sha256": "cf3e7940c4fdef989b80642045709ee29fe838a5423d9dbf950ca77127e3e427",
+      "actual_sha256": "cf3e7940c4fdef989b80642045709ee29fe838a5423d9dbf950ca77127e3e427"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0007_1.json",
+      "exists": true,
+      "expected_sha256": "38dc5c235d5107343deb13be866f639adf3cbb16f0f522b8ad9d88483a08aa71",
+      "actual_sha256": "38dc5c235d5107343deb13be866f639adf3cbb16f0f522b8ad9d88483a08aa71"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0008_1.jpg",
+      "exists": true,
+      "expected_sha256": "ea2d014b61a171451eab64affcb03cdb55232ebd45cdc6c87179df762756dea1",
+      "actual_sha256": "ea2d014b61a171451eab64affcb03cdb55232ebd45cdc6c87179df762756dea1"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0008_1.json",
+      "exists": true,
+      "expected_sha256": "6bf70d37da1d215a90c7eac49fd87692ab1842b3b8357f70ee3d71814759a763",
+      "actual_sha256": "6bf70d37da1d215a90c7eac49fd87692ab1842b3b8357f70ee3d71814759a763"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0009_1.jpg",
+      "exists": true,
+      "expected_sha256": "4464e440da354f482e85a040c0b252cc72a0b6656a19a261f8f306a4bee3fc42",
+      "actual_sha256": "4464e440da354f482e85a040c0b252cc72a0b6656a19a261f8f306a4bee3fc42"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_231336_1549/inspection_frames/initial_0009_1.json",
+      "exists": true,
+      "expected_sha256": "d17f42ff9340ab753502be23772e0977bdc5446583dfbf747ae0f45de946553c",
+      "actual_sha256": "d17f42ff9340ab753502be23772e0977bdc5446583dfbf747ae0f45de946553c"
+    },
+    {
+      "kind": "image",
+      "path": "rosbags/full_inspection_20261108_232432_6771/inspection_frames/initial_0000_1.jpg",
+      "exists": true,
+      "expected_sha256": "ebe7b4e697e6bf27cc20dd9d2d299da89ff9153c46f00427eb4b30a9f5950235",
+      "actual_sha256": "ebe7b4e697e6bf27cc20dd9d2d299da89ff9153c46f00427eb4b30a9f5950235"
+    },
+    {
+      "kind": "sidecar",
+      "path": "rosbags/full_inspection_20261108_232432_6771/inspection_frames/initial_0000_1.json",
+      "exists": true,
+      "expected_sha256": "29146715fe3c416f21ac830eae3f46bff5939a452b01015714f3905bff5cd65f",
+      "actual_sha256": "29146715fe3c416f21ac830eae3f46bff5939a452b01015714f3905bff5cd65f"
+    }
+  ],
+  "run_proofs": [
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/navigation.log",
+      "sha256": "e2b662939807f9e08c5edd40ff648e1793c8b020d472b722f023b0655d39483c"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/mission_summary.json",
+      "sha256": "6f2f7978dd356be66ef5fc43b9b11b46e2d8305a9e0af3dad50d7d38bade4413"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/run_status.json",
+      "sha256": "c98eef95ea911e16a10e1a9e4e5e625fb1b7a5678d39ac5dd4c323ff56babd70"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/px4/23_25_39.ulg",
+      "sha256": "a6c702082215a2872912207c16312f09fffca7b28fe145c5799313829e5316b2"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/bag/bag_0.db3",
+      "sha256": "074445a9d6678afbcf62741bfb92e00a1e45e2aa5073487b5e35cef8415bcaa5"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/inspection_frames/initial_0000_1.jpg",
+      "sha256": "ebe7b4e697e6bf27cc20dd9d2d299da89ff9153c46f00427eb4b30a9f5950235"
+    },
+    {
+      "path": "rosbags/full_inspection_20261108_232432_6771/inspection_frames/initial_0000_1.json",
+      "sha256": "29146715fe3c416f21ac830eae3f46bff5939a452b01015714f3905bff5cd65f"
+    }
+  ]
+}

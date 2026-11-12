@@ -1,0 +1,29 @@
+{
+  "collision_count": 408,
+  "ground_envelope": 0.46884482746830325,
+  "minimum_clearance_z": 1.9688448274683032,
+  "recovery_start": [
+    2.1943028065807653,
+    -0.5514715285005565,
+    1.977329971304862
+  ],
+  "recovery_later": [
+    2.226206505550749,
+    -0.47398406882363275,
+    1.8036071614845417
+  ],
+  "recovery_target": [
+    2.1943028065807653,
+    -0.5514715285005565,
+    2.258844834024806
+  ],
+  "direct_free": false,
+  "vertical_ground_exempt_free": true,
+  "static_intersections": [],
+  "first_waypoint": [
+    -5.1406911156297,
+    -5.272372850883577,
+    2.4588448340248057
+  ],
+  "first_segment_free": true
+}

@@ -1,0 +1,10 @@
+{
+  "source_directory": "/mnt/c/Users/elkarmi/ResidenceSaadaSynthetic/saada_20261106_172105_854608",
+  "sha256": {
+    "residence_saada_colored.glb": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+    "residia_preview.json": "5ad41486e0ea49d6fe30d497fa8e40fb4396da191cb6c8290681e49a4313ec1a",
+    "residence_preview.blend": "8b973d3b50167951ecee7056122b29d9eb19ff8801b499f2bc13932ab2dfede8"
+  },
+  "glb_asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+  "status": "colored_glb_exported_and_landmarks_verified"
+}

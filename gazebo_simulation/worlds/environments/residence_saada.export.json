@@ -1,0 +1,1161 @@
+{
+  "source_blend": "C:\\Users\\elkarmi\\ResidenceSaadaSynthetic\\saada_20261106_172105_854608\\residence_preview.blend",
+  "blender": "5.2.2 LTS",
+  "viewport_colors_corrected": [],
+  "procedural_objects_baked": [
+    {
+      "object": "Terrain",
+      "image": "Terrain_base_color"
+    },
+    {
+      "object": "Rue_courbe_0",
+      "image": "Rue_courbe_0_base_color"
+    },
+    {
+      "object": "Rue_courbe_1",
+      "image": "Rue_courbe_1_base_color"
+    },
+    {
+      "object": "Rue_courbe_2",
+      "image": "Rue_courbe_2_base_color"
+    },
+    {
+      "object": "Voie_transversale",
+      "image": "Voie_transversale_base_color"
+    },
+    {
+      "object": "Voie_transversale.001",
+      "image": "Voie_transversale.001_base_color"
+    },
+    {
+      "object": "Promenade",
+      "image": "Promenade_base_color"
+    },
+    {
+      "object": "Jardiniere",
+      "image": "Jardiniere_base_color"
+    },
+    {
+      "object": "Massif",
+      "image": "Massif_base_color"
+    },
+    {
+      "object": "Jardiniere.001",
+      "image": "Jardiniere.001_base_color"
+    },
+    {
+      "object": "Massif.001",
+      "image": "Massif.001_base_color"
+    },
+    {
+      "object": "Jardiniere.002",
+      "image": "Jardiniere.002_base_color"
+    },
+    {
+      "object": "Massif.002",
+      "image": "Massif.002_base_color"
+    },
+    {
+      "object": "Jardiniere.003",
+      "image": "Jardiniere.003_base_color"
+    },
+    {
+      "object": "Massif.003",
+      "image": "Massif.003_base_color"
+    },
+    {
+      "object": "Jardiniere.004",
+      "image": "Jardiniere.004_base_color"
+    },
+    {
+      "object": "Massif.004",
+      "image": "Massif.004_base_color"
+    },
+    {
+      "object": "Jardiniere.005",
+      "image": "Jardiniere.005_base_color"
+    },
+    {
+      "object": "Massif.005",
+      "image": "Massif.005_base_color"
+    },
+    {
+      "object": "Jardiniere.006",
+      "image": "Jardiniere.006_base_color"
+    },
+    {
+      "object": "Massif.006",
+      "image": "Massif.006_base_color"
+    },
+    {
+      "object": "Promenade.001",
+      "image": "Promenade.001_base_color"
+    },
+    {
+      "object": "Jardiniere.007",
+      "image": "Jardiniere.007_base_color"
+    },
+    {
+      "object": "Massif.007",
+      "image": "Massif.007_base_color"
+    },
+    {
+      "object": "Jardiniere.008",
+      "image": "Jardiniere.008_base_color"
+    },
+    {
+      "object": "Massif.008",
+      "image": "Massif.008_base_color"
+    },
+    {
+      "object": "Jardiniere.009",
+      "image": "Jardiniere.009_base_color"
+    },
+    {
+      "object": "Massif.009",
+      "image": "Massif.009_base_color"
+    },
+    {
+      "object": "Jardiniere.010",
+      "image": "Jardiniere.010_base_color"
+    },
+    {
+      "object": "Massif.010",
+      "image": "Massif.010_base_color"
+    },
+    {
+      "object": "Jardiniere.011",
+      "image": "Jardiniere.011_base_color"
+    },
+    {
+      "object": "Massif.011",
+      "image": "Massif.011_base_color"
+    },
+    {
+      "object": "Jardiniere.012",
+      "image": "Jardiniere.012_base_color"
+    },
+    {
+      "object": "Massif.012",
+      "image": "Massif.012_base_color"
+    },
+    {
+      "object": "Jardiniere.013",
+      "image": "Jardiniere.013_base_color"
+    },
+    {
+      "object": "Massif.013",
+      "image": "Massif.013_base_color"
+    },
+    {
+      "object": "Promenade.002",
+      "image": "Promenade.002_base_color"
+    },
+    {
+      "object": "Jardiniere.014",
+      "image": "Jardiniere.014_base_color"
+    },
+    {
+      "object": "Massif.014",
+      "image": "Massif.014_base_color"
+    },
+    {
+      "object": "Jardiniere.015",
+      "image": "Jardiniere.015_base_color"
+    },
+    {
+      "object": "Massif.015",
+      "image": "Massif.015_base_color"
+    },
+    {
+      "object": "Jardiniere.016",
+      "image": "Jardiniere.016_base_color"
+    },
+    {
+      "object": "Massif.016",
+      "image": "Massif.016_base_color"
+    },
+    {
+      "object": "Jardiniere.017",
+      "image": "Jardiniere.017_base_color"
+    },
+    {
+      "object": "Massif.017",
+      "image": "Massif.017_base_color"
+    },
+    {
+      "object": "Jardiniere.018",
+      "image": "Jardiniere.018_base_color"
+    },
+    {
+      "object": "Massif.018",
+      "image": "Massif.018_base_color"
+    },
+    {
+      "object": "Jardiniere.019",
+      "image": "Jardiniere.019_base_color"
+    },
+    {
+      "object": "Massif.019",
+      "image": "Massif.019_base_color"
+    },
+    {
+      "object": "Jardiniere.020",
+      "image": "Jardiniere.020_base_color"
+    },
+    {
+      "object": "Massif.020",
+      "image": "Massif.020_base_color"
+    },
+    {
+      "object": "Promenade.003",
+      "image": "Promenade.003_base_color"
+    },
+    {
+      "object": "Jardiniere.021",
+      "image": "Jardiniere.021_base_color"
+    },
+    {
+      "object": "Massif.021",
+      "image": "Massif.021_base_color"
+    },
+    {
+      "object": "Jardiniere.022",
+      "image": "Jardiniere.022_base_color"
+    },
+    {
+      "object": "Massif.022",
+      "image": "Massif.022_base_color"
+    },
+    {
+      "object": "Jardiniere.023",
+      "image": "Jardiniere.023_base_color"
+    },
+    {
+      "object": "Massif.023",
+      "image": "Massif.023_base_color"
+    },
+    {
+      "object": "Jardiniere.024",
+      "image": "Jardiniere.024_base_color"
+    },
+    {
+      "object": "Massif.024",
+      "image": "Massif.024_base_color"
+    },
+    {
+      "object": "Jardiniere.025",
+      "image": "Jardiniere.025_base_color"
+    },
+    {
+      "object": "Massif.025",
+      "image": "Massif.025_base_color"
+    },
+    {
+      "object": "Jardiniere.026",
+      "image": "Jardiniere.026_base_color"
+    },
+    {
+      "object": "Massif.026",
+      "image": "Massif.026_base_color"
+    },
+    {
+      "object": "Jardiniere.027",
+      "image": "Jardiniere.027_base_color"
+    },
+    {
+      "object": "Massif.027",
+      "image": "Massif.027_base_color"
+    },
+    {
+      "object": "Promenade.004",
+      "image": "Promenade.004_base_color"
+    },
+    {
+      "object": "Jardiniere.028",
+      "image": "Jardiniere.028_base_color"
+    },
+    {
+      "object": "Massif.028",
+      "image": "Massif.028_base_color"
+    },
+    {
+      "object": "Jardiniere.029",
+      "image": "Jardiniere.029_base_color"
+    },
+    {
+      "object": "Massif.029",
+      "image": "Massif.029_base_color"
+    },
+    {
+      "object": "Jardiniere.030",
+      "image": "Jardiniere.030_base_color"
+    },
+    {
+      "object": "Massif.030",
+      "image": "Massif.030_base_color"
+    },
+    {
+      "object": "Jardiniere.031",
+      "image": "Jardiniere.031_base_color"
+    },
+    {
+      "object": "Massif.031",
+      "image": "Massif.031_base_color"
+    },
+    {
+      "object": "Jardiniere.032",
+      "image": "Jardiniere.032_base_color"
+    },
+    {
+      "object": "Massif.032",
+      "image": "Massif.032_base_color"
+    },
+    {
+      "object": "Jardiniere.033",
+      "image": "Jardiniere.033_base_color"
+    },
+    {
+      "object": "Massif.033",
+      "image": "Massif.033_base_color"
+    },
+    {
+      "object": "Jardiniere.034",
+      "image": "Jardiniere.034_base_color"
+    },
+    {
+      "object": "Massif.034",
+      "image": "Massif.034_base_color"
+    },
+    {
+      "object": "Promenade.005",
+      "image": "Promenade.005_base_color"
+    },
+    {
+      "object": "Jardiniere.035",
+      "image": "Jardiniere.035_base_color"
+    },
+    {
+      "object": "Massif.035",
+      "image": "Massif.035_base_color"
+    },
+    {
+      "object": "Jardiniere.036",
+      "image": "Jardiniere.036_base_color"
+    },
+    {
+      "object": "Massif.036",
+      "image": "Massif.036_base_color"
+    },
+    {
+      "object": "Jardiniere.037",
+      "image": "Jardiniere.037_base_color"
+    },
+    {
+      "object": "Massif.037",
+      "image": "Massif.037_base_color"
+    },
+    {
+      "object": "Jardiniere.038",
+      "image": "Jardiniere.038_base_color"
+    },
+    {
+      "object": "Massif.038",
+      "image": "Massif.038_base_color"
+    },
+    {
+      "object": "Jardiniere.039",
+      "image": "Jardiniere.039_base_color"
+    },
+    {
+      "object": "Massif.039",
+      "image": "Massif.039_base_color"
+    },
+    {
+      "object": "Jardiniere.040",
+      "image": "Jardiniere.040_base_color"
+    },
+    {
+      "object": "Massif.040",
+      "image": "Massif.040_base_color"
+    },
+    {
+      "object": "Jardiniere.041",
+      "image": "Jardiniere.041_base_color"
+    },
+    {
+      "object": "Massif.041",
+      "image": "Massif.041_base_color"
+    },
+    {
+      "object": "Promenade_transversale",
+      "image": "Promenade_transversale_base_color"
+    },
+    {
+      "object": "Jardiniere.042",
+      "image": "Jardiniere.042_base_color"
+    },
+    {
+      "object": "Massif.042",
+      "image": "Massif.042_base_color"
+    },
+    {
+      "object": "Jardiniere.043",
+      "image": "Jardiniere.043_base_color"
+    },
+    {
+      "object": "Massif.043",
+      "image": "Massif.043_base_color"
+    },
+    {
+      "object": "Promenade_transversale.001",
+      "image": "Promenade_transversale.001_base_color"
+    },
+    {
+      "object": "Jardiniere.044",
+      "image": "Jardiniere.044_base_color"
+    },
+    {
+      "object": "Massif.044",
+      "image": "Massif.044_base_color"
+    },
+    {
+      "object": "Jardiniere.045",
+      "image": "Jardiniere.045_base_color"
+    },
+    {
+      "object": "Massif.045",
+      "image": "Massif.045_base_color"
+    },
+    {
+      "object": "Promenade_transversale.002",
+      "image": "Promenade_transversale.002_base_color"
+    },
+    {
+      "object": "Jardiniere.046",
+      "image": "Jardiniere.046_base_color"
+    },
+    {
+      "object": "Massif.046",
+      "image": "Massif.046_base_color"
+    },
+    {
+      "object": "Jardiniere.047",
+      "image": "Jardiniere.047_base_color"
+    },
+    {
+      "object": "Massif.047",
+      "image": "Massif.047_base_color"
+    },
+    {
+      "object": "Promenade_transversale.003",
+      "image": "Promenade_transversale.003_base_color"
+    },
+    {
+      "object": "Jardiniere.048",
+      "image": "Jardiniere.048_base_color"
+    },
+    {
+      "object": "Massif.048",
+      "image": "Massif.048_base_color"
+    },
+    {
+      "object": "Jardiniere.049",
+      "image": "Jardiniere.049_base_color"
+    },
+    {
+      "object": "Massif.049",
+      "image": "Massif.049_base_color"
+    },
+    {
+      "object": "Promenade_transversale.004",
+      "image": "Promenade_transversale.004_base_color"
+    },
+    {
+      "object": "Jardiniere.050",
+      "image": "Jardiniere.050_base_color"
+    },
+    {
+      "object": "Massif.050",
+      "image": "Massif.050_base_color"
+    },
+    {
+      "object": "Jardiniere.051",
+      "image": "Jardiniere.051_base_color"
+    },
+    {
+      "object": "Massif.051",
+      "image": "Massif.051_base_color"
+    },
+    {
+      "object": "Promenade_transversale.005",
+      "image": "Promenade_transversale.005_base_color"
+    },
+    {
+      "object": "Jardiniere.052",
+      "image": "Jardiniere.052_base_color"
+    },
+    {
+      "object": "Massif.052",
+      "image": "Massif.052_base_color"
+    },
+    {
+      "object": "Jardiniere.053",
+      "image": "Jardiniere.053_base_color"
+    },
+    {
+      "object": "Massif.053",
+      "image": "Massif.053_base_color"
+    },
+    {
+      "object": "Promenade_transversale.006",
+      "image": "Promenade_transversale.006_base_color"
+    },
+    {
+      "object": "Jardiniere.054",
+      "image": "Jardiniere.054_base_color"
+    },
+    {
+      "object": "Massif.054",
+      "image": "Massif.054_base_color"
+    },
+    {
+      "object": "Jardiniere.055",
+      "image": "Jardiniere.055_base_color"
+    },
+    {
+      "object": "Massif.055",
+      "image": "Massif.055_base_color"
+    },
+    {
+      "object": "Promenade_transversale.007",
+      "image": "Promenade_transversale.007_base_color"
+    },
+    {
+      "object": "Jardiniere.056",
+      "image": "Jardiniere.056_base_color"
+    },
+    {
+      "object": "Massif.056",
+      "image": "Massif.056_base_color"
+    },
+    {
+      "object": "Jardiniere.057",
+      "image": "Jardiniere.057_base_color"
+    },
+    {
+      "object": "Massif.057",
+      "image": "Massif.057_base_color"
+    },
+    {
+      "object": "Drone_Landing_Pad",
+      "image": "Drone_Landing_Pad_base_color"
+    },
+    {
+      "object": "Drone_Pad_Anneau_Blanc",
+      "image": "Drone_Pad_Anneau_Blanc_base_color"
+    },
+    {
+      "object": "Drone_Pad_H",
+      "image": "Drone_Pad_H_base_color"
+    },
+    {
+      "object": "Drone_Pad_H.001",
+      "image": "Drone_Pad_H.001_base_color"
+    },
+    {
+      "object": "Drone_Pad_H.002",
+      "image": "Drone_Pad_H.002_base_color"
+    },
+    {
+      "object": "Facade_preview_B000_0",
+      "image": "Facade_preview_B000_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B000_0",
+      "image": "Doublage_preview_B000_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B000_1",
+      "image": "Facade_preview_B000_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B000_1",
+      "image": "Doublage_preview_B000_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B000_2",
+      "image": "Facade_preview_B000_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B000_2",
+      "image": "Doublage_preview_B000_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B000_3",
+      "image": "Facade_preview_B000_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B000_3",
+      "image": "Doublage_preview_B000_3_base_color"
+    },
+    {
+      "object": "Details_preview_B000",
+      "image": "Details_preview_B000_base_color"
+    },
+    {
+      "object": "Facade_preview_B001_0",
+      "image": "Facade_preview_B001_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B001_0",
+      "image": "Doublage_preview_B001_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B001_1",
+      "image": "Facade_preview_B001_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B001_1",
+      "image": "Doublage_preview_B001_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B001_2",
+      "image": "Facade_preview_B001_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B001_2",
+      "image": "Doublage_preview_B001_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B001_3",
+      "image": "Facade_preview_B001_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B001_3",
+      "image": "Doublage_preview_B001_3_base_color"
+    },
+    {
+      "object": "Details_preview_B001",
+      "image": "Details_preview_B001_base_color"
+    },
+    {
+      "object": "Facade_preview_B002_0",
+      "image": "Facade_preview_B002_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B002_0",
+      "image": "Doublage_preview_B002_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B002_1",
+      "image": "Facade_preview_B002_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B002_1",
+      "image": "Doublage_preview_B002_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B002_2",
+      "image": "Facade_preview_B002_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B002_2",
+      "image": "Doublage_preview_B002_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B002_3",
+      "image": "Facade_preview_B002_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B002_3",
+      "image": "Doublage_preview_B002_3_base_color"
+    },
+    {
+      "object": "Details_preview_B002",
+      "image": "Details_preview_B002_base_color"
+    },
+    {
+      "object": "Facade_preview_B003_0",
+      "image": "Facade_preview_B003_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B003_0",
+      "image": "Doublage_preview_B003_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B003_1",
+      "image": "Facade_preview_B003_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B003_1",
+      "image": "Doublage_preview_B003_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B003_2",
+      "image": "Facade_preview_B003_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B003_2",
+      "image": "Doublage_preview_B003_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B003_3",
+      "image": "Facade_preview_B003_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B003_3",
+      "image": "Doublage_preview_B003_3_base_color"
+    },
+    {
+      "object": "Details_preview_B003",
+      "image": "Details_preview_B003_base_color"
+    },
+    {
+      "object": "Facade_preview_B004_0",
+      "image": "Facade_preview_B004_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B004_0",
+      "image": "Doublage_preview_B004_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B004_1",
+      "image": "Facade_preview_B004_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B004_1",
+      "image": "Doublage_preview_B004_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B004_2",
+      "image": "Facade_preview_B004_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B004_2",
+      "image": "Doublage_preview_B004_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B004_3",
+      "image": "Facade_preview_B004_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B004_3",
+      "image": "Doublage_preview_B004_3_base_color"
+    },
+    {
+      "object": "Details_preview_B004",
+      "image": "Details_preview_B004_base_color"
+    },
+    {
+      "object": "Facade_preview_B005_0",
+      "image": "Facade_preview_B005_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B005_0",
+      "image": "Doublage_preview_B005_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B005_1",
+      "image": "Facade_preview_B005_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B005_1",
+      "image": "Doublage_preview_B005_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B005_2",
+      "image": "Facade_preview_B005_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B005_2",
+      "image": "Doublage_preview_B005_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B005_3",
+      "image": "Facade_preview_B005_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B005_3",
+      "image": "Doublage_preview_B005_3_base_color"
+    },
+    {
+      "object": "Details_preview_B005",
+      "image": "Details_preview_B005_base_color"
+    },
+    {
+      "object": "Facade_preview_B006_0",
+      "image": "Facade_preview_B006_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B006_0",
+      "image": "Doublage_preview_B006_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B006_1",
+      "image": "Facade_preview_B006_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B006_1",
+      "image": "Doublage_preview_B006_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B006_2",
+      "image": "Facade_preview_B006_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B006_2",
+      "image": "Doublage_preview_B006_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B006_3",
+      "image": "Facade_preview_B006_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B006_3",
+      "image": "Doublage_preview_B006_3_base_color"
+    },
+    {
+      "object": "Details_preview_B006",
+      "image": "Details_preview_B006_base_color"
+    },
+    {
+      "object": "Facade_preview_B007_0",
+      "image": "Facade_preview_B007_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B007_0",
+      "image": "Doublage_preview_B007_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B007_1",
+      "image": "Facade_preview_B007_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B007_1",
+      "image": "Doublage_preview_B007_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B007_2",
+      "image": "Facade_preview_B007_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B007_2",
+      "image": "Doublage_preview_B007_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B007_3",
+      "image": "Facade_preview_B007_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B007_3",
+      "image": "Doublage_preview_B007_3_base_color"
+    },
+    {
+      "object": "Details_preview_B007",
+      "image": "Details_preview_B007_base_color"
+    },
+    {
+      "object": "Facade_preview_B008_0",
+      "image": "Facade_preview_B008_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B008_0",
+      "image": "Doublage_preview_B008_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B008_1",
+      "image": "Facade_preview_B008_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B008_1",
+      "image": "Doublage_preview_B008_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B008_2",
+      "image": "Facade_preview_B008_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B008_2",
+      "image": "Doublage_preview_B008_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B008_3",
+      "image": "Facade_preview_B008_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B008_3",
+      "image": "Doublage_preview_B008_3_base_color"
+    },
+    {
+      "object": "Details_preview_B008",
+      "image": "Details_preview_B008_base_color"
+    },
+    {
+      "object": "Facade_preview_B009_0",
+      "image": "Facade_preview_B009_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B009_0",
+      "image": "Doublage_preview_B009_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B009_1",
+      "image": "Facade_preview_B009_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B009_1",
+      "image": "Doublage_preview_B009_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B009_2",
+      "image": "Facade_preview_B009_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B009_2",
+      "image": "Doublage_preview_B009_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B009_3",
+      "image": "Facade_preview_B009_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B009_3",
+      "image": "Doublage_preview_B009_3_base_color"
+    },
+    {
+      "object": "Details_preview_B009",
+      "image": "Details_preview_B009_base_color"
+    },
+    {
+      "object": "Facade_preview_B010_0",
+      "image": "Facade_preview_B010_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B010_0",
+      "image": "Doublage_preview_B010_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B010_1",
+      "image": "Facade_preview_B010_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B010_1",
+      "image": "Doublage_preview_B010_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B010_2",
+      "image": "Facade_preview_B010_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B010_2",
+      "image": "Doublage_preview_B010_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B010_3",
+      "image": "Facade_preview_B010_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B010_3",
+      "image": "Doublage_preview_B010_3_base_color"
+    },
+    {
+      "object": "Details_preview_B010",
+      "image": "Details_preview_B010_base_color"
+    },
+    {
+      "object": "Facade_preview_B011_0",
+      "image": "Facade_preview_B011_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B011_0",
+      "image": "Doublage_preview_B011_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B011_1",
+      "image": "Facade_preview_B011_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B011_1",
+      "image": "Doublage_preview_B011_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B011_2",
+      "image": "Facade_preview_B011_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B011_2",
+      "image": "Doublage_preview_B011_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B011_3",
+      "image": "Facade_preview_B011_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B011_3",
+      "image": "Doublage_preview_B011_3_base_color"
+    },
+    {
+      "object": "Details_preview_B011",
+      "image": "Details_preview_B011_base_color"
+    },
+    {
+      "object": "Facade_preview_B012_0",
+      "image": "Facade_preview_B012_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B012_0",
+      "image": "Doublage_preview_B012_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B012_1",
+      "image": "Facade_preview_B012_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B012_1",
+      "image": "Doublage_preview_B012_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B012_2",
+      "image": "Facade_preview_B012_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B012_2",
+      "image": "Doublage_preview_B012_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B012_3",
+      "image": "Facade_preview_B012_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B012_3",
+      "image": "Doublage_preview_B012_3_base_color"
+    },
+    {
+      "object": "Details_preview_B012",
+      "image": "Details_preview_B012_base_color"
+    },
+    {
+      "object": "Facade_preview_B013_0",
+      "image": "Facade_preview_B013_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B013_0",
+      "image": "Doublage_preview_B013_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B013_1",
+      "image": "Facade_preview_B013_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B013_1",
+      "image": "Doublage_preview_B013_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B013_2",
+      "image": "Facade_preview_B013_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B013_2",
+      "image": "Doublage_preview_B013_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B013_3",
+      "image": "Facade_preview_B013_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B013_3",
+      "image": "Doublage_preview_B013_3_base_color"
+    },
+    {
+      "object": "Details_preview_B013",
+      "image": "Details_preview_B013_base_color"
+    },
+    {
+      "object": "Facade_preview_B014_0",
+      "image": "Facade_preview_B014_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B014_0",
+      "image": "Doublage_preview_B014_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B014_1",
+      "image": "Facade_preview_B014_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B014_1",
+      "image": "Doublage_preview_B014_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B014_2",
+      "image": "Facade_preview_B014_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B014_2",
+      "image": "Doublage_preview_B014_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B014_3",
+      "image": "Facade_preview_B014_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B014_3",
+      "image": "Doublage_preview_B014_3_base_color"
+    },
+    {
+      "object": "Details_preview_B014",
+      "image": "Details_preview_B014_base_color"
+    },
+    {
+      "object": "Facade_preview_B015_0",
+      "image": "Facade_preview_B015_0_base_color"
+    },
+    {
+      "object": "Doublage_preview_B015_0",
+      "image": "Doublage_preview_B015_0_base_color"
+    },
+    {
+      "object": "Facade_preview_B015_1",
+      "image": "Facade_preview_B015_1_base_color"
+    },
+    {
+      "object": "Doublage_preview_B015_1",
+      "image": "Doublage_preview_B015_1_base_color"
+    },
+    {
+      "object": "Facade_preview_B015_2",
+      "image": "Facade_preview_B015_2_base_color"
+    },
+    {
+      "object": "Doublage_preview_B015_2",
+      "image": "Doublage_preview_B015_2_base_color"
+    },
+    {
+      "object": "Facade_preview_B015_3",
+      "image": "Facade_preview_B015_3_base_color"
+    },
+    {
+      "object": "Doublage_preview_B015_3",
+      "image": "Doublage_preview_B015_3_base_color"
+    },
+    {
+      "object": "Details_preview_B015",
+      "image": "Details_preview_B015_base_color"
+    }
+  ],
+  "roads_oriented_up": [
+    {
+      "object": "Rue_courbe_0",
+      "faces_flipped": 1
+    },
+    {
+      "object": "Rue_courbe_1",
+      "faces_flipped": 1
+    },
+    {
+      "object": "Rue_courbe_2",
+      "faces_flipped": 1
+    }
+  ]
+}

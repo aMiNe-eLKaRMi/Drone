@@ -1,0 +1,32 @@
+{
+  "run": "/home/uas/inspection/rosbags/full_inspection_20261108_162903_30737",
+  "validation": "counterfactual_conversion_only_not_flight",
+  "raw_gazebo_samples": 16075,
+  "missing_acquisition": 16075,
+  "can_certify_original_acquisition_pairs": false,
+  "archived_first_xyz": [
+    -5.063690592123538,
+    -3.4597542394889307,
+    2.2317981153270967
+  ],
+  "archived_last_xyz": [
+    -8.374630881627336,
+    -5.474828028330897,
+    -1.974081995196662
+  ],
+  "archived_z_change_m": -4.205880110523759,
+  "elapsed_ros_s": 4.364000000000004,
+  "counterfactual_fixed_reference": [
+    -0.024,
+    0.063,
+    0.971,
+    -0.01658062789394613
+  ],
+  "counterfactual_fixed_xyz": [
+    -5.094260677971027,
+    -3.4479707322771076,
+    1.9278312307994556
+  ],
+  "counterfactual_z_change_m": 0.0,
+  "note": "No dynamic trajectory predicted. Original raw zero acquisition stamps must fail closed; reference is the logged locked launch transform, not a revalidated pair."
+}

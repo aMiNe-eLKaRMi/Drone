@@ -1,0 +1,32 @@
+{
+  "source": "gazebo_simulation/worlds/environments/residence_saada.glb",
+  "prepared": "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v3_4096.glb",
+  "source_bytes": 274238416,
+  "prepared_bytes": 274220332,
+  "source_triangles": 1366974,
+  "prepared_triangles": 733782,
+  "source_attribute_validation": {
+    "normal_vectors": 3978328,
+    "nonfinite_normals": 0,
+    "max_normal_length_error": 1.4942339321422082e-07,
+    "uv_vectors": 3978328,
+    "nonfinite_uvs": 0
+  },
+  "prepared_attribute_validation": {
+    "normal_vectors": 2089754,
+    "nonfinite_normals": 0,
+    "max_normal_length_error": 1.4942339321422082e-07,
+    "uv_vectors": 2089754,
+    "nonfinite_uvs": 0
+  },
+  "identical": {
+    "nodes": false,
+    "scenes": true,
+    "accessors": true,
+    "meshes": false,
+    "materials": true,
+    "textures": true,
+    "samplers": true,
+    "image_hashes": true
+  }
+}

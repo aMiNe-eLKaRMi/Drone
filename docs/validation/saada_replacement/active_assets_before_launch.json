@@ -1,0 +1,22 @@
+{
+  "gazebo_simulation/worlds/environments/residence_saada.glb": "475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5",
+  "gazebo_simulation/worlds/environments/residia_preview.json": "fb34097b6e2937c07188e3be674ca637904ebfcf5a8b9b7b775c1193fd1b24ce",
+  "gazebo_simulation/worlds/environments/residence_saada.metadata.json": "622c9aacc90394011a092d5006275f611e4be7ff8e8483cc3d18f0fb3650a97a",
+  "config/environments/residence_saada.yaml": "c451b448bef12baff559076e03522509e0560500f6e5e9d22dbcc41d35086d9b",
+  "config/environments/residence_saada_multi.yaml": "dbd5eea6b9d9283ac80208235e7d33e5ab81615d899da5838a962aacf76b76ad",
+  "old_saada_cache_files": [
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_collision_v2_0.03.glb",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v2_1024.glb",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v2_4096.glb",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v3_4096.dedup.json",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v3_4096.glb",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v4_4096.dedup.json",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v4_4096.glb",
+    "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v4_4096.roads.json"
+  ],
+  "runtime_sdf": {
+    "path": "gazebo_simulation/worlds/custom_inspection_runtime.sdf",
+    "exists": true,
+    "references_old_saada_cache": true
+  }
+}

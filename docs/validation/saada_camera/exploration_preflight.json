@@ -1,0 +1,25 @@
+{
+  "buildings_planned": 1,
+  "facades_planned": 1,
+  "inspection_waypoints_generated": 1,
+  "validated_routes": 1,
+  "unavailable_views": [],
+  "failed": [],
+  "routes": [
+    {
+      "waypoint_id": "WP_0001",
+      "start": [
+        -36,
+        -31,
+        4.5
+      ],
+      "points": [
+        [
+          -35.97572767980854,
+          -27.441648424072266,
+          6.5
+        ]
+      ]
+    }
+  ]
+}

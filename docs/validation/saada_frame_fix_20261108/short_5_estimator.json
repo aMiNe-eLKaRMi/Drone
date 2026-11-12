@@ -1,0 +1,167 @@
+[
+  {
+    "time_s": 64,
+    "vehicle_local_position:0": {
+      "timestamp": 64000000,
+      "z": 0.30942559242248535,
+      "vz": 0.03287704288959503,
+      "z_deriv": -0.005050485488027334,
+      "xy_reset_counter": 3,
+      "z_reset_counter": 2,
+      "heading_reset_counter": 1
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 64000000,
+      "z": -0.019999859854578972,
+      "vz": 0.0,
+      "z_deriv": 0.0,
+      "xy_reset_counter": 0,
+      "z_reset_counter": 0,
+      "heading_reset_counter": 0
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 64020000,
+      "baro_alt_meter": 0.2582256495952606
+    },
+    "estimator_sensor_bias:0": {
+      "timestamp": 63736000,
+      "accel_bias": [
+        0.0023527522571384907,
+        -0.006242286879569292,
+        0.014281370677053928
+      ]
+    }
+  },
+  {
+    "time_s": 74,
+    "vehicle_local_position:0": {
+      "timestamp": 73996000,
+      "z": -4.09557580947876,
+      "vz": -0.04823265224695206,
+      "z_deriv": -0.11984893679618835,
+      "xy_reset_counter": 3,
+      "z_reset_counter": 2,
+      "heading_reset_counter": 2
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 74008000,
+      "z": -4.645801067352295,
+      "vz": -0.17135174572467804,
+      "z_deriv": 0.0,
+      "xy_reset_counter": 0,
+      "z_reset_counter": 0,
+      "heading_reset_counter": 0
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 74020000,
+      "baro_alt_meter": 4.882812023162842
+    },
+    "estimator_sensor_bias:0": {
+      "timestamp": 74276000,
+      "accel_bias": [
+        0.0025079010520130396,
+        -0.007056825794279575,
+        0.016507120802998543
+      ]
+    }
+  },
+  {
+    "time_s": 78,
+    "vehicle_local_position:0": {
+      "timestamp": 77996000,
+      "z": -4.257406711578369,
+      "vz": 0.09397640079259872,
+      "z_deriv": -0.010959388688206673,
+      "xy_reset_counter": 3,
+      "z_reset_counter": 2,
+      "heading_reset_counter": 2
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 78000000,
+      "z": -4.8653740882873535,
+      "vz": -0.07293537259101868,
+      "z_deriv": 0.0,
+      "xy_reset_counter": 0,
+      "z_reset_counter": 0,
+      "heading_reset_counter": 0
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 78020000,
+      "baro_alt_meter": 5.103477954864502
+    },
+    "estimator_sensor_bias:0": {
+      "timestamp": 78176000,
+      "accel_bias": [
+        0.0036088796332478523,
+        -0.007719043642282486,
+        0.018394483253359795
+      ]
+    }
+  },
+  {
+    "time_s": 82,
+    "vehicle_local_position:0": {
+      "timestamp": 82000000,
+      "z": -4.314343452453613,
+      "vz": 0.15357010066509247,
+      "z_deriv": 0.00941746961325407,
+      "xy_reset_counter": 3,
+      "z_reset_counter": 2,
+      "heading_reset_counter": 2
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 82000000,
+      "z": -5.180039405822754,
+      "vz": -0.09267473965883255,
+      "z_deriv": 0.0,
+      "xy_reset_counter": 0,
+      "z_reset_counter": 0,
+      "heading_reset_counter": 0
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 82020000,
+      "baro_alt_meter": 5.418043613433838
+    },
+    "estimator_sensor_bias:0": {
+      "timestamp": 81904000,
+      "accel_bias": [
+        0.005570776294916868,
+        -0.008526166900992393,
+        0.020104900002479553
+      ]
+    }
+  },
+  {
+    "time_s": 86,
+    "vehicle_local_position:0": {
+      "timestamp": 85996000,
+      "z": -4.421443462371826,
+      "vz": 0.2593037486076355,
+      "z_deriv": 0.018726106733083725,
+      "xy_reset_counter": 3,
+      "z_reset_counter": 2,
+      "heading_reset_counter": 2
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 85996000,
+      "z": -5.402727127075195,
+      "vz": 0.01529482752084732,
+      "z_deriv": 0.0,
+      "xy_reset_counter": 0,
+      "z_reset_counter": 0,
+      "heading_reset_counter": 0
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 86020000,
+      "baro_alt_meter": 5.643404006958008
+    },
+    "estimator_sensor_bias:0": {
+      "timestamp": 85804000,
+      "accel_bias": [
+        0.010075556114315987,
+        -0.008937712758779526,
+        0.02325102873146534
+      ]
+    }
+  }
+]

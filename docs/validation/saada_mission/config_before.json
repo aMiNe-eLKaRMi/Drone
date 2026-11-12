@@ -1,0 +1,216 @@
+{
+  "frame_id": "odom",
+  "world_to_odom": [
+    0,
+    0,
+    0
+  ],
+  "ground_z": 0.0,
+  "navigation": {
+    "obstacle_clearance": 2.0,
+    "ground_clearance": 1.5,
+    "roof_clearance": 2.0,
+    "inspection_distance": 4.0,
+    "max_replan_attempts": 5,
+    "resolution": 0.5,
+    "max_search_nodes": 25000,
+    "recovery_speed": 0.5,
+    "map_timeout": 10.0,
+    "pose_timeout": 2.0,
+    "min_wall_distance": 2.0,
+    "tracking_margin": 0.4,
+    "max_wall_distance": 6.0,
+    "max_waypoint_retries": 3,
+    "search_timeout": 4.0,
+    "obstacle_tracking_margin": 0.3,
+    "planning_timeout": 45.0,
+    "inspection_speed_mps": 1.0,
+    "map_uncertainty_margin": 0.2,
+    "ground_truth_navigation": true
+  },
+  "emergency": {
+    "boundary_recovery": true,
+    "return_home_on_failure": true,
+    "recovery_timeout": 20.0,
+    "confirmation_time": 2.0
+  },
+  "spawn_pose": [
+    54.0,
+    -44.0,
+    0.3100000007003643,
+    0,
+    0,
+    3.141592653589793
+  ],
+  "environment": {
+    "name": "Résidence Saada",
+    "id": "residence_saada",
+    "glb": "environments/residence_saada.glb",
+    "metadata": "environments/residence_saada.metadata.json"
+  },
+  "map_pose": [
+    0,
+    0,
+    0,
+    1.5707963267948966,
+    0,
+    0
+  ],
+  "mission": {
+    "id": "saada_h_short_v1",
+    "takeoff": [
+      54.0,
+      -44.0,
+      4.5
+    ],
+    "facade_x_min": -39,
+    "facade_x_max": -33,
+    "wall_y": -37.05,
+    "alt_min": 4.5,
+    "alt_max": 6.5,
+    "facade_normal": [
+      0,
+      1,
+      0
+    ],
+    "coverage_mode": "buildings",
+    "demo_geometry_node": "Facade_preview_B012_3",
+    "residence_ref": "SAADA-PREVIEW-42",
+    "building_ref": "SAADA-PREVIEW-42-B13",
+    "facade_ref": "SAADA-PREVIEW-42-B13-FAC4",
+    "building_geometry": "residia",
+    "building_ids": [
+      "preview_B012"
+    ],
+    "facade_ids": [
+      "right"
+    ],
+    "facade_samples": [
+      0.5
+    ],
+    "inspection_altitudes": [
+      4.5
+    ]
+  },
+  "geofence": {
+    "min_x": -55,
+    "max_x": 62.0,
+    "min_y": -58,
+    "max_y": -25,
+    "min_z": 2,
+    "max_z": 18,
+    "safety_margin": 2.0
+  },
+  "rendering": {
+    "renderer": "gpu",
+    "gui_grid": false
+  },
+  "battery": {
+    "warning_percent": 25.0,
+    "return_home_percent": 15.0,
+    "critical_percent": 10.0
+  },
+  "revisit": {
+    "target_distance": 2.0,
+    "min_distance": 1.5,
+    "stabilization_time": 2.0,
+    "max_attempts": 3,
+    "max_distance": 3.0
+  },
+  "anomaly_tracking": {
+    "duplicate_radius": 0.75
+  },
+  "inspection": {
+    "stabilization_time": 1.5,
+    "capture_after_yaw_alignment": true,
+    "max_yaw_error_deg": 8.0
+  },
+  "yolo": {
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45
+  },
+  "physics": {
+    "collision_mode": "static_boxes"
+  },
+  "drone_home": {
+    "reference": "SAADA-DRONE-H",
+    "pad_center_blender_m": [
+      54.0,
+      -44.0,
+      0.025
+    ],
+    "pad_center_world_m": [
+      54.0,
+      -44.0,
+      0.02500000000000977
+    ],
+    "measured_pad_center_world_m": [
+      54.0,
+      -44.0,
+      0.0250000003725388
+    ],
+    "collision_surface_world_z": 0.033000000700364344,
+    "skid_offset_m": 0.227,
+    "spawn_margin_m": 0.05,
+    "spawn_world_m": [
+      54.0,
+      -44.0,
+      0.3100000007003643
+    ],
+    "collision_supports": [
+      {
+        "source_node": "Drone_Landing_Pad",
+        "min": [
+          53.31999969482422,
+          -44.68000030517578,
+          -0.02499999962746105
+        ],
+        "max": [
+          54.68000030517578,
+          -43.31999969482422,
+          0.025000000372538952
+        ]
+      },
+      {
+        "source_node": "Drone_Landing_Pad",
+        "min": [
+          53.25,
+          -44.75,
+          -0.024999999627461036
+        ],
+        "max": [
+          54.75,
+          -43.25,
+          0.025000000372538966
+        ]
+      },
+      {
+        "source_node": "Drone_Pad_Anneau_Blanc",
+        "min": [
+          53.650001525878906,
+          -44.349998474121094,
+          0.020000000536451575
+        ],
+        "max": [
+          54.349998474121094,
+          -43.650001525878906,
+          0.03200000053645157
+        ]
+      },
+      {
+        "source_node": "Drone_Pad_H.002",
+        "min": [
+          53.917499996721745,
+          -44.03249999880791,
+          0.021000000700364348
+        ],
+        "max": [
+          54.082500003278255,
+          -43.96750000119209,
+          0.033000000700364344
+        ]
+      }
+    ],
+    "runtime_gazebo_verified": false
+  }
+}

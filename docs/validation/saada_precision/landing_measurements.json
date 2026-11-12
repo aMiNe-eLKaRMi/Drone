@@ -1,0 +1,407 @@
+{
+  "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_154659_17409",
+  "world_to_odom": [
+    -54.49619434780161,
+    43.70720103382922,
+    -0.7541572430927563
+  ],
+  "home_world": [
+    54.0,
+    -44.0,
+    0.02500000000000977
+  ],
+  "measurements": [
+    {
+      "event": "first_H_gate",
+      "wall_time": 1794066655.4981706,
+      "position_world": [
+        54.034211680717384,
+        -44.158320224559645,
+        4.421205947572786
+      ],
+      "controller_odom": [
+        -0.46198266708422864,
+        -0.4511191907304237,
+        3.6670487044800297
+      ],
+      "local_estimate": [
+        -0.018788423389196396,
+        0.07888839393854141,
+        5.88618803024292
+      ],
+      "offset_odom_to_local": [
+        0.44319424369503224,
+        0.5300075846689651,
+        2.21913932576289
+      ],
+      "horizontal_error_m": 0.16197448133000686,
+      "horizontal_speed_mps": 0.1339154329598554,
+      "physical_velocity": {
+        "time_s": "154.704112033",
+        "vx_mps": "0.10564845390637302",
+        "vy_mps": "0.0822906274858717",
+        "vz_mps": "0.10267473305148019",
+        "speed_mps": "0.1687466858697327"
+      },
+      "local_velocity": {
+        "time_s": "154.638157979",
+        "vx_mps": "0.022184470668435097",
+        "vy_mps": "0.05310993641614914",
+        "vz_mps": "0.09782154113054276",
+        "speed_mps": "0.11349832595294315"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066655.496252395] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.047, 0.107, 5.971) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066654.835573952] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(0.419, 0.395, 0.828)",
+      "receipt_skew_s": {
+        "navigation_position.csv": 0.05952871833008544,
+        "local_position.csv": -0.00469383166992543,
+        "navigation_velocity.csv": 0.06149194633007937,
+        "velocity_local.csv": -0.004462107669922943
+      }
+    },
+    {
+      "event": "last_H_gate",
+      "wall_time": 1794066725.3602824,
+      "position_world": [
+        53.92124758145252,
+        -44.1105224009519,
+        4.5246723244451355
+      ],
+      "controller_odom": [
+        -0.5749467663490933,
+        -0.40332136712267896,
+        3.770515081352379
+      ],
+      "local_estimate": [
+        -0.8212025761604309,
+        0.0555720292031765,
+        5.362557888031006
+      ],
+      "offset_odom_to_local": [
+        -0.24625580981133766,
+        0.45889339632585546,
+        1.5920428066786267
+      ],
+      "horizontal_error_m": 0.13570978055855176,
+      "horizontal_speed_mps": 0.16395858310946104,
+      "physical_velocity": {
+        "time_s": "224.52317193",
+        "vx_mps": "-0.15560146692338558",
+        "vy_mps": "0.05167785276646646",
+        "vz_mps": "0.04745755622036934",
+        "speed_mps": "0.1706887126252687"
+      },
+      "local_velocity": {
+        "time_s": "224.501135344",
+        "vx_mps": "-0.007388763595372438",
+        "vy_mps": "0.08867322653532028",
+        "vz_mps": "0.042290762066841125",
+        "speed_mps": "0.09851925440159755"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": 0.018089952460570657,
+        "local_position.csv": -0.003832907539418784,
+        "navigation_velocity.csv": 0.018440036460560805,
+        "velocity_local.csv": -0.003596549539423677
+      }
+    },
+    {
+      "event": "request_AUTO_LAND",
+      "wall_time": 1794066725.8442478,
+      "position_world": [
+        53.856962464133815,
+        -44.09380929434159,
+        4.536992027796186
+      ],
+      "controller_odom": [
+        -0.6392318836677973,
+        -0.38660826051236796,
+        3.78283478470343
+      ],
+      "local_estimate": [
+        -0.8157034516334534,
+        0.10261398553848267,
+        5.322201251983643
+      ],
+      "offset_odom_to_local": [
+        -0.1764715679656561,
+        0.48922224605085063,
+        1.5393664672802125
+      ],
+      "horizontal_error_m": 0.17105531377755298,
+      "horizontal_speed_mps": 0.16127474424094163,
+      "physical_velocity": {
+        "time_s": "224.982397828",
+        "vx_mps": "-0.15663634667831028",
+        "vy_mps": "0.03840049516937684",
+        "vz_mps": "0.01876130472041544",
+        "speed_mps": "0.1623623407222051"
+      },
+      "local_velocity": {
+        "time_s": "225.000647871",
+        "vx_mps": "0.040703754872083664",
+        "vy_mps": "0.09150230139493942",
+        "vz_mps": "0.03829041123390198",
+        "speed_mps": "0.10721764040361238"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": -0.006538375420518605,
+        "local_position.csv": 0.011767496579466297,
+        "navigation_velocity.csv": -0.006299462420543023,
+        "velocity_local.csv": 0.011950580579480174
+      }
+    },
+    {
+      "event": "confirmed_AUTO_LAND",
+      "wall_time": 1794066726.5020535,
+      "position_world": [
+        53.76696228770195,
+        -44.06523536410217,
+        4.530348329780752
+      ],
+      "controller_odom": [
+        -0.7292320600996618,
+        -0.3580343302729503,
+        3.7761910866879957
+      ],
+      "local_estimate": [
+        -0.7590067386627197,
+        0.12568753957748413,
+        5.093443393707275
+      ],
+      "offset_odom_to_local": [
+        -0.029774678563057932,
+        0.4837218698504344,
+        1.3172523070192796
+      ],
+      "horizontal_error_m": 0.2419963389860503,
+      "horizontal_speed_mps": 0.20493599639701018,
+      "physical_velocity": {
+        "time_s": "225.630068755",
+        "vx_mps": "-0.186504459494468",
+        "vy_mps": "0.08494026847091848",
+        "vz_mps": "-0.03460651678530281",
+        "speed_mps": "0.20783737301853777"
+      },
+      "local_velocity": {
+        "time_s": "225.632829885",
+        "vx_mps": "0.03991187736392021",
+        "vy_mps": "0.04497326537966728",
+        "vz_mps": "-0.5302290320396423",
+        "speed_mps": "0.5336275657903353"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": -0.016927632649156976,
+        "local_position.csv": -0.013882431649165028,
+        "navigation_velocity.csv": -0.01643421664917355,
+        "velocity_local.csv": -0.013673086649163224
+      }
+    },
+    {
+      "event": "descent_3s",
+      "wall_time": 1794066729.5020535,
+      "position_world": [
+        53.621272094110594,
+        -43.73800254352302,
+        4.35196643133125
+      ],
+      "controller_odom": [
+        -0.8749222536910182,
+        -0.030801509693795026,
+        3.5978091882384935
+      ],
+      "local_estimate": [
+        -0.8143742084503174,
+        0.07804203033447266,
+        3.04459285736084
+      ],
+      "offset_odom_to_local": [
+        0.06054804524070079,
+        0.10884354002826768,
+        -0.5532163308776537
+      ],
+      "horizontal_error_m": 0.460518722637618,
+      "horizontal_speed_mps": 0.11124520079007794,
+      "physical_velocity": {
+        "time_s": "228.653885096",
+        "vx_mps": "-0.060122960767861555",
+        "vy_mps": "0.09359874084265737",
+        "vz_mps": "-0.10007335369851927",
+        "speed_mps": "0.1496334548798954"
+      },
+      "local_velocity": {
+        "time_s": "228.632982763",
+        "vx_mps": "0.02166208066046238",
+        "vy_mps": "0.0531325489282608",
+        "vz_mps": "-0.5698375701904297",
+        "speed_mps": "0.5727191020864306"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": 0.007344421350836683,
+        "local_position.csv": -0.013625352649171418,
+        "navigation_velocity.csv": 0.007382124350840513,
+        "velocity_local.csv": -0.013520208649168808
+      }
+    },
+    {
+      "event": "descent_6s",
+      "wall_time": 1794066732.5020535,
+      "position_world": [
+        53.64702231863894,
+        -43.61713887220637,
+        3.144695045677219
+      ],
+      "controller_odom": [
+        -0.8491720291626734,
+        0.09006216162285341,
+        2.3905378025844626
+      ],
+      "local_estimate": [
+        -0.8301326632499695,
+        0.15361328423023224,
+        1.4303594827651978
+      ],
+      "offset_odom_to_local": [
+        0.019039365912703943,
+        0.06355112260737883,
+        -0.9601783198192648
+      ],
+      "horizontal_error_m": 0.5207455105081966,
+      "horizontal_speed_mps": 0.07080104039794526,
+      "physical_velocity": {
+        "time_s": "231.642769294",
+        "vx_mps": "-0.06779130571805661",
+        "vy_mps": "0.020423667409955056",
+        "vz_mps": "-1.0624786491034501",
+        "speed_mps": "1.0648350422117614"
+      },
+      "local_velocity": {
+        "time_s": "231.654294065",
+        "vx_mps": "0.02614743448793888",
+        "vy_mps": "-0.015330317430198193",
+        "vz_mps": "0.19727474451065063",
+        "speed_mps": "0.19958965851104155"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": -0.003964836649174686,
+        "local_position.csv": 0.007640391350832942,
+        "navigation_velocity.csv": -0.0037336776491656565,
+        "velocity_local.csv": 0.007791093350817846
+      }
+    },
+    {
+      "event": "descent_9s",
+      "wall_time": 1794066735.5020535,
+      "position_world": [
+        53.61911985976651,
+        -43.48633788457336,
+        1.000312695517978
+      ],
+      "controller_odom": [
+        -0.8770744880350989,
+        0.22086314925586237,
+        0.24615545242522163
+      ],
+      "local_estimate": [
+        -0.8564675450325012,
+        0.14209231734275818,
+        1.4424995183944702
+      ],
+      "offset_odom_to_local": [
+        0.02060694300259769,
+        -0.07877083191310419,
+        1.1963440659692486
+      ],
+      "horizontal_error_m": 0.6394673174204073,
+      "horizontal_speed_mps": 0.06342171487677098,
+      "physical_velocity": {
+        "time_s": "234.60005948",
+        "vx_mps": "-0.03192298933455494",
+        "vy_mps": "0.05480179440361716",
+        "vz_mps": "-0.8958330330676291",
+        "speed_mps": "0.8980752401959751"
+      },
+      "local_velocity": {
+        "time_s": "234.653930694",
+        "vx_mps": "0.013950793072581291",
+        "vy_mps": "-0.029120521619915962",
+        "vz_mps": "0.18105706572532654",
+        "speed_mps": "0.1839138125748993"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": -0.04689176464916045,
+        "local_position.csv": 0.007167232350838049,
+        "navigation_velocity.csv": -0.046443491649171165,
+        "velocity_local.csv": 0.007427722350826116
+      }
+    },
+    {
+      "event": "landed",
+      "wall_time": 1794066737.7476556,
+      "position_world": [
+        53.54484723863846,
+        -43.48752558674333,
+        0.011996056772138775
+      ],
+      "controller_odom": [
+        -0.9513471091631516,
+        0.2196754470858906,
+        -0.7421611863206176
+      ],
+      "local_estimate": [
+        -0.9043943285942078,
+        0.15602713823318481,
+        1.1816569566726685
+      ],
+      "offset_odom_to_local": [
+        0.04695278056894381,
+        -0.06364830885270578,
+        1.923818142993286
+      ],
+      "horizontal_error_m": 0.6854152467065504,
+      "horizontal_speed_mps": 5.787110263922073e-05,
+      "physical_velocity": {
+        "time_s": "236.861417583",
+        "vx_mps": "-5.5643430396726074e-05",
+        "vy_mps": "1.5901986491125e-05",
+        "vz_mps": "-0.00013280578877457314",
+        "speed_mps": "0.0001448669805466924"
+      },
+      "local_velocity": {
+        "time_s": "236.886119909",
+        "vx_mps": "-0.03318052366375923",
+        "vy_mps": "0.017608903348445892",
+        "vz_mps": "-0.06871820986270905",
+        "speed_mps": "0.07831483253172107"
+      },
+      "last_logged_command": "[python3-3] [INFO] [1794066725.049406740] [path_follower]: [COMMAND] odom_target=(-0.496, -0.293, 3.746) odom_yaw=0.0000 px4_enu_target=(-0.797, 0.11, 5.435) px4_enu_yaw=0.0111",
+      "last_logged_frame": "[python3-3] [INFO] [1794066725.359850104] [path_follower]: [FRAME] locked inspection ENU -> PX4 local ENU offset=(0.067, -0.044, 1.404) yaw_delta_deg=0.63 measured_drift_correction=(-0.334, 0.48, 0.252)",
+      "receipt_skew_s": {
+        "navigation_position.csv": -0.030925205539062972,
+        "local_position.csv": -0.006154101539067369,
+        "navigation_velocity.csv": -0.030687519539071673,
+        "velocity_local.csv": -0.005985193539061129
+      }
+    }
+  ],
+  "local_steps_over_0_3m_in_under_0_1s": [],
+  "reset_or_timesync_notices": [
+    {
+      "file": "px4_gz.log",
+      "line": "WARN  [timesync] time jump detected. Resetting time synchroniser."
+    }
+  ],
+  "note": "nearest recorded samples, receipt skew reported; last command/frame logs are throttled"
+}
