@@ -53,6 +53,9 @@ const transitions: Record<string, string[]> = {
 };
 const fieldNames: Record<string, string> = {
   reference: "Référence",
+  code: "Code",
+  label: "Nom affiché",
+  apartment_code: "Appartement",
   name: "Nom",
   email: "Adresse email",
   phone: "Téléphone",
@@ -60,7 +63,7 @@ const fieldNames: Record<string, string> = {
   address: "Adresse",
   residence_name: "Résidence",
   building_name: "Bâtiment",
-  apartment_reference: "Appartement",
+  apartment_reference: "Référence appartement",
   floor: "Étage",
   surface: "Surface (m²)",
   rooms: "Nombre de pièces",
@@ -112,6 +115,8 @@ const infoFields: Record<string, string[]> = {
     "created_at",
   ],
   buildings: [
+    "label",
+    "code",
     "reference",
     "name",
     "residence_name",
@@ -120,6 +125,7 @@ const infoFields: Record<string, string[]> = {
     "created_at",
   ],
   apartments: [
+    "code",
     "reference",
     "residence_name",
     "building_name",
@@ -131,6 +137,7 @@ const infoFields: Record<string, string[]> = {
   purchases: [
     "reference",
     "client_name",
+    "apartment_code",
     "apartment_reference",
     "residence_name",
     "purchase_date",
@@ -158,6 +165,7 @@ const infoFields: Record<string, string[]> = {
   tickets: [
     "client_name",
     "residence_name",
+    "apartment_code",
     "apartment_reference",
     "category",
     "created_at",
@@ -542,6 +550,7 @@ export function DetailPage() {
           </button>
         )}
       </PageHeader>
+      {admin && kind === "clients" && <ClientApartmentAssociations clientId={Number(id)} />}
       {kind === "inspections" && (
         <InspectionWorkflow
           data={data}
@@ -633,7 +642,7 @@ export function DetailPage() {
                     : "Appartements destinataires de la communication"}
                 </dt>
                 <dd>
-                  {data.apartment_references.join(" · ") ||
+                  {(data.apartment_codes || data.apartment_references).join(" · ") ||
                     (kind === "anomalies"
                       ? "Aucun appartement directement affecté"
                       : "Aucun destinataire sélectionné")}
@@ -644,7 +653,7 @@ export function DetailPage() {
               <div className="wide">
                 <dt>Appartements destinataires de la communication</dt>
                 <dd>
-                  {data.recipient_apartment_references.join(" · ") ||
+                  {(data.recipient_apartment_codes || data.recipient_apartment_references).join(" · ") ||
                     "Aucun destinataire sélectionné"}
                 </dd>
               </div>
@@ -714,6 +723,31 @@ export function DetailPage() {
           )}
         </Panel>
         <div className="detail-description-column">
+          {kind === "inspections" && data.source === "simulator" && (
+            <Panel title="Preuves du run Saada">
+              <dl className="info-grid">
+                <div><dt>Run</dt><dd>{data.source_metadata?.run_id || data.external_reference}</dd></div>
+                <div><dt>Statut simulateur</dt><dd>{data.source_metadata?.mission_status || "Inconnu"}</dd></div>
+                <div><dt>Détections brutes YOLO</dt><dd>{data.source_metadata?.raw_detections ?? 0}</dd></div>
+                <div><dt>Anomalies candidates</dt><dd>{data.source_metadata?.candidate_anomalies ?? 0}</dd></div>
+                <div><dt>Anomalies confirmées</dt><dd>{data.source_metadata?.confirmed_anomalies ?? 0}</dd></div>
+                <div><dt>Atterrissage</dt><dd>{data.source_metadata?.landing_result?.status || "Inconnu"} · erreur horizontale {data.source_metadata?.landing_result?.horizontal_error_m ?? "—"} m</dd></div>
+                <div className="wide"><dt>Motif d’arrêt</dt><dd>{data.source_metadata?.stop_reason || "Non renseigné"}</dd></div>
+              </dl>
+            </Panel>
+          )}
+          {kind === "anomalies" && data.source === "simulator_yolo" && (
+            <Panel title="Détection YOLO — à examiner">
+              <Badge value="on_hold">Candidate non confirmée</Badge>
+              <dl className="info-grid">
+                <div><dt>Classe</dt><dd>{data.source_metadata?.class_name || "Inconnue"}</dd></div>
+                <div><dt>Score</dt><dd>{typeof data.source_metadata?.confidence === "number" ? `${(data.source_metadata.confidence*100).toFixed(1)} %` : "Non fourni"}</dd></div>
+                <div><dt>Run</dt><dd>{data.source_metadata?.run_id || "—"}</dd></div>
+                <div><dt>Localisation simulée</dt><dd>{data.source_metadata?.world_position?.join(", ") || "Non fournie"}</dd></div>
+                <div className="wide"><dt>Attribution</dt><dd>Ambiguë : aucune attribution automatique à un appartement.</dd></div>
+              </dl>
+            </Panel>
+          )}
           {[
             "description",
             "observations",
@@ -1118,4 +1152,35 @@ export function DetailPage() {
       )}
     </>
   );
+}
+
+function ClientApartmentAssociations({ clientId }: { clientId: number }) {
+  const [tree, setTree] = useState<any>(null);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  async function load() {
+    try { setTree(await api<any>("/saada/tree")); setError(""); }
+    catch (e) { setError((e as Error).message); }
+  }
+  useEffect(() => { void load(); }, [clientId]);
+  async function change(apartmentId: number, associated: boolean) {
+    setSaving(true);
+    try {
+      await api(`/saada/clients/${clientId}/apartments/${apartmentId}`, { method: associated ? "POST" : "DELETE" });
+      await load();
+    } catch (e) { setError((e as Error).message); }
+    finally { setSaving(false); }
+  }
+  return <Panel title="Appartements Saada associés">
+    <p className="muted">Un client peut avoir plusieurs appartements. Cette association contrôle aussi l’accès à ses rapports et inspections.</p>
+    {error && <p className="saada-inline-error" role="alert">{error}</p>}
+    {!tree ? <p>Chargement des associations…</p> : !tree.imported ? <p>L’inventaire Saada doit être chargé avant d’associer des appartements.</p> : <div className="saada-client-apartment-list">
+      {tree.buildings.map((building: any) => <details key={building.reference}><summary title={building.reference}>{building.label || building.reference} · {building.apartments.length} appartements</summary>
+        {building.apartments.map((apartment: any) => <label className="checkbox-label" key={apartment.id}>
+          <input type="checkbox" checked={(apartment.client_ids || []).includes(clientId)} disabled={saving} onChange={(event) => void change(apartment.id, event.target.checked)} />
+          <span title={apartment.reference}>{apartment.code || apartment.reference}</span> · étage {apartment.floor}
+        </label>)}
+      </details>)}
+    </div>}
+  </Panel>;
 }

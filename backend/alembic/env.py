@@ -5,7 +5,9 @@ from app.database import Base, engine
 from app import models
 
 config = context.config
-fileConfig(config.config_file_name)
+# Keep loggers created before migrations (tests run Alembic in-process;
+# the default silenced app.simulator executor errors).
+fileConfig(config.config_file_name, disable_existing_loggers=False)
 target_metadata = Base.metadata
 
 if context.is_offline_mode():

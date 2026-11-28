@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-ui-flows.spec.ts:43:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H
+e2e/saada-ui-flows.spec.ts:43:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H
+START_RESPONSES [202]
+
+CONCURRENT_START 202
+
+  1) e2e/saada-ui-flows.spec.ts:43:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    202
+
+      66 |     const r = await page.request.post(`/api/saada/missions/${other.mission_id}/start`, { headers: auth, failOnStatusCode: false });
+      67 |     console.log("CONCURRENT_START", r.status());
+    > 68 |     expect(r.status()).toBeGreaterThanOrEqual(400);
+         |                        ^
+      69 |   }
+      70 |   const active = (await list()).find((m: any) => ["queued", "running"].includes(m.status));
+      71 |   const snap = async () => (await page.request.get(`/api/saada/missions/${active.mission_id}`, { headers: auth })).json();
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-ui-flows.spec.ts:68:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/saada-ui-flows.spec.ts:43:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H 

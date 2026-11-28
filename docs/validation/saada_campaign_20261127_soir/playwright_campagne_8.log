@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Réessayer après échec de démarrage" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/retry-safe-startup
+SORTIE_1_RUN=full_inspection_20261127_232932_221489
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (29.0m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    TimeoutError: apiRequestContext.get: Timeout 30000ms exceeded.
+    Call log:
+      - → GET http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed
+        - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - Authorization: Bearer Pm8xLn7h3z1t_zp1o4bzDnvxrAUjGAbY1m9m68NyQJWd1DAwRZPM3OrrjVu1zku2
+
+
+       at saada-helpers.ts:29
+
+      27 |  *  flight and contributed to swap exhaustion and a PX4 telemetry freeze. */
+      28 | export async function apiSnapshot(page: Page, token: string, id = missionId) {
+    > 29 |   const response = await page.request.get(`/api/saada/missions/${id}`, {
+         |                                       ^
+      30 |     headers: { Authorization: `Bearer ${token}` }, timeout: 30_000 });
+      31 |   return { status: response.status(), body: await response.json().catch(() => ({})) };
+      32 | }
+        at apiSnapshot (/home/amine/Project/AppDrone/frontend/e2e/saada-helpers.ts:29:39)
+        at expect.poll.timeout (/home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:108:26)
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:107:5
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, open '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/traces/273c4b03d9d0c5c96d5e-6bdfdf8b54b29cf4964a-recording1.trace'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/traces/273c4b03d9d0c5c96d5e-6bdfdf8b54b29cf4964a.trace'
+
+    Error: ENOENT: no such file or directory, open '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/03f064de7c027220bf62cbd3006e7ed0.zip'
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (29.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

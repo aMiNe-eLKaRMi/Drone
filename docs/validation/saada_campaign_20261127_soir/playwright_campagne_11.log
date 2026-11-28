@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Reprendre dans une nouvelle session SITL au H" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/resume-after-outside-h
+SORTIE_1_RUN=full_inspection_20261128_011237_39618
+SORTIE_1={"sortie":1,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261128_011237_39618","verdict":"failed","new_points":131,"progress":"1628/1628","first_point":"[\"SAADA-PREVIEW-42-B10\",\"SAADA-PREVIEW-42-B10-FAC1\",\"SAADA-PREVIEW-42-B10-E00\",0.0625]","first_point_was_pending":true,"return_reason":"all_inspection_waypoints_and_revisits_completed","battery_at_return":25.999999046325684,"landing":"landed_on_H","distance_to_H_m":0.06361898096933498,"disarm_confirmed":true,"return_plan":["astar_return_margin","astar_return_margin"],"envelope_escapes":0,"diagnostic":"state=failed mission=navigation_failed stop_reason=all_inspection_waypoints_and_revisits_completed navigation_failure_reason=null return={\"status\":\"returned\",\"reason\":null,\"horizontal_error_m\":0.06361898096933498,\"horizontal_limit_m\":0.5} landing=landed_on_H@0.06361898096933498 stage= first_error=Navigation en vol : all_inspection_waypoints_and_revisits_completed (run full_inspection_20261128_011237_39618)"}
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (27.7m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Sortie 1 en échec : state=failed mission=navigation_failed stop_reason=all_inspection_waypoints_and_revisits_completed navigation_failure_reason=null return={"status":"returned","reason":null,"horizontal_error_m":0.06361898096933498,"horizontal_limit_m":0.5} landing=landed_on_H@0.06361898096933498 stage= first_error=Navigation en vol : all_inspection_waypoints_and_revisits_completed (run full_inspection_20261128_011237_39618)
+
+      141 |     await shoot(`s${index}-fin-${runId}.png`);
+      142 |     if (verdict.kind === "failed") {
+    > 143 |       throw new Error(`Sortie ${index} en échec : ${verdict.diagnostic}`);
+          |             ^
+      144 |     }
+      145 |     expect(status.landing_result?.status).toBe("landed_on_H");
+      146 |     expect(status.landing_result?.horizontal_error_m).toBeLessThanOrEqual(0.5);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:143:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (27.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

@@ -95,9 +95,12 @@ class Residence(Record, Base):
 
 class Building(Record, Base):
     __tablename__ = "buildings"
-    __table_args__ = (UniqueConstraint("residence_id", "name"),)
+    __table_args__ = (UniqueConstraint("residence_id", "name"),
+                      UniqueConstraint("residence_id", "code", name="uq_buildings_residence_code"))
     residence_id: Mapped[int] = mapped_column(ForeignKey("residences.id"), index=True)
     name: Mapped[str] = mapped_column(String(120))
+    # Short display code (A, B, …), unique per residence; see app.nomenclature.
+    code: Mapped[str | None] = mapped_column(String(8), nullable=True)
     description: Mapped[str] = mapped_column(Text, default="")
     residence: Mapped[Residence] = relationship()
     reference: Mapped[str | None] = mapped_column(String(80), unique=True)
@@ -119,14 +122,15 @@ class Zone(Record, Base):
 
 class Apartment(Record, Base):
     __tablename__ = "apartments"
-    __table_args__ = (
-        CheckConstraint("surface > 0 AND rooms > 0", name="apartment_dimensions"),
-    )
+    __table_args__ = (CheckConstraint("surface IS NULL OR surface > 0", name="apartment_surface_positive"), CheckConstraint("rooms IS NULL OR rooms > 0", name="apartment_rooms_positive"),
+                      UniqueConstraint("building_id", "code", name="uq_apartments_building_code"))
     building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
     reference: Mapped[str] = mapped_column(String(80), unique=True)
+    # Short display code (A1, A2, …), unique per building; see app.nomenclature.
+    code: Mapped[str | None] = mapped_column(String(12), nullable=True)
     floor: Mapped[int] = mapped_column(Integer, default=0)
-    surface: Mapped[float] = mapped_column(Float)
-    rooms: Mapped[int] = mapped_column(Integer)
+    surface: Mapped[float | None] = mapped_column(Float, nullable=True)
+    rooms: Mapped[int | None] = mapped_column(Integer, nullable=True)
     description: Mapped[str] = mapped_column(Text, default="")
     building: Mapped[Building] = relationship()
 
@@ -149,6 +153,15 @@ class Purchase(Record, Base):
     ended_at: Mapped[datetime | None] = mapped_column(DateTime)
     client: Mapped[User] = relationship()
     apartment: Mapped[Apartment] = relationship()
+
+
+class ClientApartment(Base):
+    """Explicit access association; ownership and purchase history stay separate."""
+    __tablename__ = "client_apartments"
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    apartment_id: Mapped[int] = mapped_column(ForeignKey("apartments.id", ondelete="CASCADE"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
 
 inspection_apartments = Table(
@@ -192,6 +205,9 @@ intervention_recipients = Table(
 class Inspection(CaseTracking, Record, Base):
     __tablename__ = "inspections"
     __table_args__ = (
+        Index("uq_simulator_inspection_run", "external_reference", unique=True,
+              postgresql_where=text("source = 'simulator' AND external_reference IS NOT NULL"),
+              sqlite_where=text("source = 'simulator' AND external_reference IS NOT NULL")),
         CheckConstraint(
             "status in ('planned','in_progress','completed','cancelled')",
             name="inspection_status",
@@ -227,6 +243,9 @@ class Inspection(CaseTracking, Record, Base):
 class Anomaly(ProblemTracking, Record, Base):
     __tablename__ = "anomalies"
     __table_args__ = (
+        Index("uq_simulator_detection_reference", "external_reference", unique=True,
+              postgresql_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL"),
+              sqlite_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL")),
         CheckConstraint(
             "severity in ('low','medium','high','critical')", name="anomaly_severity"
         ),
@@ -373,6 +392,7 @@ class Attachment(Record, Base):
     size: Mapped[int] = mapped_column(Integer)
     phase: Mapped[str] = mapped_column(String(20), default="general")
     include_in_report: Mapped[bool] = mapped_column(Boolean, default=False)
+    source_metadata: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 class Comment(Record, Base):
@@ -419,6 +439,14 @@ class ReportRecipient(Base):
     )
     apartment_id: Mapped[int] = mapped_column(ForeignKey("apartments.id"))
     client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+
+
+class ReportApartmentRecipient(Base):
+    """Immutable report-to-association snapshot, checked against current links."""
+    __tablename__ = "report_apartment_recipients"
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id", ondelete="CASCADE"), primary_key=True)
+    apartment_id: Mapped[int] = mapped_column(ForeignKey("apartments.id"), primary_key=True)
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True, index=True)
 
 
 class Notification(Record, Base):
@@ -509,3 +537,21 @@ class EmailDelivery(Record, Base):
     next_attempt_at: Mapped[datetime] = mapped_column(DateTime, default=now)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime)
     user: Mapped[User] = relationship()
+
+
+class SimulatorMission(Base):
+    __tablename__ = "simulator_missions"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    idempotency_key: Mapped[str] = mapped_column(String(100), unique=True, index=True)
+    requested_by_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    scope: Mapped[str] = mapped_column(String(20))
+    target_references: Mapped[list] = mapped_column(JSON, default=list)
+    status: Mapped[str] = mapped_column(String(40), default="planned", index=True)
+    executor_status: Mapped[dict] = mapped_column(JSON, default=dict)
+    plan: Mapped[dict] = mapped_column(JSON, default=dict)
+    error: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+    requested_by: Mapped[User] = relationship()

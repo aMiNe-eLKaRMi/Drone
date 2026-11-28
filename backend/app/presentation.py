@@ -5,6 +5,7 @@ from .models import (
     Apartment,
     Attachment,
     Building,
+    ClientApartment,
     Comment,
     Inspection,
     Intervention,
@@ -36,6 +37,9 @@ def user_data(user: User):
     }
 
 
+from .nomenclature import building_label
+
+
 def serialize(db: Session, kind: str, obj, viewer: User):
     if kind == "users":
         return user_data(obj)
@@ -65,8 +69,9 @@ def serialize(db: Session, kind: str, obj, viewer: User):
         person = db.get(User, obj.assignee_id) if obj.assignee_id else None
         data["assignee_name"] = person.name if person else None
     if kind == "apartments":
+        data["label"] = obj.code or obj.reference
         data.update(
-            building_name=obj.building.name,
+            building_name=building_label(obj.building),
             residence_name=obj.building.residence.name,
             address=obj.building.residence.address,
             residence_id=obj.building.residence_id,
@@ -82,9 +87,10 @@ def serialize(db: Session, kind: str, obj, viewer: User):
         )
     if kind == "zones":
         data.update(
-            building_name=obj.building.name, residence_name=obj.building.residence.name
+            building_name=building_label(obj.building), residence_name=obj.building.residence.name
         )
     if kind == "buildings":
+        data["label"] = building_label(obj)
         data["residence_name"] = obj.residence.name
         data["apartment_count"] = db.scalar(
             select(func.count())
@@ -108,6 +114,7 @@ def serialize(db: Session, kind: str, obj, viewer: User):
             client_name=obj.client.name,
             client_email=obj.client.email,
             apartment_reference=obj.apartment.reference,
+            apartment_code=obj.apartment.code or obj.apartment.reference,
             residence_name=obj.apartment.building.residence.name,
         )
     if kind in {"inspections", "anomalies"}:
@@ -120,6 +127,7 @@ def serialize(db: Session, kind: str, obj, viewer: User):
         data.update(
             apartment_ids=[a.id for a in apartments],
             apartment_references=[a.reference for a in apartments],
+            apartment_codes=[a.code or a.reference for a in apartments],
         )
     if kind in {"anomalies", "interventions"}:
         allowed = (
@@ -128,25 +136,45 @@ def serialize(db: Session, kind: str, obj, viewer: User):
         data["recipient_apartment_ids"] = [
             a.id for a in obj.recipients if allowed is None or a.id in allowed
         ]
+        data["recipient_apartment_codes"] = [
+            a.code or a.reference for a in obj.recipients if allowed is None or a.id in allowed
+        ]
         data["recipient_apartment_references"] = [
             a.reference for a in obj.recipients if allowed is None or a.id in allowed
         ]
     if kind == "inspections":
         data.update(
-            building_name=obj.building.name,
+            building_name=building_label(obj.building),
             residence_name=obj.building.residence.name,
             responsible_name=obj.responsible.name,
         )
     if kind == "anomalies":
         data.update(
             inspection_reference=obj.inspection.reference,
-            building_name=obj.inspection.building.name,
+            building_name=building_label(obj.inspection.building),
             residence_name=obj.inspection.building.residence.name,
             building_id=obj.inspection.building_id,
             inspection_published=obj.inspection.published,
             inspection_review_status=obj.inspection.review_status,
             inspection_responsible_id=obj.inspection.responsible_id,
         )
+        data["evidence_attachments"] = [
+            attachment_data(item)
+            for item in db.scalars(select(Attachment).where(
+                Attachment.anomaly_id==obj.id,
+                (Attachment.visibility=="public" if viewer.role=="client" else True),
+            ))
+        ]
+        if viewer.role == "admin":
+            data["apartment_clients"] = []
+            for apartment in obj.apartments:
+                client_ids=set(db.scalars(select(ClientApartment.client_id).where(
+                    ClientApartment.apartment_id==apartment.id)).all())
+                client_ids.update(db.scalars(select(Purchase.client_id).where(
+                    Purchase.apartment_id==apartment.id,Purchase.ended_at.is_(None))).all())
+                clients=db.scalars(select(User).where(User.id.in_(client_ids)).order_by(User.name)).all() if client_ids else []
+                data["apartment_clients"].append({"apartment_reference":apartment.reference,"apartment_code":apartment.code or apartment.reference,
+                    "clients":[{"id":client.id,"name":client.name} for client in clients]})
     if kind == "tickets":
         building = obj.apartment.building if obj.apartment else obj.zone.building
         data.update(
@@ -154,7 +182,10 @@ def serialize(db: Session, kind: str, obj, viewer: User):
             apartment_reference=(
                 obj.apartment.reference if obj.apartment else "Parties communes"
             ),
-            building_name=building.name,
+            apartment_code=(
+                (obj.apartment.code or obj.apartment.reference) if obj.apartment else "Parties communes"
+            ),
+            building_name=building_label(building),
             residence_name=building.residence.name,
             building_id=building.id,
             address=building.residence.address,
@@ -165,7 +196,10 @@ def serialize(db: Session, kind: str, obj, viewer: User):
             apartment_reference=(
                 obj.apartment.reference if obj.apartment else "Parties communes"
             ),
-            building_name=obj.building.name,
+            apartment_code=(
+                (obj.apartment.code or obj.apartment.reference) if obj.apartment else "Parties communes"
+            ),
+            building_name=building_label(obj.building),
             residence_name=obj.building.residence.name,
             address=obj.building.residence.address,
         )
@@ -237,6 +271,7 @@ def attachment_data(attachment: Attachment):
             "phase",
             "include_in_report",
             "visibility",
+            "source_metadata",
             "comment_id",
             "created_at",
         )

@@ -25,12 +25,14 @@ from .models import (
     Notification,
     Purchase,
     Report,
+    ReportApartmentRecipient,
     Residence,
     StatusChange,
     Ticket,
     User,
     Zone,
     ReopenRequest,
+    SimulatorMission,
     now,
 )
 from .presentation import detail, serialize, user_data
@@ -59,6 +61,21 @@ def reference(prefix):
 
 def count(db, query):
     return db.scalar(select(func.count()).select_from(query.subquery()))
+
+
+def _list_order(kind, model):
+    """Places read in their natural order (Bâtiment A, B…; A1, A2…), the rest newest first."""
+    if kind == "buildings":
+        return (Building.residence_id, Building.code.asc().nulls_last(), Building.name)
+    if kind == "apartments":
+        # Code order (A2 before A10); codes are stable, never renumbered.
+        return (Apartment.building_id, func.length(Apartment.code), Apartment.code, Apartment.reference)
+    if kind == "residences":
+        return (Residence.name,)
+    return (model.created_at.desc(), model.id.desc())
+
+
+QUIET_AUDIT_ACTIONS = ("Connexion", "Déconnexion", "Run Saada importé")
 
 
 @router.get("/dashboard")
@@ -103,6 +120,27 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
             residences=count(db, select(Residence)),
             technicians=count(db, select(User).where(User.role == "technician")),
             awaiting_validation=count(db, iq.where(Intervention.status == "completed")),
+        )
+    # Role-scoped overview: every count goes through scoped_query, so a client
+    # only counts their own apartments, buildings and inspections.
+    iq_all = scoped_query("inspections", user)
+    portfolio = {
+        "residences": count(db, scoped_query("residences", user)),
+        "buildings": count(db, scoped_query("buildings", user)),
+        "apartments": count(db, scoped_query("apartments", user)),
+        "inspections_active": count(db, iq_all.where(Inspection.status.in_({"planned", "in_progress"}))),
+        "inspections_completed": count(db, iq_all.where(Inspection.status == "completed")),
+        "inspections_failed": count(db, iq_all.where(Inspection.status == "cancelled")),
+        "anomalies": count(db, scoped_query("anomalies", user)),
+    }
+    if user.role == "admin":
+        mission_status = dict(db.execute(select(SimulatorMission.status, func.count()).group_by(SimulatorMission.status)).all())
+        bucket = lambda names: sum(mission_status.get(n, 0) for n in names)
+        portfolio.update(
+            missions_active=bucket({"planning", "queued", "running", "stop_requested"}),
+            missions_ready=bucket({"planned"}),
+            missions_finished=bucket({"finished", "completed", "stopped"}),
+            missions_failed=bucket({"failed", "plan_failed", "interrupted_sitl", "recovery_required"}),
         )
     severity = []
     upcoming = []
@@ -150,7 +188,9 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
     activity = [
         serialize(db, activity_kind, x, user)
         for x in db.scalars(
-            scoped_query(activity_kind, user)
+            # Logins and repeated run imports drown the feed: show business actions.
+            (scoped_query(activity_kind, user).where(AuditLog.action.not_in(QUIET_AUDIT_ACTIONS))
+             if activity_kind == "audit" else scoped_query(activity_kind, user))
             .order_by(activity_model.created_at.desc())
             .limit(6)
         )
@@ -162,6 +202,7 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
         inspections=upcoming,
         interventions=interventions,
         activity=activity,
+        portfolio=portfolio,
         today=date.today(),
         company="Résidia Immobilier",
         demo=settings.demo_seed,
@@ -541,15 +582,17 @@ def publish_inspection(
         )
     report = publish_version(db, obj, actor)
     obj.published = True
-    for recipient in report.recipients:
+    notify_recipients={(recipient.client_id,recipient.apartment_id) for recipient in report.recipients}
+    notify_recipients.update((r.client_id,r.apartment_id) for r in db.scalars(select(ReportApartmentRecipient).where(ReportApartmentRecipient.report_id==report.id)))
+    for client_id, apartment_id in notify_recipients:
         notify(
             db,
-            recipient.client_id,
+            client_id,
             "Un rapport est disponible",
             f"{obj.title} — version {report.version}",
             "reports",
             report.id,
-            recipient.apartment_id,
+            apartment_id,
         )
     audit(
         db,
@@ -1097,6 +1140,7 @@ def list_records(
             getattr(model, name)
             for name in (
                 "name",
+                "code",
                 "email",
                 "reference",
                 "title",
@@ -1151,7 +1195,7 @@ def list_records(
         query = query.where(User.role == role)
     total = count(db, query)
     rows = db.scalars(
-        query.order_by(model.created_at.desc(), model.id.desc())
+        query.order_by(*_list_order(kind, model))
         .offset((page - 1) * page_size)
         .limit(page_size)
     )

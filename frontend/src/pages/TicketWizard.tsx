@@ -186,7 +186,7 @@ export function TicketWizard({
                       <option value="">Choisir mon bien…</option>
                       {catalog.apartments.map((a) => (
                         <option key={a.id} value={a.id}>
-                          {a.reference} · {a.residence_name}
+                          {a.code || a.reference} · {a.building_name} · {a.residence_name}
                         </option>
                       ))}
                     </select>
@@ -314,7 +314,7 @@ export function TicketWizard({
                 <dl>
                   <dt>Lieu</dt>
                   <dd>
-                    {place?.reference || place?.name} · {place?.residence_name}
+                    {place?.code || place?.reference || place?.name} · {place?.residence_name}
                   </dd>
                   <dt>Problème</dt>
                   <dd>

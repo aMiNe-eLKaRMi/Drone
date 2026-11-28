@@ -13,7 +13,6 @@ import {
   ClipboardCheck,
   Clock3,
   Home,
-  Leaf,
   Plus,
   TriangleAlert,
   Users,
@@ -76,14 +75,7 @@ export function Dashboard() {
   const m = data.metrics;
   const metrics = admin
     ? [
-        {
-          title: "Appartements suivis",
-          value: m.apartments,
-          icon: Building2,
-          caption: `Dans ${m.residences} résidences`,
-          link: "apartments",
-          tone: "green",
-        },
+        
         {
           title: "Clients accompagnés",
           value: m.clients,
@@ -145,14 +137,7 @@ export function Dashboard() {
           },
         ]
       : [
-          {
-            title: "Mes appartements",
-            value: m.apartments,
-            icon: Home,
-            caption: "Votre patrimoine suivi",
-            link: "apartments",
-            tone: "green",
-          },
+          
           {
             title: "Mes signalements ouverts",
             value: m.tickets,
@@ -191,6 +176,7 @@ export function Dashboard() {
     })
     .join(",");
   const anomalyTotal = data.severity.reduce((sum, s) => sum + s.count, 0);
+  const p = data.portfolio || {};
   return (
     <>
       <PageHeader
@@ -222,15 +208,23 @@ export function Dashboard() {
           </button>
         )}
       </PageHeader>
+      <section className="overview-strip" aria-label="Vue d’ensemble">
+        {[
+          ["Résidences", p.residences, "residences"],
+          ["Bâtiments", p.buildings, "buildings"],
+          ["Appartements", p.apartments, "apartments"],
+          ["Inspections en cours", p.inspections_active, "inspections"],
+          ["Inspections terminées", p.inspections_completed, "inspections"],
+          ["Inspections interrompues", p.inspections_failed, "inspections"],
+          ["Anomalies détectées", p.anomalies, "anomalies"],
+        ].map(([name, value, link]) => (
+          <Link key={String(name)} to={`/app/${link}`} className="overview-item">
+            <strong>{numberFr(Number(value ?? 0))}</strong>
+            <span>{name}</span>
+          </Link>
+        ))}
+      </section>
       <ActionCenter />
-      {data.demo && (
-        <div className="demo-strip">
-          <span className="demo-dot" />
-          <strong>Espace de démonstration</strong>
-          <span>Données fictives · Inspections renseignées manuellement</span>
-          <Leaf size={14} />
-        </div>
-      )}
       <div className="stats-grid">
         {metrics.map(({ title, value, icon: Icon, caption, link, tone }) => (
           <Link to={`/app/${link}`} className="stat-card" key={title}>
@@ -253,46 +247,36 @@ export function Dashboard() {
       </div>
       {!tech && (
         <div className="dashboard-middle">
-          <section className="portfolio-banner">
-            <div className="portfolio-text">
-              <div className="eyebrow">
-                <span /> UNE ATTENTION QUI FAIT LA DIFFÉRENCE
+          <section className="panel inspection-status-panel" aria-labelledby="inspection-status-title">
+            <div className="panel-head-inline">
+              <div>
+                <h2 id="inspection-status-title">{admin ? "Inspections par drone" : "Mes inspections"}</h2>
+                <p>{admin ? "État des missions lancées depuis l’application." : "Les visites qui concernent vos logements."}</p>
               </div>
-              <h2>
-                Des lieux de vie.
-                <br />
-                Une tranquillité durable.
-              </h2>
-              <p>
-                Chaque visite, chaque intervention contribue
-                <br />à préserver la valeur de votre patrimoine.
-              </p>
-              <Link to={`/app/${admin ? "residences" : "apartments"}`}>
-                {admin ? "Explorer mes résidences" : "Découvrir mes biens"}
-                <ArrowRight size={17} />
+              <Link to={`/app/${admin ? "inspections" : "inspections"}`} className="text-link">
+                {admin ? "Préparer une inspection" : "Tout voir"} <ArrowRight size={16} />
               </Link>
             </div>
-            <div className="building-art" aria-hidden="true">
-              <div className="art-orbit" />
-              <div className="art-building art-building-back">
-                {Array.from({ length: 12 }, (_, i) => (
-                  <i key={i} />
-                ))}
-              </div>
-              <div className="art-building art-building-front">
-                <span className="art-roof" />
-                {Array.from({ length: 12 }, (_, i) => (
-                  <i key={i} />
-                ))}
-                <b className="art-door" />
-              </div>
-              <div className="art-tree art-tree-one" />
-              <div className="art-tree art-tree-two" />
-              <div className="art-floor" />
-              <span className="art-check">
-                <Check size={20} />
-              </span>
-            </div>
+            <dl className="inspection-status-list">
+              {(admin
+                ? [
+                    ["En cours", p.missions_active, "running"],
+                    ["Prêtes à lancer", p.missions_ready, "ready"],
+                    ["Terminées", p.missions_finished, "done"],
+                    ["En échec ou à reprendre", p.missions_failed, "failed"],
+                  ]
+                : [
+                    ["Prévues ou en cours", p.inspections_active, "running"],
+                    ["Terminées", p.inspections_completed, "done"],
+                    ["Interrompues", p.inspections_failed, "failed"],
+                  ]
+              ).map(([name, value, tone]) => (
+                <div key={String(name)} className={`inspection-status ${tone}`}>
+                  <dt>{name}</dt>
+                  <dd>{numberFr(Number(value ?? 0))}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
           <Panel
             title="Anomalies à suivre"
@@ -386,7 +370,7 @@ export function Dashboard() {
                           {row.title}
                         </Link>
                         <span className="table-sub">
-                          {row.residence_name} · {row.apartment_reference}
+                          {row.residence_name} · {row.apartment_code || row.apartment_reference}
                         </span>
                       </td>
                       <td>

@@ -72,7 +72,9 @@ const createLabels: Record<string, string> = {
 
 function primary(row: Entity, kind: string) {
   return kind === "apartments"
-    ? row.reference
+    ? row.code || row.reference
+    : kind === "buildings"
+      ? row.label || row.name
     : kind === "purchases"
       ? row.reference
       : kind === "audit"
@@ -85,7 +87,7 @@ function secondary(row: Entity, kind: string) {
     : kind === "apartments"
       ? `${row.residence_name} · ${row.building_name}`
       : kind === "purchases"
-        ? `${row.client_name} · ${row.apartment_reference}`
+        ? `${row.client_name} · ${row.apartment_code || row.apartment_reference}`
         : kind === "audit"
           ? row.detail
           : kind === "buildings"
@@ -93,8 +95,11 @@ function secondary(row: Entity, kind: string) {
             : row.residence_name || row.address || row.description;
 }
 
-export function RecordsPage() {
-  const { kind = "" } = useParams();
+export function RecordsPage({ kind: fixedKind }: { kind?: string } = {}) {
+  const { kind: routeKind = "" } = useParams();
+  // `/app/inspections` is the Saada page for administrators; their manual
+  // inspections live under `/app/inspections-terrain` with this same list.
+  const kind = fixedKind || routeKind;
   const { user, version, refresh, toast } = useApp();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState<Page | null>(null);

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { credential } from "./saada-helpers";
 import type { Page } from "@playwright/test";
 
 const photo = {
@@ -14,7 +15,12 @@ async function login(
   role: "Administrateur" | "Client" | "Technicien",
 ) {
   await page.goto("/connexion");
-  await page.getByRole("button", { name: role, exact: true }).click();
+  // The login page no longer offers per-role demo shortcuts; use the
+  // seeded demo accounts through the visible form.
+  const email = { Administrateur: "admin@residia.demo", Client: "yasmine@residia.demo",
+    Technicien: "amine@residia.demo" }[role];
+  await page.getByLabel("Adresse email").fill(email);
+  await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
 }
@@ -38,6 +44,8 @@ async function call(page: Page, path: string, body?: any, method = "POST") {
   expect(response.ok(), await response.text()).toBeTruthy();
   return response.json();
 }
+const RUN_DAY_OFFSET = 10 + (Math.floor(Date.now() / 60_000) % 500);
+
 async function decide(page: Page, reason?: string) {
   const dialog = page.getByRole("dialog");
   if (reason)
@@ -103,7 +111,7 @@ test("technicien : zone commune sans appartement affecté, soumission, validatio
   await dialog
     .locator(".form-field")
     .filter({ has: page.locator("#field-title-recipient_apartment_ids") })
-    .getByRole("checkbox", { name: "A-101 · Les Jardins d’Anfa", exact: true })
+    .getByRole("checkbox", { name: "A1 · Bâtiment A · Jasmin · Les Jardins d’Anfa", exact: true })
     .check();
   await dialog
     .getByRole("button", { name: "Enregistrer", exact: true })
@@ -179,7 +187,7 @@ test("rendez-vous confirmé, confidentialité d’une note et reprise client mot
   await waiting
     .getByLabel("Suivi ou relance prévu le")
     .fill(
-      new Date(Date.now() + 2 * 86400000).toLocaleDateString("en-CA") +
+      new Date(Date.now() + (2 + RUN_DAY_OFFSET) * 86400000).toLocaleDateString("en-CA") +
         "T09:00",
     );
   await decide(page);
@@ -194,7 +202,10 @@ test("rendez-vous confirmé, confidentialité d’une note et reprise client mot
     .getByRole("button", { name: "Proposer un créneau", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  const day = new Date(Date.now() + 4 * 86400000).toLocaleDateString("en-CA");
+  // A different day per run: several runs on the same isolated database must
+  // not collide with the appointments left by previous runs (the slot-conflict
+  // check of the application is real and stays enforced).
+  const day = new Date(Date.now() + (4 + RUN_DAY_OFFSET) * 86400000).toLocaleDateString("en-CA");
   await dialog.getByLabel("Début du créneau").fill(day + "T10:00");
   await dialog.getByLabel("Fin du créneau").fill(day + "T11:00");
   await dialog
@@ -297,7 +308,7 @@ test("mobile : bien prérempli, validation sans perte et envoi unique avec photo
   await page.goto("/app/apartments");
   await page
     .locator(".entity-card")
-    .filter({ has: page.getByRole("heading", { name: "A-101", exact: true }) })
+    .filter({ has: page.getByRole("heading", { name: "A1", exact: true }) })
     .click();
   await page
     .getByRole("button", { name: "Signaler un problème", exact: true })

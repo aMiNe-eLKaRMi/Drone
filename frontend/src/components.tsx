@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { label } from "./labels";
 import { api, download } from "./api";
+import { placeLabel, partLabel } from "./naming";
 import { useApp } from "./context";
 import type { Entity } from "./types";
 
@@ -297,6 +298,8 @@ export function PrivateFile({
         <span>
           {label(file.phase)} · {Math.ceil(file.size / 1024)} Ko
         </span>
+        {file.source_metadata?.run_id && <small>{file.source_metadata.run_id} · waypoint {file.source_metadata.waypoint ?? "?"} · {partLabel(file.source_metadata.facade_ref, "façade à établir")}</small>}
+        {file.source_metadata?.apartment_candidates?.length > 0 && <small>Appartements candidats : {file.source_metadata.apartment_candidates.map((r: string) => placeLabel(r)).join(", ")} · attribution à confirmer</small>}
         {error && <small role="alert">{error}</small>}
         {canSelect && (
           <label className="checkbox-label">

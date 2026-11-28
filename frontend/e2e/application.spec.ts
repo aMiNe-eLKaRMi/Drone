@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { credential } from "./saada-helpers";
 import type { Page } from "@playwright/test";
 
 async function login(
@@ -6,7 +7,12 @@ async function login(
   role: "Administrateur" | "Client" | "Technicien",
 ) {
   await page.goto("/connexion");
-  await page.getByRole("button", { name: role, exact: true }).click();
+  // The login page no longer offers per-role demo shortcuts; use the
+  // seeded demo accounts through the visible form.
+  const email = { Administrateur: "admin@residia.demo", Client: "yasmine@residia.demo",
+    Technicien: "amine@residia.demo" }[role];
+  await page.getByLabel("Adresse email").fill(email);
+  await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
 }
@@ -35,8 +41,8 @@ test("administrateur : toutes les pages et création/modification/suppression d�
     "email-deliveries": "Envois email",
     apartments: "Appartements",
     purchases: "Achats & propriétaires",
-    inspections: "Inspections",
-    anomalies: "Anomalies",
+    inspections: "Inspections Saada",
+    anomalies: "Détections et anomalies",
     tickets: "Signalements",
     interventions: "Interventions",
     reports: "Rapports",
@@ -99,7 +105,7 @@ test("achat → activation → signalement avec photo → intervention → clôt
   await page
     .getByLabel("Appartement", { exact: false })
     .first()
-    .selectOption({ label: "D-101 · Le Clos des Oliviers" });
+    .selectOption({ label: "D1 · Bâtiment D · Cèdre · Le Clos des Oliviers" });
   await page.getByLabel("Email du client", { exact: true }).fill(email);
   await page.getByLabel("Nom du nouveau client").fill("Client Navigateur");
   await page.getByLabel("Référence de l’acte").fill(`UI-${stamp}`);
@@ -127,7 +133,7 @@ test("achat → activation → signalement avec photo → intervention → clôt
   ).toBeVisible();
   await page.goto("/app/apartments");
   await expect(
-    page.getByRole("heading", { name: "D-101", exact: true }),
+    page.getByRole("heading", { name: "D1", exact: true }),
   ).toBeVisible();
   await page.goto("/app/tickets");
   await page
@@ -136,7 +142,7 @@ test("achat → activation → signalement avec photo → intervention → clôt
     .click();
   await page
     .getByLabel("Appartement concerné")
-    .selectOption({ label: "D-101 · Le Clos des Oliviers" });
+    .selectOption({ label: "D1 · Bâtiment D · Cèdre · Le Clos des Oliviers" });
   await page.getByRole("button", { name: "Continuer", exact: true }).click();
   await page.getByLabel("Quel problème rencontrez-vous ?").fill(title);
   await page.getByLabel("Catégorie").selectOption("humidity");
@@ -251,12 +257,12 @@ test("client : biens privés, rapport PDF, filtres et navigation mobile", async 
   ).toBeVisible();
   await page
     .getByRole("textbox", { name: "Rechercher dans cette liste" })
-    .fill("A-101");
+    .fill("A1");
   await expect(
-    page.getByRole("heading", { name: "A-101", exact: true }),
+    page.getByRole("heading", { name: "A1", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "B-101", exact: true }),
+    page.getByRole("heading", { name: "B1", exact: true }),
   ).toHaveCount(0);
   await page.goto("/app/reports");
   const downloadPromise = page.waitForEvent("download");
@@ -288,7 +294,7 @@ test("inspection manuelle avec anomalie et publication du PDF au client concern�
   const title = `Inspection navigateur ${stamp}`;
   const today = new Date().toLocaleDateString("en-CA");
   await login(page, "Administrateur");
-  await page.goto("/app/inspections");
+  await page.goto("/app/inspections-terrain");
   await page
     .getByRole("button", { name: "Planifier une inspection", exact: true })
     .click();
@@ -299,7 +305,7 @@ test("inspection manuelle avec anomalie et publication du PDF au client concern�
   await page.getByLabel("Type de zone").selectOption("facade");
   await page.getByLabel("Zone physique réutilisable").selectOption({label:"Façade principale · Bâtiment A · Jasmin"});
   await page
-    .getByRole("checkbox", { name: "A-101 · Les Jardins d’Anfa", exact: true })
+    .getByRole("checkbox", { name: "A1 · Bâtiment A · Jasmin · Les Jardins d’Anfa", exact: true })
     .check();
   await page.getByLabel("État de l’inspection").selectOption("completed");
   await page.getByLabel("Date de réalisation").fill(today);
@@ -324,12 +330,12 @@ test("inspection manuelle avec anomalie et publication du PDF au client concern�
   await page
     .locator(".form-field")
     .filter({ has: page.locator("#field-title-apartment_ids") })
-    .getByRole("checkbox", { name: "A-101 · Les Jardins d’Anfa", exact: true })
+    .getByRole("checkbox", { name: "A1 · Bâtiment A · Jasmin · Les Jardins d’Anfa", exact: true })
     .check();
   await page
     .locator(".form-field")
     .filter({ has: page.locator("#field-title-recipient_apartment_ids") })
-    .getByRole("checkbox", { name: "A-101 · Les Jardins d’Anfa", exact: true })
+    .getByRole("checkbox", { name: "A1 · Bâtiment A · Jasmin · Les Jardins d’Anfa", exact: true })
     .check();
   await page
     .getByLabel("Description de l’observation")

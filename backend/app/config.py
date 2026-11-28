@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = "noreply@example.com"
     smtp_starttls: bool = True
+    simulator_metadata_path: Path = Path("/simulator/residence_saada.metadata.json")
+    simulator_root: Path | None = None
+    simulator_runs_path: Path = Path("/simulator/rosbags")
+    simulator_executor_url: str = "http://host.docker.internal:8765"
+    simulator_executor_secret_path: Path = Path("/run/secrets/simulator_executor.secret")
 
     @model_validator(mode="after")
     def production_secrets(self):

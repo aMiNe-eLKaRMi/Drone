@@ -8,6 +8,7 @@ from .models import (
     Anomaly,
     AuditLog,
     Building,
+    ClientApartment,
     Comment,
     Inspection,
     Intervention,
@@ -20,6 +21,8 @@ from .models import (
     Zone,
     ReopenRequest,
     ReportRecipient,
+    ReportApartmentRecipient,
+    ClientApartment,
     EmailDelivery,
     inspection_apartments,
     intervention_recipients,
@@ -47,7 +50,7 @@ MODELS = {
 def owned_ids(user):
     return select(Purchase.apartment_id).where(
         Purchase.client_id == user.id, Purchase.ended_at.is_(None)
-    )
+    ).union(select(ClientApartment.apartment_id).where(ClientApartment.client_id == user.id))
 
 
 def owned_buildings(user):
@@ -236,11 +239,9 @@ def scoped_query(kind, user):
         )
         return q.where(
             Report.inspection.has(Inspection.published.is_(True)),
-            Report.recipients.any(
-                and_(
-                    ReportRecipient.client_id == user.id,
-                    ReportRecipient.purchase_id.in_(current_purchases),
-                )
+            or_(
+                Report.recipients.any(and_(ReportRecipient.client_id == user.id, ReportRecipient.purchase_id.in_(current_purchases))),
+                Report.id.in_(select(ReportApartmentRecipient.report_id).join(ClientApartment, and_(ClientApartment.client_id==ReportApartmentRecipient.client_id,ClientApartment.apartment_id==ReportApartmentRecipient.apartment_id)).where(ReportApartmentRecipient.client_id==user.id)),
             ),
         )
     raise HTTPException(403, "Cette ressource n’est pas accessible.")

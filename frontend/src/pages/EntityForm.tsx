@@ -79,11 +79,11 @@ function baseFieldsFor(
       .map((r) => ({ value: r.id, text: formatter(r) }));
   const buildings = options(
     "buildings",
-    (r) => `${r.residence_name} — ${r.name}`,
+    (r) => `${r.residence_name} — ${r.label || r.name}`,
   );
   const apartments = options(
     "apartments",
-    (r) => `${r.reference} · ${r.residence_name}`,
+    (r) => `${r.code || r.reference} · ${r.building_name} · ${r.residence_name}`,
     (r) => !v.building_id || r.building_id === Number(v.building_id),
   );
   const inspection = c.inspections?.find(
@@ -412,7 +412,7 @@ function baseFieldsFor(
           type: "multiselect",
           options: options(
             "apartments",
-            (r) => `${r.reference} · ${r.residence_name}`,
+            (r) => `${r.code || r.reference} · ${r.building_name} · ${r.residence_name}`,
             (r) => inspection?.apartment_ids?.includes(r.id),
           ),
           required: true,
@@ -590,7 +590,7 @@ function fieldsFor(
       )
       .map((a) => ({
         value: a.id,
-        text: `${a.reference} · ${a.residence_name}`,
+        text: `${a.code || a.reference} · ${a.building_name} · ${a.residence_name}`,
       })),
     hint: "Choix explicite des destinataires, distinct des appartements directement touchés.",
   };

@@ -1,4 +1,5 @@
 import logging
+import traceback
 from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -6,7 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
-from . import api, auth, files, business
+from . import api, auth, files, business, simulator
+from . import nomenclature  # noqa: F401 — registers automatic code assignment
 from .config import settings
 from .database import SessionLocal
 
@@ -39,12 +41,16 @@ async def headers_and_limits(request: Request, call_next):
     except Exception as exc:
         reference = uuid4().hex[:12]
         route = getattr(request.scope.get("route"), "path", "unknown")
+        # Log where it failed (stack frames: file, line, code) but never the
+        # exception message, which may carry private report/notes content.
+        frames = "".join(traceback.format_list(traceback.extract_tb(exc.__traceback__)[-12:]))
         logging.getLogger("residia.errors").error(
-            "api_request_failed reference=%s method=%s route=%s type=%s",
+            "api_request_failed reference=%s method=%s route=%s type=%s\n%s",
             reference,
             request.method,
             route,
             type(exc).__name__,
+            frames,
         )
         return JSONResponse(
             {"detail": f"Une erreur serveur est survenue. Référence : {reference}."},
@@ -95,4 +101,5 @@ def health():
 app.include_router(auth.router, prefix="/api")
 app.include_router(files.router, prefix="/api")
 app.include_router(business.router, prefix="/api")
+app.include_router(simulator.router, prefix="/api")
 app.include_router(api.router, prefix="/api")

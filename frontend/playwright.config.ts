@@ -8,8 +8,8 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: process.env.E2E_BASE_URL || "http://localhost:8081",
-    channel: "chrome",
-    headless: true,
+    channel: process.env.PW_CHANNEL,
+    headless: process.env.E2E_HEADFUL !== "1",
     viewport: { width: 1440, height: 1050 },
     screenshot: "only-on-failure",
     trace: "retain-on-failure",

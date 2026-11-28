@@ -8,30 +8,22 @@ import {
 } from "react-router-dom";
 import {
   Activity,
-  ArrowDownLeft,
-  ArrowUpRight,
   Bell,
   Building2,
   CalendarCheck2,
   ChevronDown,
-  CircleHelp,
-  ClipboardList,
   FileCheck2,
   Home,
   LayoutDashboard,
   Leaf,
   LogOut,
   Menu,
-  Mail,
-  Plus,
   Search,
   Settings2,
-  ShieldCheck,
   Users,
   UserRound,
   Wrench,
   X,
-  TriangleAlert,
 } from "lucide-react";
 import { api } from "../api";
 import { Brand } from "../components";
@@ -42,6 +34,7 @@ import { EntityForm } from "./EntityForm";
 
 export const pageTitles: Record<string, string> = {
   clients: "Clients",
+  saada: "Résidence Saada",
   technicians: "Techniciens",
   residences: "Résidences",
   buildings: "Bâtiments",
@@ -59,23 +52,20 @@ export const pageTitles: Record<string, string> = {
   audit: "Journal d’activité",
   profil: "Mon profil",
 };
-const iconMap: Record<string, typeof Home> = {
+const iconMap: Record<string, typeof Building2> = {
   clients: Users,
+  saada: Building2,
   technicians: Wrench,
-  residences: Building2,
-  buildings: Building2,
-  zones: Building2,
-  reopens: Wrench,
-  "email-deliveries": Mail,
   apartments: Home,
-  purchases: ArrowDownLeft,
   inspections: CalendarCheck2,
-  anomalies: TriangleAlert,
-  tickets: ClipboardList,
+  anomalies: FileCheck2,
+  tickets: CalendarCheck2,
   interventions: Wrench,
   reports: FileCheck2,
-  notifications: Bell,
-  audit: Activity,
+  // Client menu entry; without it the client layout rendered <undefined>
+  // and crashed (React #130) right after login.
+  reopens: CalendarCheck2,
+  "inspections-terrain": CalendarCheck2,
 };
 
 export function Layout() {
@@ -103,37 +93,15 @@ export function Layout() {
   }, [version]);
   const groups = admin
     ? [
-        {
-          title: "PATRIMOINE",
-          items: [
-            "residences",
-            "buildings",
-            "zones",
-            "apartments",
-            "purchases",
-          ],
-        },
-        {
-          title: "SUIVI & MAINTENANCE",
-          items: [
-            "inspections",
-            "anomalies",
-            "tickets",
-            "interventions",
-            "reports",
-            "reopens",
-          ],
-        },
-        {
-          title: "ÉQUIPE & RELATIONS",
-          items: ["clients", "technicians", "email-deliveries"],
-        },
+        { title: "RÉSIDENCE", items: ["saada"] },
+        { title: "INSPECTIONS & RÉSULTATS", items: ["inspections", "inspections-terrain", "anomalies", "reports"] },
+        { title: "CLIENTS & INTERVENTIONS", items: ["clients", "technicians", "interventions"] },
       ]
     : tech
       ? [{ title: "MON ACTIVITÉ", items: ["interventions", "inspections"] }]
       : [
           {
-            title: "MON PATRIMOINE",
+            title: "SUIVI DE MON LOGEMENT",
             items: ["apartments", "inspections", "reports"],
           },
           {
@@ -145,6 +113,7 @@ export function Layout() {
     if (!admin && kind === "apartments") return "Mes biens";
     if (!admin && kind === "tickets") return "Mes signalements";
     if (tech && kind === "interventions") return "Mes interventions";
+    if (kind === "inspections-terrain") return "Inspections terrain";
     return pageTitles[kind];
   }
   return (
@@ -189,7 +158,7 @@ export function Layout() {
             <div className="nav-group" key={group.title}>
               <div className="nav-group-title">{group.title}</div>
               {group.items.map((kind) => {
-                const Icon = iconMap[kind];
+                const Icon = iconMap[kind] ?? FileCheck2;
                 return (
                   <NavLink
                     to={`/app/${kind}`}
@@ -207,16 +176,6 @@ export function Layout() {
           ))}
           <div className="nav-group">
             <div className="nav-group-title">MON ESPACE</div>
-            <NavLink
-              to="/app/notifications"
-              className={({ isActive }) =>
-                `nav-item ${isActive ? "active" : ""}`
-              }
-            >
-              <Bell size={18} />
-              <span>Notifications</span>
-              {unread > 0 && <b className="nav-count">{unread}</b>}
-            </NavLink>
             {admin && (
               <NavLink
                 to="/app/audit"

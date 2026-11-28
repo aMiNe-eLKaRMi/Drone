@@ -1,0 +1,17 @@
+OK   création résidence — 201
+OK   1er bâtiment → code A — (201, 'A')
+OK   nom « Bâtiment C » garde la lettre C — (201, 'C')
+OK   doublon de nom refusé (409) — 409
+OK   client ne peut pas créer de bâtiment — 403
+OK   bâtiment inexistant refusé — 422
+OK   surface négative refusée (422) — 422
+OK   référence vide refusée (422) — 422
+OK   code imposé par le client HTTP ignoré ou refusé — (422, None)
+FAIL référence d’appartement en double refusée (409) — 201
+FAIL 8 créations simultanées : toutes acceptées — [409, 201, 409, 409, 409, 409, 201, 201]
+OK   8 créations simultanées : codes uniques — ['A2', 'A3', 'A4']
+OK   liste triée A1, A2… — ['A1', 'A2', 'A3', 'A4']
+OK   client : tableau de bord = bâtiments visibles — (3, 3)
+OK   client : pas de données de missions drone
+OK   client : missions drone refusées (403) — 403
+{"passed": 14, "total": 16}

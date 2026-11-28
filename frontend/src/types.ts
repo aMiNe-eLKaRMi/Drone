@@ -28,7 +28,7 @@ export interface DashboardData {
   inspections: Entity[];
   interventions: Entity[];
   activity: Entity[];
+  portfolio?: Record<string, number>;
   today: string;
-  demo: boolean;
   environment: string;
 }

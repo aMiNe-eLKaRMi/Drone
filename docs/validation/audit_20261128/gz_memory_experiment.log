@@ -1,0 +1,12 @@
+1-world-only: 262 -> 262 MB over 120 s (0 MB/min)
+2-drone-camera-no-subscriber: 1735 -> 1735 MB over 120 s (0 MB/min)
+3-with-image-subscribers: 1888 -> 2581 MB over 120 s (346 MB/min)
+done
+1-world-only: 262 -> 262 MB over 120 s (0 MB/min)
+2-drone-camera-no-subscriber: 1737 -> 1737 MB over 120 s (0 MB/min)
+3-with-image-subscribers: 1893 -> 2582 MB over 120 s (344 MB/min)
+done
+3-with-FAST-frequency-subscribers: 1890 -> 2583 MB over 120 s (346 MB/min)
+done
+3-RGB-only: 1892 -> 2580 MB over 120 s (344 MB/min)
+3-DEPTH-only: 1809 -> 2142 MB over 120 s (166 MB/min)

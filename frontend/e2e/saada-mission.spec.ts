@@ -1,0 +1,80 @@
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import type { Page } from "@playwright/test";
+
+async function loginAdmin(page:Page){
+  await page.goto("/connexion");
+  await page.getByRole("button",{name:"Administrateur",exact:true}).click();
+  await page.getByRole("button",{name:"Se connecter",exact:true}).click();
+  await expect(page.getByRole("heading",{name:/Bonjour,/})).toBeVisible();
+}
+const evidence=process.env.SAADA_EVIDENCE_DIR||"/tmp/saada-browser-evidence";
+fs.mkdirSync(evidence,{recursive:true});
+
+test("Saada : préparer, lancer, importer les photos, puis demander le retour au H",async({page})=>{
+  test.setTimeout(60*60*1000);
+  await loginAdmin(page);
+  await page.goto("/app/saada");
+  const importButton=page.getByRole("button",{name:"Importer l’inventaire",exact:true});
+  if(await importButton.isVisible().catch(()=>false)){
+    await importButton.click();
+    await expect(page.locator(".saada-statusline").getByText(/16 bâtiments/)).toBeVisible({timeout:30000});
+  }
+  await expect(page.getByText("Exécuteur WSL")).toBeVisible();
+  await expect(page.getByText("Disponible",{exact:true})).toBeVisible();
+  await page.getByRole("radio",{name:/Appartements/}).click();
+  const aptChecks=page.locator(".saada-apartment-list label input[type=checkbox]");
+  await expect(aptChecks.first()).toBeVisible();
+  const first=page.locator(".saada-apartment-list label").first();
+  const firstRef=(await first.innerText()).split("\n")[0].trim();
+  await first.locator("input[type=checkbox]").check();
+  await page.getByRole("button",{name:"Calculer le plan"}).click();
+  await expect(page.getByText(/points photo/).first()).toBeVisible({timeout:180000});
+  await expect(page.getByText(/Essai court : 2 point/)).toBeVisible();
+  await page.screenshot({path:path.join(evidence,"01-preparation.png"),fullPage:true});
+  const startResponse=page.waitForResponse(r=>r.url().includes("/saada/missions/")&&r.url().endsWith("/start"));
+  await page.getByRole("button",{name:"Lancer l’inspection",exact:true}).click();
+  const started=await (await startResponse).json();
+  const mission1=started.mission_id;
+  await expect(page.getByRole("heading",{name:"Mission en cours"})).toBeVisible();
+  await page.locator(".saada-tech summary").click();
+  await page.screenshot({path:path.join(evidence,"02-suivi-vol.png"),fullPage:true});
+  await expect.poll(async()=>page.locator(".saada-photo-card").count(),{timeout:20*60*1000,interval:2000}).toBeGreaterThan(0);
+  const photo=page.locator(".saada-photo-card").first();
+  await expect(photo.locator("img")).toHaveAttribute("src",/blob:/,{timeout:30000});
+  await photo.click();
+  await expect(page.getByRole("dialog",{name:"Détail de la capture"})).toBeVisible();
+  await page.screenshot({path:path.join(evidence,"03-galerie-photo.png"),fullPage:true});
+  await expect(page.getByRole("link",{name:/Préparer ou consulter un rapport/})).toBeVisible();
+  await page.getByRole("link",{name:/Préparer ou consulter un rapport/}).click();
+  await expect(page).toHaveURL(/\/app\/inspections/);
+  await expect(page.getByRole("heading",{name:"Inspections",exact:true})).toBeVisible();
+  await page.goto("/app/saada");
+  await expect(page.getByText("Mission terminée",{exact:true})).toBeVisible({timeout:20*60*1000});
+  await page.getByRole("radio",{name:/Appartements/}).click();
+  await page.locator(".saada-apartment-list label").first().locator("input[type=checkbox]").uncheck();
+  const second=page.locator(".saada-apartment-list label").nth(1);
+  const secondRef=(await second.innerText()).split("\n")[0].trim();
+  await second.locator("input[type=checkbox]").check();
+  await page.getByRole("button",{name:"Calculer le plan"}).click();
+  await expect(page.getByText(/Essai court : 2 point/)).toBeVisible({timeout:180000});
+  const start2Response=page.waitForResponse(r=>r.url().includes("/saada/missions/")&&r.url().endsWith("/start"));
+  await page.getByRole("button",{name:"Lancer l’inspection",exact:true}).click();
+  const started2=await (await start2Response).json();
+  const mission2=started2.mission_id;
+  await page.locator(".saada-tech summary").click();
+  await expect.poll(async()=>page.locator(".saada-tech pre").innerText().catch(()=>""),{timeout:180000,interval:1000}).toContain('"armed": true');
+  await page.screenshot({path:path.join(evidence,"04-suivi-avant-arret.png"),fullPage:true});
+  page.once("dialog",dialog=>dialog.accept());
+  await page.getByRole("button",{name:"Arrêter et revenir au H"}).click();
+  await expect(page.getByText("Arrêt demandé",{exact:true})).toBeVisible({timeout:15000});
+  await expect(page.getByText("Retour au H",{exact:true})).toBeVisible({timeout:180000});
+  await page.screenshot({path:path.join(evidence,"05-arret-retour-h.png"),fullPage:true});
+  await expect.poll(async()=>page.locator(".saada-tech pre").innerText().catch(()=>""),{timeout:20*60*1000,interval:2000}).toContain("landed_on_H");
+  await expect.poll(async()=>page.locator(".saada-photo-card").count(),{timeout:20*60*1000,interval:2000}).toBeGreaterThan(0);
+  const details=await page.locator(".saada-tech").innerText();
+  expect(details).toContain("full_inspection_");
+  expect(firstRef).not.toEqual(secondRef);
+  expect(mission1).not.toEqual(mission2);
+},);

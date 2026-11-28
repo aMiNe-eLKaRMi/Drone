@@ -40,12 +40,16 @@ export function ActionCenter() {
     return (
       <ErrorState message={error} retry={() => setAttempt((a) => a + 1)} />
     );
-  if (user!.role === "admin")
+  if (user!.role === "admin") {
+    // Only what needs doing: empty queues are summarised in one line.
+    const pending = (data.cards || []).filter((c: any) => Number(c.count) > 0);
+    const done = (data.cards || []).length - pending.length;
     return (
-      <section className="action-center">
-        <h2>Les actions à réaliser</h2>
+      <section className="action-center" aria-labelledby="actions-title">
+        <h2 id="actions-title">Les actions à réaliser</h2>
+        {!pending.length && <p className="action-center-empty" role="status">Rien à traiter pour le moment.</p>}
         <div className="action-cards">
-          {data.cards?.map((c: any) => (
+          {pending.map((c: any) => (
             <Link to={c.href} key={c.href}>
               <span>{c.title}</span>
               <strong>
@@ -55,8 +59,10 @@ export function ActionCenter() {
             </Link>
           ))}
         </div>
+        {pending.length > 0 && done > 0 && <p className="action-center-note">{done} autre{done > 1 ? "s" : ""} file{done > 1 ? "s" : ""} sans action en attente.</p>}
       </section>
     );
+  }
   const tech = user!.role === "technician";
   const appointments = tech ? data.today : data.appointments;
   return (
@@ -86,7 +92,7 @@ export function ActionCenter() {
                 <Badge value={row.appointment_status} />
                 <p>
                   <MapPin size={14} />
-                  {row.address} · {row.zone_name || row.apartment_reference}
+                  {row.address} · {row.zone_name || row.apartment_code || row.apartment_reference}
                 </p>
                 {tech && (
                   <>

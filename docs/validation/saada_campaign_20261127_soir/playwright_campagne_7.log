@@ -1,0 +1,50 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Reprendre dans une nouvelle session SITL au H" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/resume-after-outside-h
+SORTIE_1_RUN=full_inspection_20261127_220649_158553
+SORTIE_1={"sortie":1,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_220649_158553","verdict":"succeeded","new_points":124,"progress":"1174/1628","first_point":"[\"SAADA-PREVIEW-42-B11\",\"SAADA-PREVIEW-42-B11-FAC1\",\"SAADA-PREVIEW-42-B11-E00\",0.0625]","first_point_was_pending":true,"return_reason":"battery_return_reserve: 22.0% <= reserve-aware 22.6% (nominal=15.0%, critical=10.0%, return_reserve_s=131.49760709768765, simulated_drain_s=1200.0, margin_s=20.0)","battery_at_return":21.99999988079071,"landing":"landed_on_H","distance_to_H_m":0.028133530574512546,"disarm_confirmed":true,"return_plan":["cached_preflight_route"],"envelope_escapes":0,"diagnostic":null}
+SORTIE_2_RUN=full_inspection_20261127_223143_169175
+SORTIE_2={"sortie":2,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_223143_169175","verdict":"succeeded","new_points":106,"progress":"1280/1628","first_point":"[\"SAADA-PREVIEW-42-B07\",\"SAADA-PREVIEW-42-B07-FAC1\",\"SAADA-PREVIEW-42-B07-E00\",0.05555556]","first_point_was_pending":true,"return_reason":"battery_return_reserve: 23.0% <= reserve-aware 26.0% (nominal=15.0%, critical=10.0%, return_reserve_s=172.04968495305837, simulated_drain_s=1200.0, margin_s=20.0)","battery_at_return":23.000000417232513,"landing":"landed_on_H","distance_to_H_m":0.01997114072451698,"disarm_confirmed":true,"return_plan":["cached_preflight_route"],"envelope_escapes":0,"diagnostic":null}
+SORTIE_3_RUN=full_inspection_20261127_225612_179001
+SORTIE_3={"sortie":3,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_225612_179001","verdict":"succeeded","new_points":86,"progress":"1366/1628","first_point":"[\"SAADA-PREVIEW-42-B06\",\"SAADA-PREVIEW-42-B06-FAC1\",\"SAADA-PREVIEW-42-B06-E00\",0.0625]","first_point_was_pending":true,"return_reason":"battery_return_reserve: 26.0% <= reserve-aware 26.0% (nominal=15.0%, critical=10.0%, return_reserve_s=172.04968495305837, simulated_drain_s=1200.0, margin_s=20.0)","battery_at_return":25.999999046325684,"landing":"landed_on_H","distance_to_H_m":0.024389380796084353,"disarm_confirmed":true,"return_plan":["astar_return_margin"],"envelope_escapes":0,"diagnostic":null}
+SORTIE_4_RUN=full_inspection_20261127_231953_188334
+SORTIE_4_RETRIED run=full_inspection_20261127_231953_188334 mission=startup_failed reason=px4_first_start_failed: ERROR [gz_bridge] timed out waiting for clock message
+SORTIE_4_RUN=full_inspection_20261127_232149_188773
+SORTIE_4_RETRIED run=full_inspection_20261127_232149_188773 mission=startup_failed reason=px4_first_start_failed: ERROR [gz_bridge] timed out waiting for clock message
+SORTIE_4_RUN=full_inspection_20261127_232333_189172
+SORTIE_4_RETRIED run=full_inspection_20261127_232333_189172 mission=startup_failed reason=px4_first_start_failed: ERROR [gz_bridge] timed out waiting for clock message
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (1.4h)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Mission terminée sans nouveau run : failed ""
+
+       99 |       return runId;
+      100 |     }, { timeout: 15 * 60_000, intervals: [3_000, 5_000] }).not.toBe("");
+    > 101 |     if (runId.startsWith("__terminal__")) throw new Error(`Mission terminée sans nouveau run :${runId.slice(12)}`);
+          |                                                 ^
+      102 |     knownRuns.add(runId);
+      103 |     console.log(`SORTIE_${index}_RUN=${runId}`);
+      104 |
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:101:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (1.4h)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

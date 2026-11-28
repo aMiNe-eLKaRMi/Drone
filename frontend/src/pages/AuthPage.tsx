@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Brand } from "../components";
 import { useApp } from "../context";
-import { api, post } from "../api";
+import { post } from "../api";
 
 export function AuthPage({
   mode = "login",
@@ -27,16 +27,10 @@ export function AuthPage({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [demo, setDemo] = useState(false);
   const { login } = useApp();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const token = params.get("token") || "";
-  useEffect(() => {
-    api<{ demo: boolean }>("/public-config")
-      .then((c) => setDemo(c.demo))
-      .catch(() => {});
-  }, []);
   useEffect(() => {
     setError("");
     setSuccess("");
@@ -240,33 +234,6 @@ export function AuthPage({
                 )}
               </button>
             </form>
-          )}
-          {mode === "login" && demo && (
-            <div className="demo-login">
-              <span>EXPLORER LA DÉMONSTRATION</span>
-              <div>
-                {[
-                  ["Administrateur", "admin"],
-                  ["Client", "yasmine"],
-                  ["Technicien", "amine"],
-                ].map(([title, name]) => (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => {
-                      setEmail(`${name}@residia.demo`);
-                      setPassword("DemoResidia2026!");
-                      setError("");
-                    }}
-                  >
-                    {title}
-                  </button>
-                ))}
-              </div>
-              <p>
-                Comptes fictifs · Mot de passe : <code>DemoResidia2026!</code>
-              </p>
-            </div>
           )}
           {mode !== "login" && (
             <Link to="/connexion" className="back-login">

@@ -4,6 +4,8 @@ Application web en français : patrimoine, clients, achats, inspections **manuel
 
 Les [parcours et règles V2](docs/regles_metier_v2.md) décrivent les inspections technicien, les reprises, les rendez-vous et les publications versionnées. Consulter aussi le [diagnostic initial](docs/diagnostic_metier.md), les [vérifications V2](docs/verification_v2.md), le [guide d’exploitation](docs/exploitation.md) et les [évolutions futures](docs/evolutions_futures.md).
 
+Pour piloter les vols simulés de Résidence Saada depuis le navigateur, suivre le [guide AppDrone ↔ simulateur WSL](docs/saada-simulator.md).
+
 Le [rapport PDF](docs/rapport_projet.pdf) et sa [source Markdown](docs/rapport_projet.md) sont les archives de présentation **V1**, antérieures aux corrections métier V2.
 
 ## Lancement avec Docker

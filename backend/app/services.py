@@ -1,5 +1,6 @@
 import logging
 import smtplib
+from types import SimpleNamespace
 from email.message import EmailMessage
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -12,6 +13,7 @@ from .models import (
     Intervention,
     Notification,
     Purchase,
+    ClientApartment,
     StatusChange,
     User,
     now,
@@ -70,13 +72,19 @@ def notify_admins(db: Session, title: str, body: str, kind: str, record_id: int)
 
 
 def owners(db: Session, apartment_ids: list[int]):
-    return list(
-        db.scalars(
+    if not apartment_ids:
+        return []
+    rows = list(
+        db.execute(
             select(Purchase).where(
                 Purchase.apartment_id.in_(apartment_ids), Purchase.ended_at.is_(None)
             )
         )
     )
+    associated = list(db.execute(select(ClientApartment).where(ClientApartment.apartment_id.in_(apartment_ids))))
+    pairs = {(p.client_id, p.apartment_id) for (p,) in rows}
+    pairs.update((p.client_id,p.apartment_id) for (p,) in associated)
+    return [SimpleNamespace(client_id=client_id,apartment_id=apartment_id) for client_id,apartment_id in sorted(pairs)]
 
 
 def notify_intervention(db: Session, obj: Intervention, title: str):

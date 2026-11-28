@@ -3,7 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
-from sqlalchemy import select, func
+from sqlalchemy import select, func, and_
 from .config import settings
 from .models import (
     Anomaly,
@@ -12,6 +12,8 @@ from .models import (
     Purchase,
     Report,
     ReportRecipient,
+    ReportApartmentRecipient,
+    ClientApartment,
     User,
     now,
 )
@@ -144,6 +146,10 @@ def freeze_report(db, report):
                 client_id=purchase.client_id,
             )
         )
+    existing = {(r.client_id, r.apartment_id) for r in report.recipients}
+    for link in db.scalars(select(ClientApartment).where(ClientApartment.apartment_id.in_(snapshot["apartment_ids"]))):
+        if (link.client_id, link.apartment_id) not in existing:
+            db.add(ReportApartmentRecipient(report_id=report.id,apartment_id=link.apartment_id,client_id=link.client_id))
     return report
 
 
@@ -178,6 +184,7 @@ def visible_snapshot(db, report, viewer):
         for r in report.recipients
         if r.client_id == viewer.id and r.purchase_id in current
     }
+    allowed.update(db.scalars(select(ReportApartmentRecipient.apartment_id).join(ClientApartment, and_(ClientApartment.client_id==ReportApartmentRecipient.client_id,ClientApartment.apartment_id==ReportApartmentRecipient.apartment_id)).where(ReportApartmentRecipient.report_id==report.id,ReportApartmentRecipient.client_id==viewer.id)))
     snapshot["apartment_ids"] = [
         i for i in snapshot.get("apartment_ids", []) if i in allowed
     ]

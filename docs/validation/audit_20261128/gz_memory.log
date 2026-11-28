@@ -1,0 +1,43 @@
+13:15:23 gz_server=1946 MB, up 53 s swapfree=4095
+13:16:23 gz_server=2284 MB, up 113 s swapfree=4091
+13:17:24 gz_server=2645 MB, up 174 s swapfree=4091
+13:18:24 gz_server=2964 MB, up 234 s swapfree=4090
+13:19:24 gz_server=3297 MB, up 294 s swapfree=4090
+13:20:24 gz_server=3617 MB, up 354 s swapfree=4090
+== /rgbd_camera/image
+Publishers [Address, Message Type]:
+  tcp://172.19.0.1:36975, gz.msgs.Image
+Subscribers [Address, Message Type]:
+  tcp://172.19.0.1:44311, gz.msgs.Image
+== /rgbd_camera/depth_image
+Publishers [Address, Message Type]:
+  tcp://172.19.0.1:36975, gz.msgs.Image
+Subscribers [Address, Message Type]:
+  tcp://172.19.0.1:44311, gz.msgs.Image
+== /rgbd_camera/points
+Publishers [Address, Message Type]:
+  tcp://172.19.0.1:36975, gz.msgs.PointCloudPacked
+No subscribers on topic [/rgbd_camera/points]
+== /world/custom_inspection_runtime/pose/info
+Publishers [Address, Message Type]:
+  tcp://172.19.0.1:36975, gz.msgs.Pose_V
+Subscribers [Address, Message Type]:
+  tcp://172.19.0.1:34907, gz.msgs.Pose_V
+  tcp://172.19.0.1:38161, gz.msgs.Pose_V
+== /clock
+Publishers [Address, Message Type]:
+  tcp://172.19.0.1:36975, gz.msgs.Clock
+Subscribers [Address, Message Type]:
+  tcp://172.19.0.1:35051, google.protobuf.Message
+  tcp://172.19.0.1:44349, google.protobuf.Message
+  tcp://172.19.0.1:45037, gz.msgs.Clock
+13:21:36 gz_server=4002 MB, up 427 s swapfree=4076
+13:22:37 gz_server=4352 MB, up 487 s swapfree=4075
+13:23:37 gz_server=4651 MB, up 547 s swapfree=4074
+13:24:37 gz_server=4957 MB, up 607 s swapfree=4058
+13:25:37 gz_server=5229 MB, up 667 s swapfree=3952
+13:26:37 gz_server=5484 MB, up 728 s swapfree=3822
+13:30:38 gz_server=1826 MB, up 30 s swapfree=3921
+13:31:38 gz_server=2160 MB, up 90 s swapfree=3911
+13:32:39 gz_server=2472 MB, up 151 s swapfree=3788
+13:33:39 gz_server=2796 MB, up 211 s swapfree=3785
