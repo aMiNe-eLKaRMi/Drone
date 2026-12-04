@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (22.7s)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: aucune action de reprise visible
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      68 |   if (!active) {
+      69 |     const action = await clickResumeAction(page);
+    > 70 |     expect(action, "aucune action de reprise visible").not.toBeNull();
+         |                                                            ^
+      71 |   }
+      72 |   await page.screenshot({ path: path.join(evidenceDir, "01-reprise-lancee.png") });
+      73 |   const token = await sessionToken(page);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:70:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

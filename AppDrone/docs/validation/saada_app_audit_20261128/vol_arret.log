@@ -1,0 +1,14 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-stop-active.spec.ts:6:1 › vol actif : première photo, suivi 3D, arrêt visible et retour au H
+e2e/saada-stop-active.spec.ts:6:1 › vol actif : première photo, suivi 3D, arrêt visible et retour au H
+TELEMETRY 
+
+CONFIRM Le drone interrompra l’inspection en cours, puis engagera son retour au H. Le simulateur conservera les captures et term
+
+STOP_RESULT {"mission":"failed","run":"navigation_failed","stop":"home_approach_timeout","landing":"landed_on_H","error_m":0.03928092176598194,"disarm":true,"photos":9}
+
+  Slow test file: e2e/saada-stop-active.spec.ts (6.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (6.8m)

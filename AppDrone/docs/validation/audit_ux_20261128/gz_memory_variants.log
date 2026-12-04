@@ -1,0 +1,7 @@
+ref engine=ogre2 gl=hw rate=10: 2016 -> 2705 MB over 120 s (344 MB/min); ~frames_in_12s=0
+soft engine=ogre2 gl=sw rate=10: 3298 -> 3298 MB over 120 s (0 MB/min); ~frames_in_12s=0
+/home/uas/inspection/rosbags/.claude_tmp/gz_memory_variants.sh: line 19:  4627 Aborted                 gz sim -v 2 -r -s --headless-rendering --render-engine-server "$ENGINE" /home/uas/PX4-Autopilot/Tools/simulation/gz/worlds/$W.sdf > /tmp/gzexp_$LABEL.log 2>&1
+ogre1 engine=ogre gl=hw rate=10:  ->  MB over 120 s (0 MB/min); ~frames_in_12s=0
+/home/uas/inspection/rosbags/.claude_tmp/gz_memory_variants.sh: line 27: kill: (4627) - No such process
+ref2 engine=ogre2 gl=hw rate=10: 2056 -> 2749 MB over 120 s (346 MB/min); rgb_frames_10s=40 depth_frames_10s=40
+soft2 engine=ogre2 gl=sw rate=10: 3286 -> 3286 MB over 120 s (0 MB/min); rgb_frames_10s=39 depth_frames_10s=39

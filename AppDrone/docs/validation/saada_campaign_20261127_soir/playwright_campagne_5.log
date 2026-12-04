@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Reprendre dans une nouvelle session SITL au H" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/resume-after-outside-h
+SORTIE_1_RUN=full_inspection_20261127_205752_107339
+SORTIE_1={"sortie":1,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_205752_107339","verdict":"failed","new_points":123,"progress":"935/1628","first_point":"[\"SAADA-PREVIEW-42-B12\",\"SAADA-PREVIEW-42-B12-FAC1\",\"SAADA-PREVIEW-42-B12-E00\",0.8125]","first_point_was_pending":true,"return_reason":"battery_return_reserve: 27.0% <= reserve-aware 27.1% (nominal=15.0%, critical=10.0%, return_reserve_s=185.33388596496968, simulated_drain_s=1200.0, margin_s=20.0)","battery_at_return":27.000001072883606,"landing":"landed_on_H","distance_to_H_m":0.03782124253867937,"disarm_confirmed":true,"return_plan":["cached_preflight_route"],"envelope_escapes":0,"diagnostic":"state=running mission=navigation_failed stop_reason=battery_return_reserve: 27.0% <= reserve-aware 27.1% (nominal=15.0%, critical=10.0%, return_reserve_s=185.33388596496968, simulated_drain_s=1200.0, margin_s=20.0) navigation_failure_reason=null return={\"status\":\"returned\",\"reason\":null,\"horizontal_error_m\":0.03782124253867937,\"horizontal_limit_m\":0.5} landing=landed_on_H@0.03782124253867937 stage= first_error=Navigation en vol : battery_return_reserve: 27.0% <= reserve-aware 27.1% (nominal=15.0%, critical=10.0%, return_reserve_s=185.33388596496968, simulated_drain_s=1200.0, margin_s=20.0) (run full_inspection_20261127_205752_107339)"}
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (26.3m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Sortie 1 en échec : state=running mission=navigation_failed stop_reason=battery_return_reserve: 27.0% <= reserve-aware 27.1% (nominal=15.0%, critical=10.0%, return_reserve_s=185.33388596496968, simulated_drain_s=1200.0, margin_s=20.0) navigation_failure_reason=null return={"status":"returned","reason":null,"horizontal_error_m":0.03782124253867937,"horizontal_limit_m":0.5} landing=landed_on_H@0.03782124253867937 stage= first_error=Navigation en vol : battery_return_reserve: 27.0% <= reserve-aware 27.1% (nominal=15.0%, critical=10.0%, return_reserve_s=185.33388596496968, simulated_drain_s=1200.0, margin_s=20.0) (run full_inspection_20261127_205752_107339)
+
+      135 |     await shoot(`s${index}-fin-${runId}.png`);
+      136 |     if (verdict.kind === "failed") {
+    > 137 |       throw new Error(`Sortie ${index} en échec : ${verdict.diagnostic}`);
+          |             ^
+      138 |     }
+      139 |     expect(status.landing_result?.status).toBe("landed_on_H");
+      140 |     expect(status.landing_result?.horizontal_error_m).toBeLessThanOrEqual(0.5);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:137:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (26.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

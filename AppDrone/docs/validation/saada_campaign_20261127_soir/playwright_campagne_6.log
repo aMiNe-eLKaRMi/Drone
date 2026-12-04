@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+SORTIE_1_RUN=full_inspection_20261127_212207_117825
+SORTIE_1={"sortie":1,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_212207_117825","verdict":"succeeded","new_points":72,"progress":"1007/1628","first_point":"[\"SAADA-PREVIEW-42-B11\",\"SAADA-PREVIEW-42-B11-FAC3\",\"SAADA-PREVIEW-42-B11-E00\",0.0625]","first_point_was_pending":true,"return_reason":"battery_return_reserve: 25.0% <= reserve-aware 25.6% (nominal=15.0%, critical=10.0%, return_reserve_s=167.53204027047934, simulated_drain_s=1200.0, margin_s=20.0)","battery_at_return":25,"landing":"landed_on_H","distance_to_H_m":0.02545176880566808,"disarm_confirmed":true,"return_plan":["history_nominal_clearance"],"envelope_escapes":0,"diagnostic":null}
+SORTIE_2_RUN=full_inspection_20261127_214901_127954
+SORTIE_2={"sortie":2,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_214901_127954","verdict":"failed","new_points":43,"progress":"1050/1628","first_point":"[\"SAADA-PREVIEW-42-B11\",\"SAADA-PREVIEW-42-B11-FAC3\",\"SAADA-PREVIEW-42-B11-E00\",0.9375]","first_point_was_pending":true,"return_reason":"Boundary recovery timeout or invalid position: position=(-49.107214921205816, 48.43333967196727, 2.043718887678641), target=(-48.769406682245915, 48.159495756811545, 2.903640364686747), elapsed=20.016s, frame=odom","battery_at_return":null,"landing":"outside_H","distance_to_H_m":68.74502297465975,"disarm_confirmed":true,"return_plan":[],"envelope_escapes":0,"diagnostic":"state=recovery_required mission=navigation_failed stop_reason=landing_outside_H navigation_failure_reason=Boundary recovery timeout or invalid position: position=(-49.107214921205816, 48.43333967196727, 2.043718887678641), target=(-48.769406682245915, 48.159495756811545, 2.903640364686747), elapsed=20.016s, frame=odom return={\"status\":\"failed\",\"reason\":\"landing_outside_H\",\"horizontal_error_m\":68.74502297465975,\"horizontal_limit_m\":0.5} landing=outside_H@68.74502297465975 stage= first_error=Navigation en vol : Boundary recovery timeout or invalid position: position=(-49.107214921205816, 48.43333967196727, 2.043718887678641), target=(-48.769406682245915, 48.159495756811545, 2.903640364686747), elapsed=20.016s, frame=odom (run full_inspection_20261127_214901_127954)"}
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (40.4m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Sortie 2 en échec : state=recovery_required mission=navigation_failed stop_reason=landing_outside_H navigation_failure_reason=Boundary recovery timeout or invalid position: position=(-49.107214921205816, 48.43333967196727, 2.043718887678641), target=(-48.769406682245915, 48.159495756811545, 2.903640364686747), elapsed=20.016s, frame=odom return={"status":"failed","reason":"landing_outside_H","horizontal_error_m":68.74502297465975,"horizontal_limit_m":0.5} landing=outside_H@68.74502297465975 stage= first_error=Navigation en vol : Boundary recovery timeout or invalid position: position=(-49.107214921205816, 48.43333967196727, 2.043718887678641), target=(-48.769406682245915, 48.159495756811545, 2.903640364686747), elapsed=20.016s, frame=odom (run full_inspection_20261127_214901_127954)
+
+      141 |     await shoot(`s${index}-fin-${runId}.png`);
+      142 |     if (verdict.kind === "failed") {
+    > 143 |       throw new Error(`Sortie ${index} en échec : ${verdict.diagnostic}`);
+          |             ^
+      144 |     }
+      145 |     expect(status.landing_result?.status).toBe("landed_on_H");
+      146 |     expect(status.landing_result?.horizontal_error_m).toBeLessThanOrEqual(0.5);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:143:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (40.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

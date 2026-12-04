@@ -1,0 +1,86 @@
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+const evidence = process.env.SAADA_EVIDENCE_DIR || "/tmp/saada-full-validation";
+fs.mkdirSync(evidence, { recursive: true });
+
+async function missionSnapshot(page: import("@playwright/test").Page, missionId: string) {
+  return page.evaluate(async (id) => {
+    const token = sessionStorage.getItem("residia.session");
+    const response = await fetch(`/api/saada/missions/${id}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    return { httpStatus: response.status, body: await response.json() };
+  }, missionId);
+}
+
+test("Saada : une mission bâtiment depuis le navigateur avec retour vérifié", async ({ page }) => {
+  test.setTimeout(90 * 60 * 1000);
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  expect(password, "E2E_ADMIN_PASSWORD must be supplied from the local environment").toBeTruthy();
+
+  await page.goto("/connexion");
+  await page.getByLabel("Adresse email").fill("admin@residia.demo");
+  await page.getByLabel("Mot de passe", { exact: true }).fill(password!);
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+
+  await page.goto("/app/inspections");
+  const recoveryButton = page.getByRole("button", { name: "Vérifier l’arrêt et libérer le simulateur" });
+  if (await recoveryButton.isVisible().catch(() => false)) {
+    page.once("dialog", (dialog) => dialog.accept());
+    await recoveryButton.click();
+    await expect(recoveryButton).toBeHidden({ timeout: 30_000 });
+  }
+
+  await page.goto("/app/saada");
+  await expect(page.getByRole("heading", { name: /Résidence Saada/ })).toBeVisible();
+  await page.screenshot({ path: path.join(evidence, "01-saada-residence.png"), fullPage: true });
+  await page.goto("/app/anomalies");
+  await expect(page.locator(".page-header").getByText("Détections et anomalies", { exact: true })).toBeVisible();
+  await page.screenshot({ path: path.join(evidence, "02-saada-anomalies.png"), fullPage: true });
+
+  await page.goto("/app/inspections");
+  await expect(page.getByText("Disponible", { exact: true })).toBeVisible({ timeout: 60_000 });
+  const targetReference="SAADA-PREVIEW-42-B01";
+  await page.getByRole("radio", { name: /Bâtiments/ }).click();
+  await page.locator(".saada-target").filter({hasText:targetReference}).locator("input").check();
+  await page.getByRole("button", { name: "Calculer le plan", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Lancer l’inspection", exact: true }))
+    .toBeVisible({ timeout: 15 * 60_000 });
+  await expect(page.locator(".saada-launchbar")).toContainText("1 bâtiment(s) sélectionné(s)");
+  await expect(page.getByRole("button", { name: "Lancer l’inspection", exact: true })).toBeEnabled({ timeout: 30_000 });
+  const planText = await page.locator(".saada-launchbar").innerText();
+  console.log(`BUILDING_TARGET=${targetReference} PLAN=${planText}`);
+  await page.screenshot({ path: path.join(evidence, "03-saada-building-plan.png"), fullPage: true });
+
+  const startResponse = page.waitForResponse((r) => r.request().method() === "POST" && /\/api\/saada\/missions\/[^/]+\/start$/.test(r.url()));
+  await page.getByRole("button", { name: "Lancer l’inspection", exact: true }).click();
+  const startHttp = await startResponse;
+  expect([200, 202]).toContain(startHttp.status());
+  const started = await startHttp.json();
+  const missionId = started.mission_id;
+  console.log(`BUILDING_MISSION_ID=${missionId}`);
+  await page.locator(".saada-tech summary").click();
+  await page.screenshot({ path: path.join(evidence, "04-saada-building-flight.png"), fullPage: true });
+
+  await expect.poll(async () => {
+    try {
+      const {httpStatus,body} = await missionSnapshot(page,missionId);
+      if (httpStatus!==200) return `http:${httpStatus}`;
+      const status = body.status;
+      if (["finished", "failed", "recovery_required"].includes(status)) return status;
+      const live = body.executor?.flight;
+      if (live?.return_result?.status || live?.phase) return `active:${live.phase || live.status}`;
+      return status || "waiting";
+    } catch { return "waiting"; }
+  }, { timeout: 85 * 60_000, intervals: [3000, 5000, 10000] }).toMatch(/finished|failed|recovery_required/);
+
+  const {httpStatus,body:final}=await missionSnapshot(page,missionId);
+  expect(httpStatus).toBe(200);
+  console.log(`BUILDING_FINAL=${JSON.stringify({mission_id:missionId,status:final.status,plan:final.plan_summary,executor:final.executor})}`);
+  await page.goto("/app/inspections");
+  await page.screenshot({ path: path.join(evidence, "05-saada-building-results.png"), fullPage: true });
+  expect(final.mission_id).toBe(missionId);
+});

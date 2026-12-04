@@ -1,0 +1,129 @@
+name: residia
+services:
+  simulator-files:
+    image: alpine:3.21
+    container_name: uas_source_files
+    command: ["sh", "-c", "while :; do sleep 3600; done"]
+    volumes:
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}:/home/uas/inspection:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/scripts:/home/uas/scripts:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/src:/home/uas/ros2_ws/src:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/docker:/home/uas/docker:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/gazebo_simulation/worlds:/home/uas/gz_worlds:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/rosbags:/home/uas/rosbags
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-residia}
+      POSTGRES_USER: ${POSTGRES_USER:-residia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copiez .env.example vers .env et configurez POSTGRES_PASSWORD}
+      TZ: ${TZ:-Africa/Casablanca}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-residia}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-residia}
+      STORAGE_PATH: /app/data/uploads
+      SECRET_KEY: ${SECRET_KEY:?Configurez SECRET_KEY dans .env}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      DEMO_SEED: ${DEMO_SEED:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoResidia2026!}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-noreply@example.com}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SIMULATOR_METADATA_PATH: /simulator/environments/residence_saada.metadata.json
+      SIMULATOR_ROOT: /simulator
+      # The authenticated executor runs on the WSL host, not in this Compose
+      # project. Docker Desktop exposes that host as host.docker.internal.
+      SIMULATOR_EXECUTOR_URL: http://host.docker.internal:8765
+      SIMULATOR_EXECUTOR_SECRET_PATH: /run/secrets/simulator_executor.secret
+      TZ: ${TZ:-Africa/Casablanca}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - uploads_data:/app/data
+      # File bind mounts can reappear as directories in Docker Desktop on WSL.
+      # Mount the containing directories and address the files inside them.
+      - ./data:/run/secrets:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/gazebo_simulation/worlds/environments:/simulator/environments:ro
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/rosbags:/simulator/rosbags:ro
+    depends_on:
+      simulator-files:
+        condition: service_started
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 15s
+    restart: unless-stopped
+
+  simulator-executor:
+    # Optional: the API calls the executor on the WSL host
+    # (SIMULATOR_EXECUTOR_URL=host.docker.internal:8765). Starting this
+    # container as well put two executors on the same SQLite state and
+    # campaign folders (27 Nov). Enable only with --profile container-executor
+    # and stop the host executor first.
+    profiles: ["container-executor"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.simulator-executor
+    command:
+      - ${SIMULATOR_EXECUTOR_ROOT:-/home/amine/Project/Autonomous-Drone-Inspection}/scripts/appdrone_executor.py
+      - --root
+      - ${SIMULATOR_EXECUTOR_ROOT:-/home/amine/Project/Autonomous-Drone-Inspection}
+      - --secret-file
+      - /run/secrets/simulator_executor.secret
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}:${SIMULATOR_EXECUTOR_ROOT:-/home/amine/Project/Autonomous-Drone-Inspection}
+      - ./data:/run/secrets:ro
+      # Expose WSLg paths to the nested Compose caller so it can create a
+      # headless Gazebo container with the D3D12 adapter and WSL driver stack.
+      - /usr/lib/wsl/lib:/usr/lib/wsl/lib:ro
+      - /usr/lib/wsl/drivers:/usr/lib/wsl/drivers:ro
+      - /mnt/wslg:/mnt/wslg
+    devices:
+      - /dev/dxg:/dev/dxg
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8765),3); s.close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  uploads_data:

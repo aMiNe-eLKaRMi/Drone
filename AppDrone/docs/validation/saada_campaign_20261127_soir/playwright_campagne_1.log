@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Réessayer après échec de démarrage" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/retry-safe-startup
+SORTIE_1_RUN=

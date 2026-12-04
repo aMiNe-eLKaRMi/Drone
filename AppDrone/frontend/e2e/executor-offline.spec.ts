@@ -1,0 +1,13 @@
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import { login } from "./saada-helpers";
+test("exécuteur indisponible : état affiché et actions désactivées", async ({ page }) => {
+  await login(page);
+  await page.goto("/app/inspections");
+  await expect(page.getByText("L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("radio", { name: /Bâtiments/ }).click();
+  await page.getByRole("checkbox", { name: /SAADA-PREVIEW-42-B01/ }).check();
+  await expect(page.getByRole("button", { name: "Calculer le plan", exact: true })).toBeDisabled();
+  fs.mkdirSync("../docs/validation/saada_app_audit_20261128", { recursive: true });
+  await page.screenshot({ path: "../docs/validation/saada_app_audit_20261128/04-executeur-hors-ligne.png" });
+});

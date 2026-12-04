@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-targeted-mission.spec.ts:13:1 › mission ciblée SAADA-PREVIEW-42-B08-E02-A03
+e2e/saada-targeted-mission.spec.ts:13:1 › mission ciblée SAADA-PREVIEW-42-B08-E02-A03
+MISSION_ID 8b800c0f-b027-4e1b-8d51-96c1d58918d0
+
+RESULT {"mission":"8b800c0f-b027-4e1b-8d51-96c1d58918d0","state":"finished","runs":["full_inspection_20261128_131336_48640"],"run_mission":"succeeded","stop":"all_inspection_waypoints_and_revisits_completed","return":"returned","landing":"landed_on_H","error_m":0.016796449118196537,"disarm":true,"export":"csv_only","photos":28,"frames":28}
+
+  Slow test file: e2e/saada-targeted-mission.spec.ts (15.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (15.2m)

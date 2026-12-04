@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+RESUME_ACTION="Réessayer après échec avant armement" HTTP=200 url=http://localhost:8080/api/saada/missions/c880868e-7eb0-4d77-8a2b-c7fb931100ed/retry-safe-startup
+SORTIE_1_RUN=full_inspection_20261127_202921_51949
+SORTIE_1={"sortie":1,"mission":"c880868e-7eb0-4d77-8a2b-c7fb931100ed","run":"full_inspection_20261127_202921_51949","verdict":"failed","new_points":0,"progress":"256/1628","first_point":null,"first_point_was_pending":null,"return_reason":"frame_sync_invalid: px4:no_fresh_acquisition","battery_at_return":null,"landing":"outside_H","distance_to_H_m":32.83372696116967,"disarm_confirmed":true,"return_plan":[],"envelope_escapes":0,"diagnostic":"state=running mission=navigation_failed stop_reason=landing_outside_H navigation_failure_reason=frame_sync_invalid: px4:no_fresh_acquisition return={\"status\":\"failed\",\"reason\":\"landing_outside_H\",\"horizontal_error_m\":32.83372696116967,\"horizontal_limit_m\":0.5} landing=outside_H@32.83372696116967 stage= first_error=Navigation en vol : frame_sync_invalid: px4:no_fresh_acquisition (run full_inspection_20261127_202921_51949)"}
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (24.5m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Sortie 1 en échec : state=running mission=navigation_failed stop_reason=landing_outside_H navigation_failure_reason=frame_sync_invalid: px4:no_fresh_acquisition return={"status":"failed","reason":"landing_outside_H","horizontal_error_m":32.83372696116967,"horizontal_limit_m":0.5} landing=outside_H@32.83372696116967 stage= first_error=Navigation en vol : frame_sync_invalid: px4:no_fresh_acquisition (run full_inspection_20261127_202921_51949)
+
+      130 |     await page.screenshot({ path: path.join(evidenceDir, `s${index}-fin-${runId}.png`) });
+      131 |     if (verdict.kind === "failed") {
+    > 132 |       throw new Error(`Sortie ${index} en échec : ${verdict.diagnostic}`);
+          |             ^
+      133 |     }
+      134 |     expect(status.landing_result?.status).toBe("landed_on_H");
+      135 |     expect(status.landing_result?.horizontal_error_m).toBeLessThanOrEqual(0.5);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:132:13
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/traces/273c4b03d9d0c5c96d5e-6bdfdf8b54b29cf4964a-recording1.network' -> '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/traces/273c4b03d9d0c5c96d5e-6bdfdf8b54b29cf4964a-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/traces/273c4b03d9d0c5c96d5e-6bdfdf8b54b29cf4964a.trace'
+
+    Error: ENOENT: no such file or directory, open '/home/amine/Project/AppDrone/frontend/test-results/.playwright-artifacts-0/194b6d6f93631f964ce4d27c9b4fa3bc.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (24.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 

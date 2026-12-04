@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict (7.5m)
+
+
+  1) e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
+
+    Error: Mission terminée sans nouveau run : recovery_required ""
+
+       99 |       return runId;
+      100 |     }, { timeout: 15 * 60_000, intervals: [3_000, 5_000] }).not.toBe("");
+    > 101 |     if (runId.startsWith("__terminal__")) throw new Error(`Mission terminée sans nouveau run :${runId.slice(12)}`);
+          |                                                 ^
+      102 |     knownRuns.add(runId);
+      103 |     console.log(`SORTIE_${index}_RUN=${runId}`);
+      104 |
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-campaign-sorties.spec.ts:101:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-campaign-sorties-cam-007af-nsécutives-jusqu-au-verdict/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: e2e/saada-campaign-sorties.spec.ts (7.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-campaign-sorties.spec.ts:54:1 › campagne Saada : reprise et sorties consécutives jusqu'au verdict 
