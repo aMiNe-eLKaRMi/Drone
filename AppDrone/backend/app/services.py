@@ -1,15 +1,11 @@
 import logging
-import smtplib
 from types import SimpleNamespace
-from email.message import EmailMessage
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from .config import settings
 from .models import (
     Apartment,
     AuditLog,
-    Inspection,
     Intervention,
     Notification,
     Purchase,

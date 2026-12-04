@@ -22,6 +22,12 @@ const HOME = new THREE.Vector3(54, -44, 0.025);
 // so a browser cannot keep rendering an older parapet atlas/material variant.
 const MODEL_URL = "/assets/residence_saada_colored_web.glb?v=20261114-parapet-enduit-flat-v2";
 
+/** P9 (4 Dec 2026): GLB textures were kept on the GPU after leaving the page. */
+export function releaseMaterial(material: THREE.Material) {
+  for (const value of Object.values(material)) if (value instanceof THREE.Texture) value.dispose();
+  material.dispose();
+}
+
 export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, missionActive, buildings = [], highlight = [] }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const droneMarker = useRef<THREE.Group | null>(null);
@@ -174,14 +180,32 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
           }
         });
         scene.add(model);
+        // ISS-34: observable scene state, so a browser test can tell a real
+        // render from a silent failure (e.g. textures blocked by the CSP).
+        let meshes = 0;
+        const texturedMaterials = new Set<string>();
+        model.traverse((object) => {
+          const mesh = object as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          meshes += 1;
+          (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => {
+            const map = (material as THREE.MeshStandardMaterial).map;
+            if (map?.image) texturedMaterials.add(material.uuid);
+          });
+        });
+        element.dataset.modelState = "loaded";
+        element.dataset.meshes = String(meshes);
+        element.dataset.texturedMaterials = String(texturedMaterials.size);
         setLoading(false);
         requestRender();
       },
       (event) => {
         if (event.total > 0) setLoadProgress(Math.min(99, Math.round(100 * event.loaded / event.total)));
       },
-      () => {
+      (error) => {
         if (!disposed) {
+          console.error("Saada 3D model load failed", error);
+          element.dataset.modelState = "error";
           setLoading(false);
           setLoadError("Le modèle 3D n’a pas pu être chargé.");
         }
@@ -204,6 +228,7 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
       // not consume a core at display refresh rate during an inspection.
       const moving = controls.update();
       renderer.render(scene, camera);
+      element.dataset.framesRendered = String(Number(element.dataset.framesRendered || 0) + 1);
       if (moving) requestRender();
     };
     const requestRender = () => {
@@ -225,10 +250,12 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
         const mesh = object as THREE.Mesh;
         if (mesh.geometry) mesh.geometry.dispose();
         const material = mesh.material;
-        if (Array.isArray(material)) material.forEach((item) => item.dispose());
-        else material?.dispose();
+        if (Array.isArray(material)) material.forEach(releaseMaterial);
+        else if (material) releaseMaterial(material);
       });
       renderer.dispose();
+      // Browsers keep ~16 live WebGL contexts: give this one back now.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
       droneMarker.current = null;
       sceneRef.current = null;
@@ -258,6 +285,10 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
       group.add(sprite);
     }
     scene.add(group);
+    if (host.current) {
+      host.current.dataset.buildingLabels = String(group.children.length);
+      host.current.dataset.highlightedBuildings = String(buildings.filter((b) => selected.has(b.reference) && b.code && b.center_odom).length);
+    }
     requestRenderRef.current();
     return () => {
       scene.remove(group);
@@ -276,6 +307,7 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
     marker.position.set(position[0], position[1], position[2]);
     if (yaw !== null && Number.isFinite(yaw)) marker.rotation.z = yaw;
     marker.visible = true;
+    if (host.current) host.current.dataset.droneVisible = "true";
     requestRenderRef.current();
   }, [position, yaw]);
 
@@ -283,7 +315,7 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
   const fresh = ageSeconds !== null && ageSeconds <= 5 && !!position?.every(Number.isFinite);
   const known = !!position?.every(Number.isFinite);
   const measuredAt = receivedAt
-    ? new Date(receivedAt * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    ? new Date(receivedAt * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
     : acquisitionAt
       ? `horodatage de réception indisponible · acquisition ${acquisitionAt.toFixed(2)} s`
       : "heure de mesure indisponible";
@@ -305,7 +337,7 @@ export function SaadaModelViewer({ position, receivedAt, acquisitionAt, yaw, mis
           <button type="button" className="btn btn-secondary saada-view-reset" onClick={() => window.dispatchEvent(new Event("saada-view-reset"))}>Vue initiale</button>
         </div>
       </div>
-      <div className="saada-view-canvas" ref={host} tabIndex={0} aria-label="Scène 3D : flèches pour déplacer la vue">
+      <div className="saada-view-canvas" ref={host} data-model-state="loading" tabIndex={0} aria-label="Scène 3D : flèches pour déplacer la vue">
         {loading && <div className="saada-model-loading" role="status">Chargement du modèle 3D… {loadProgress ? `${loadProgress} %` : ""}</div>}
         {loadError && <div className="saada-model-loading saada-inline-error" role="alert">{loadError}</div>}
         {positionState && <div className="saada-position-state" role="status">{positionState}</div>}

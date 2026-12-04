@@ -136,3 +136,6 @@ node_modules/
 **/*secret*
 **/*credentials*
 **/*credential*
+
+# SonarScanner working directory
+.scannerwork/

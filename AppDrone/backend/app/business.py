@@ -1,6 +1,6 @@
 """Explicit business actions layered over the existing resource API."""
 
-from datetime import date, timedelta, timezone
+from datetime import timedelta, timezone
 from zoneinfo import ZoneInfo
 from importlib.resources import files
 from functools import lru_cache
@@ -15,13 +15,10 @@ from .database import get_db
 from .models import (
     Anomaly,
     Apartment,
-    CaseEvent,
     Comment,
-    EmailDelivery,
     Inspection,
     Intervention,
     ReopenRequest,
-    ResolutionDecision,
     Ticket,
     User,
     Zone,
@@ -398,7 +395,8 @@ def request_reopen(
             root_kind, root_id = "tickets", obj.ticket_id
         elif obj.anomaly_id:
             root_kind, root_id = "anomalies", obj.anomaly_id
-    root = db.scalar(
+    # Lock the root case row so concurrent reopen requests are serialised.
+    db.scalar(
         select(MODELS[root_kind])
         .where(MODELS[root_kind].id == root_id)
         .with_for_update()

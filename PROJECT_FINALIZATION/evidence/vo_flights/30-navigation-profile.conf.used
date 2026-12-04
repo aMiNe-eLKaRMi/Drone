@@ -1,0 +1,2 @@
+[Service]
+Environment=APPDRONE_NAVIGATION_PROFILE=sensors_vo_experimental

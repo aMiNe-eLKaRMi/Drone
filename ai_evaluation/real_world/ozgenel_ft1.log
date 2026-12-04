@@ -1,0 +1,18 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/uas/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+PROGRESS 64/40000 1s
+PROGRESS 3264/40000 25s
+PROGRESS 6464/40000 50s
+PROGRESS 9664/40000 74s
+PROGRESS 12864/40000 98s
+PROGRESS 16064/40000 123s
+PROGRESS 19264/40000 148s
+PROGRESS 22464/40000 172s
+PROGRESS 25664/40000 196s
+PROGRESS 28864/40000 220s
+PROGRESS 32064/40000 243s
+PROGRESS 35264/40000 267s
+PROGRESS 38464/40000 291s
+{"curves": {"roc_auc": 0.5438649900000001, "pr_auc": 0.7487357411640402}, "at_0_25": {"threshold": 0.25, "tp": 67, "fp": 2, "fn": 19933, "tn": 19998, "precision": 0.9710144927536232, "recall": 0.00335, "f1": 0.006676964472569636, "accuracy": 0.501625, "fpr": 0.0001}, "at_0_50": {"threshold": 0.5, "tp": 6, "fp": 0, "fn": 19994, "tn": 20000, "precision": 1.0, "recall": 0.0003, "f1": 0.0005998200539838048, "accuracy": 0.50015, "fpr": 0.0}, "performance": {"latency_ms_batch1_median": 8.655949000001328, "latency_ms_batch1_p95": 21.702062999992222, "throughput_img_per_s_batched": 132.21306035459497, "batch": 64, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "gpu_peak_memory_mb": 2768.0400390625, "process_max_rss_mb": 1684.82421875, "torch": "2.7.1+cu128", "python": "3.10.12"}}
+exit=0

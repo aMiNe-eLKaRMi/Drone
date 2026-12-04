@@ -1,0 +1,6 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-building-flight-validation.spec.ts:18:1 › Saada : une mission bâtiment depuis le navigateur avec retour vérifié
+Terminated                 env "$@" E2E_BASE_URL=http://localhost:8081 CHAIN_EVIDENCE_DIR=../../PROJECT_FINALIZATION/evidence/$name FAULT_EVIDENCE_DIR=../../PROJECT_FINALIZATION/evidence/$name npx playwright test "e2e/$spec" --reporter=line --output=/tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-$name

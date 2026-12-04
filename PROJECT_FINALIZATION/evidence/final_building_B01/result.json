@@ -1,0 +1,33 @@
+{
+ "mission_id": "2d018ef8-5261-4287-a0de-5000d73f5731",
+ "status": "finished",
+ "sorties": [
+  {
+   "run_id": "full_inspection_20261201_012648_88409",
+   "mission": "succeeded",
+   "stop_reason": "battery_return_reserve: 26.0% <= reserve-aware 26.2% (nominal=15.0%, critical=10.0%, return_reserve_s=174.82312403220797, simulated_drain_s=1200.0, margin_s=20.0)",
+   "landing": "landed_on_H",
+   "horizontal_error_m": 0.05000294709150844,
+   "disarm_confirmed": true,
+   "points": {
+    "status": "incomplete",
+    "completed_points": 106,
+    "planned_points": 112
+   }
+  },
+  {
+   "run_id": "full_inspection_20261201_015447_100059",
+   "mission": "succeeded",
+   "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+   "landing": "landed_on_H",
+   "horizontal_error_m": 0.009645105110493851,
+   "disarm_confirmed": true,
+   "points": {
+    "status": "completed",
+    "completed_points": 6,
+    "planned_points": 6
+   }
+  }
+ ],
+ "verdict": "PASSED"
+}

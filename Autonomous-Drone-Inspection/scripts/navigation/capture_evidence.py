@@ -10,15 +10,72 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def camera_profiles_compatible(actual, expected):
+    """Allow a cadence change while keeping every image-geometry setting fixed.
+
+    The acquisition rate belongs to each run's camera_profile.json and remains
+    part of its provenance. It does not change the geometry or validity of an
+    already accepted still image.
+    """
+    if not isinstance(actual,dict) or not isinstance(expected,dict):
+        return False
+    return ({k:v for k,v in actual.items() if k!='update_rate'} ==
+            {k:v for k,v in expected.items() if k!='update_rate'})
+
+
 def source_digest(metadata):
     source=metadata['residia']['source_document']
     return hashlib.sha256(json.dumps(source,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 
+def resolve_view_by_capture_key(plan, exposure):
+    """Resolve the planned target from immutable capture provenance.
+
+    The numeric ``waypoint`` field is an execution-order index and can differ
+    from the index in the full coverage plan after a sortie filters or
+    reorders work.  The stable coverage key recorded at capture time is the
+    authoritative association.  Still validate the index as well-formed so
+    corrupt metadata cannot pass as a capture.
+    """
+    waypoints=plan.get('waypoints')
+    if not isinstance(waypoints,list):
+        raise ValueError('coverage plan has no waypoint list')
+    index=exposure.get('waypoint')
+    if isinstance(index,bool) or not isinstance(index,int) or not 0<=index<len(waypoints):
+        raise ValueError('capture waypoint index is invalid')
+    context=exposure.get('inspection_context') or {}
+    key=context.get('coverage_key')
+    if not isinstance(key,str) or not key:
+        raise ValueError('capture has no stable coverage key')
+    matches=[view for view in waypoints if view.get('coverage_key')==key]
+    if not matches:
+        raise ValueError('stable coverage key is absent from plan')
+    if len(matches)>1:
+        raise ValueError('stable coverage key is ambiguous in plan')
+    return matches[0]
+
+
+def expected_camera_position(view, sensor_offset=(.13233, 0., .50078)):
+    """Return the RGB-D sensor origin from the planned vehicle pose.
+
+    ``camera_pose.orientation_xyzw`` is expressed in the optical camera frame,
+    whose axes include the camera's fixed optical rotation.  The mount offset
+    above is expressed in the vehicle body frame, so rotating it by the
+    optical-frame quaternion applies that fixed rotation a second time.  The
+    plan's yaw is the vehicle-body orientation used for this stationary
+    exposure; roll/pitch are constrained by the capture stability gate.
+    """
+    yaw=float(view['yaw'])
+    ox,oy,oz=map(float,sensor_offset)
+    c,s=math.cos(yaw),math.sin(yaw)
+    return [float(view['x'])+c*ox-s*oy,
+            float(view['y'])+s*ox+c*oy,
+            float(view['z'])+oz]
+
+
 def verify_run(run,asset_hash,configuration_hash,inventory_hash,camera_settings=None):
     from saada_sorties import coverage_key
     from safety.config import load_config
-    from safety.obstacles import transform
     from mission_plan import verify_plan
     run=Path(run).resolve()
     cfg=json.loads((run/'navigation_config.yaml').read_text())
@@ -26,8 +83,9 @@ def verify_run(run,asset_hash,configuration_hash,inventory_hash,camera_settings=
     if (cfg.get('source_configuration_sha256')!=configuration_hash or
             sha256(run/'environment.glb')!=asset_hash or source_digest(metadata)!=inventory_hash):
         raise ValueError('Capture run belongs to a different GLB/configuration/source JSON')
-    if camera_settings is not None and cfg.get('rendering',{}).get('camera')!=camera_settings:
-        raise ValueError('Capture camera profile differs from the resumed campaign')
+    recorded_camera=cfg.get('rendering',{}).get('camera')
+    if camera_settings is not None and not camera_profiles_compatible(recorded_camera,camera_settings):
+        raise ValueError('Capture camera geometry differs from the resumed campaign')
     plan=json.loads((run/'coverage_plan.json').read_text())
     verify_plan(plan,load_config(run/'navigation_config.yaml'))
     result=[];rejected=[]
@@ -38,8 +96,7 @@ def verify_run(run,asset_hash,configuration_hash,inventory_hash,camera_settings=
             if image.is_symlink() or sidecar.is_symlink():
                 raise ValueError('symlink evidence refused')
             context=exposure['inspection_context']
-            index=exposure['waypoint']
-            view=plan['waypoints'][index]
+            view=resolve_view_by_capture_key(plan,exposure)
             refs=context['mission_target_references']
             if (exposure.get('accepted') is not True or context['asset_sha256']!=asset_hash or
                 context['run_id']!=run.name or context['mission_id']!=cfg['mission']['id'] or
@@ -61,9 +118,9 @@ def verify_run(run,asset_hash,configuration_hash,inventory_hash,camera_settings=
                 len(pose['position'])!=3 or len(pose['orientation_xyzw'])!=4 or
                 not all(math.isfinite(v) for v in pose['position']+pose['orientation_xyzw'])):
                 raise ValueError('missing/invalid exposure pose')
-            rotation=transform(rotation=pose['orientation_xyzw'])
-            offset=(.13233,0.,.50078)  # model -> x500 RGB-D sensor, as in TfBridge
-            expected=[view[k]+sum(rotation[i][j]*offset[j] for j in range(3)) for i,k in enumerate('xyz')]
+            # The mount offset is vehicle-body relative; the sidecar quaternion
+            # is optical-camera relative. Use the planned body yaw instead.
+            expected=expected_camera_position(view)
             error=math.dist(expected,pose['position'])
             if error>.3:
                 raise ValueError(f'exposure left the validated waypoint tolerance: {error:.3f} m')

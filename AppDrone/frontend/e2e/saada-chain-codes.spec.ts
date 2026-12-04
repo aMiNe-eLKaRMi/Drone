@@ -8,7 +8,7 @@ import { login, sessionToken, simulatorRoot } from "./saada-helpers";
 // step is checked against the stable references the simulator receives; an
 // HTTP 2xx is never taken as proof (terminal run status, H distance, disarm,
 // imported photos in the right mission).
-const evidenceDir = "../docs/validation/audit_ux_20261128";
+const evidenceDir = process.env.CHAIN_EVIDENCE_DIR || "../docs/validation/audit_ux_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
 const building = process.env.CHAIN_BUILDING || "C";
 const codes = (process.env.CHAIN_CODES || "C5,C6").split(",");
@@ -98,5 +98,15 @@ test(`chaîne complète ${codes.join("+")}${stopAfterPhoto ? " avec arrêt" : ""
 
   expect(st.landing_result?.status).toBe("landed_on_H");
   expect(st.disarm_confirmed).toBe(true);
-  expect(runs.length).toBe(1);
+  // A mission may legitimately need several sorties (memory or battery
+  // reserve return, then resume). That is acceptable only if EVERY sortie
+  // ended on the H, disarmed, and the mission finished.
+  expect(s.status).toBe("finished");
+  expect(runs.length).toBeGreaterThanOrEqual(1);
+  for (const run of runs) {
+    const rs = run.run_status || {};
+    expect(rs.landing_result?.status, `${run.run_id} atterrissage`).toBe("landed_on_H");
+    expect(Number(rs.landing_result?.horizontal_error_m), `${run.run_id} écart au H`).toBeLessThan(0.5);
+    expect(rs.disarm_confirmed, `${run.run_id} désarmement`).toBe(true);
+  }
 });

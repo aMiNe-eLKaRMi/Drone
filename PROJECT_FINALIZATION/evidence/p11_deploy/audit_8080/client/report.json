@@ -1,0 +1,183 @@
+{
+  "links": [
+    "/app",
+    "/app/apartments",
+    "/app/inspections",
+    "/app/reports",
+    "/app/tickets",
+    "/app/interventions",
+    "/app/reopens",
+    "/app/profil"
+  ],
+  "report": [
+    {
+      "width": "desktop",
+      "href": "/app",
+      "heading": "Bonjour, Yasmine",
+      "ms": 687,
+      "chars": 1719
+    },
+    {
+      "width": "desktop",
+      "href": "/app/apartments",
+      "heading": "Mes biens",
+      "ms": 618,
+      "chars": 475
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 612,
+      "chars": 378
+    },
+    {
+      "width": "desktop",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 612,
+      "chars": 327
+    },
+    {
+      "width": "desktop",
+      "href": "/app/tickets",
+      "heading": "Mes signalements",
+      "ms": 616,
+      "chars": 324
+    },
+    {
+      "width": "desktop",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 623,
+      "chars": 510
+    },
+    {
+      "width": "desktop",
+      "href": "/app/reopens",
+      "heading": "Demandes de reprise",
+      "ms": 622,
+      "chars": 256
+    },
+    {
+      "width": "desktop",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 616,
+      "chars": 458
+    },
+    {
+      "width": "tablet",
+      "href": "/app",
+      "heading": "Bonjour, Yasmine",
+      "ms": 681,
+      "chars": 1703
+    },
+    {
+      "width": "tablet",
+      "href": "/app/apartments",
+      "heading": "Mes biens",
+      "ms": 613,
+      "chars": 475
+    },
+    {
+      "width": "tablet",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 614,
+      "chars": 330
+    },
+    {
+      "width": "tablet",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 617,
+      "chars": 279
+    },
+    {
+      "width": "tablet",
+      "href": "/app/tickets",
+      "heading": "Mes signalements",
+      "ms": 611,
+      "chars": 280
+    },
+    {
+      "width": "tablet",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 623,
+      "chars": 452
+    },
+    {
+      "width": "tablet",
+      "href": "/app/reopens",
+      "heading": "Demandes de reprise",
+      "ms": 619,
+      "chars": 256
+    },
+    {
+      "width": "tablet",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 606,
+      "chars": 458
+    },
+    {
+      "width": "mobile",
+      "href": "/app",
+      "heading": "Bonjour, Yasmine",
+      "ms": 674,
+      "chars": 1653
+    },
+    {
+      "width": "mobile",
+      "href": "/app/apartments",
+      "heading": "Mes biens",
+      "ms": 620,
+      "chars": 475
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 621,
+      "chars": 330
+    },
+    {
+      "width": "mobile",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 606,
+      "chars": 279
+    },
+    {
+      "width": "mobile",
+      "href": "/app/tickets",
+      "heading": "Mes signalements",
+      "ms": 606,
+      "chars": 280
+    },
+    {
+      "width": "mobile",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 616,
+      "chars": 452
+    },
+    {
+      "width": "mobile",
+      "href": "/app/reopens",
+      "heading": "Demandes de reprise",
+      "ms": 609,
+      "chars": 256
+    },
+    {
+      "width": "mobile",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 606,
+      "chars": 458
+    }
+  ],
+  "problems": []
+}

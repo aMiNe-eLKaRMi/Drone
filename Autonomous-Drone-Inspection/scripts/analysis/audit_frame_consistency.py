@@ -17,7 +17,6 @@ def main():
     if not (args.run/'bag/metadata.yaml').exists():
         raise RuntimeError('Bag is not finalized. Stop the recorder before auditing; live SQLite reads can block recording.')
     local, truth = [], []
-    stamp = lambda h: h.stamp.sec*10**9+h.stamp.nanosec
     for database in (args.run/'bag').glob('*.db3'):
         with sqlite3.connect(f'file:{database}?mode=ro', uri=True) as connection:
             for topic_id, name, kind in connection.execute('SELECT id,name,type FROM topics'):

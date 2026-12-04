@@ -1,0 +1,6 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill
+  1 passed (3.4m)

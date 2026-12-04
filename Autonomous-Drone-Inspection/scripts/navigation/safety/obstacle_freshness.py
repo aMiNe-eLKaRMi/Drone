@@ -3,6 +3,11 @@ import math
 
 
 DEPTH_SOURCE_RECEIPT_TIMEOUT_S = 2.5
+# The native Gazebo clock bridge was measured up to 200 ms ahead of a
+# consumer's local ROS time while the host was under SITL load. Keep this
+# bounded allowance for that callback lag; positive-age limits and monotonic
+# receipt watchdogs remain unchanged.
+SIM_CLOCK_FUTURE_SKEW_S = 0.25
 # Saada point clouds arrive at about 1 Hz and were measured up to 1.212 s old
 # under the normal render/bridge pipeline. Keep 38 ms of margin over that
 # measured maximum and remain well inside the 2.5 s receipt watchdog.
@@ -11,7 +16,7 @@ DEPTH_ACQUISITION_MAX_AGE_S = 1.25
 
 def acquisition_stamp_is_fresh(age_s, max_age_s=DEPTH_ACQUISITION_MAX_AGE_S):
     return (age_s is not None and math.isfinite(age_s) and
-            -.1 <= age_s <= max_age_s)
+            -SIM_CLOCK_FUTURE_SKEW_S <= age_s <= max_age_s)
 
 
 def live_obstacle_failure_reason(map_available, depth_receipt_age_s,
@@ -40,3 +45,14 @@ def home_descent_can_use_initialized_map(returning_home, home_approach_phase):
     its corridor is checked against that initialized map on every control tick.
     """
     return returning_home and home_approach_phase == 'descending'
+
+
+def depth_stream_required(returning_home, home_approach_phase):
+    """A depth timeout triggers return once; a checked H return reuses its map.
+
+    The caller must still require an initialized obstacle map and keep pose,
+    route, collision, geofence, and home-corridor checks active.
+    """
+    return not returning_home and not home_descent_can_use_initialized_map(
+        returning_home, home_approach_phase
+    )

@@ -22,7 +22,7 @@ def test_clock_not_starved_by_a_blocked_default_callback():
     busy=threading.Event();release=threading.Event()
     def block(msg):
         busy.set();release.wait(3.)
-    subscription=node.create_subscription(Bool,'/test_block_clock',block,10)
+    _subscription=node.create_subscription(Bool,'/test_block_clock',block,10)  # kept alive
     clock_pub=publisher_node.create_publisher(Clock,'/clock',10)
     trigger=publisher_node.create_publisher(Bool,'/test_block_clock',10)
     executor=MultiThreadedExecutor(num_threads=3);executor.add_node(node);executor.add_node(publisher_node)

@@ -19,7 +19,8 @@ class NavigationVisuals:
         self.trail = deque(maxlen=2000)
         self._trail_lock = threading.Lock()
         self._trail_dirty = False
-        node.create_timer(.5, self.publish_trail)
+        self._trail_poses = {}
+        node.create_timer(1., self.publish_trail)
         node.create_timer(1., self.publish_fence)
         self.publish_fence()
 
@@ -57,6 +58,21 @@ class NavigationVisuals:
             msg.poses.append(pose)
         return msg
 
+    def trail_path(self, points):
+        """Path of the trail, building each PoseStamped only once (ISS-64).
+
+        Rebuilding up to 2000 nested messages twice a second held the GIL
+        longer and longer as a flight progressed.
+        """
+        known = self._trail_poses
+        msg = self.path([p for p in points if p not in known])
+        known.update(zip([p for p in points if p not in known], msg.poses))
+        self._trail_poses = {p: known[p] for p in points}
+        for pose in msg.poses:
+            pose.header = msg.header
+        msg.poses = [self._trail_poses[p] for p in points]
+        return msg
+
     def publish_plan(self, points):
         self.planned.publish(self.path(points))
 
@@ -74,4 +90,4 @@ class NavigationVisuals:
                 return
             points = list(self.trail)
             self._trail_dirty = False
-        self.flown.publish(self.path(points))
+        self.flown.publish(self.trail_path(points))

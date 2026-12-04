@@ -1,0 +1,21 @@
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} simulation_reset=fresh_PX4_Gazebo_and_battery_after_confirmed_H_landing
+[CAMPAIGN] total_points=0 acquired=0 remaining=0
+[CAMPAIGN] sortie=1 completed=0 checkpoint=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/saada_campaign_58acc29e256f05a2/coverage_checkpoint.json
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/Autonomous-Drone-Inspection/config/environments/residence_saada_sensors_experimental.yaml
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef ; YOLO=cuda:0 (RTX 4060 vérifiée au démarrage)
+{"ok": true, "measured": {"mem_available_mb": 11182, "run_disk_free_gb": 813.5, "host_disk_free_gb": 88.5, "gpu_free_mb": 7956, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+[SORTIE_BUDGET] 600.0s (mode=test; battery return threshold remains 15% and return reserve is preserved)
+ Network autonomous-drone-inspection_default Creating 
+ Network autonomous-drone-inspection_default Creating 
+ Network autonomous-drone-inspection_default Created 
+ Network autonomous-drone-inspection_default Created 
+ Container uas_source_files Creating 
+ service:source_files:1 Error response from daemon: Conflict. The container name "/uas_source_files" is already in use by container "12450bb80be59e0e3b143312144c76aacd567314b925a53adc5d93eef9aa837e". You have to remove (or rename) that container to be able to reuse that name. 
+Error response from daemon: Conflict. The container name "/uas_source_files" is already in use by container "12450bb80be59e0e3b143312144c76aacd567314b925a53adc5d93eef9aa837e". You have to remove (or rename) that container to be able to reuse that name.
+Sortie stopped without landing/capture evidence (exit=1); checkpoint unchanged: /home/amine/Project/Autonomous-Drone-Inspection/rosbags/saada_campaign_58acc29e256f05a2/coverage_checkpoint.json
+exit=1

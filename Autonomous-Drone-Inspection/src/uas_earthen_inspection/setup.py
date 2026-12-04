@@ -18,14 +18,13 @@ setup(
     zip_safe=True,
     maintainer='Autonomous UAV Inspection Team',
     maintainer_email='team@earthen-uav.org',
-    description='Earthen heritage UAV inspection capture, detection, and revisit pipeline',
+    description='UAV facade inspection: capture, capture validation and revisit pipeline (analysis after the flight in AppDrone)',
     license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'per_waypoint_capture_node = uas_earthen_inspection.per_waypoint_capture_node:main',
-            'detection_node = uas_earthen_inspection.detection_node:main',
-            'rag_knowledge_base = uas_earthen_inspection.rag_knowledge_base:main',
+            'capture_validation_node = uas_earthen_inspection.capture_validation_node:main',
             'revisit_waypoint_generator = uas_earthen_inspection.revisit_waypoint_generator:main',
             'waypoint_reached_node = uas_earthen_inspection.waypoint_reached_node:main',
         ],

@@ -7,7 +7,6 @@ odom through the full camera TF at exposure time. Invalid geometry is rejected.
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Image, CameraInfo
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener, TransformException
@@ -93,9 +92,6 @@ class RevisitWaypointGenerator(ManagedInspection, Node):
         self.bridge = CvBridge()
         self.latest_captured_depth_msg = None  # depth frozen at the waypoint capture moment
 
-        # QoS for MAVROS topics (Best Effort)
-        qos_be = QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT)
-
         # Subscriptions
         self.sub_detections = self.create_subscription(
             Detection2DArray, self.det_topic, self.detections_callback, 10
@@ -164,9 +160,10 @@ class RevisitWaypointGenerator(ManagedInspection, Node):
             return None
 
     def camera_to_map_frame(self, x_cam, y_cam, z_cam, header):
-        # Gazebo sensor frame is FLU; image coordinates are optical RDF.
-        # Look up the complete pose at exposure time, including camera offset,
-        # roll and pitch; a live MAVROS pose after inference is not equivalent.
+        # The image TF frame is OPTICAL (x right, y down, z forward), like the
+        # image coordinates: rotate the optical vector as is. Converting it to
+        # FLU first misplaced defects by a median 9.5 m (29 Nov 2026). Look up
+        # the complete pose at exposure time; a live MAVROS pose is not equivalent.
         try:
             transform = self.tf_buffer.lookup_transform('odom', header.frame_id, Time.from_msg(header.stamp))
         except TransformException as exc:
@@ -174,7 +171,7 @@ class RevisitWaypointGenerator(ManagedInspection, Node):
             return None
         q = transform.transform.rotation
         quat = np.array([q.x, q.y, q.z], dtype=float)
-        vector = np.array([z_cam, -x_cam, -y_cam], dtype=float)
+        vector = np.array([x_cam, y_cam, z_cam], dtype=float)
         rotated = vector + 2 * np.cross(quat, np.cross(quat, vector) + q.w * vector)
         t = transform.transform.translation
         origin = np.array([t.x, t.y, t.z])

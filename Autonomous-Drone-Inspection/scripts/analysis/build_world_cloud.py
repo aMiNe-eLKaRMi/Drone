@@ -44,7 +44,6 @@ def quat_R(x, y, z, w):
 
 
 def main() -> None:
-    import rclpy
     from rclpy.serialization import deserialize_message
     from rosbag2_py import (
         ConverterOptions,
@@ -92,7 +91,6 @@ def main() -> None:
     voxels: dict[tuple, np.ndarray] = {}   # key -> [x,y,z, r,g,b, weight]
     rgb_window: deque[tuple[int, Image]] = deque(maxlen=RGB_WINDOW)
     fused = skipped = 0
-    t0 = time.time()
 
     r = open_reader(["/camera/depth/image_raw", "/camera/color/image_raw"])
     while r.has_next():
@@ -173,7 +171,7 @@ def main() -> None:
 
         fused += 1
         if fused % 100 == 0:
-            rss = int(Path(f"/proc/self/status").read_text().split("VmRSS:")[1]
+            rss = int(Path("/proc/self/status").read_text().split("VmRSS:")[1]
                       .split("kB")[0]) // 1024
             print(f"  fused {fused} frames | voxels {len(voxels)} | RSS {rss} MB",
                   flush=True)

@@ -41,9 +41,22 @@ def test_camera_bridge_does_not_share_clock_with_large_sensor_streams():
     assert 'depth=1' in source and 'ReliabilityPolicy.BEST_EFFORT' in source
 
 
-def test_camera_bridge_isolates_large_point_cloud_conversion_process():
-    script=(Path(__file__).resolve().parents[2]/'scripts/simulation/camera_bridge_native.sh').read_text()
-    assert 'POINTS_BRIDGE_ARGS=("${BRIDGE_ARGS[@]}")' in script
-    assert 'PointCloudPacked is the largest sensor message' in script
-    assert 'parameter_bridge "${POINTS_BRIDGE_ARGS[@]}"' in script
-    assert '"$POINTS_BRIDGE_PID"' in script
+def test_large_pointcloud_is_not_expanded_by_ros_gz_bridge():
+    root=Path(__file__).resolve().parents[2]
+    script=(root/'scripts/simulation/camera_bridge_native.sh').read_text()
+    launch=(root/'scripts/navigation/navigation_launch.py').read_text()
+    assert 'Skipping 22 MiB PointCloudPacked bridge' in script
+    assert 'parameter_bridge "${BRIDGE_ARGS[@]}"' in script
+    assert 'depth_image_to_points.py' in launch
+    assert 'depth_cloud_sanitizer.py' in launch
+
+
+def test_camera_images_use_bounded_reliable_bridge_qos():
+    root=Path(__file__).resolve().parents[2]
+    bridge=(root/'scripts/simulation/camera_bridge_native.sh').read_text()
+    converter=(root/'scripts/navigation/depth_image_to_points.py').read_text()
+    capture=(root/'src/uas_earthen_inspection/uas_earthen_inspection/per_waypoint_capture_node.py').read_text()
+    assert 'publisher.reliability:=reliable' in bridge
+    assert 'publisher.history:=keep_last' in bridge and 'publisher.depth:=1' in bridge
+    assert 'IMAGE_QOS = QoSProfile' in converter and 'reliability=ReliabilityPolicy.RELIABLE' in converter
+    assert 'reliability=ReliabilityPolicy.RELIABLE' in capture

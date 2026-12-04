@@ -110,7 +110,7 @@ def seed(db):
             db.flush()
             apts.append(a)
     clients = [c1, c2, c3, c4, c1, c3, c2, c4, c2, c3, c4, c1]
-    for index, (apt, client) in enumerate(zip(apts[:12], clients)):
+    for index, (apt, client) in enumerate(zip(apts[:12], clients, strict=True)):
         db.add(
             Purchase(
                 client_id=client.id,
@@ -204,7 +204,7 @@ def seed(db):
             if index == 0:
                 first_report_id = report.id
     anomalies = []
-    for index, (title, category, severity, apt, ins, status) in enumerate(
+    for title, category, severity, apt, ins, status in (
         [
             (
                 "Infiltration au joint de façade",

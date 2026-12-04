@@ -3,24 +3,28 @@
 Planning runs in a worker so OFFBOARD setpoint streaming stays at 20 Hz.
 Only the control callback publishes commands; workers never touch MAVROS.
 """
-from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import math
+import queue
+import threading
 import time
-import numpy as np
-from pathlib import Path
 import numpy as np
 from geometry_msgs.msg import PoseStamped, PoseArray
 from sensor_msgs.msg import PointCloud2
 import sensor_msgs_py.point_cloud2 as pc2
+from std_msgs.msg import Header
 from .config import ROOT
 from .geofence import Geofence
-from .obstacles import ObstacleMap, glb_boxes
+from .obstacles import ObstacleMap
 from .collisions import navigation_boxes
 from .validation import validate_waypoint
-from .trajectory import replan, return_route
-from .recovery import Recovery, vertical_recovery, recovery_route
+from .trajectory import (cached_route_is_safe,
+                         obstacle_tracking_margin)
+from .recovery import Recovery, vertical_recovery, static_envelope_escape
 from .visualization import NavigationVisuals
+from .obstacle_freshness import SIM_CLOCK_FUTURE_SKEW_S
+from .latest_snapshot import close_latest_queue, offer_latest
+from .planning_worker import PlanningExecutor
 
 
 def xyz(pose):
@@ -36,8 +40,21 @@ class NavigationGuard:
         self.fence = Geofence(config['geofence'])
         self.recovery = Recovery(config)
         self.visuals = NavigationVisuals(node, config)
-        self.pool = ThreadPoolExecutor(max_workers=1)
+        # ISS-45: searches run in a separate process (no GIL sharing with the
+        # ROS callbacks); falls back to the former in-process thread.
+        self.pool = PlanningExecutor(node.get_logger())
+        node.get_logger().info(f'[PLANNER_WORKER] mode={self.pool.mode}')
         self.future = None
+        # OctoMap publishes a complete occupied-centre snapshot. Build its
+        # dynamic index away from the ROS executor so a slow NumPy/SciPy update
+        # cannot hold up acquisition callbacks. Keep only the newest pending
+        # snapshot: older full snapshots have no value once a newer one exists.
+        self._map_queue = queue.Queue(maxsize=1)
+        self._map_worker_stop = threading.Event()
+        self._map_queue_replaced = 0
+        self._map_worker = threading.Thread(
+            target=self._map_worker_loop, name='obstacle-map-builder', daemon=True)
+        self._map_worker.start()
         self.key, self.route, self.target = None, [], None
         self.target_pairs = {}
         self.view_overrides = {}
@@ -49,6 +66,10 @@ class NavigationGuard:
         self.map_frame = None
         self.depth_time = None
         self.depth_stamp = None
+        self.depth_count = 0
+        self.depth_last_gap = None
+        self._depth_log_at = 0.0
+        self.depth_qos_logged = False
         self.recovery_route = []
         self.last_recovery = 'normal'
         self.generation = 0
@@ -56,6 +77,9 @@ class NavigationGuard:
         self.skipped = []
         self.request_started = None
         self.request_sim_started = None
+        self.request_initial_distance_m = None
+        self.request_best_distance_m = None
+        self._return_timeout_replanned = False
         self.replans = {}
         self.original_speed = float(node.get_parameter('inspection_speed_mps').value)
         self.velocity_futures = []
@@ -64,7 +88,7 @@ class NavigationGuard:
         self.fallback_started = None
         self.rtl_confirmed = False
         self.last_mode_request = 0.
-        from rclpy.qos import QoSProfile, DurabilityPolicy
+        from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
         node.create_subscription(PoseArray, '/navigation/inspection_target_pair', self.target_pair_cb,
                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         node.create_subscription(PoseArray, '/navigation/coverage_inspection_pairs', self.coverage_pairs_cb,
@@ -76,11 +100,13 @@ class NavigationGuard:
         self.depth_group = MutuallyExclusiveCallbackGroup()
         node.create_subscription(PointCloud2, '/octomap_point_cloud_centers', self.map_cb, 1,
                                  callback_group=self.map_group)
-        # OctoMap's centers topic is change-published and may remain silent
-        # while the scene is unchanged. Keep a separate, lightweight freshness
-        # clock on the sanitized stream to distinguish that from sensor loss,
-        # without receiving another copy of each 22 MB source cloud.
-        node.create_subscription(PointCloud2, '/points_clean', self.depth_cb, 1,
+        # OctoMap's centers topic is change-published and /points_clean can
+        # legitimately contain no obstacle endpoints when every depth ray
+        # returns NaN/out-of-range. Track fresh, validated image acquisitions
+        # independently so an empty scan neither looks like sensor loss nor
+        # erases the conservative obstacle map.
+        depth_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
+        node.create_subscription(Header, '/depth/image_heartbeat', self.depth_cb, depth_qos,
                                  callback_group=self.depth_group)
         node.get_logger().info(f"[NAV] Environment: {config['environment']['name']}")
         node.get_logger().info(f'[COLLISIONS] loaded={len(self.map.boxes)} source=runtime_SDF_or_shared_generator offset={config["world_to_odom"]}')
@@ -108,6 +134,9 @@ class NavigationGuard:
         self.target_pairs[key] = (b.position.x, b.position.y, b.position.z)
 
     def close(self):
+        self._map_worker_stop.set()
+        close_latest_queue(self._map_queue, None)
+        self._map_worker.join(timeout=1.0)
         self.pool.shutdown(wait=False, cancel_futures=True)
 
     def observe(self, pose):
@@ -121,7 +150,7 @@ class NavigationGuard:
             acquired = stamp(pose)
             age = self.node._sim_seconds()-acquired
             previous = getattr(self,'_last_pose_acquisition',0.)
-            if not finite_pose(pose) or acquired<=previous or not -.1<=age<=self.config['navigation']['pose_timeout']:
+            if not finite_pose(pose) or acquired<=previous or not -SIM_CLOCK_FUTURE_SKEW_S<=age<=self.config['navigation']['pose_timeout']:
                 self.node.get_logger().error('[NAV] Invalid physical acquisition: stamp=%s age=%s previous=%s' % (acquired,age,previous),throttle_duration_sec=2.)
                 return False
             self._last_pose_acquisition = acquired
@@ -139,11 +168,36 @@ class NavigationGuard:
         return True
 
     def map_cb(self, msg):
-        started=time.monotonic()
-        started_sim=self.node._sim_seconds()
         if msg.header.frame_id != 'odom':
             self.node.get_logger().warning('[NAV] Ignoring obstacle map outside odom frame')
             return
+        queued_at = time.monotonic()
+        item = (msg, queued_at)
+        replaced = offer_latest(self._map_queue, item)
+        if replaced:
+            # This topic contains a full map snapshot, so replacing an older
+            # pending snapshot preserves the latest obstacle state. The map
+            # freshness watchdog still runs from installation, not enqueue.
+            self._map_queue_replaced += 1
+
+    def _map_worker_loop(self):
+        while not self._map_worker_stop.is_set():
+            try:
+                item = self._map_queue.get(timeout=.1)
+            except queue.Empty:
+                continue
+            if item is None:
+                break
+            msg, queued_at = item
+            try:
+                self._build_live_map(msg, queued_at)
+            except Exception as exc:
+                self.node.get_logger().error(
+                    f'[NAV_MAP_BUILD] failed: {type(exc).__name__}: {exc}')
+
+    def _build_live_map(self, msg, queued_at):
+        started=time.monotonic()
+        started_sim=self.node._sim_seconds()
         flight_floor = self.map.ground + self.map.ground_clearance
         # Decode and filter equally typed PointCloud2 fields in NumPy. The old
         # per-point Python loop held the GIL while walking tens of thousands of
@@ -162,43 +216,109 @@ class NavigationGuard:
         # live OctoMap revisions; rebuild only the dynamic voxel index.
         updated = self.map.with_dynamic(points)
         result=(updated,msg.header.stamp.sec + msg.header.stamp.nanosec/1e9,
-                msg.header.frame_id,len(points),below_flight_floor,flight_floor)
+                msg.header.frame_id,len(points),below_flight_floor,flight_floor,
+                started_sim,self.node._sim_seconds(),time.monotonic()-started,
+                started-queued_at,self._map_queue_replaced)
         self.node._control_events.append((self._install_live_map,result))
-        if hasattr(self.node,'_frame_diagnostics_pub'):
-            import json
-            info=dict(event='map_build',acquisition_s=result[1],started_sim_s=started_sim,
-                finished_sim_s=self.node._sim_seconds(),elapsed_wall_s=time.monotonic()-started,
-                accepted_voxels=len(points),excluded_voxels=below_flight_floor)
-            self.node._frame_diagnostics_pub.publish(self.node._frame_diagnostics_type(data=json.dumps(info)))
 
     def depth_cb(self, msg):
-        from frame_sync import stamp
-        acquired = stamp(msg)
+        received = time.monotonic()
+        header = msg.header if hasattr(msg, 'header') else msg
+        acquired = header.stamp.sec + header.stamp.nanosec * 1e-9
+        frame_id = header.frame_id
         age = self.node._sim_seconds() - acquired
-        if not msg.header.frame_id or not math.isfinite(acquired) or acquired <= 0.:
+        if not frame_id or not math.isfinite(acquired) or acquired <= 0.:
             self.node.get_logger().warning(
                 '[NAV] Rejected depth liveness sample: frame=%r acquisition=%.3f' %
-                (msg.header.frame_id, acquired), throttle_duration_sec=2.)
+                (frame_id, acquired), throttle_duration_sec=2.)
             return
         # Acquisition freshness is validated by the sanitizer in its own
         # clock domain. This node uses monotonic time for stream liveness;
         # its local /clock callback can lag under point-cloud load.
-        self.depth_time = time.monotonic()
+        gap = None if self.depth_time is None else received-self.depth_time
+        previous_stamp = self.depth_stamp
+        self.depth_time = received
         self.depth_stamp = acquired
+        self.depth_count += 1
+        self.depth_last_gap = gap
+        if not self.depth_qos_logged:
+            self.depth_qos_logged = True
+            try:
+                endpoints = self.node.get_publishers_info_by_topic('/depth/image_heartbeat')
+                qos = {
+                    'publishers': [{'node': endpoint.node_name,
+                                    'reliability': int(endpoint.qos_profile.reliability),
+                                    'history': int(endpoint.qos_profile.history),
+                                    'depth': int(endpoint.qos_profile.depth),
+                                    'durability': int(endpoint.qos_profile.durability)}
+                                   for endpoint in endpoints],
+                    'subscribers': [{'node': endpoint.node_name,
+                                     'reliability': int(endpoint.qos_profile.reliability),
+                                     'history': int(endpoint.qos_profile.history),
+                                     'depth': int(endpoint.qos_profile.depth),
+                                     'durability': int(endpoint.qos_profile.durability)}
+                                    for endpoint in self.node.get_subscriptions_info_by_topic('/depth/image_heartbeat')],
+                }
+            except Exception as exc:
+                qos = [{'inspection_error': type(exc).__name__}]
+            self.node.get_logger().info('[NAV_DEPTH_QOS] '+str(qos))
+        if gap is None or gap >= 0.5 or received-self._depth_log_at >= 1.0:
+            self._depth_log_at = received
+            self.node.get_logger().info(
+                '[NAV_DEPTH_RECEIPT] topic=/depth/image_heartbeat count=%d acquisition=%.6f '
+                'sim_now=%.6f acquisition_age=%.3fs wall_ns=%d receipt_monotonic_ns=%d '
+                'callback_gap=%s acquisition_delta=%s frame=%s' % (
+                    self.depth_count, acquired, self.node._sim_seconds(), age,
+                    time.time_ns(), time.monotonic_ns(),
+                    'first' if gap is None else f'{gap:.3f}s',
+                    'first' if previous_stamp is None else f'{acquired-previous_stamp:.6f}s',
+                    frame_id))
 
     def _install_live_map(self, result):
-        updated,acquired,frame,count,excluded,floor = result
+        (updated,acquired,frame,count,excluded,floor,started_sim,finished_sim,
+         build_elapsed,queue_delay,replaced) = result
         age=self.node._sim_seconds()-acquired
-        if not -.1<=age<=self.config['navigation']['map_timeout']:
+        if not -SIM_CLOCK_FUTURE_SKEW_S<=age<=self.config['navigation']['map_timeout']:
             self.node.get_logger().warning('[NAV] Discarded stale obstacle acquisition age=%.3f' % age)
             return
         self.map = updated
         self.map_time = time.monotonic()
         self.map_stamp = acquired
         self.map_frame = frame
+        if hasattr(self.node, '_frame_diagnostics_pub'):
+            import json
+            info=dict(event='map_build',acquisition_s=acquired,
+                started_sim_s=started_sim,finished_sim_s=finished_sim,
+                elapsed_wall_s=build_elapsed,queue_delay_wall_s=queue_delay,
+                accepted_voxels=count,excluded_voxels=excluded,
+                replaced_pending_snapshots=replaced)
+            self.node._frame_diagnostics_pub.publish(
+                self.node._frame_diagnostics_type(data=json.dumps(info)))
         self.node.get_logger().info(
             f'[NAV] live obstacle voxels={count} below_flight_floor_excluded={excluded} '
             f'floor_z={floor:.3f} frame=odom', throttle_duration_sec=10.)
+        # A ground-only sensor diagnostic must not arm or enter the flight
+        # state machine. It can still explain whether the measured live map
+        # would block the configured launch corridor, including the exact
+        # sampled point and occupied voxel. This evidence is needed to decide
+        # whether a later launch-path change is justified; it does not relax
+        # any collision or clearance check.
+        if getattr(self.node, 'diagnostic_no_arm', False) and not getattr(self, '_diagnostic_takeoff_logged', False):
+            pose=self.node.pose
+            if pose is not None:
+                start=xyz(pose)
+                target=(self.node.takeoff_x,self.node.takeoff_y,self.node.takeoff_z)
+                details=self.map.segment_clearance_diagnostics(start,target,ground_exempt=True)
+                import json
+                self.node.get_logger().info('[DIAGNOSTIC_TAKEOFF_CORRIDOR] '+json.dumps(dict(
+                    acquisition_s=acquired,sim_now_s=self.node._sim_seconds(),age_s=age,
+                    frame=frame,voxel_count=count,excluded_below_floor=excluded,
+                    floor_z=floor,configured_ground_z=self.config['ground_z'],
+                    ground_clearance_m=self.config['navigation']['ground_clearance'],
+                    obstacle_clearance_m=self.map.clearance,pose_frame=pose.header.frame_id,
+                    start=start,target=target,diagnosis=details),allow_nan=False,
+                    default=lambda value:value.item() if hasattr(value,'item') else str(value)))
+                self._diagnostic_takeoff_logged=True
 
     def _log_clearance_conflict(self, context):
         """Record synchronized pose/frame/map evidence before failing closed."""
@@ -267,6 +387,91 @@ class NavigationGuard:
         self.future = None
         self.key, self.route, self.hold, self.target = None, [], None, None
         self.request_started = None
+        self.request_sim_started = None
+        self.request_initial_distance_m = None
+        self.request_best_distance_m = None
+
+    def _waypoint_timeout_expired(self, position, goal, now_sim):
+        """Timeout a stalled waypoint, not a long but progressing route.
+
+        A planned route may contain several checked transit legs. The previous
+        deadline ran from the original request, so a long return could be
+        rejected at its final leg despite continuous progress toward the goal.
+        Keep the configured timeout unchanged and restart its clock only after
+        measurable reduction in distance to the requested endpoint.
+        """
+        if self.request_sim_started is None:
+            return False
+        distance = math.dist(position, goal)
+        best = self.request_best_distance_m
+        if best is None:
+            best = distance
+            self.request_best_distance_m = distance
+        progress_epsilon = float(self.config['navigation'].get('waypoint_progress_epsilon_m', .1))
+        if best - distance >= progress_epsilon:
+            self.request_sim_started = now_sim
+            self.request_best_distance_m = distance
+            return False
+        elapsed = now_sim - self.request_sim_started
+        timeout = float(self.config['navigation'].get('waypoint_timeout', 120.))
+        if elapsed > timeout:
+            self.node.get_logger().warning(
+                '[NAV] Waypoint timeout diagnostics: ' + __import__('json').dumps(
+                    dict(target=goal, initial_distance_m=self.request_initial_distance_m,
+                         best_distance_m=best, current_distance_m=distance,
+                         no_progress_s=elapsed, timeout_s=timeout,
+                         progress_epsilon_m=progress_epsilon), allow_nan=False))
+            return True
+        return False
+
+    def _replan_return_after_timeout(self, position, goal, now_sim):
+        """Rebuild one stalled return corridor from the measured physical pose.
+
+        A stale/preflighted corridor can leave a return flight stationary at an
+        intermediate 3-D waypoint even though a new collision-checked route is
+        available from its current Gazebo pose. Retry once; if this route also
+        stalls, the normal fail-closed landing path remains in force.
+        """
+        if self._return_timeout_replanned:
+            return False
+        now = time.monotonic()
+        pose_age = now-self.pose_time if self.pose_time is not None else math.inf
+        map_age = now-self.map_time if self.map_time is not None else math.inf
+        if (pose_age < 0 or pose_age > self.config['navigation']['pose_timeout'] or
+                map_age < 0 or map_age > self.config['navigation']['map_timeout'] or
+                not self.map.point_free(position) or not self.fence.contains(position, safe=True)):
+            self.node.get_logger().error('[RETURN_REPLAN_REJECTED] '+__import__('json').dumps(
+                dict(reason='stale_or_unsafe_current_state', position=position,
+                     pose_age_s=pose_age, map_age_s=map_age), allow_nan=False))
+            return False
+
+        margin = obstacle_tracking_margin(self.config, returning_home=True)
+        snapshot = self.map.planning_map(margin)
+        self.search_map = snapshot
+        self.hold = tuple(position)
+        self.route = []
+        self.future = self.pool.submit_search('return_route', tuple(position), tuple(goal),
+                                              self.config, snapshot, tuple(self.travelled), self.map)
+        self.request_started = now
+        self.request_sim_started = now_sim
+        self.request_initial_distance_m = math.dist(position, goal)
+        self.request_best_distance_m = self.request_initial_distance_m
+        self._return_timeout_replanned = True
+        self.node.get_logger().warning('[RETURN_ROUTE_REPLAN] '+__import__('json').dumps(
+            dict(reason='waypoint_timeout', position=position, goal=goal,
+                 margin_m=margin, pose_age_s=pose_age, map_age_s=map_age,
+                 route_history_points=len(self.travelled)), allow_nan=False))
+        self.node._publish_status('RETURN_HOME')
+        return True
+
+    def _hold_recovery_action(self, position):
+        """Keep a safe measured pose when a moving obstacle invalidates an old hold connector."""
+        current_free=self.map.point_free(position)
+        if not current_free:
+            return 'unsafe_current_position'
+        if self.hold is None or not self.map.point_free(self.hold) or not self.map.segment_free(position,self.hold):
+            return 'reanchor_current_position'
+        return 'continue_to_hold'
 
     def fail(self, reason, allow_return=True):
         if self.fallback_mode:
@@ -275,6 +480,7 @@ class NavigationGuard:
         self.node._navigation_failure_reason = getattr(self.node,'_navigation_failure_reason',None) or reason
         self.node._stop_reason = self.node._stop_reason or reason
         self.node.get_logger().error(f'[MISSION] Stopping because: {reason}')
+        self.escape = None
         self.reset()
         if (allow_return and self.config['navigation'].get('ground_truth_navigation') and
                 self.config['emergency']['return_home_on_failure'] and not self.node._returning_home and
@@ -351,20 +557,29 @@ class NavigationGuard:
         if not self.node.state.armed:
             return False
         from safety.obstacle_freshness import (live_obstacle_failure_reason,
-                                               home_descent_can_use_initialized_map)
+                                               depth_stream_required)
         # Sample the same monotonic clock after reading the concurrently
         # updated receipt timestamp; `now` belongs to the timer's earlier entry.
         depth_age = None if self.depth_time is None else time.monotonic()-self.depth_time
         approach=getattr(self.node,'_home_approach',None)
-        home_descent=home_descent_can_use_initialized_map(
-            getattr(self.node,'_returning_home',False),
-            getattr(approach,'phase',None))
-        # Once aligned over the H, the descent follows its checked vertical
-        # corridor in the initialized map. Keep map, pose, velocity and
-        # corridor checks active; the remote depth stream is no longer needed.
+        returning_home=getattr(self.node,'_returning_home',False)
+        depth_required=depth_stream_required(returning_home,getattr(approach,'phase',None))
+        # A depth timeout triggers return once. During the checked return,
+        # reuse the initialized map instead of retriggering that timeout into
+        # AUTO.LAND at the current position. Map presence, pose freshness,
+        # route collision checks, fences and the H descent corridor stay active.
         reason = live_obstacle_failure_reason(
-            self.map_stamp is not None, 0.0 if home_descent else depth_age)
+            self.map_stamp is not None, depth_age if depth_required else 0.0)
         if reason:
+            if reason.startswith('Depth cloud stale'):
+                self.node.get_logger().error(
+                    '[NAV_DEPTH_STALE] '+reason+
+                    ' topic=/points_clean callbacks=%d last_acquisition=%s '
+                    'last_callback_gap=%s receipt_monotonic_ns=%s' % (
+                        self.depth_count,
+                        'none' if self.depth_stamp is None else f'{self.depth_stamp:.6f}',
+                        'unknown' if self.depth_last_gap is None else f'{self.depth_last_gap:.3f}s',
+                        'none' if self.depth_time is None else int(self.depth_time*1e9)))
             self.fail(reason)
             return True
         map_age = now-self.map_time
@@ -473,7 +688,7 @@ class NavigationGuard:
                 self.fail('Recovery start conflicts with obstacle/ground clearance; no safe vertical escape')
                 return True
             if self.future is None and not self.route:
-                self.future=self.pool.submit(recovery_route,p,target,self.config,self.map)
+                self.future=self.pool.submit_search('recovery_route',p,target,self.config,self.map)
                 self.request_started=now
             if self.future is not None and not self.future.done():
                 self.node.sp_pub.publish(self.pose_command(p))
@@ -503,12 +718,57 @@ class NavigationGuard:
         self.visuals.publish_plan([p, target])
         return True
 
+    MAX_ENVELOPE_ESCAPES = 3
+
+    def _start_envelope_escape(self, p, context, requested):
+        """Leave a shallow static clearance intrusion instead of landing in place."""
+        import json
+        count = getattr(self, '_envelope_escapes', 0)
+        max_depth = float(self.config['navigation'].get('tracking_margin', .4))
+        target, details = static_envelope_escape(p, self.map, self.fence, max_depth)
+        details.update(context=context, escape_index=count+1, map_revision=self.map.revision)
+        if target is None or count >= self.MAX_ENVELOPE_ESCAPES:
+            if target is not None:
+                details['refused'] = 'escape_budget_exhausted'
+            self.node.get_logger().error('[ENVELOPE_ESCAPE_REFUSED] '+json.dumps(details, default=str))
+            return None
+        self._envelope_escapes = count+1
+        self.reset()
+        self.escape = dict(target=target, started=time.monotonic(), context=context)
+        self.node.get_logger().warning('[ENVELOPE_ESCAPE] '+json.dumps(details, default=str))
+        return self.pose_command(target, requested)
+
+    def _envelope_escape_step(self, p, requested):
+        """Drive a started escape; returns a setpoint, or None when finished."""
+        escape = getattr(self, 'escape', None)
+        if not escape:
+            return None
+        if self.map.point_free(p):
+            self.escape = None
+            self.key = None  # replan the same request from the measured pose
+            self.node.get_logger().warning('[ENVELOPE_ESCAPE_DONE] '+__import__('json').dumps(
+                dict(position=p, context=escape['context'],
+                     elapsed_s=time.monotonic()-escape['started'])))
+            return self.pose_command(p, requested)
+        if (time.monotonic()-escape['started'] > self.config['emergency']['recovery_timeout'] or
+                not self.map.point_free(escape['target'])):
+            self.escape = None
+            self._log_clearance_conflict('envelope_escape_failed')
+            self.fail('Envelope escape did not reach a free pose')
+            return False
+        return self.pose_command(escape['target'], requested)
+
     def track(self, requested, inspection=True):
         """Return (setpoint, endpoint_reached, rejected). Keeps mission endpoints intact."""
         p, goal = xyz(self.node.pose), xyz(requested)
         if requested.header.frame_id not in ('', 'odom', 'map'):
             self.node.get_logger().warning('[NAV] Rejected waypoint frame')
             return None, False, True
+        escape_command = self._envelope_escape_step(p, requested)
+        if escape_command is False:
+            return None, False, False
+        if escape_command is not None:
+            return escape_command, False, False
         view_key = tuple(round(v, 6) for v in goal)
         exact_target = self.view_target_overrides.get(view_key, self.target_pairs.get(view_key))
         if inspection and self.node._primary_done and exact_target is None:
@@ -521,8 +781,10 @@ class NavigationGuard:
             return self.pose_command(p), False, False
         self.target_wait_started = None
         key = (*goal, requested.pose.orientation.z, requested.pose.orientation.w)
-        if (key == self.key and self.request_sim_started is not None and
-                self.node.get_clock().now().nanoseconds/1e9-self.request_sim_started > self.config['navigation'].get('waypoint_timeout',120.)):
+        now_sim = self.node.get_clock().now().nanoseconds/1e9
+        if key == self.key and self._waypoint_timeout_expired(p, goal, now_sim):
+            if not inspection and self._replan_return_after_timeout(p, goal, now_sim):
+                return self.pose_command(p, requested), False, False
             self.last_failure = 'waypoint_timeout: position not reached within budget'
             self.skipped.append(goal)
             return self.pose_command(p,requested), False, True
@@ -534,7 +796,11 @@ class NavigationGuard:
                 self.node.get_logger().warning('[NAV] Replan budget exhausted; target unresolved')
                 return None, False, True
             self.reset()
+            self._return_timeout_replanned = False
             self.last_recovery = 'normal'
+            # A previous target's search text must not be reported as the
+            # cause of a later, unrelated failure (run 140126 MODE_REQUEST).
+            self.last_failure = None
             self.key = key
             q = requested.pose.orientation
             yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
@@ -561,8 +827,12 @@ class NavigationGuard:
             self.node.get_logger().info(f'[GEOFENCE] target accepted point={result.point}')
             self.hold = p
             self.request_started = time.monotonic()
-            self.request_sim_started = self.node.get_clock().now().nanoseconds/1e9
-            snapshot = self.map.planning_map(self.config['navigation'].get('obstacle_tracking_margin',.3))
+            self.request_sim_started = now_sim
+            self.request_initial_distance_m = self.request_best_distance_m = math.dist(p, goal)
+            margin = obstacle_tracking_margin(self.config, returning_home=not inspection)
+            snapshot = self.map.planning_map(margin)
+            if not inspection:
+                self.node.get_logger().info(f'[NAV] Return route obstacle tracking margin={margin:.3f}m')
             self.search_map = snapshot
             plan = getattr(self.node,'_coverage_plan',{})
             cached = plan.get('return_route') if not inspection else next((w.get('validated_route') for w in
@@ -570,19 +840,47 @@ class NavigationGuard:
                 tuple(round(v,6) for v in goal) and abs(math.remainder(w['yaw']-yaw,2*math.pi))<1e-5),None)
             if cached:
                 cached = [tuple(point) for point in cached]
-            if (cached and math.dist(cached[-1],result.point)<1e-6 and
-                    all(self.map.segment_free(a,b) for a,b in zip([p,*cached],cached))):
+            # A preflighted return can safely begin with a short detour away
+            # from home. Validate the entire cached corridor against today's
+            # live obstacle map and geofence before using it.
+            if cached_route_is_safe(p,cached,result.point,snapshot,self.fence,
+                                    allow_initial_backtrack=not inspection):
                 self.future = self.pool.submit(lambda route=tuple(cached):list(route))
             else:
                 if inspection:
-                    self.future = self.pool.submit(replan, p, result.point, self.config, snapshot, self.target)
+                    self.future = self.pool.submit_search('replan', p, result.point, self.config, snapshot, self.target)
                 else:
-                    self.future = self.pool.submit(return_route, p, result.point, self.config,
-                                                   snapshot, tuple(self.travelled), self.map)
+                    self.future = self.pool.submit_search('return_route', p, result.point, self.config,
+                                                          snapshot, tuple(self.travelled), self.map)
             self.node._publish_status('NAV_REPLANNING' if inspection else 'RETURN_HOME')
         if self.future:
-            if not self.map.point_free(self.hold) or not self.map.segment_free(p, self.hold):
-                self.fail('Planning hold point is no longer safe')
+            hold_free = self.map.point_free(self.hold)
+            hold_segment_free = self.map.segment_free(p, self.hold)
+            if not hold_free or not hold_segment_free:
+                action=self._hold_recovery_action(p)
+                diagnostics = {
+                    'current_clearance':self.map.clearance_diagnostics(p),
+                    'hold_clearance':self.map.clearance_diagnostics(self.hold) if self.hold is not None else None,
+                    'connector':self.map.segment_clearance_diagnostics(p,self.hold) if self.hold is not None else None,
+                }
+                if action=='reanchor_current_position':
+                    old_hold=self.hold
+                    self.hold=tuple(p)
+                    self.node.get_logger().warning('[NAV] Re-anchoring route-planning hold at current safe pose after map update '+
+                        __import__('json').dumps(dict(current_position=p,previous_hold=old_hold,
+                            map_revision=self.map.revision,diagnostics=diagnostics),allow_nan=False),
+                        throttle_duration_sec=2.)
+                    return self.pose_command(self.hold,requested),False,False
+                self.node.get_logger().error('[NAV] Return/route hold invalidated ' + __import__('json').dumps(
+                    dict(current_position=p, hold_position=self.hold, hold_point_free=hold_free,
+                         current_to_hold_segment_free=hold_segment_free, map_revision=self.map.revision,
+                         action=action,obstacle_diagnostics=diagnostics), allow_nan=False))
+                self._log_clearance_conflict('unsafe_current_pose_during_route_planning')
+                escape = (self._start_envelope_escape(p, 'unsafe_current_pose_during_route_planning', requested)
+                          if action == 'unsafe_current_position' else None)
+                if escape is not None:
+                    return escape, False, False
+                self.fail('Current position conflicts with updated obstacle clearance while route planning')
                 return None, False, False
             if time.monotonic()-self.request_started > self.config['navigation'].get('planning_timeout',self.config['emergency']['recovery_timeout']):
                 self.fail('Path planning exceeded deadline')
@@ -595,6 +893,16 @@ class NavigationGuard:
                 self.fail(f'Planning exception: {exc}')
                 return None, False, False
             self.future = None
+            if not inspection:
+                import json
+                self.node.get_logger().info('[RETURN_ROUTE_PLAN] '+json.dumps(dict(
+                    getattr(self.search_map,'last_return_plan',None) or dict(strategy='cached_preflight_route',
+                        points=[tuple(round(v,3) for v in q) for q in self.route]),
+                    margin_m=obstacle_tracking_margin(self.config, returning_home=True),
+                    live_voxels_pruned=getattr(self.search_map,'subsumed_dynamic',0),
+                    live_voxels_planning=getattr(self.search_map,'planned_dynamic',len(getattr(self.search_map,'dynamic',()))),
+                    planner_worker=self.pool.mode,
+                    map_revision=self.map.revision), default=str))
             if not self.route:
                 self.last_failure = getattr(self.search_map,'last_search','no_route')
                 self.skipped.append(goal)
@@ -611,11 +919,26 @@ class NavigationGuard:
                 return self.pose_command(goal,requested),True,False
             return None, True, False
         command = self.route[0]
-        if not self.map.segment_free(p, command) or not self.fence.contains(command, safe=True):
-            self.node.get_logger().warning('[NAV] Route changed by obstacle update; replanning same target')
+        connector_free=self.map.segment_free(p,command)
+        command_in_fence=self.fence.contains(command,safe=True)
+        if not connector_free or not command_in_fence:
+            import json
+            detail=dict(target=goal,current=p,next_command=command,
+                map_revision=self.map.revision,map_age_s=(time.monotonic()-self.map_time
+                    if self.map_time is not None else None),
+                segment_free=connector_free,next_command_in_safe_geofence=command_in_fence,
+                segment_clearance=(None if connector_free else
+                    self.map.segment_clearance_diagnostics(p,command)))
+            self.node.get_logger().warning(
+                '[NAV] Route changed by obstacle update; replanning same target '+
+                json.dumps(detail,allow_nan=False,default=lambda value:value.item()
+                    if hasattr(value,'item') else str(value)))
             self.key = None
             if not self.map.point_free(p):
                 self._log_clearance_conflict('route_changed_current_position')
+                escape = self._start_envelope_escape(p, 'route_changed_current_position', requested)
+                if escape is not None:
+                    return escape, False, False
                 self.fail('Current position conflicts with updated obstacle clearance')
                 return None, False, False
             return self.pose_command(p, requested), False, False

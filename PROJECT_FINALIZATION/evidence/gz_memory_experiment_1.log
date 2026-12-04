@@ -1,0 +1,5 @@
+RESULT ref_4hz rate=4 1280x720 subscribe=yes env=[]: 1996 -> 3015 MB over 180 s (339 MB/min); rgb_frames_10s=39
+RESULT rate_0_4hz rate=0.4 1280x720 subscribe=yes env=[]: 1800 -> 1906 MB over 180 s (35 MB/min); rgb_frames_10s=4
+RESULT nosub_4hz rate=4 1280x720 subscribe=no env=[]: 1823 -> 1823 MB over 180 s (0 MB/min); rgb_frames_10s=35
+RESULT nocache_4hz rate=4 1280x720 subscribe=yes env=[MESA_SHADER_CACHE_DISABLE=true]: 1992 -> 3015 MB over 180 s (341 MB/min); rgb_frames_10s=40
+RESULT noglthread_4hz rate=4 1280x720 subscribe=yes env=[mesa_glthread=false]: 1996 -> 3018 MB over 180 s (340 MB/min); rgb_frames_10s=40

@@ -1,0 +1,48 @@
+# Monorepo Drone (AppDrone + Autonomous-Drone-Inspection + finalisation)
+# Each sub-project keeps its own .gitignore (rosbags, models, node_modules, data...).
+
+# Data kept locally only (never versioned)
+DataSum/
+ai_evaluation/datasets/
+PROJECT_FINALIZATION/backups/
+PROJECT_FINALIZATION/dev_venv/
+_archive_old_git_20261204/
+
+# Separate git worktree of the simulator (has its own history link)
+adi_nav_repair_worktree/
+
+# Local tool and credential folders
+.aws/
+.claude/
+.codex/
+.agents/
+
+# Secrets and environments
+.env
+*.env
+!*.env.example
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+
+# Generated
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.scannerwork/
+coverage/
+*.log.pid
+
+# Playwright traces record network requests (login form bodies): kept locally only
+trace.zip
+
+# Databases and dumps: never versioned
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.dump

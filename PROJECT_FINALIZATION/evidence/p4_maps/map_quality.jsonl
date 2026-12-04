@@ -1,0 +1,203 @@
+{"run":"20261201_175614_84837","q":{
+  "run": "full_inspection_20261201_175614_84837",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 242271,
+  "ply_bytes": 3634245,
+  "bbox_min": [
+    -117.7,
+    -14.7,
+    -0.3
+  ],
+  "bbox_max": [
+    19.3,
+    114.3,
+    12.5
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.47617950926153996,
+    "p95": 14.549398086648647,
+    "within_0_2": 0.48695469123419644,
+    "within_0_5": 0.5013311539556943,
+    "within_1_0": 0.5269842449158174
+  },
+  "voxels_far_from_reference": 114598,
+  "voxels_per_reference_object": {
+    "box": 127673
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261201_194228_140915","q":{
+  "run": "full_inspection_20261201_194228_140915",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 204652,
+  "ply_bytes": 3069960,
+  "bbox_min": [
+    -68.1,
+    -14.7,
+    0.5
+  ],
+  "bbox_max": [
+    19.3,
+    112.9,
+    13.9
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.8835876435665355,
+    "p95": 13.222907955249244,
+    "within_0_2": 0.46911342180872895,
+    "within_0_5": 0.48333756816449386,
+    "within_1_0": 0.5052381603893439
+  },
+  "voxels_far_from_reference": 101254,
+  "voxels_per_reference_object": {
+    "box": 103398
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261202_000734_29013","q":{
+  "run": "full_inspection_20261202_000734_29013",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 231963,
+  "ply_bytes": 3479625,
+  "bbox_min": [
+    -94.5,
+    -14.7,
+    -0.1
+  ],
+  "bbox_max": [
+    19.5,
+    85.5,
+    12.7
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.0,
+    "p95": 7.121698870526745,
+    "within_0_2": 0.5707720627858753,
+    "within_0_5": 0.5868780796937443,
+    "within_1_0": 0.6119165556575833
+  },
+  "voxels_far_from_reference": 90021,
+  "voxels_per_reference_object": {
+    "box": 141942
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261202_171112_16233","q":{
+  "run": "full_inspection_20261202_171112_16233",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 128784,
+  "ply_bytes": 1931940,
+  "bbox_min": [
+    -81.9,
+    -14.7,
+    1.5
+  ],
+  "bbox_max": [
+    19.7,
+    55.3,
+    14.3
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.09241272502858777,
+    "p95": 9.810360878527698,
+    "within_0_2": 0.5087976767300286,
+    "within_0_5": 0.524366380916884,
+    "within_1_0": 0.5515902596595851
+  },
+  "voxels_far_from_reference": 57748,
+  "voxels_per_reference_object": {
+    "box": 71036
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261203_214436_4319","q":{
+  "run": "full_inspection_20261203_214436_4319",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 79147,
+  "ply_bytes": 1187384,
+  "bbox_min": [
+    -68.5,
+    -15.1,
+    0.7
+  ],
+  "bbox_max": [
+    19.3,
+    99.5,
+    13.9
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.0,
+    "p95": 12.545185965700034,
+    "within_0_2": 0.7436036741759006,
+    "within_0_5": 0.7484175016109265,
+    "within_1_0": 0.7596624003436643
+  },
+  "voxels_far_from_reference": 19022,
+  "voxels_per_reference_object": {
+    "box": 60125
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261203_222337_13307","q":{
+  "run": "full_inspection_20261203_222337_13307",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 115074,
+  "ply_bytes": 1726290,
+  "bbox_min": [
+    -67.7,
+    -15.3,
+    -0.3
+  ],
+  "bbox_max": [
+    19.3,
+    100.3,
+    13.3
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.0,
+    "p95": 21.2868714375698,
+    "within_0_2": 0.6291342961920156,
+    "within_0_5": 0.660279472339538,
+    "within_1_0": 0.6741314284721136
+  },
+  "voxels_far_from_reference": 37499,
+  "voxels_per_reference_object": {
+    "box": 77575
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}
+{"run":"20261203_232451_26672","q":{
+  "run": "full_inspection_20261203_232451_26672",
+  "frame": "odom (navigation frame of the run)",
+  "voxels": 135050,
+  "ply_bytes": 2025930,
+  "bbox_min": [
+    -68.7,
+    -15.1,
+    -1.1
+  ],
+  "bbox_max": [
+    19.1,
+    100.7,
+    13.3
+  ],
+  "reference_volumes": 382,
+  "distance_to_reference_m": {
+    "median": 0.0,
+    "p95": 12.08919167912618,
+    "within_0_2": 0.6753276564235469,
+    "within_0_5": 0.7049463161791929,
+    "within_1_0": 0.7269677897075157
+  },
+  "voxels_far_from_reference": 36873,
+  "voxels_per_reference_object": {
+    "box": 98177
+  },
+  "note": "OctoMap resolution 0.2 m; the reference is the static collision geometry, not a survey"
+}}

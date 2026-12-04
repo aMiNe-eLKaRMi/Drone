@@ -1,0 +1,33 @@
+{
+ "mission_id": "32aa520b-9098-4158-b189-b863ba59a202",
+ "status": "finished",
+ "sorties": [
+  {
+   "run_id": "full_inspection_20261203_232451_26672",
+   "mission": "succeeded",
+   "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+   "landing": "landed_on_H",
+   "horizontal_error_m": 0.09001241584553275,
+   "disarm_confirmed": true,
+   "points": {
+    "status": "completed",
+    "completed_points": 3,
+    "planned_points": 3
+   }
+  },
+  {
+   "run_id": "full_inspection_20261203_233611_30027",
+   "mission": "succeeded",
+   "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+   "landing": "landed_on_H",
+   "horizontal_error_m": 0.13117697937711081,
+   "disarm_confirmed": true,
+   "points": {
+    "status": "completed",
+    "completed_points": 3,
+    "planned_points": 3
+   }
+  }
+ ],
+ "verdict": "PASSED"
+}

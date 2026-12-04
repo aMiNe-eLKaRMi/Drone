@@ -51,6 +51,20 @@ services:
       # project. Docker Desktop exposes that host as host.docker.internal.
       SIMULATOR_EXECUTOR_URL: http://host.docker.internal:8765
       SIMULATOR_EXECUTOR_SECRET_PATH: /run/secrets/simulator_executor.secret
+      # Post-flight vision analysis. The key is passed from the shell or .env
+      # (never committed); it stays in the API container and never reaches the browser.
+      AI_ANALYSIS_ENABLED: ${AI_ANALYSIS_ENABLED:-false}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
+      GROQ_TIMEOUT_SECONDS: ${GROQ_TIMEOUT_SECONDS:-60}
+      GROQ_MAX_CONCURRENT_REQUESTS: ${GROQ_MAX_CONCURRENT_REQUESTS:-1}
+      GROQ_MAX_REQUESTS_PER_MINUTE: ${GROQ_MAX_REQUESTS_PER_MINUTE:-20}
+      GROQ_MAX_TOKENS_PER_MINUTE: ${GROQ_MAX_TOKENS_PER_MINUTE:-7000}
+      GROQ_MAX_DAILY_REQUESTS: ${GROQ_MAX_DAILY_REQUESTS:-800}
+      GROQ_MAX_RETRIES: ${GROQ_MAX_RETRIES:-3}
+      GROQ_REASONING_EFFORT: ${GROQ_REASONING_EFFORT:-}
+      GROQ_MAX_COMPLETION_TOKENS: ${GROQ_MAX_COMPLETION_TOKENS:-1200}
+      AI_MASS_ANALYSIS_THRESHOLD: ${AI_MASS_ANALYSIS_THRESHOLD:-20}
       TZ: ${TZ:-Africa/Casablanca}
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
@@ -61,6 +75,8 @@ services:
       - ./data:/run/secrets:ro
       - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/gazebo_simulation/worlds/environments:/simulator/environments:ro
       - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/rosbags:/simulator/rosbags:ro
+      # ISS-39: historical campaign photos, read-only (never written by the app).
+      - ${DATASUM_HOST_PATH:-../DataSum}:/simulator/datasum:ro
     depends_on:
       simulator-files:
         condition: service_started
@@ -91,6 +107,10 @@ services:
       - ${SIMULATOR_EXECUTOR_ROOT:-/home/amine/Project/Autonomous-Drone-Inspection}
       - --secret-file
       - /run/secrets/simulator_executor.secret
+      # Inside its own network namespace only (no published port); the WSL
+      # service binds 127.0.0.1. The shared lease refuses a second executor.
+      - --host
+      - 0.0.0.0
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}:${SIMULATOR_EXECUTOR_ROOT:-/home/amine/Project/Autonomous-Drone-Inspection}

@@ -1,0 +1,72 @@
+LOGIN admin 200
+LOGIN client_yasmine 200
+LOGIN client_mehdi 200
+LOGIN technician_amine 200
+ADMIN_LIST residences 200 n=12
+ADMIN_LIST buildings 200 n=12
+ADMIN_LIST apartments 200 n=12
+ADMIN_LIST zones 200 n=12
+ADMIN_LIST clients 404 n=-
+ADMIN_LIST technicians 404 n=-
+ADMIN_LIST users 200 n=12
+ADMIN_LIST inspections 200 n=12
+ADMIN_LIST anomalies 200 n=12
+ADMIN_LIST reports 200 n=12
+ADMIN_LIST tickets 200 n=12
+ADMIN_LIST interventions 200 n=12
+ADMIN_LIST reopens 200 n=4
+ADMIN_LIST notifications 200 n=12
+ADMIN_LIST audit_logs 404 n=-
+ADMIN_LIST email-deliveries 200 n=12
+client_yasmine GET /api/saada/missions 403 
+client_yasmine GET /api/saada/executor 403 
+client_yasmine GET /api/saada/tree 200 FLAG
+client_yasmine GET /api/users 403 
+client_yasmine GET /api/clients 404 
+client_yasmine GET /api/technicians 404 
+client_yasmine GET /api/audit_logs 404 
+client_yasmine GET /api/development-links 404 
+client_yasmine GET /api/email-deliveries 403 
+client_yasmine GET /api/action-center 200 FLAG
+client_yasmine apartments list=200 own=3 probed_hidden=5 ok
+client_yasmine inspections list=200 own=12 probed_hidden=1 ok
+client_yasmine anomalies list=200 own=12 probed_hidden=1 ok
+client_yasmine reports list=200 own=12 probed_hidden=0 ok
+client_yasmine tickets list=200 own=7 probed_hidden=5 ok
+client_yasmine interventions list=200 own=12 probed_hidden=5 ok
+client_mehdi GET /api/saada/missions 403 
+client_mehdi GET /api/saada/executor 403 
+client_mehdi GET /api/saada/tree 200 FLAG
+client_mehdi GET /api/users 403 
+client_mehdi GET /api/clients 404 
+client_mehdi GET /api/technicians 404 
+client_mehdi GET /api/audit_logs 404 
+client_mehdi GET /api/development-links 404 
+client_mehdi GET /api/email-deliveries 403 
+client_mehdi GET /api/action-center 200 FLAG
+client_mehdi apartments list=200 own=3 probed_hidden=5 ok
+client_mehdi inspections list=200 own=1 probed_hidden=5 ok
+client_mehdi anomalies list=200 own=1 probed_hidden=5 ok
+client_mehdi reports list=200 own=1 probed_hidden=5 ok
+client_mehdi tickets list=200 own=1 probed_hidden=5 ok
+client_mehdi interventions list=200 own=2 probed_hidden=5 ok
+technician_amine GET /api/saada/missions 403 
+technician_amine GET /api/saada/executor 403 
+technician_amine GET /api/saada/tree 200 FLAG
+technician_amine GET /api/users 403 
+technician_amine GET /api/clients 404 
+technician_amine GET /api/technicians 404 
+technician_amine GET /api/audit_logs 404 
+technician_amine GET /api/development-links 404 
+technician_amine GET /api/email-deliveries 403 
+technician_amine GET /api/action-center 200 FLAG
+technician_amine apartments list=200 own=6 probed_hidden=5 ok
+technician_amine inspections list=200 own=11 probed_hidden=4 ok
+technician_amine anomalies list=200 own=11 probed_hidden=4 ok
+technician_amine reports list=403 own=0 probed_hidden=5 ok
+technician_amine tickets list=200 own=6 probed_hidden=5 ok
+technician_amine interventions list=200 own=12 probed_hidden=0 ok
+anonymous GET /api/inspections 401 ok
+anonymous GET /api/saada/missions 401 ok
+anonymous GET /api/me 401 ok
+FLAGS 6

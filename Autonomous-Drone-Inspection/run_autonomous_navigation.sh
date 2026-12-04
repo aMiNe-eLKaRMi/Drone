@@ -93,7 +93,7 @@ if [[ "${PX4_GZ_MODEL_TARGET:-gz_x500_depth}" == *depth* ]]; then
     HAS_DEPTH="true"
 fi
 echo "[Master] Lancement de la pile de navigation (has_depth=${HAS_DEPTH})..."
-    docker exec -d "$CONTAINER" bash -c "source /opt/ros/humble/setup.bash && export PYTHONPATH=\$PYTHONPATH:/home/uas/scripts && export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml && ros2 launch /home/uas/scripts/navigation/navigation_launch.py has_depth:=${HAS_DEPTH}"
+    docker exec -d "$CONTAINER" bash -c "source /opt/ros/humble/setup.bash && export PYTHONPATH=\$PYTHONPATH:/home/uas/scripts && export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml && ros2 launch /home/uas/scripts/navigation/navigation_launch.py has_depth:=${HAS_DEPTH}"
 
 # Build and launch the inspection package against the migrated runtime.
 echo "[Master] Construction de la pile d'inspection..."

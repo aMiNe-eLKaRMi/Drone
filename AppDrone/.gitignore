@@ -12,3 +12,7 @@ playwright-report/
 test-results/
 .DS_Store
 backups/
+
+# Local analysis reports
+coverage-reports/
+.scannerwork/

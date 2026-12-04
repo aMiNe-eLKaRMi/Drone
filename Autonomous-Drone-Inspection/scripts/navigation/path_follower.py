@@ -19,11 +19,19 @@ fly_pattern.py must NOT run simultaneously with this node.
 
 import math
 import json
+import os
+import sys
 from pathlib import Path as PathlibPath
 from collections import deque
 from copy import deepcopy
 from safety.config import node_config
 from safety.ros_guard import NavigationGuard
+from safety.obstacle_freshness import SIM_CLOCK_FUTURE_SKEW_S
+from safety.work_status import navigation_failure_reason
+from safety.battery_reserve import (return_trigger_percent, live_return_reserve_s,
+                                    host_memory_headroom_mb, HOST_MEMORY_RETURN_RESERVE_MB,
+                                    host_memory_available_mb, HOST_MEMORY_AVAILABLE_RETURN_MB)
+from stream_drain import drained, mavlink_msgid, StallMonitor
 import threading
 import subprocess
 import time
@@ -41,7 +49,6 @@ from rclpy.callback_groups import ReentrantCallbackGroup, MutuallyExclusiveCallb
 from rclpy.executors import MultiThreadedExecutor
 from std_msgs.msg import Bool, String
 from tf2_msgs.msg import TFMessage
-import numpy as np
 
 
 class PathFollower(Node):
@@ -82,6 +89,7 @@ class PathFollower(Node):
 
         self.state = State()
         self.pose: PoseStamped | None = None
+        self._navigation_pose_received_at = None
         self._local_pose = None
         self._local_pose_received = 0.
         self._truth_navigation = False
@@ -107,6 +115,8 @@ class PathFollower(Node):
         self.takeoff_y = float(self.get_parameter('takeoff_y').value)
         self.takeoff_z = float(self.get_parameter('takeoff_z').value)
         self.declare_parameter('require_preflight', True)
+        self.declare_parameter('diagnostic_no_arm', False)
+        self.diagnostic_no_arm = bool(self.get_parameter('diagnostic_no_arm').value)
         self.declare_parameter('queue_planned_paths', True)
         require_preflight = self.get_parameter('require_preflight').value
         self.require_preflight = (
@@ -141,8 +151,13 @@ class PathFollower(Node):
         # MAVROS state
         self._subscribe_event(State, '/uas1/state', self._state_cb, 10)
         # MAVROS local pose
-        self.create_subscription(PoseStamped, '/uas1/local_position/pose',
-                                 self._pose_cb, QoSProfile(depth=50, reliability=ReliabilityPolicy.BEST_EFFORT),
+        # ISS-64: a short queue overwrote poses that had really arrived while
+        # this interpreter was stalled; a deep one used to lag because it was
+        # replayed one message per executor cycle. Each callback now drains the
+        # whole queue, so nothing is lost and nothing lags. Acquisition age,
+        # order, skew and interpolation gates stay in FrameSynchronizer.
+        self._px4_pose_sub = self.create_subscription(PoseStamped, '/uas1/local_position/pose',
+                                 self._pose_stream_cb, QoSProfile(depth=100, reliability=ReliabilityPolicy.BEST_EFFORT),
                                  callback_group=self.px4_pose_group)
         # Battery
         self._subscribe_event(BatteryState, '/uas1/battery',
@@ -163,8 +178,7 @@ class PathFollower(Node):
         self._subscribe_event(Path, '/planner/coverage_path',
                                  self._coverage_path_cb, latched_qos)
 
-        self._subscribe_event(ExtendedState, '/uas1/extended_state',
-            lambda m: setattr(self, 'landed', m.landed_state == ExtendedState.LANDED_STATE_ON_GROUND), qos_be)
+        self._subscribe_event(ExtendedState, '/uas1/extended_state', self._extended_state_cb, qos_be)
         self._subscribe_event(String, '/planner/revisit_status',
             lambda m: setattr(self, '_planner_status', m.data), latched_qos)
         self._subscribe_event(Image, '/inspection/captured_frame',
@@ -183,6 +197,9 @@ class PathFollower(Node):
 
         self.declare_parameter('environment_glb', '')
         self.environment_config = node_config(self)
+        self._app_mission = (self.environment_config or {}).get('mission', {})
+        self._app_stop_file = self._app_mission.get('app_stop_request_file')
+        self._app_status_file = self._app_mission.get('app_live_status_file')
         if self.environment_config:
             self.takeoff_x,self.takeoff_y,self.takeoff_z = map(float,self.environment_config['mission']['takeoff'])
         self._truth_navigation = bool(self.environment_config and self.environment_config['navigation'].get('ground_truth_navigation',False))
@@ -207,20 +224,20 @@ class PathFollower(Node):
             from mavros_msgs.msg import Mavlink
             from frame_sync import OdometryResetMonitor
             self._odometry_resets=OdometryResetMonitor()
-            self.create_subscription(Mavlink,'/uas1/mavlink_source',self._estimator_reset_cb,
-                                     qos_be,callback_group=self.reset_monitor_group)
+            # ~400 messages/s, of which only ODOMETRY (331) is used: read the
+            # msgid from the serialized bytes and decode only that one.
+            self._mavlink_type = Mavlink
+            self._mavlink_sub = self.create_subscription(Mavlink,'/uas1/mavlink_source',
+                self._mavlink_stream_cb,QoSProfile(depth=400,reliability=ReliabilityPolicy.BEST_EFFORT),
+                callback_group=self.reset_monitor_group,raw=True)
             # Subscribe to the stamp-preserving Gazebo bridge directly. The
             # TF bridge also republishes this pose for visualization, but its
             # callback chain can drop acquisition samples under load. Pair the
             # original Gazebo acquisition with PX4 here for setpoint control.
-            self.create_subscription(TFMessage,'/gazebo/dynamic_pose',
-                self._gazebo_navigation_pose_cb,
-                # A depth-50 history delivered already-stale Gazebo poses after
-                # load. Keep only about 100 ms (five samples at 50 Hz): enough
-                # to bracket an interpolated instant after a short callback gap,
-                # while preventing a long stale backlog. PX4 retains its history
-                # for the 30 Hz interpolation stream.
-                QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT),
+            self._gazebo_pose_sub = self.create_subscription(TFMessage,'/gazebo/dynamic_pose',
+                self._gazebo_pose_stream_cb,
+                # Drained on every callback like the PX4 pose above (ISS-64).
+                QoSProfile(depth=100, reliability=ReliabilityPolicy.BEST_EFFORT),
                 callback_group=self.physical_pose_group)
 
         self.declare_parameter('explicit_capture_control', False)
@@ -243,8 +260,13 @@ class PathFollower(Node):
         self._landing_result = None
         self._home_approach = None
         self._physical_velocity = (float('inf'),)*3
+        self._velocity_sample_lock = threading.Lock()
         self._landing_wait_started = None
         self._landing_stable_since = None
+        self._landed_time = None
+        self._state_time = None
+        self._ground_reference = None
+        self._left_ground = False
         self._recovery_trigger = None
         self._mode_pending = None
         self._mode_requested_at = 0.
@@ -273,6 +295,8 @@ class PathFollower(Node):
         self._critical_percent = float(battery.get('critical_percent', 10.))
         self._return_percent = float(battery.get('return_home_percent', 15.))
         self._warning_percent = float(battery.get('warning_percent',25.))
+        self._sim_bat_drain_s = (self.environment_config or {}).get('simulation', {}).get('px4_battery_drain_s')
+        self._battery_reserve_margin_s = float(battery.get('return_reserve_margin_s', 20.))
         if not 0 < self._critical_percent < self._return_percent <= 100:
             raise ValueError('Invalid battery reserve thresholds')
 
@@ -302,7 +326,21 @@ class PathFollower(Node):
             callback(message)
 
 
+    def _extended_state_cb(self, msg: ExtendedState):
+        # ISS-29: keep the receipt time; the sensor-profile landing gate needs
+        # a fresh PX4 land-detector verdict, not the last value ever seen.
+        self.landed = msg.landed_state == ExtendedState.LANDED_STATE_ON_GROUND
+        self._landed_time = time.monotonic()
+        if self.landed and not self.state.armed and not self._left_ground and self.pose is not None:
+            # Last EKF estimate on the H before takeoff: reference of the
+            # sensor-profile landing gate (same estimator, same pad).
+            p = self.pose.pose.position
+            self._ground_reference = (p.x, p.y, p.z)
+        elif not self.landed and self.state.armed:
+            self._left_ground = True
+
     def _state_cb(self, msg: State):
+        self._state_time = time.monotonic()
         mode_changed=msg.mode!=self.state.mode
         if mode_changed:
             self.get_logger().info(f'FCU mode: {msg.mode}')
@@ -314,6 +352,20 @@ class PathFollower(Node):
         if mode_changed and msg.mode=='AUTO.LAND':
             self._log_home_state('AUTO_LAND_CONFIRMED')
 
+    def _pose_stream_cb(self, msg):
+        for item in drained(self._px4_pose_sub, msg):
+            self._pose_cb(item)
+
+    def _gazebo_pose_stream_cb(self, msg):
+        for item in drained(self._gazebo_pose_sub, msg):
+            self._gazebo_navigation_pose_cb(item)
+
+    def _mavlink_stream_cb(self, raw):
+        from rclpy.serialization import deserialize_message
+        for item in drained(self._mavlink_sub, raw, limit=512):
+            if mavlink_msgid(item) in (331, None):
+                self._estimator_reset_cb(deserialize_message(item, self._mavlink_type))
+
     def _pose_cb(self, msg: PoseStamped):
         if self._truth_navigation and not self.sp_pub.observe('px4',msg):
             return
@@ -324,6 +376,7 @@ class PathFollower(Node):
         if getattr(self, 'guard', None) and not self.guard.observe(msg):
             return
         self.pose = msg
+        self._navigation_pose_received_at = time.time()
 
     def _estimator_reset_cb(self,msg):
         received=time.monotonic();sim_now=self._sim_seconds()
@@ -331,7 +384,7 @@ class PathFollower(Node):
         if update is not None:
             counter,usable,info=update
             acquired=info['acquisition_s']
-            if not -.1<=sim_now-acquired<=self.sp_pub.sync.max_age:
+            if not -SIM_CLOCK_FUTURE_SKEW_S<=sim_now-acquired<=self.sp_pub.sync.max_age:
                 usable=False;info['decision']='fallback';info['decision_reason']='reset_acquisition_age_out_of_bounds'
             info['retain_fixed_reference']=usable
             sync=self.sp_pub.sync
@@ -353,6 +406,7 @@ class PathFollower(Node):
             return
         if self.guard and self.guard.observe(msg):
             self.pose = msg
+            self._navigation_pose_received_at = time.time()
 
     def _gazebo_navigation_pose_cb(self,msg):
         from navigation_frames import gazebo_navigation_pose
@@ -370,7 +424,11 @@ class PathFollower(Node):
             return
         if self._battery_start is None:
             self._battery_start = percent
-        self._battery_end = percent
+        # PX4's simulated battery resets to 100 % once disarmed on the ground
+        # (the simulated recharge): report the last charge measured in flight,
+        # not the reset (29 Nov: summaries showed 100 -> 100 after a 33 % low).
+        if self.state.armed or self._battery_end is None:
+            self._battery_end = percent
         if percent <= self._warning_percent:
             self.get_logger().warning(f'[BATTERY] warning={percent:.1f}%; return reserve={self._return_percent}%',throttle_duration_sec=20.)
         if percent <= self._critical_percent:
@@ -380,10 +438,27 @@ class PathFollower(Node):
             self._publish_status('BATTERY_CRITICAL')
             self._call_set_mode('AUTO.LAND')
             return
-        if percent <= self._return_percent and not self.low_battery:
+        sortie = (self._coverage_plan or {}).get('sortie', {})
+        planned_reserve_s = sortie.get('return_reserve_s')
+        position = None
+        if self.pose is not None:
+            pp = self.pose.pose.position
+            position = (pp.x, pp.y, pp.z)
+        return_reserve_s = (live_return_reserve_s(
+            position, (self.takeoff_x, self.takeoff_y, self.takeoff_z),
+            (self.environment_config or {}).get('navigation', {}).get('inspection_speed_mps', 1.0),
+            planned_reserve_s) if self.state.armed else planned_reserve_s)
+        trigger_percent = return_trigger_percent(
+            self._return_percent, self._critical_percent, return_reserve_s,
+            self._sim_bat_drain_s, self._battery_reserve_margin_s)
+        if percent <= trigger_percent and not self.low_battery:
             self.low_battery = True
             self.fault = True
-            self._begin_return(f'battery_return_reserve: {percent:.1f}% <= {self._return_percent}%')
+            detail = (f'{percent:.1f}% <= reserve-aware {trigger_percent:.1f}% '
+                      f'(nominal={self._return_percent:.1f}%, critical={self._critical_percent:.1f}%, '
+                      f'return_reserve_s={return_reserve_s}, simulated_drain_s={self._sim_bat_drain_s}, '
+                      f'margin_s={self._battery_reserve_margin_s:.1f})')
+            self._begin_return(f'battery_return_reserve: {detail}')
 
     def _abort_landing_cb(self, msg: Bool):
         if msg.data:
@@ -487,6 +562,17 @@ class PathFollower(Node):
                 self._publish_status('PREFLIGHT_FAILED')
                 return
 
+        if self.diagnostic_no_arm:
+            # Explicit ground-only sensor diagnostic. Preflight must still
+            # pass; this branch precedes PX4 setup, setpoints, and arming.
+            self._stop_reason = 'ground_sensor_diagnostic_complete'
+            self.get_logger().info(
+                '[DIAGNOSTIC] Communication preflight passed; diagnostic_no_arm=true; '
+                'vehicle remains disarmed and no takeoff command will be sent.'
+            )
+            self._publish_status('DIAGNOSTIC_COMPLETE')
+            return
+
         # Configure SITL params through the typed MAVROS service. A previous
         # implementation called a nonexistent px4-param executable and hid
         # every error, leaving PX4 compass/preflight checks active.
@@ -571,8 +657,10 @@ class PathFollower(Node):
             if self.fault or self.landing or (self.guard and self.guard.fallback_mode):
                 return
             from flight_gates import settled_launch
+            _,velocity_received=self._velocity_sample()
+            velocity_age=time.monotonic()-velocity_received
             stable=settled_launch(self.pose,(self.takeoff_x,self.takeoff_y,self.takeoff_z),
-                                  self._speed,time.monotonic()-self._velocity_received,
+                                  self._speed,velocity_age,
                                   self.state.armed,self.state.mode)
             stable_since=(stable_since if stable_since is not None else self._sim_seconds()) if stable else None
             self.get_logger().info(f'[TAKEOFF_GATE] stable={stable} speed={self._speed:.3f} '
@@ -603,6 +691,17 @@ class PathFollower(Node):
 
     def _timer_cb(self):
         self._drain_control_events()
+        if self._app_stop_file and PathlibPath(self._app_stop_file).exists():
+            if self.state.armed:
+                if not self._returning_home and not self.landing:
+                    self.get_logger().warning('[OPERATOR_STOP] cooperative return requested by AppDrone')
+                    self._begin_return('operator_requested_return_to_H')
+            elif not self.startup_complete and not self.landing:
+                self._stop_reason = self._stop_reason or 'operator_stop_before_takeoff'
+                self.fault = True
+                self.landing = True
+                self._publish_status('OPERATOR_STOPPED_GROUNDED')
+        self._write_app_live_status()
         sp = PoseStamped()
         # Planner paths, MAVROS local pose and local setpoints share odom.
         sp.header.frame_id = 'odom'
@@ -620,6 +719,14 @@ class PathFollower(Node):
             status_msg.data = self.current_status
             self.status_pub.publish(status_msg)
 
+        # Ground diagnostics still run the complete communications preflight,
+        # but must not enter any takeoff, obstacle-corridor, or flight-control
+        # state machine after that gate passes.  The startup thread exits
+        # before arming; without this timer guard its concurrent TAKEOFF state
+        # could incorrectly trigger an emergency landing on a stationary UAV.
+        if self.diagnostic_no_arm:
+            return
+
         if self.landing:
             self._log_home_state('AUTO_LAND_DESCENT',periodic=True)
             # AUTO.LAND owns descent; never force OFFBOARD again here.
@@ -632,13 +739,32 @@ class PathFollower(Node):
                         if (self.environment_config or {}).get('drone_home'):
                             from flight_gates import home_landing
                             self._landing_result=home_landing(self.pose,self.environment_config)
+                            velocity_vector,velocity_received=self._velocity_sample()
+                            pose_received=self.guard.pose_time if self.guard is not None else None
                             now=time.monotonic()
                             if self._landing_wait_started is None:
                                 self._landing_wait_started=now
-                            fresh=(self.guard is not None and self.guard.pose_time is not None and now-self.guard.pose_time<2.)
-                            from flight_gates import physical_landing_settled
-                            stable=physical_landing_settled(self._landing_result,self._speed,
-                                                           now-self._velocity_received) and fresh
+                            pose_age=(now-pose_received) if pose_received is not None else math.inf
+                            fresh=pose_age<2.
+                            if not self._truth_navigation:
+                                # ISS-29: EKF2 height is not comparable with the
+                                # world height of the H; use PX4 evidence instead.
+                                from flight_gates import sensor_home_landing
+                                p=self.pose.pose.position
+                                self._landing_result=sensor_home_landing(
+                                    (p.x,p.y,p.z),self._ground_reference,self.landed,
+                                    None if self._landed_time is None else now-self._landed_time,
+                                    self.state.armed,None if self._state_time is None else now-self._state_time,
+                                    pose_age,self._speed,now-velocity_received,velocity=velocity_vector)
+                            from flight_gates import physical_contact_settled
+                            # Once PX4 reports landed and disarmed, low fresh
+                            # physical speed can close an off-H failure too.
+                            # H distance/height still determines success below.
+                            if self._truth_navigation:
+                                stable=physical_contact_settled(self._speed,now-velocity_received) and fresh
+                            else:
+                                from flight_gates import sensor_contact_settled
+                                stable=sensor_contact_settled(velocity_vector,now-velocity_received) and fresh
                             self._landing_stable_since=(self._landing_stable_since or now) if stable else None
                             if (now-self._landing_wait_started<5. and
                                     (self._landing_stable_since is None or now-self._landing_stable_since<.5)):
@@ -647,11 +773,13 @@ class PathFollower(Node):
                             if self._landing_stable_since is None or now-self._landing_stable_since<.5:
                                 self._landing_result.update(status='unconfirmed',reason='physical landing did not settle within 5 seconds')
                     self.get_logger().info('[MISSION] Landed and disarmed')
+                    landing_pose_received=self.guard.pose_time if self.guard is not None else None
+                    landing_check_now=time.monotonic()
                     if self.current_status == 'ABORT_LANDING':
                         self._publish_status('ABORT_LANDED')
                     elif ((self.environment_config or {}).get('drone_home') and
-                          (self.pose is None or self.guard is None or self.guard.pose_time is None or
-                           time.monotonic()-self.guard.pose_time > 2.)):
+                          (self.pose is None or landing_pose_received is None or
+                           landing_check_now-landing_pose_received > 2.)):
                         self._landing_result=dict(status='unconfirmed',reason='home_landing_pose_stale_or_unavailable')
                         self.get_logger().error('[MISSION] Incomplete: '+self._landing_result['reason'])
                         self._publish_status('MISSION_INCOMPLETE')
@@ -660,9 +788,14 @@ class PathFollower(Node):
                         self._landing_result.update(reason=return_outcome(self._landing_result)['reason'],horizontal_limit_m=.5)
                         self.get_logger().error(f'[MISSION] Incomplete: landing={self._landing_result} initial_reason={self._stop_reason}')
                         self._publish_status('MISSION_INCOMPLETE')
-                    elif self.fault or getattr(self, '_failed_captures', []) or (getattr(self, '_work', None) or {}).get('unresolved', 0) or not self.startup_complete or (self.guard and (self.guard.skipped or self.guard.fallback_mode or self._planner_status == 'INCOMPLETE')):
+                    elif self.fault or navigation_failure_reason(
+                            getattr(self, '_failed_captures', []), getattr(self, '_work', None)) or not self.startup_complete or (self.guard and (self.guard.skipped or self.guard.fallback_mode or self._planner_status == 'INCOMPLETE')):
                         self.get_logger().error(f'[MISSION] Incomplete: reason={self._stop_reason}; '
-                            f'failed_waypoints={len(self._failed_captures)} unresolved={(self._work or {}).get("unresolved",0)}')
+                            f'failed_waypoints={len(self._failed_captures)}; fault={bool(self.fault)}; '
+                            f'startup_complete={self.startup_complete}; '
+                            f'guard_skipped={len(self.guard.skipped) if self.guard else 0}; '
+                            f'guard_fallback={getattr(self.guard,"fallback_mode",None) if self.guard else None}; '
+                            f'planner_status={self._planner_status}')
                         self._publish_status('MISSION_INCOMPLETE')
                     else:
                         if not (self.environment_config or {}).get('drone_home'):
@@ -677,8 +810,21 @@ class PathFollower(Node):
             elif self.landed and self.state.armed and time.monotonic() - self._last_req_time > 2:
                 if (self.environment_config or {}).get('drone_home'):
                     from flight_gates import home_landing,physical_landing_settled
-                    fresh=self.pose is not None and self.guard and self.guard.pose_time is not None and time.monotonic()-self.guard.pose_time<2.
-                    if not fresh or not physical_landing_settled(home_landing(self.pose,self.environment_config),self._speed,time.monotonic()-self._velocity_received):
+                    velocity_vector,velocity_received=self._velocity_sample()
+                    pose_received=self.guard.pose_time if self.guard is not None else None
+                    now=time.monotonic()
+                    pose_age=(now-pose_received) if pose_received is not None else math.inf
+                    fresh=self.pose is not None and self.guard and pose_age<2.
+                    if self._truth_navigation:
+                        settled=fresh and physical_landing_settled(home_landing(self.pose,self.environment_config),self._speed,now-velocity_received)
+                    else:
+                        from flight_gates import sensor_disarm_ready
+                        p=self.pose.pose.position if self.pose is not None else None
+                        settled=bool(fresh) and sensor_disarm_ready(
+                            (p.x,p.y,p.z),self._ground_reference,self.landed,
+                            None if self._landed_time is None else now-self._landed_time,
+                            pose_age,self._speed,now-velocity_received,velocity=velocity_vector)
+                    if not settled:
                         self.get_logger().warning('[LANDING_GATE] FCU ground flag without settled physical contact; withholding disarm',throttle_duration_sec=2.)
                         self._call_set_mode('AUTO.LAND')
                         return
@@ -703,6 +849,24 @@ class PathFollower(Node):
                 self._sim_seconds()-self._sortie_started_at >= sortie['flight_budget_s']-sortie['return_reserve_s']):
             self._begin_return('sortie_time_budget_return: preserving return reserve')
             return
+        if self.startup_complete and self.state.armed:
+            now_mono=time.monotonic()
+            if now_mono-getattr(self,'_memory_checked_at',0.)>=5.:
+                self._memory_checked_at=now_mono
+                try:
+                    meminfo=open('/proc/meminfo').read()
+                    headroom=host_memory_headroom_mb(meminfo)
+                    available=host_memory_available_mb(meminfo)
+                except OSError:
+                    headroom=available=None
+                if available is not None and available<HOST_MEMORY_AVAILABLE_RETURN_MB:
+                    self._begin_return(f'host_memory_reserve: {available:.0f} MB RAM available '
+                                       f'< {HOST_MEMORY_AVAILABLE_RETURN_MB:.0f} MB (swap would stall telemetry)')
+                    return
+                if headroom is not None and headroom<HOST_MEMORY_RETURN_RESERVE_MB:
+                    self._begin_return(f'host_memory_reserve: {headroom:.0f} MB available+swap '
+                                       f'< {HOST_MEMORY_RETURN_RESERVE_MB:.0f} MB')
+                    return
 
         if getattr(self, 'explicit_capture_control', False):
             self._publish_navigation_work()
@@ -725,9 +889,10 @@ class PathFollower(Node):
                 if self._completion_since is None:
                     self._completion_since = time.monotonic()
                 if time.monotonic() - self._completion_since >= 5.0:
-                    if self._failed_captures or (work or {}).get('unresolved',0):
+                    work_failure = navigation_failure_reason(self._failed_captures, work)
+                    if work_failure:
                         self.fault = True
-                        self._begin_return(f'work_blocked_after_retries: failed_waypoints={len(self._failed_captures)}, unresolved={(work or {}).get("unresolved",0)}')
+                        self._begin_return(work_failure)
                     elif self.guard and (len(self._completed_waypoints) != len(self._coverage_all)
                             or (work or {}).get('pending_sortie_points',0)):
                         self._completion_since = None
@@ -928,9 +1093,15 @@ class PathFollower(Node):
 
     def _velocity_cb(self, msg):
         v = msg.twist.linear
-        self._physical_velocity = (v.x,v.y,v.z)
-        self._speed = .8*self._speed+.2*math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z)
-        self._velocity_received = time.monotonic()
+        with self._velocity_sample_lock:
+            self._physical_velocity = (v.x,v.y,v.z)
+            self._speed = .8*self._speed+.2*math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z)
+            self._velocity_received = time.monotonic()
+
+    def _velocity_sample(self):
+        """Return one coherent physical-velocity sample and its receipt time."""
+        with self._velocity_sample_lock:
+            return self._physical_velocity, self._velocity_received
 
     def _work_cb(self, msg):
         self._work = json.loads(msg.data)
@@ -1138,14 +1309,22 @@ class PathFollower(Node):
 
     def _home_approach_tick(self,home):
         approach=self._home_approach
+        velocity,velocity_received=self._velocity_sample()
+        # Snapshot receipt times before sampling monotonic time. ROS callbacks
+        # can publish a new timestamp between two reads on a multithreaded
+        # executor; reading the clock first can produce a negative age.
+        pose_received=self.guard.pose_time if self.guard is not None else None
         now=time.monotonic()
+        pose_age=now-pose_received if pose_received is not None else math.inf
+        velocity_age=now-velocity_received
         position=(self.pose.pose.position.x,self.pose.pose.position.y,self.pose.pose.position.z)
-        outcome=approach.update(position,self._physical_velocity,self._sim_seconds(),
-            now-self.guard.pose_time,now-self._velocity_received,self.state.armed,self.state.mode)
+        outcome=approach.update(position,velocity,self._sim_seconds(),
+            pose_age,velocity_age,self.state.armed,self.state.mode)
         self.get_logger().info('[HOME_APPROACH] '+json.dumps(dict(phase=approach.phase,
             position_odom=position,position_world=[v-d for v,d in zip(position,self.environment_config['world_to_odom'])],
             target_odom=approach.target,horizontal_error_m=math.dist(position[:2],approach.home[:2]),
-            horizontal_speed_mps=math.hypot(*self._physical_velocity[:2]),velocity_odom=self._physical_velocity,
+            horizontal_speed_mps=math.hypot(*velocity[:2]),velocity_odom=velocity,
+            pose_age_s=pose_age,velocity_age_s=velocity_age,
             stable_seconds=self._sim_seconds()-approach.stable_since if approach.stable_since is not None else 0.,
             pose_frame=self.pose.header.frame_id,local_position=(self._local_pose.pose.position.x,
                 self._local_pose.pose.position.y,self._local_pose.pose.position.z) if self._local_pose else None,
@@ -1265,7 +1444,7 @@ class PathFollower(Node):
                 apartment_association='to_confirm') if phase == 'initial' else None),
             building_ref=None, facade_ref=None, floor_ref=None, apartment_ref=None,
             localization_status='to_verify',
-            anomaly_source='yolov11_prediction', notification_enabled=False)
+            anomaly_source='post_flight_analysis', notification_enabled=False)
         if phase == 'revisit':
             request.update(self._revisit_context)
         self._capture_request = request
@@ -1280,6 +1459,7 @@ class PathFollower(Node):
                 f'outcome={self._capture_outcome} next_remaining={len(self.path)-1}')
         if not self._primary_done and self.path and self._capture_outcome and self._capture_outcome['outcome'] == 'processed':
             self._completed_waypoints.add(self._inspection_key(self.path[0]))
+            self._persist_verified_campaign_capture(self.path[0])
         self._inspection_hold = None
         self._capture_request = self._capture_outcome = None
         self._stable_since = None
@@ -1292,6 +1472,26 @@ class PathFollower(Node):
             self.guard.replans.clear()
         if not self.path:
             self._on_path_complete()
+
+    def _persist_verified_campaign_capture(self, pose):
+        """Durably checkpoint a camera-accepted, hash-matched photo during flight."""
+        checkpoint_value=os.environ.get('SAADA_CHECKPOINT')
+        request=getattr(self,'_capture_request',None) or {}
+        if not checkpoint_value:
+            return
+        config=self.environment_config or {}
+        config_path=PathlibPath(config.get('_path',''))
+        run_dir=config_path.parent if config_path.name else None
+        if run_dir is None:
+            return
+        try:
+            from campaign_checkpoint import persist_capture
+            proof=persist_capture(checkpoint_value,run_dir,request,self._coverage_plan,
+                config.get('environment',{}).get('asset_sha256'))
+            if proof:
+                self.get_logger().info(f'[CAMPAIGN_CHECKPOINT] photographed key={proof["coverage_key"]} proof={proof["image"]}')
+        except (OSError,ValueError,TypeError,json.JSONDecodeError) as exc:
+            self.get_logger().warning(f'[CAMPAIGN_CHECKPOINT] could not persist accepted capture: {type(exc).__name__}: {exc}')
 
     # ---- Helpers -------------------------------------------------------------
 
@@ -1316,9 +1516,32 @@ class PathFollower(Node):
             pending.cancel()
         if mode==getattr(self,'_requested_mode',None) and now-getattr(self,'_mode_requested_at',0.)<1.:
             return
+        caller=sys._getframe(1)
+        p=self.pose.pose.position if self.pose is not None else None
+        target=self.path[0].pose.position if self.path else None
+        detail=dict(mode=mode,caller=f'{caller.f_code.co_name}:{caller.f_lineno}',
+            phase=getattr(self,'_phase',None),status=self.current_status,
+            armed=bool(getattr(self.state,'armed',False)),current_mode=getattr(self.state,'mode',None),
+            landing=bool(self.landing),returning_home=bool(self._returning_home),
+            reason=self._stop_reason or None,
+            guard_failure=getattr(self.guard,'last_failure',None) if self.guard else None,
+            battery_percent=self._battery_end,
+            position_odom=([p.x,p.y,p.z] if p is not None else None),
+            target_odom=([target.x,target.y,target.z] if target is not None else None))
+        self.get_logger().warning('[MODE_REQUEST] '+json.dumps(detail,allow_nan=False))
         req = SetMode.Request(custom_mode=mode)
         self._requested_mode,self._mode_requested_at=mode,now
-        self._mode_pending=self.mode_cli.call_async(req)
+        future=self.mode_cli.call_async(req)
+        self._mode_pending=future
+        def report_mode_response(done):
+            try:
+                response=done.result()
+                outcome=dict(mode=mode,caller=detail['caller'],mode_sent=bool(response.mode_sent),error=None)
+            except Exception as exc:
+                outcome=dict(mode=mode,caller=detail['caller'],mode_sent=False,
+                             error=f'{type(exc).__name__}: {exc}')
+            self.get_logger().warning('[MODE_RESPONSE] '+json.dumps(outcome,allow_nan=False))
+        future.add_done_callback(report_mode_response)
 
     def _set_param(self, name: str, value: int | float, use_float: bool) -> bool:
         """Set one PX4 parameter using the service's declared wire type."""
@@ -1470,18 +1693,72 @@ class PathFollower(Node):
             self._set_phase(phases[status])
         if hasattr(self, '_nav_work_pub') and self.explicit_capture_control:
             self._publish_navigation_work()
+        self._write_app_live_status()
+
+    def _write_app_live_status(self):
+        if not getattr(self, '_app_status_file', None):
+            return
+        try:
+            target = None
+            if self.path:
+                p = self.path[0].pose.position
+                target = [p.x, p.y, p.z]
+            pose = getattr(self, 'pose', None)
+            position_odom = None
+            pose_acquired_at = None
+            pose_frame = None
+            yaw_world = None
+            if pose is not None:
+                p = pose.pose.position
+                position_odom = [float(p.x), float(p.y), float(p.z)]
+                stamp = pose.header.stamp
+                pose_acquired_at = float(stamp.sec) + float(stamp.nanosec) * 1e-9
+                pose_frame = pose.header.frame_id
+                q = pose.pose.orientation
+                yaw_world = math.atan2(2.0*(float(q.w)*float(q.z)+float(q.x)*float(q.y)),
+                    1.0-2.0*(float(q.y)*float(q.y)+float(q.z)*float(q.z)))
+            offset = (self.environment_config or {}).get('world_to_odom', [0., 0., 0.])
+            position_world = ([v-float(d) for v,d in zip(position_odom,offset)]
+                              if position_odom is not None else None)
+            payload = dict(updated_at=time.time(), status=self.current_status,
+                position_received_at=self._navigation_pose_received_at,
+                position_source='gazebo_ground_truth' if self._truth_navigation else 'mavros_px4_local',
+                position_odom=position_odom,
+                position_world=position_world, yaw_world=yaw_world, pose_acquired_at=pose_acquired_at,
+                pose_frame=pose_frame,
+                phase=getattr(self,'_phase','STARTING'), armed=bool(getattr(getattr(self,'state',None),'armed',False)), mode=getattr(getattr(self,'state',None),'mode',''),
+                planned=len(self._coverage_all), reached=len(self._visited_waypoints),
+                captured=len(self._completed_waypoints), failed=len(self._failed_captures),
+                current_waypoint=self._waypoint_key(self.path[0]) if self.path else None,
+                current_target_odom=target, return_result=getattr(self,'_landing_result',None),
+                stop_reason=self._stop_reason or None,
+                mission_id=getattr(self,'_app_mission',{}).get('app_mission_id'))
+            path = PathlibPath(self._app_status_file)
+            path.parent.mkdir(parents=True,exist_ok=True)
+            temporary = path.with_suffix('.partial.json')
+            temporary.write_text(json.dumps(payload,allow_nan=False)+'\n')
+            temporary.replace(path)
+        except (OSError, TypeError, ValueError) as exc:
+            self.get_logger().warning(f'[APP_STATUS] Could not persist live status: {type(exc).__name__}',throttle_duration_sec=10.)
 
 
 def main():
     rclpy.init()
     node = PathFollower()
-    executor = MultiThreadedExecutor(num_threads=4)
+    # Keep independent acquisition streams and the OFFBOARD control timer
+    # schedulable while OctoMap snapshots are refreshed from 4 Hz depth data.
+    # Freshness and synchronizer gates remain authoritative; extra workers only
+    # reduce executor queueing, they do not accept stale samples.
+    executor = MultiThreadedExecutor(num_threads=8)
     executor.add_node(node)
+    stalls = StallMonitor(node.get_logger().warning)
+    stalls.start()
     try:
         executor.spin()
     except KeyboardInterrupt:
         pass
     finally:
+        stalls.close()
         if node.guard:
             node.guard.close()
         node.destroy_node()

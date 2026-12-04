@@ -12,6 +12,7 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { SaadaPage } from "./pages/SaadaPage";
 import { InspectionsPage } from "./pages/InspectionsPage";
 import { AnomaliesPage } from "./pages/AnomaliesPage";
+import { AiAnalysisPage } from "./pages/AiAnalysisPage";
 import "./styles.css";
 
 function App() {
@@ -48,6 +49,7 @@ function App() {
         <Route path="inspections" element={user?.role === "admin" ? <InspectionsPage /> : <RecordsPage kind="inspections" />} />
         <Route path="inspections-terrain" element={user?.role === "admin" ? <RecordsPage kind="inspections" /> : <Navigate to="/app/inspections" replace />} />
         <Route path="anomalies" element={<AnomaliesPage />} />
+        <Route path="analyse-ia" element={user?.role === "admin" ? <AiAnalysisPage /> : <Navigate to="/app" replace />} />
         <Route path=":kind" element={<RecordsPage />} />
         <Route path=":kind/:id" element={<DetailPage />} />
       </Route>

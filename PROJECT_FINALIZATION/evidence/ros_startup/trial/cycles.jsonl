@@ -1,0 +1,1 @@
+{"cycle": 1, "exit_code": 1, "duration_s": 2, "host_clean_after": true, "free_c_gb": "92", "run": "full_inspection_20261201_111552_11957", "last_stage": "selected", "size_mb": 0.0, "outcome": "not_reached", "first_blocked": null, "last_blocked": null, "silent_nodes": null, "shm_transport_errors": 0, "armed": false, "cause": "pile non prête (dernière étape : selected)"}

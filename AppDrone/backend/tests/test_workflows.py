@@ -820,3 +820,19 @@ def test_password_spaces_preserved(client, auth):
         ).status_code
         == 401
     )
+
+
+def test_openapi_schema_is_not_published_in_production(monkeypatch):
+    import importlib
+    from app import config, main
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setenv("SECRET_KEY", "x" * 40)
+    monkeypatch.setenv("SMTP_HOST", "smtp.invalid")
+    monkeypatch.setenv("FRONTEND_URL", "https://residia.invalid")
+    monkeypatch.setenv("DEMO_SEED", "false")
+    try:
+        importlib.reload(config); importlib.reload(main)
+        assert main.app.openapi_url is None and main.app.docs_url is None and main.app.redoc_url is None
+    finally:
+        monkeypatch.undo(); importlib.reload(config); importlib.reload(main)
+    assert main.app.openapi_url == "/api/openapi.json"

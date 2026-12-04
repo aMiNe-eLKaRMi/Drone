@@ -43,9 +43,17 @@ test("Saada : une mission bâtiment depuis le navigateur avec retour vérifié",
 
   await page.goto("/app/inspections");
   await expect(page.getByText("Disponible", { exact: true })).toBeVisible({ timeout: 60_000 });
-  const targetReference="SAADA-PREVIEW-42-B01";
+  const targetReference=process.env.BUILDING_TARGET || "SAADA-PREVIEW-42-B01";
   await page.getByRole("radio", { name: /Bâtiments/ }).click();
-  await page.locator(".saada-target").filter({hasText:targetReference}).locator("input").check();
+  // The list shows labels (« Bâtiment A »), not source references (30 Nov 2026).
+  const tree = await page.evaluate(async () => {
+    const token = sessionStorage.getItem("residia.session");
+    return (await fetch("/api/saada/tree", { headers: token ? { Authorization: `Bearer ${token}` } : {} })).json();
+  });
+  const building = tree.buildings.find((b: any) => b.reference === targetReference);
+  expect(building, `bâtiment ${targetReference} dans l’inventaire`).toBeTruthy();
+  await page.locator(".saada-target").filter({ has: page.locator("strong", { hasText: new RegExp(`^${building.label || building.reference}$`) }) })
+    .locator("input[type=checkbox]").check();
   await page.getByRole("button", { name: "Calculer le plan", exact: true }).click();
   await expect(page.getByRole("button", { name: "Lancer l’inspection", exact: true }))
     .toBeVisible({ timeout: 15 * 60_000 });
@@ -83,4 +91,17 @@ test("Saada : une mission bâtiment depuis le navigateur avec retour vérifié",
   await page.goto("/app/inspections");
   await page.screenshot({ path: path.join(evidence, "05-saada-building-results.png"), fullPage: true });
   expect(final.mission_id).toBe(missionId);
+  // 30 Nov 2026: same strictness as the apartment chain (spec A). An HTTP
+  // 200 or a terminal state is never enough: the mission must be finished
+  // and EVERY sortie must end on the H (< 0.5 m), disarmed.
+  expect(final.status, "mission bâtiment terminée").toBe("finished");
+  const runs = final.executor?.runs || [];
+  expect(runs.length, "au moins une sortie").toBeGreaterThan(0);
+  console.log(`BUILDING_SORTIES=${runs.length}`);
+  for (const run of runs) {
+    const rs = run.run_status || {};
+    expect(rs.landing_result?.status, `${run.run_id} atterrissage`).toBe("landed_on_H");
+    expect(Number(rs.landing_result?.horizontal_error_m), `${run.run_id} écart au H`).toBeLessThan(0.5);
+    expect(rs.disarm_confirmed, `${run.run_id} désarmement`).toBe(true);
+  }
 });

@@ -1,0 +1,5 @@
+RESULT rgbonly_4hz rate=4 1280x720 subscribe=rgb env=[]: 1997 -> 3013 MB over 180 s (338 MB/min); rgb_frames_10s=40 cpu_cores=0.42
+RESULT depthonly_4hz rate=4 1280x720 subscribe=depth env=[]: 1915 -> 2415 MB over 180 s (166 MB/min); rgb_frames_10s=39 cpu_cores=0.39
+RESULT half_4hz rate=4 640x360 subscribe=yes env=[]: 1949 -> 2969 MB over 180 s (340 MB/min); rgb_frames_10s=40 cpu_cores=0.38
+RESULT hw_cpu_4hz rate=4 1280x720 subscribe=yes env=[]: 1996 -> 3014 MB over 180 s (339 MB/min); rgb_frames_10s=40 cpu_cores=0.46
+RESULT soft_cpu_4hz rate=4 1280x720 subscribe=yes env=[LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe]: 3293 -> 3293 MB over 180 s (0 MB/min); rgb_frames_10s=39 cpu_cores=1.92

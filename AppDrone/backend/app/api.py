@@ -7,10 +7,8 @@ from . import schemas as S
 from .access import (
     MODELS,
     accessible,
-    owned_ids,
     scoped_query,
     inspection_writable,
-    require_write,
 )
 from .config import settings
 from .database import get_db
@@ -30,8 +28,6 @@ from .models import (
     StatusChange,
     Ticket,
     User,
-    Zone,
-    ReopenRequest,
     SimulatorMission,
     now,
 )
@@ -46,7 +42,6 @@ from .services import (
     notify,
     notify_admins,
     notify_intervention,
-    owners,
     progress_intervention,
     selected_apartments,
     send_link,

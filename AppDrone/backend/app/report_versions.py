@@ -2,9 +2,9 @@
 
 import hashlib
 import json
-from pathlib import Path
 from sqlalchemy import select, func, and_
 from .config import settings
+from .nomenclature import building_label
 from .models import (
     Anomaly,
     Attachment,
@@ -47,7 +47,9 @@ def freeze_report(db, report):
                     "completed_date",
                 ),
             ),
-            building_name=ins.building.name,
+            # ISS-46: client documents show « Bâtiment L », never the source
+            # simulator identifier (« preview_B011 »).
+            building_name=building_label(ins.building),
             residence_name=ins.building.residence.name,
             address=ins.building.residence.address,
             responsible_name=inspector.name,
@@ -71,9 +73,11 @@ def freeze_report(db, report):
                         "severity",
                         "location",
                         "status",
+                        "source",
                     ),
                 ),
                 apartment_ids=[p.id for p in a.apartments],
+                apartment_codes={p.id: p.code or p.reference for p in a.apartments},
                 recipient_apartment_ids=[p.id for p in a.recipients]
             )
         )
@@ -196,6 +200,8 @@ def visible_snapshot(db, report, viewer):
     for anomaly in snapshot["anomalies"]:
         for field in ("apartment_ids", "recipient_apartment_ids"):
             anomaly[field] = [i for i in anomaly[field] if i in allowed]
+        # Only the viewer's own units are named (JSON keys are strings once stored).
+        anomaly["apartment_codes"] = {k: v for k, v in (anomaly.get("apartment_codes") or {}).items() if int(k) in allowed}
     aid = {a["id"] for a in snapshot["anomalies"]}
     snapshot["interventions"] = [
         i

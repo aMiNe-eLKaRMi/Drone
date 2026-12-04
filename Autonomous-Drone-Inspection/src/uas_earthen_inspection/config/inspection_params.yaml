@@ -31,8 +31,8 @@
     revisit_waypoints_topic: "/planner/revisit_waypoints"
     uav_pose_topic: "/uas1/local_position/pose"
 
-    # Execution Parameters (Launch matrix configuration)
-    detector_backend: "rag_vlm" # Options: raw_vlm | rag_vlm | yolo
+    # Execution Parameters. No onboard detector since 4 Dec. 2026: photos are
+    # analysed after the flight in AppDrone (Groq vision).
     flight_strategy: "revisit"  # Options: single_pass | revisit
 
     # Defect Ambiguity Band Parameters
@@ -61,14 +61,3 @@
     cy: 240.0
     image_width: 640
     image_height: 480
-
-    # Knowledge Base & Model Paths
-    ontology_json_path: "knowledge_base/defect_ontology.json"
-    prompts_yaml_path: "knowledge_base/prompts.yaml"
-    clip_embeddings_path: "models/embeddings/clip_kb_embeddings.pt"
-    yolo_confidence: 0.5
-    yolo_iou: 0.45
-    yolo_image_size: 640
-    yolo_device: "cuda:0"
-    yolo_gpu_name: "RTX 4060"
-    yolo_weights_path: "models/yolo/yolo_earthen_v11.pt"

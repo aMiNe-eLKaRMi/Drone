@@ -23,7 +23,7 @@ Argument parsing:
   BEFORE calling argparse. This fixes the bug where argparse ignores --timeout etc.
   when they appear after the '--' ROS separator.
 """
-import argparse, math, os, sys, time, csv
+import argparse, math, os, sys, time, csv, tempfile
 
 ros_site = "/opt/ros/humble/lib/python3.10/site-packages"
 if ros_site not in sys.path and os.path.exists(ros_site):
@@ -344,11 +344,10 @@ def main():
     p.add_argument('--goal-y',  type=float, default=7.0,   help='Goal Y (m)')
     p.add_argument('--goal-z',  type=float, default=1.5,   help='Goal Z (m)')
     p.add_argument('--timeout', type=float, default=120.0, help='Mission timeout (s)')
-    p.add_argument('--csv',     default='/tmp/maze_nav.csv', help='Telemetry CSV path')
+    p.add_argument('--csv',     default=os.path.join(tempfile.gettempdir(), 'maze_nav.csv'), help='Telemetry CSV path')
     args = p.parse_args(user_argv)
 
     # Log the parsed args so we can verify in the output
-    import logging
     print(f'[maze_navigator] args: goal=({args.goal_x},{args.goal_y},{args.goal_z}) '
           f'timeout={args.timeout}s csv={args.csv}', flush=True)
 

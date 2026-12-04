@@ -1,0 +1,178 @@
+start 2026-12-04T16:34:59Z
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} simulation_reset=fresh_PX4_Gazebo_and_battery_after_confirmed_H_landing
+[CAMPAIGN] total_points=3 acquired=0 remaining=3
+[CAMPAIGN] sortie=12 completed=0 checkpoint=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/flight_validation_no_onboard_ai_20261204/coverage_checkpoint.json
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/cc43ea51-62aa-4deb-9344-054cbceef3aa/navigation_config.json
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef (rendu Gazebo ; aucune inférence embarquée)
+{"ok": true, "measured": {"mem_available_mb": 11605, "run_disk_free_gb": 777.3, "host_disk_free_gb": 57.3, "gpu_free_mb": 7623, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+[SORTIE_BUDGET] 2200.0s (mode=normal; battery return threshold remains 15% and return reserve is preserved)
+[NAV_PROFILE] visual_odometry=false
+Carte : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+Journaux et résultats : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163527_252393
+Préparation Docker/PX4/ROS (la première compilation peut être longue)…
+ Container uas_sim Recreate 
+ Container uas_sim Recreated 
+ Container uas_sim Starting 
+ Container uas_sim Started 
+PX4_WORKQUEUE_PATCH=already_applied
+PX4 déjà compilé : réutilisation du binaire.
+Starting >>> uas_earthen_inspection
+Finished <<< uas_earthen_inspection [2.01s]
+
+Summary: 1 package finished [2.10s]
+ROS workspace built: uas_earthen_inspection
+Préparation visuelle haute fidélité : géométrie originale, UV et normales conservés…
+[PHYSICS] mode=static_boxes, boxes=408
+simulation runtime clean
+tmux session 'uas_obstacle' — windows: 0=px4_gz (gz_x500_depth)  1=mavros  2=camera_bridge  3=fly.
+After pxh> appears: you can still set params manually if the script skips them.
+Switch: Ctrl-b 0|1|2   detach: Ctrl-b d   attach: tmux attach -t uas_obstacle
+Chargement réel de Gazebo et de la caméra… (jusqu’à 10 minutes pour une carte lourde)
+En attente des images RGB… (589 s restantes)
+[GAZEBO_GPU_RENDERER] ACTIVE (software): llvmpipe (LLVM 15.0.7, 256 bits)
+ROS depth tap disabled: the converter, sanitizer and communication preflight provide consumer-side timing without an extra subscriber.
+[NAV] Measured Gazebo -> odom translation: (-53.50381906336825, 43.92209365963794, 0.08134945316125858)
+[NAV] Drone spawned at Gazebo (54.00000000006239, -43.99999999999858, 0.019999859650831342); local ENU (0.4961809366941452, -0.07790634036064148, 0.10134931281208992)
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} total_points=3 remaining_before=3 sortie_points=3
+[INVENTORY] {"buildings": 16, "facades": 64, "floors": 56, "apartments": 224}
+[PREFLIGHT_ROUTE] index=1/3 waypoint=WP_0001 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC1 elapsed_s=0.001 route_valid segments=6
+[PREFLIGHT_ROUTE] index=2/3 waypoint=WP_0002 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC1 elapsed_s=0.000 route_valid segments=1
+[PREFLIGHT_ROUTE] index=3/3 waypoint=WP_0003 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC4 elapsed_s=0.000 route_valid segments=2
+[PREFLIGHT_RETURN] {"strategy": "astar_return_margin", "start": [-52.58435014750521, 85.15049365963793, 10.127319453161258], "goal": [0.49618093663175245, -0.07790634036206256, 4.581349453161258], "attempts": [{"candidate": [0.49618093663175245, -0.07790634036206256, 4.581349453161258], "status": "found", "elapsed_s": 0.5548, "expanded": 5757, "frontier": 10781, "limit": 200000, "segments": 6, "edge_checks": 5771}], "history_points": 9, "elapsed_s": 0.5577, "margin_m": 1.0, "segments": 6, "length_m": 112.011, "outcome": "route_found"}
+[CAMPAIGN] validated_sortie_points=3 estimated_flight_s=298.3 budget_s=2200.0
+{
+  "buildings_planned": 1,
+  "facades_planned": 2,
+  "inspection_waypoints_generated": 3,
+  "validated_routes": 3,
+  "search_retries": [],
+  "inventory_counts": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "return_search": {
+    "strategy": "astar_return_margin",
+    "start": [
+      -52.58435014750521,
+      85.15049365963793,
+      10.127319453161258
+    ],
+    "goal": [
+      0.49618093663175245,
+      -0.07790634036206256,
+      4.581349453161258
+    ],
+    "attempts": [
+      {
+        "candidate": [
+          0.49618093663175245,
+          -0.07790634036206256,
+          4.581349453161258
+        ],
+        "status": "found",
+        "elapsed_s": 0.5548,
+        "expanded": 5757,
+        "frontier": 10781,
+        "limit": 200000,
+        "segments": 6,
+        "edge_checks": 5771
+      }
+    ],
+    "history_points": 9,
+    "elapsed_s": 0.5577,
+    "margin_m": 1.0,
+    "segments": 6,
+    "length_m": 112.011,
+    "outcome": "route_found"
+  },
+  "collision_volumes": 408,
+  "mode": "buildings"
+}
+[PREFLIGHT] valid_points=3 unavailable_views=0
+Démarrage de la validation des captures…
+Images caméra et position PX4 reçues ; mission simulée en cours. Ctrl+C arrête et exporte aussi la vidéo.
+Suivi : tail -f '/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163527_252393/navigation.log' '/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163527_252393/perception.log'
+[SIM] demandé=×1 obtenu=×0.821 moyenne=×0.805 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.693 moyenne=×0.777 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.755 moyenne=×0.773 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.738 moyenne=×0.767 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.715 moyenne=×0.756 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.718 moyenne=×0.751 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.725 moyenne=×0.749 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.704 moyenne=×0.745 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.703 moyenne=×0.741 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.703 moyenne=×0.738 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.646 moyenne=×0.732 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.660 moyenne=×0.727 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.662 moyenne=×0.723 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.678 moyenne=×0.720 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.721 moyenne=×0.720 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.773 moyenne=×0.723 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.728 moyenne=×0.723 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.767 moyenne=×0.725 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.789 moyenne=×0.728 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.829 moyenne=×0.733 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.763 moyenne=×0.734 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.768 moyenne=×0.735 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.735 moyenne=×0.735 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.801 moyenne=×0.738 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.780 moyenne=×0.739 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.709 moyenne=×0.738 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.798 moyenne=×0.740 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.815 moyenne=×0.743 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.732 moyenne=×0.742 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.781 moyenne=×0.743 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.798 moyenne=×0.745 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.813 moyenne=×0.747 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.773 moyenne=×0.750 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.868 moyenne=×0.753 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.940 moyenne=×0.758 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.952 moyenne=×0.763
+[SIM] demandé=×1 obtenu=×0.960 moyenne=×0.768
+[SIM] demandé=×1 obtenu=×0.795 moyenne=×0.768 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.891 moyenne=×0.771 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.938 moyenne=×0.775 — inférieur au facteur demandé (charge/pauses)
+[SIM] demandé=×1 obtenu=×0.953 moyenne=×0.779
+[SIM] demandé=×1 obtenu=×0.919 moyenne=×0.782 — inférieur au facteur demandé (charge/pauses)
+Mission terminée partiellement. Raison exacte :
+[python3-3] [INFO] [1796402473.248261588] [path_follower]: [MISSION] Stopping because: all_inspection_waypoints_and_revisits_completed
+[python3-3] [ERROR] [1796402668.567407555] [path_follower]: [MISSION] Stopping because: home_descent_corridor_unsafe: position=(0.44895893116654406, -0.10545587428064351, 0.1132065059719255), frame=odom
+[python3-3] [ERROR] [1796402671.397269388] [path_follower]: [MISSION] Incomplete: reason=all_inspection_waypoints_and_revisits_completed; failed_waypoints=0; fault=False; startup_complete=True; guard_skipped=0; guard_fallback=AUTO.LAND; planner_status=IDLE
+Arrêt de l’enregistrement et export vidéo…
+recorders clean
+stopped tmux session uas_obstacle
+simulation runtime clean
+{"reset_count": 5, "gps_streams": {"sensor_gps": {"count": 375, "first_timestamp_s": 7.92, "last_timestamp_s": 381.92, "median_interval_s": 1.0, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 381912000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.1904023140668869, "latitude_deg": 31.629103150604408, "longitude_deg": -7.980531105490502, "altitude_msl_m": 465.4531555175781}}, "vehicle_gps_position": {"count": 3007, "first_timestamp_s": 6.92, "last_timestamp_s": 382.668, "median_interval_s": 0.124, "max_interval_s": 0.132, "last_sample": {"timestamp_sample": 382636000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.14826132357120514, "latitude_deg": 31.629106814717815, "longitude_deg": -7.980529644308231, "altitude_msl_m": 466.29638671875}}}, "mag_stream": {"count": 375, "first_timestamp_s": 7.892, "last_timestamp_s": 381.892, "max_interval_s": 1.02, "last_sample": {"timestamp_sample": 381872000, "device_id": 197388, "x": -0.00650749122723937, "y": -0.31250977516174316, "z": 0.23518265783786774, "error_count": 0}}}
+RAPPORT : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163527_252393/anomalies/inspection_report.md
+Mission summary
+inspection_waypoints_generated: 3
+inspection_waypoints_completed: 3
+inspection_waypoints_failed: 0
+buildings_planned: 1
+buildings_inspected: 1
+frames_captured: 3
+frames_valid: 3
+raw_detections: 0
+candidate_anomalies: 0
+merged_observations: 0
+revisits_completed: 0
+false_positives: 0
+unique_confirmed_anomalies: 0
+unresolved: 0
+battery_start: 100.0
+battery_end: 75.99999904632568
+mission_status: ABORT_LANDED
+stop_reason: home_descent_corridor_unsafe: position=(0.44895893116654406, -0.10545587428064351, 0.1132065059719255), frame=odom
+[SIM] Bilan : demandé ×1, moyenne obtenue ×0.789
+Dossier de cette exécution : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163527_252393
+[CAMPAIGN] total_points=3 acquired=3 remaining=0 retryable_failed=0
+[CAMPAIGN] photographed=3 unresolved=0 checkpoint=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/flight_validation_no_onboard_ai_20261204/coverage_checkpoint.json
+exit=0 run=rosbags/full_inspection_20261204_163527_252393 2026-12-04T16:45:25Z
+mission state restored; executor: active

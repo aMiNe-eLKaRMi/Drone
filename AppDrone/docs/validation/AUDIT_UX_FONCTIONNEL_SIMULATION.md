@@ -1,6 +1,6 @@
-# Audit UX, fonctionnel et simulation — 28 novembre 2026 (phase interrompue)
+# Audit UX, fonctionnel et simulation — 28 novembre 2026
 
-> **État : INCOMPLET.** Cette phase s'est arrêtée parce que la limite d'utilisation a été atteinte. Les résultats ci-dessous sont prouvés. Ce qui n'a pas été fait est indiqué comme NON TESTÉ dans la section 16. Le projet **n'est pas déclaré terminé**.
+> **État :** l'audit est terminé, sauf une limite : la fuite mémoire de Gazebo n'est pas corrigée (cause confirmée ; la correction demande une décision, voir section 8). Le projet **n'est donc pas déclaré terminé**.
 
 ## 1. Résumé
 
@@ -12,7 +12,9 @@
 | Double `<main>` et double marge sur les pages Anomalies, Saada et Inspections | CORRIGÉ ET RETESTÉ |
 | Tableau de bord par rôle, vue 3D (lettres des bâtiments, boutons, clavier) | CORRIGÉ ET RETESTÉ (navigateur) |
 | Fuite mémoire Gazebo | CAUSE CONFIRMÉE au sol (pilote GPU WSL d3d12), pas encore corrigée |
-| Vol de bout en bout depuis le navigateur avec la nouvelle nomenclature | NON TESTÉ (test écrit : `e2e/saada-chain-codes.spec.ts`) |
+| Vol de bout en bout depuis le navigateur (C5 + C6) | VALIDÉ : 28 photos, atterrissage à 0,042 m du H, désarmé, import dans la bonne mission |
+| Arrêt depuis l'interface pendant un vol (D5) | VALIDÉ : retour au H à 0,027 m, désarmé, aucune nouvelle sortie |
+| Redémarrage des services sans perte de données | VALIDÉ |
 
 ## 2–3. Architecture et services
 
@@ -69,11 +71,38 @@ Mesures dans `audit_ux_20261128/gz_memory_variants.log` :
 
 Le retour anticipé sur réserve mémoire reste une **protection, pas une correction**.
 
+## 8 bis. Essai en vol du rendu logiciel
+
+Le rendu logiciel a été activé pour un seul vol, via `APPDRONE_GZ_RENDERER=software` (nouvelle option de l'exécuteur ; la valeur par défaut reste `gpu`). Mission de test `510acc64-3c20-4b43-9646-e60975244445`, runs `…211833_8974`, `…211959_9296` et `…212126_9620`.
+
+**Résultat : ÉCHEC sûr.** Le drone n'a jamais été armé : il est resté sur le H, désarmé, sans photo.
+
+**Cause :** une sécurité volontaire du lanceur refuse de voler si la caméra est rendue en logiciel (`[GAZEBO_GPU_RENDERER] ERROR: Gazebo camera renderer is software: llvmpipe`).
+
+Conformément à la consigne, cette sécurité **n'a pas été assouplie**. L'exécuteur est revenu en GPU (le fichier de configuration du test a été supprimé et le service redémarré).
+
+**Décision à prendre :** soit accepter des captures rendues en logiciel (il faudra alors revoir cette sécurité et mesurer la charge CPU en vol), soit essayer une version plus récente du pilote Mesa ou WSL. D'ici là, le retour sur réserve mémoire reste la protection en place.
+
 ## 9. Identifiants et preuves
 
 - Sauvegarde de la base avant migration : `AppDrone/data/backups/residia_before_nomenclature_20261128.dump` (32 tables).
 - Correspondance anciens noms → nouveaux codes : `audit_ux_20261128/correspondance_nomenclature.csv` (240 appartements).
 - Les relations sont identiques avant et après la migration : 12 achats, 56 missions, 2 234 pièces jointes.
+- **Vol C5 + C6** (`audit_ux_20261128/vol_chaine_C5_C6.log`) :
+  - mission `ac7faf87-9856-42c7-b4c0-c2de504fdd5c`, run `full_inspection_20261128_205216_1380` ;
+  - le simulateur a reçu exactement `SAADA-PREVIEW-42-B03-E01-A01` et `-A02` (fichier `target_manifest.json`) ;
+  - toutes les vues ont été réalisées (`all_inspection_waypoints_and_revisits_completed`) ;
+  - atterrissage `landed_on_H` à 0,042 m, désarmement confirmé ;
+  - inspection n° 281 (Bâtiment C, terminée, 29 photos), 1 candidate YOLO affichée « Bâtiment C · Façade 4 · Étage 1 · Appartement à confirmer » ;
+  - **une seule** ligne d'audit d'import malgré 14 minutes de consultation de l'état ;
+  - captures : `chaine-selection-C5-C6.png`, `chaine-photo-ac7faf87.png`.
+- **Vol avec arrêt D5** (`vol_arret_D5.log`) :
+  - mission `2ba91f10-3aad-4e6a-9ef8-b603dd3b678c`, run `full_inspection_20261128_210730_6043` ;
+  - arrêt `operator_requested_return_to_H` ;
+  - atterrissage `landed_on_H` à 0,027 m, désarmé ;
+  - 3 photos, inspection n° 282 (Bâtiment D) ;
+  - un seul run, donc aucune sortie après l'arrêt.
+- **Redémarrage** (`docker compose restart`) : utilisateurs, résidences, bâtiments (codes inclus), appartements, achats, inspections, pièces jointes (2 370 fichiers présents sur le disque), anomalies et missions sont **identiques** avant et après.
 - Le checkpoint `c880868e` est inchangé (`a8eb8d6d80248558`, 1 628 points). DataSum est inchangé (1 628 photos, 179 Mo).
 
 ## 10–12. Problèmes, causes et corrections
@@ -135,18 +164,21 @@ Côté interface, `frontend/src/naming.ts` traduit les références techniques d
 - pages : `Dashboard`, `ActionCenter`, `AnomaliesPage`, `SaadaPage`, `SaadaModelViewer`, `InspectionsPage`, `RecordsPage`, `DetailPage`, `EntityForm`, `TicketWizard`
 - tests : `e2e/ux-tour.spec.ts`, `saada-chain-codes.spec.ts`, `api_nomenclature_probe.py` (nouveaux) ; `application`, `business-v2`, `accounts-apartments`
 
+**Simulateur :**
+- `scripts/appdrone_executor.py` : fonction `gz_renderer()`, option `APPDRONE_GZ_RENDERER`, `gpu` par défaut
+- `tests/simulation/test_executor_renderer.py` (nouveau ; 18/18 avec les tests de l'exécuteur)
+
 ## 16. Non testé
 
 | Élément | Raison |
 |---|---|
-| Vol complet depuis le navigateur sur C5 + C6, puis arrêt pendant le vol | Limite d'utilisation atteinte avant le lancement. Commande : `cd frontend && E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/saada-chain-codes.spec.ts` (puis `STOP_AFTER_PHOTO=1 CHAIN_CODES=D5`) |
 | Vol complet en rendu logiciel (`LIBGL_ALWAYS_SOFTWARE=1`) | Non effectué : il faut vérifier la charge CPU et la cadence des images en vol |
-| Redémarrage complet de l'hôte sans perte de données | Non effectué |
+| Redémarrage complet de l'hôte Windows/WSL | Non effectué (seuls les services Docker ont été redémarrés) |
 | Lecteur d'écran et contraste mesuré | Non effectués |
 
 ## 17. Problèmes restants
 
-- La fuite mémoire de Gazebo reste à corriger. La cause est confirmée au sol (pilote GPU d3d12) ; la solution du rendu logiciel n'a pas encore été essayée en vol.
+- La fuite mémoire de Gazebo reste à corriger. La cause est confirmée au sol (pilote GPU d3d12) ; l'essai en vol du rendu logiciel est bloqué par une sécurité volontaire (section 8 bis). Une décision est nécessaire.
 - L'attribution des anomalies à un appartement reste indémontrable sans limites géométriques ; elle reste « Appartement à confirmer ».
 - Une deuxième mission lancée pendant un vol est mise en file au lieu d'être refusée.
 - Il n'existe pas d'envoi des rapports par email.
@@ -162,4 +194,4 @@ systemctl --user start appdrone-executor
 - la pile réelle était en bon état, avec la migration `dd0105` appliquée ;
 - l'exécuteur était actif ;
 - aucun vol n'était en cours ;
-- la pile isolée était encore démarrée (à arrêter avec `docker compose -p residia-e2e stop`).
+- la pile isolée a été arrêtée (ses données sont conservées).

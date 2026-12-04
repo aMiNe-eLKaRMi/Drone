@@ -1,0 +1,152 @@
+{
+  "mission_id": "8ea49b32-818e-42ea-817d-28e19f8d7be4",
+  "status": "failed",
+  "executor_state": "finished",
+  "error": "operator_stop_after_sortie",
+  "run": {
+    "mission": "navigation_failed",
+    "stop_reason": "home_approach_stale_or_invalid_telemetry",
+    "navigation_failure_reason": "home_approach_stale_or_invalid_telemetry",
+    "inspection_result": {
+      "status": "incomplete",
+      "completed_points": 1,
+      "planned_points": 3
+    },
+    "return_result": {
+      "status": "returned",
+      "reason": null,
+      "horizontal_error_m": 0.07209024923044709,
+      "horizontal_limit_m": 0.5
+    },
+    "buildings_visited": 1,
+    "buildings_inspected": 0,
+    "buildings_completely_covered": 0,
+    "exit_code": 1,
+    "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261201_090944_20154",
+    "simulation_time": {
+      "requested_factor": 1,
+      "achieved_factor": 0.40312688853729495,
+      "average_factor": 0.4927254080026684,
+      "sim_elapsed_s": 375.50399999999996,
+      "wall_elapsed_s": 762.0958730789998,
+      "topics": {
+        "camera": {
+          "count": 1504,
+          "stamp": 389.5,
+          "first_stamp": 13.752,
+          "max_gap_sim_s": 0.25200000000000955,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.2559999999999718,
+          "hz_sim": 4.0000212908651545
+        },
+        "px4_pose": {
+          "count": 11272,
+          "stamp": 389.728,
+          "first_stamp": 14.004,
+          "max_gap_sim_s": 0.060000000000002274,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.027999999999963165,
+          "hz_sim": 29.99808369973704
+        },
+        "imu": {
+          "count": 18783,
+          "stamp": 389.736,
+          "first_stamp": 14.012,
+          "max_gap_sim_s": 0.040000000000020464,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.01999999999998181,
+          "hz_sim": 49.98882158179941
+        },
+        "truth_pose": {
+          "count": 19652,
+          "stamp": 389.74,
+          "first_stamp": 34.504,
+          "max_gap_sim_s": 0.02400000000000091,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.01599999999996271,
+          "hz_sim": 55.31815469152901
+        },
+        "setpoint": {
+          "count": 6666,
+          "stamp": 375.252,
+          "first_stamp": 35.36,
+          "max_gap_sim_s": 0.36000000000001364,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.36000000000001364,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 14.503999999999962,
+          "hz_sim": 19.60916997163805
+        },
+        "capture_results": {
+          "count": 2,
+          "stamp": null,
+          "first_stamp": null,
+          "max_gap_sim_s": 0,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": null,
+          "hz_sim": null
+        },
+        "inference_results": {
+          "count": 2,
+          "stamp": null,
+          "first_stamp": null,
+          "max_gap_sim_s": 0,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": null,
+          "hz_sim": null
+        }
+      },
+      "below_requested": true
+    },
+    "initial_return_reason": "host_memory_reserve: 3470 MB RAM available < 3500 MB (swap would stall telemetry)",
+    "landing_result": {
+      "status": "landed_on_H",
+      "horizontal_error_m": 0.07209024923044709,
+      "vertical_error_m": 0.00047163871848279054,
+      "position_world": [
+        54.01168763858571,
+        -43.92886348941368,
+        0.01952836198188157
+      ],
+      "pad_center_world_m": [
+        54,
+        -44,
+        0.02500000000000977
+      ]
+    },
+    "flight_attempted": true,
+    "landing_result_source": "verified_exit_trap_contact",
+    "disarm_confirmed": true,
+    "coverage_keys_photographed": [
+      "[\"SAADA-PREVIEW-42-B12\",\"SAADA-PREVIEW-42-B12-FAC1\",\"SAADA-PREVIEW-42-B12-E03\",0.1773371]"
+    ],
+    "sortie": {
+      "source_total": 3,
+      "remaining_before": 3,
+      "max_points": null,
+      "estimated_flight_s": 298.39631908799487,
+      "flight_budget_s": 2200,
+      "return_reserve_s": 170.8390090210208,
+      "selected_count": 0,
+      "campaign_total_count": 0,
+      "failed_count": 0
+    },
+    "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+    "source_configuration_sha256": "a1ae2e557ca5d1bea9dd756e0862bb03c8147224b918539cabec4492076d868e",
+    "export": "csv_only",
+    "video_quality": null,
+    "video_path": null
+  }
+}

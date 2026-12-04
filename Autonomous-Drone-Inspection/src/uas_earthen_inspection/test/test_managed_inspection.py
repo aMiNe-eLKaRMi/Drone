@@ -84,21 +84,28 @@ def test_all_declared_regions_share_one_coverage_completion():
         rclpy.shutdown()
 
 
-@pytest.mark.parametrize('bbox', [[10.,10.,5.,20.], [0.,0.,float('nan'),20.],
-                                  [0.,0.,641.,20.], [0.,0.,0.,20.]])
-def test_malformed_boxes_cannot_become_negative_confirmations(bbox):
-    from uas_earthen_inspection.detection_node import DetectionNode
-    published = []
-    results = []
+@pytest.mark.parametrize('gate_reason', [None, 'depth invalid'])
+def test_capture_validation_acknowledges_every_exposure_without_detections(gate_reason):
+    """Valid exposures complete as processed (no onboard model); invalid ones are explicit."""
+    import json
+    from types import MethodType
+    from uas_earthen_inspection.capture_validation_node import CaptureValidationNode
+    published, results = [], []
     node = SimpleNamespace(frame_gate=SimpleNamespace(rgbd_rejection_reason=lambda *args:
-        (None, np.zeros((480,640,3),np.uint8))), frame_number=0, bridge=None,
-        get_logger=Mock(), backend_type='yolo', detector=SimpleNamespace(
-            detect=lambda _: [dict(bbox=bbox, class_id='crack', confidence=.9)]),
-        pub_detections=SimpleNamespace(publish=published.append),
-        _publish_inference_result=lambda *args: results.append(args))
-    DetectionNode._process_frame(node, Image(), Image())
-    assert not published[0].detections
-    assert results[0][1] is False
+        (gate_reason, np.zeros((480,640,3),np.uint8))), frame_number=0,
+        bridge=SimpleNamespace(imgmsg_to_cv2=lambda *a, **k: np.full((4,4), 2.0)),
+        get_logger=Mock(), pub_detections=SimpleNamespace(publish=published.append),
+        inference_result_pub=SimpleNamespace(publish=results.append))
+    node._publish = MethodType(CaptureValidationNode._publish, node)
+    node._reject = MethodType(CaptureValidationNode._reject, node)
+    depth = Image()
+    depth.encoding = '32FC1'
+    CaptureValidationNode._process_frame(node, Image(), depth)
+    assert len(published) == 1 and not published[0].detections
+    result = json.loads(results[0].data)
+    assert result['valid'] is (gate_reason is None) and result['raw_boxes'] == 0
+    if gate_reason is None:
+        assert result['frame_number'] == 1 and result['mean_depth_m'] == 2.0
 
 
 def test_confirmation_with_unlocalizable_boxes_is_not_false_positive(managed):
@@ -158,7 +165,7 @@ def test_capture_waits_for_exposure_after_request(monkeypatch):
         rclpy.shutdown()
 
 
-@pytest.mark.parametrize('pending', ['pending_revisits', 'pending_confirmations', 'pending_captures', None])
+@pytest.mark.parametrize('pending', ['pending_revisits', 'pending_confirmations', 'pending_captures', 'unresolved', None])
 def test_live_follower_waits_for_registry_before_landing(monkeypatch, pending):
     from path_follower import PathFollower
     monkeypatch.setattr(PathFollower, '_startup_worker', lambda self: None)
@@ -178,8 +185,8 @@ def test_live_follower_waits_for_registry_before_landing(monkeypatch, pending):
         modes = []
         node._call_set_mode = modes.append
         node._timer_cb()
-        assert node.landing == (pending is None)
-        if pending:
+        assert node.landing == (pending in (None, 'unresolved'))
+        if pending and pending != 'unresolved':
             node._battery_cb(BatteryState(percentage=.14))
             assert node._returning_home and node.fault and not node.landing
             node._battery_cb(BatteryState(percentage=.09))

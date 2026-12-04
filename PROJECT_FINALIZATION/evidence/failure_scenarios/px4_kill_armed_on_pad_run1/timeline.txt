@@ -1,0 +1,5 @@
+2026-11-30T22:01:46.994Z mission 14741cff-1ac7-44d2-a29f-c21c29d57586 planifiée
+2026-11-30T22:01:49.193Z vol lancé
+2026-11-30T22:04:02.750Z en vol : [54.00000000006239,-43.99999999999858,0.019999859650831342]
+2026-11-30T22:04:09.019Z panne injectée : docker exec uas_sim pkill -KILL -f 'bin/px4 -d'
+2026-11-30T22:37:59.213Z état final : mission=running run=undefined landing=undefined disarm=undefined

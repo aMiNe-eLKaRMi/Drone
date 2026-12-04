@@ -1,0 +1,137 @@
+{
+  "note": "live voxels reconstructed from collision-box faces (no OctoMap in bags)",
+  "summary": {
+    "cases": 4,
+    "median_s": 2.3565,
+    "p95_s": 2.969,
+    "max_s": 2.969,
+    "success_rate": 1.0,
+    "budget_s": 45.0
+  },
+  "results": [
+    {
+      "run": "full_inspection_20261130_213641_45004",
+      "drift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start": [
+        -30.586423873901367,
+        85.19524383544922,
+        9.935194969177246
+      ],
+      "goal": [
+        0.007086147724656655,
+        0.07200207933641423,
+        4.288289556483526
+      ],
+      "live_voxels": 142953,
+      "pruned": 131471,
+      "elapsed_s": 2.255,
+      "within_budget": true,
+      "found": true,
+      "strategy": "astar_return_margin",
+      "attempts": [
+        {
+          "status": "found",
+          "elapsed_s": 2.249,
+          "expanded": 6570
+        }
+      ]
+    },
+    {
+      "run": "full_inspection_20261130_213641_45004",
+      "drift": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "start": [
+        -30.586423873901367,
+        85.19524383544922,
+        9.935194969177246
+      ],
+      "goal": [
+        0.007086147724656655,
+        0.07200207933641423,
+        4.288289556483526
+      ],
+      "live_voxels": 135088,
+      "pruned": 118223,
+      "elapsed_s": 2.458,
+      "within_budget": true,
+      "found": true,
+      "strategy": "astar_return_margin",
+      "attempts": [
+        {
+          "status": "found",
+          "elapsed_s": 2.4538,
+          "expanded": 6589
+        }
+      ]
+    },
+    {
+      "run": "full_inspection_20261130_231839_72202",
+      "drift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start": [
+        -52.94222595496078,
+        85.5471085678019,
+        9.849404019889468
+      ],
+      "goal": [
+        0.014422331408603384,
+        0.2950906604514216,
+        4.193402858654756
+      ],
+      "live_voxels": 200554,
+      "pruned": 200554,
+      "elapsed_s": 1.628,
+      "within_budget": true,
+      "found": true,
+      "strategy": "astar_return_margin",
+      "attempts": [
+        {
+          "status": "found",
+          "elapsed_s": 1.6214,
+          "expanded": 5387
+        }
+      ]
+    },
+    {
+      "run": "full_inspection_20261130_231839_72202",
+      "drift": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "start": [
+        -52.94222595496078,
+        85.5471085678019,
+        9.849404019889468
+      ],
+      "goal": [
+        0.014422331408603384,
+        0.2950906604514216,
+        4.193402858654756
+      ],
+      "live_voxels": 199045,
+      "pruned": 143945,
+      "elapsed_s": 2.969,
+      "within_budget": true,
+      "found": true,
+      "strategy": "astar_return_margin",
+      "attempts": [
+        {
+          "status": "found",
+          "elapsed_s": 2.965,
+          "expanded": 4619
+        }
+      ]
+    }
+  ]
+}

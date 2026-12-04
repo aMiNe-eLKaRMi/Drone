@@ -1,0 +1,16 @@
+{
+ "new": {
+  "n": 11,
+  "min_mem_available_mb": 6459,
+  "uas_sim_peak_mb": 5639,
+  "gpu_used_peak_mb": 32,
+  "load1_peak": 11.7
+ },
+ "old": {
+  "n": 12,
+  "min_mem_available_mb": 5816,
+  "uas_sim_peak_mb": 6505,
+  "gpu_used_peak_mb": 133,
+  "load1_peak": 7.7
+ }
+}

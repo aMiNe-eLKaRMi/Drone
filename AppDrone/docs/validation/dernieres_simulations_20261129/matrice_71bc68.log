@@ -1,0 +1,53 @@
+
+Running 4 tests using 1 worker
+
+[1/4] e2e/accounts-apartments.spec.ts:18:1 › utilisateurs : création, modification, désactivation refusée côté serveur, réactivation
+  1) e2e/accounts-apartments.spec.ts:18:1 › utilisateurs : création, modification, désactivation refusée côté serveur, réactivation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Technicien Test 1795972792238')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Technicien Test 1795972792238') with timeout 5000ms
+      - waiting for getByText('Technicien Test 1795972792238')
+
+
+      32 |   if (await done.isVisible({ timeout: 5_000 }).catch(() => false)) await done.click();
+      33 |   await page.goto("/app/technicians");
+    > 34 |   await expect(page.getByText(`Technicien Test ${stamp}`)).toBeVisible();
+         |                                                            ^
+      35 |
+      36 |   // Désactivation d'un compte existant (Nora), refus de connexion, réactivation.
+      37 |   expect(await apiLogin(page, "nora@residia.demo")).toBe(200);
+        at /home/amine/Project/AppDrone/frontend/e2e/accounts-apartments.spec.ts:34:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/accounts-apartments-utilis-9ea45-e-côté-serveur-réactivation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/accounts-apartments-utilis-9ea45-e-côté-serveur-réactivation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/accounts-apartments-utilis-9ea45-e-côté-serveur-réactivation/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/accounts-apartments-utilis-9ea45-e-côté-serveur-réactivation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/4] e2e/accounts-apartments.spec.ts:51:1 › client possédant plusieurs appartements Saada : association, accès et dissociation
+[3/4] e2e/forms-notifications.spec.ts:12:1 › formulaire : données invalides refusées et double clic sans doublon
+[4/4] e2e/forms-notifications.spec.ts:33:1 › notifications : liste et marquage comme lues
+e2e/forms-notifications.spec.ts:33:1 › notifications : liste et marquage comme lues
+UNREAD_BEFORE 22
+
+UNREAD_AFTER 0
+
+  1 failed
+    e2e/accounts-apartments.spec.ts:18:1 › utilisateurs : création, modification, désactivation refusée côté serveur, réactivation 
+  3 passed (14.3s)

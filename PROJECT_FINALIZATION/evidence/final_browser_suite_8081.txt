@@ -1,0 +1,26 @@
+=== application.spec.ts
+  4 passed (22.5s)
+=== business-v2.spec.ts
+  3 passed (11.0s)
+=== forms-notifications.spec.ts
+  2 passed (3.0s)
+=== ui-states.spec.ts
+  7 passed (1.4m)
+=== session-security.spec.ts
+  3 passed (3.7s)
+=== accounts-apartments.spec.ts
+  2 passed (12.0s)
+=== csp-headers.spec.ts
+  1 passed (690ms)
+=== ux-tour.spec.ts
+  8 passed (51.5s)
+=== saada-3d-model.spec.ts
+  2 passed (2.2m)
+=== audit-all-pages.spec.ts
+  3 passed (39.2s)
+=== executor-offline.spec.ts
+  1) e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées 
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+    test-results/suite-executor-offline/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/test-failed-1.png
+  1 failed

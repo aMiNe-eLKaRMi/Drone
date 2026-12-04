@@ -299,7 +299,9 @@ export function PrivateFile({
           {label(file.phase)} · {Math.ceil(file.size / 1024)} Ko
         </span>
         {file.source_metadata?.run_id && <small>{file.source_metadata.run_id} · waypoint {file.source_metadata.waypoint ?? "?"} · {partLabel(file.source_metadata.facade_ref, "façade à établir")}</small>}
-        {file.source_metadata?.apartment_candidates?.length > 0 && <small>Appartements candidats : {file.source_metadata.apartment_candidates.map((r: string) => placeLabel(r)).join(", ")} · attribution à confirmer</small>}
+        {file.source_metadata?.apartment_ref
+          ? <small data-testid="photo-apartment" title="Secteur présumé : la source ne fournit ni cloisons ni lien fenêtres-logement">Secteur présumé de {placeLabel(file.source_metadata.apartment_ref)} · {file.source_metadata.apartment_association === "exclusive" ? "image entièrement dans le secteur" : `image à ${Math.round((file.source_metadata.apartment_shares?.[file.source_metadata.apartment_ref] ?? 0) * 100)} % dans le secteur`} · calculé sur la pose réelle</small>
+          : file.source_metadata?.apartment_candidates?.length > 0 && <small>Appartements candidats : {file.source_metadata.apartment_candidates.map((r: string) => placeLabel(r)).join(", ")} · attribution à confirmer</small>}
         {error && <small role="alert">{error}</small>}
         {canSelect && (
           <label className="checkbox-label">

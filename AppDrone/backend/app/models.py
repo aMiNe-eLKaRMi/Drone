@@ -246,6 +246,9 @@ class Anomaly(ProblemTracking, Record, Base):
         Index("uq_simulator_detection_reference", "external_reference", unique=True,
               postgresql_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL"),
               sqlite_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL")),
+        Index("uq_ai_finding_anomaly", "external_reference", unique=True,
+              postgresql_where=text("source = 'ai_groq' AND external_reference IS NOT NULL"),
+              sqlite_where=text("source = 'ai_groq' AND external_reference IS NOT NULL")),
         CheckConstraint(
             "severity in ('low','medium','high','critical')", name="anomaly_severity"
         ),
@@ -555,3 +558,123 @@ class SimulatorMission(Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime)
     requested_by: Mapped[User] = relationship()
+
+
+# ---------------------------------------------------------------------------
+# Post-flight vision analysis (Groq). Candidates only: an AI finding becomes an
+# anomaly exclusively through an administrator's confirmation.
+# ---------------------------------------------------------------------------
+class AiAnalysisJob(Base):
+    __tablename__ = "ai_analysis_jobs"
+    __table_args__ = (
+        CheckConstraint("mode in ('standard','detailed','adaptive')", name="ai_job_mode"),
+        CheckConstraint("status in ('queued','processing','completed','cancelled','failed')", name="ai_job_status"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True)
+    created_by_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    mode: Mapped[str] = mapped_column(String(20))
+    scope: Mapped[str] = mapped_column(String(20))
+    selection: Mapped[dict] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    force: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class AiAnalysisTask(Base):
+    __tablename__ = "ai_analysis_tasks"
+    __table_args__ = (
+        CheckConstraint(
+            "status in ('pending','queued','processing','completed','failed','cancelled','rate_limited','needs_review')",
+            name="ai_task_status"),
+        Index("ix_ai_tasks_claim", "status", "next_attempt_at"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("ai_analysis_jobs.id"), index=True)
+    photo_key: Mapped[str] = mapped_column(String(300), index=True)
+    mode: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime)
+    error_code: Mapped[str] = mapped_column(String(40), default="")
+    error: Mapped[str] = mapped_column(String(500), default="")
+    result_id: Mapped[int | None] = mapped_column(ForeignKey("ai_analysis_results.id"))
+    from_cache: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+
+
+class AiAnalysisResult(Base):
+    __tablename__ = "ai_analysis_results"
+    __table_args__ = (
+        CheckConstraint("status in ('defects_found','no_defect','needs_review','insufficient_quality')",
+                        name="ai_result_status"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    photo_key: Mapped[str] = mapped_column(String(300), index=True)
+    image_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    cache_key: Mapped[str] = mapped_column(String(64), index=True)
+    provider: Mapped[str] = mapped_column(String(30))
+    model: Mapped[str] = mapped_column(String(100))
+    prompt_version: Mapped[str] = mapped_column(String(30))
+    preprocess_version: Mapped[str] = mapped_column(String(30))
+    mode: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(30))
+    image_quality: Mapped[dict] = mapped_column(JSON, default=dict)
+    overall_uncertainty: Mapped[str] = mapped_column(String(10))
+    needs_human_review: Mapped[bool] = mapped_column(Boolean, default=True)
+    summary_fr: Mapped[str] = mapped_column(Text, default="")
+    requests_count: Mapped[int] = mapped_column(Integer, default=0)
+    prompt_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    completion_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    processing_ms: Mapped[int] = mapped_column(Integer, default=0)
+    current: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    analyzed_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    findings: Mapped[list["AiFinding"]] = relationship(back_populates="result", order_by="AiFinding.id")
+
+
+class AiFinding(Base):
+    __tablename__ = "ai_findings"
+    __table_args__ = (
+        CheckConstraint("class_name in ('crack','leakage','abscission','corrosion','bulge')", name="ai_finding_class"),
+        CheckConstraint("review_status in ('pending','confirmed','rejected')", name="ai_finding_review"),
+        CheckConstraint("origin in ('model','manual')", name="ai_finding_origin"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    result_id: Mapped[int] = mapped_column(ForeignKey("ai_analysis_results.id"), index=True)
+    class_name: Mapped[str] = mapped_column(String(20))
+    original_class_name: Mapped[str | None] = mapped_column(String(20))
+    description_fr: Mapped[str] = mapped_column(Text)
+    visual_location_fr: Mapped[str] = mapped_column(String(200), default="")
+    bbox: Mapped[dict | None] = mapped_column(JSON)
+    original_bbox: Mapped[dict | None] = mapped_column(JSON)
+    visual_cues: Mapped[list] = mapped_column(JSON, default=list)
+    uncertainty: Mapped[str | None] = mapped_column(String(10))
+    origin: Mapped[str] = mapped_column(String(10), default="model")
+    review_status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    reviewer_note: Mapped[str] = mapped_column(String(500), default="")
+    reviewed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    anomaly_id: Mapped[int | None] = mapped_column(ForeignKey("anomalies.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    result: Mapped[AiAnalysisResult] = relationship(back_populates="findings")
+
+
+class AiProviderUsage(Base):
+    """Requests and tokens actually sent, per provider and UTC day (quota and cost evidence)."""
+
+    __tablename__ = "ai_provider_usage"
+    provider: Mapped[str] = mapped_column(String(30), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    requests: Mapped[int] = mapped_column(Integer, default=0)
+    prompt_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    completion_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    rate_limited: Mapped[int] = mapped_column(Integer, default=0)
+    errors: Mapped[int] = mapped_column(Integer, default=0)
+    blocked_until: Mapped[datetime | None] = mapped_column(DateTime)
+    last_rate: Mapped[dict] = mapped_column(JSON, default=dict)
+    paused_reason: Mapped[str] = mapped_column(String(200), default="")

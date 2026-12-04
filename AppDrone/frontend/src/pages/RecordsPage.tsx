@@ -200,7 +200,10 @@ export function RecordsPage({ kind: fixedKind }: { kind?: string } = {}) {
         ? "Mes signalements"
         : tech && kind === "interventions"
           ? "Mes interventions"
-          : pageTitles[kind] || "Page introuvable";
+          : admin && kind === "inspections"
+            ? // Admins reach this list at /app/inspections-terrain; /app/inspections is « Inspections Saada ».
+              "Inspections terrain"
+            : pageTitles[kind] || "Page introuvable";
   function card(row: Entity, index: number) {
     return (
       <Link

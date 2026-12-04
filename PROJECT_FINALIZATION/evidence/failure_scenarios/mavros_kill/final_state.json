@@ -1,0 +1,128 @@
+{
+  "mission_id": "ab891c61-f516-4fb2-8dab-20a63174d2af",
+  "status": "recovery_required",
+  "executor_state": "recovery_required",
+  "error": "",
+  "run": {
+    "mission": "navigation_failed",
+    "stop_reason": "landing_outside_H",
+    "navigation_failure_reason": "frame_sync_invalid: px4:no_fresh_acquisition",
+    "inspection_result": {
+      "status": "incomplete",
+      "completed_points": 0,
+      "planned_points": 3
+    },
+    "return_result": {
+      "status": "failed",
+      "reason": "landing_outside_H",
+      "horizontal_error_m": 6.193993837337178,
+      "horizontal_limit_m": 0.5
+    },
+    "buildings_visited": 0,
+    "buildings_inspected": 0,
+    "buildings_completely_covered": 0,
+    "exit_code": 1,
+    "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261130_231036_70465",
+    "simulation_time": {
+      "requested_factor": 1,
+      "achieved_factor": 0.6779412406632701,
+      "average_factor": 0.7751985351597882,
+      "sim_elapsed_s": 77.552,
+      "wall_elapsed_s": 100.04146871099874,
+      "topics": {
+        "camera": {
+          "count": 311,
+          "stamp": 90.252,
+          "first_stamp": 12,
+          "max_gap_sim_s": 0.5,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.03200000000001069,
+          "hz_sim": 3.9615600879210757
+        },
+        "imu": {
+          "count": 3767,
+          "stamp": 90.276,
+          "first_stamp": 12.696,
+          "max_gap_sim_s": 2.1400000000000006,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.008000000000009777,
+          "hz_sim": 48.54343903067801
+        },
+        "px4_pose": {
+          "count": 2259,
+          "stamp": 90.252,
+          "first_stamp": 12.72,
+          "max_gap_sim_s": 2.1640000000000015,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.03200000000001069,
+          "hz_sim": 29.12345870092349
+        },
+        "truth_pose": {
+          "count": 2800,
+          "stamp": 90.272,
+          "first_stamp": 36.604,
+          "max_gap_sim_s": 0.02400000000000091,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.012000000000000455,
+          "hz_sim": 52.15398375195647
+        },
+        "setpoint": {
+          "count": 725,
+          "stamp": 74.7,
+          "first_stamp": 38.5,
+          "max_gap_sim_s": 0.14400000000000546,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.14400000000000546,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 15.584000000000003,
+          "hz_sim": 20
+        }
+      },
+      "below_requested": true
+    },
+    "initial_return_reason": "frame_sync_invalid: px4:no_fresh_acquisition",
+    "landing_result": {
+      "status": "outside_H",
+      "horizontal_error_m": 6.193993837337178,
+      "vertical_error_m": 0.03800046594398556,
+      "position_world": [
+        50.56586933455217,
+        -38.84516671175471,
+        -0.0180004652436212
+      ],
+      "pad_center_world_m": [
+        54,
+        -44,
+        0.02500000000000977
+      ]
+    },
+    "flight_attempted": true,
+    "landing_result_source": "verified_exit_trap_contact",
+    "disarm_confirmed": true,
+    "coverage_keys_photographed": [],
+    "sortie": {
+      "source_total": 3,
+      "remaining_before": 3,
+      "max_points": null,
+      "estimated_flight_s": 298.09099791821217,
+      "flight_budget_s": 2200,
+      "return_reserve_s": 170.8390090210208,
+      "selected_count": 0,
+      "campaign_total_count": 0,
+      "failed_count": 0
+    },
+    "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+    "source_configuration_sha256": "f44d02aacc59eb939b4c52ec325526e5c1c9504a28fa9ec520be80a61e0202ff",
+    "export": "csv_only",
+    "video_quality": null,
+    "video_path": null
+  }
+}

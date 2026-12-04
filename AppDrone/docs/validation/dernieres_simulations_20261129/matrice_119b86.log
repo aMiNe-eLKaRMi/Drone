@@ -1,0 +1,11 @@
+
+Running 7 tests using 1 worker
+
+[1/7] e2e/application.spec.ts:28:1 › administrateur : toutes les pages et création/modification/suppression d’une résidence
+[2/7] e2e/application.spec.ts:93:1 › achat → activation → signalement avec photo → intervention → clôture
+[3/7] e2e/application.spec.ts:245:1 › client : biens privés, rapport PDF, filtres et navigation mobile
+[4/7] e2e/application.spec.ts:290:1 › inspection manuelle avec anomalie et publication du PDF au client concerné
+[5/7] e2e/business-v2.spec.ts:59:1 › technicien : zone commune sans appartement affecté, soumission, validation et publication
+[6/7] e2e/business-v2.spec.ts:155:1 › rendez-vous confirmé, confidentialité d’une note et reprise client motivée
+[7/7] e2e/business-v2.spec.ts:303:1 › mobile : bien prérempli, validation sans perte et envoi unique avec photo
+  7 passed (32.6s)

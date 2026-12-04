@@ -1,0 +1,57 @@
+start 2026-12-04T16:31:24Z
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} simulation_reset=fresh_PX4_Gazebo_and_battery_after_confirmed_H_landing
+[CAMPAIGN] total_points=3 acquired=0 remaining=3
+[CAMPAIGN] sortie=12 completed=0 checkpoint=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/f1a9e0b2-0d1a-4c5e-9b7e-20261204f001/checkpoint.json
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/f1a9e0b2-0d1a-4c5e-9b7e-20261204f001/navigation_config.json
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef (rendu Gazebo ; aucune inférence embarquée)
+{"ok": true, "measured": {"mem_available_mb": 11506, "run_disk_free_gb": 777.6, "host_disk_free_gb": 57.3, "gpu_free_mb": 7927, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+[SORTIE_BUDGET] 2200.0s (mode=normal; battery return threshold remains 15% and return reserve is preserved)
+[NAV_PROFILE] visual_odometry=false
+Carte : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+Journaux et résultats : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163151_251619
+Préparation Docker/PX4/ROS (la première compilation peut être longue)…
+ Container uas_sim Recreate 
+ Container uas_sim Recreated 
+ Container uas_sim Starting 
+ Container uas_sim Started 
+PX4_WORKQUEUE_PATCH=already_applied
+PX4 déjà compilé : réutilisation du binaire.
+Starting >>> uas_earthen_inspection
+Finished <<< uas_earthen_inspection [2.05s]
+
+Summary: 1 package finished [2.13s]
+ROS workspace built: uas_earthen_inspection
+Préparation visuelle haute fidélité : géométrie originale, UV et normales conservés…
+[PHYSICS] mode=static_boxes, boxes=408
+simulation runtime clean
+tmux session 'uas_obstacle' — windows: 0=px4_gz (gz_x500_depth)  1=mavros  2=camera_bridge  3=fly.
+After pxh> appears: you can still set params manually if the script skips them.
+Switch: Ctrl-b 0|1|2   detach: Ctrl-b d   attach: tmux attach -t uas_obstacle
+Chargement réel de Gazebo et de la caméra… (jusqu’à 10 minutes pour une carte lourde)
+En attente des images RGB… (589 s restantes)
+[GAZEBO_GPU_RENDERER] ACTIVE (software): llvmpipe (LLVM 15.0.7, 256 bits)
+ROS depth tap disabled: the converter, sanitizer and communication preflight provide consumer-side timing without an extra subscriber.
+[NAV] Measured Gazebo -> odom translation: (-53.74291524297278, 44.12766885757304, 1.3968498727481555)
+[NAV] Drone spawned at Gazebo (54.00000000006239, -43.99999999999858, 0.019999859650831342); local ENU (0.25708475708961487, 0.1276688575744629, 1.4168497323989868)
+Traceback (most recent call last):
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 327, in <module>
+    plan = app_mission_plan(config)
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 264, in app_mission_plan
+    raise ValueError('AppDrone validated plan/configuration snapshot is missing')
+ValueError: AppDrone validated plan/configuration snapshot is missing
+Arrêt de l’enregistrement et export vidéo…
+recorders clean
+stopped tmux session uas_obstacle
+simulation runtime clean
+{"reset_count": 4, "gps_streams": {"sensor_gps": {"count": 41, "first_timestamp_s": 7.796, "last_timestamp_s": 47.796, "median_interval_s": 1.0, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 47784000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.032224126160144806, "latitude_deg": 31.629105029745613, "longitude_deg": -7.980530299601063, "altitude_msl_m": 465.7536926269531}}, "vehicle_gps_position": {"count": 335, "first_timestamp_s": 6.92, "last_timestamp_s": 48.668, "median_interval_s": 0.124, "max_interval_s": 0.128, "last_sample": {"timestamp_sample": 48644000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.025526070967316628, "latitude_deg": 31.62910324598688, "longitude_deg": -7.980529550429925, "altitude_msl_m": 465.86224365234375}}}, "mag_stream": {"count": 41, "first_timestamp_s": 7.828, "last_timestamp_s": 47.828, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 47816000, "device_id": 197388, "x": -0.0022362875752151012, "y": 0.2852431535720825, "z": 0.25965434312820435, "error_count": 0}}}
+[SIM] Bilan : demandé ×1, moyenne obtenue ×0.809
+Dossier de cette exécution : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163151_251619
+Sortie has no finalized scene/configuration identity; checkpoint unchanged; journal=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_163151_251619; checkpoint=/home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/f1a9e0b2-0d1a-4c5e-9b7e-20261204f001/checkpoint.json
+/home/amine/Project/PROJECT_FINALIZATION/evidence/ros_startup/flight_no_onboard_ai/run_flight.sh: line 21: 1: command not found
+exit=127 run=rosbags/full_inspection_20261204_163151_251619 2026-12-04T16:34:03Z
+executor: active

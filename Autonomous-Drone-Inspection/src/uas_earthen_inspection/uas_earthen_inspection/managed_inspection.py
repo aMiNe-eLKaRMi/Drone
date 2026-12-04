@@ -6,6 +6,7 @@ is acknowledged only after the exposure's validity and detections are handled.
 import json
 import math
 import os
+import tempfile
 from pathlib import Path
 import sys
 import time
@@ -17,13 +18,13 @@ from std_msgs.msg import String
 from rclpy.qos import QoSProfile, DurabilityPolicy, qos_profile_sensor_data
 from rclpy.time import Time
 from uas_earthen_inspection.anomaly_tracking import AnomalyRegistry
-from uas_earthen_inspection.inspection_geometry import surface_normal, revisit_pose, confirmation_view, rotate
+from uas_earthen_inspection.inspection_geometry import surface_normal, revisit_pose, confirmation_view, rotate, project_optical, revisit_candidates, first_safe_revisit
 from uas_earthen_inspection.detection_utils import get_detection_score, get_detection_class
 
 
 class ManagedInspection:
     def _init_managed(self):
-        defaults = dict(explicit_capture_control=False, anomaly_output_dir='/tmp/inspection_anomalies',
+        defaults = dict(explicit_capture_control=False, anomaly_output_dir=os.path.join(tempfile.gettempdir(), 'inspection_anomalies'),
                         duplicate_radius=.75, max_confirmation_attempts=3,
                         revisit_target_distance=2.5, revisit_max_distance=3.0, min_wall_distance=2.5, navigation_config='')
         for key, value in defaults.items():
@@ -54,7 +55,11 @@ class ManagedInspection:
             from safety.obstacles import ObstacleMap, glb_boxes
             self.nav_config = load_config(config_path)
             source = Path(config_path).parent/'environment.glb'
-            self.obstacles = ObstacleMap(self.nav_config, glb_boxes(source, self.nav_config['map_pose'], self.nav_config['world_to_odom']))
+            boxes = glb_boxes(source, self.nav_config['map_pose'], self.nav_config['world_to_odom'])
+            self.obstacles = ObstacleMap(self.nav_config, boxes)
+            self.facade_boxes = [b for b in boxes if b.name.startswith(('Facade_','Doublage_'))]
+            self.scope_units = set(self.nav_config.get('mission',{}).get('apartment_refs') or [])
+            self.scope_plan = Path(config_path).parent/'coverage_plan.json'
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.work_pub = self.create_publisher(String, '/inspection/work_status', latched)
         self.complete_pub = self.create_publisher(String, '/inspection/capture_complete', 10)
@@ -103,7 +108,7 @@ class ManagedInspection:
         item = json.loads(msg.data)
         if item['valid']:
             self._inferred_stamps.add(int(item['stamp']))
-            self.registry.frames_valid_for_yolo = len(self._inferred_stamps)
+            self.registry.frames_valid = len(self._inferred_stamps)
         self.inference[int(item['stamp'])] = item
         self._drain_managed()
 
@@ -246,15 +251,18 @@ class ManagedInspection:
         try:
             t = self.tf_buffer.lookup_transform('odom', header.frame_id, Time.from_msg(header.stamp))
             q, p = t.transform.rotation, t.transform.translation
-            flu = rotate(np.asarray(a.world_position)-[p.x,p.y,p.z], (-q.x,-q.y,-q.z,q.w))
-            if flu[0] <= 0:
+            # Optical TF frame: project the optical vector directly (the former
+            # FLU projection rejected correctly framed targets).
+            optical = rotate(np.asarray(a.world_position)-[p.x,p.y,p.z], (-q.x,-q.y,-q.z,q.w))
+            pixel = project_optical(optical, (self.fx,self.fy,self.cx,self.cy))
+            if pixel is None:
                 return False
-            u, v = self.cx-self.fx*flu[1]/flu[0], self.cy-self.fy*flu[2]/flu[0]
+            u, v, expected = pixel
             iw, ih = self.camera_info.width, self.camera_info.height
             if not .2*iw <= u <= .8*iw or not .2*ih <= v <= .8*ih:
                 return False
             depth = self._sample_depth_at(u,v,header)
-            return depth is not None and abs(depth-flu[0]) <= max(.4, flu[0]*.15)
+            return depth is not None and abs(depth-expected) <= max(.4, expected*.15)
         except Exception:
             return False
 
@@ -347,6 +355,18 @@ class ManagedInspection:
             self.registry.save(self.artifacts)
             self._saved_report = serialized
 
+    def _revisit_refusal(self, target):
+        if not self.nav_config or not getattr(self, 'facade_boxes', None):
+            return None
+        from apartment_surfaces import revisit_scope_refusal
+        zones = None
+        if self.scope_units:
+            try:
+                zones = (json.loads(self.scope_plan.read_text()).get('apartment_surfaces') or {}).get('zones', [])
+            except (OSError, ValueError):
+                return 'secteur ciblé indisponible (plan de couverture illisible)'
+        return revisit_scope_refusal(list(target), self.facade_boxes, zones, self.scope_units)
+
     def _managed_tick(self):
         self._drain_managed()
         if not self.coverage_finished or not self.leg_available or self.registry.active:
@@ -357,18 +377,50 @@ class ManagedInspection:
         distance = self.revisit_distances.get(a.id, float(self.get_parameter('revisit_target_distance').value))
         distance = min(distance,float(self.get_parameter('revisit_max_distance').value))
         view_target = self.view_targets.get(a.id, a.world_position)
+        refusal = self._revisit_refusal(view_target)
+        if refusal:
+            self.registry.refuse(a.id, refusal)
+            self.get_logger().warning(f'[TRACKING] {a.id} not revisited: {refusal}')
+            self._publish_work()
+            return
         goal, yaw = revisit_pose(view_target, a.normal, distance, float(self.get_parameter('min_wall_distance').value))
+        view = dict(angle_deg=0., camera_distance_m=distance, height_offset_m=0.)
         if self.nav_config:
+            # Phase 10: frontal view first, then oblique/lateral, farther and
+            # higher/lower views. Every candidate passes the unchanged
+            # waypoint validation WITHOUT automatic correction, so the view
+            # that is checked (clearance, line of sight) is the one flown.
             from safety.validation import validate_waypoint
-            result = validate_waypoint(*goal,self.nav_config,self.obstacles,target=view_target)
-            if result.point is None:
-                self._retry(a.id,'move_back','no safe inspection position')
+            def validate(point):
+                result = validate_waypoint(*point,self.nav_config,self.obstacles,target=view_target,allow_correction=False)
+                return result.point is not None, result.reason
+            candidates = revisit_candidates(view_target, a.normal, distance,
+                float(self.get_parameter('min_wall_distance').value),
+                float(self.get_parameter('revisit_max_distance').value))
+            frontal = goal
+            goal, yaw, view, tried, reasons = first_safe_revisit(candidates, validate)
+            if goal is None:
+                # Previous behaviour kept as last resort: frontal goal with the
+                # validator's own local correction (same checks, same margins).
+                result = validate_waypoint(*frontal,self.nav_config,self.obstacles,target=view_target)
+                if result.point is not None:
+                    goal = result.point
+                    yaw = math.atan2(view_target[1]-goal[1],view_target[0]-goal[0])
+                    view = dict(angle_deg=0., camera_distance_m=distance, height_offset_m=0., corrected=True)
+            if goal is None:
+                summary = ', '.join(f'{k}×{v}' for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]))
+                refusal = (f'aucun point de vue sûr parmi {tried} positions (face, obliques ±50°, '
+                           f'distances jusqu’à {candidates[-1][2]["camera_distance_m"]:.1f} m, hauteur ±0,6 m) : {summary}'
+                           if candidates else 'aucune position candidate')
+                self.registry.refuse(a.id, refusal)
+                self.get_logger().warning(f'[TRACKING] {a.id} not revisited: {refusal}')
+                self._publish_work()
                 return
-            goal = result.point
-            yaw = math.atan2(view_target[1]-goal[1],view_target[0]-goal[0])
+            if view['angle_deg'] or view['height_offset_m'] or view['camera_distance_m'] != distance:
+                self.get_logger().info(f'[REVISIT] {a.id}: alternative safe view {view} (candidate {tried}/{len(candidates)})')
         self.active_goal = goal
         self.leg_available = False
-        self.revisit_context_pub.publish(String(data=json.dumps(dict(anomaly_id=a.id, goal=goal,target=view_target))))
+        self.revisit_context_pub.publish(String(data=json.dumps(dict(anomaly_id=a.id, goal=goal,target=view_target,view=view))))
         pair = PoseArray()
         pair.header.frame_id = 'odom'
         pair.header.stamp = self.get_clock().now().to_msg()

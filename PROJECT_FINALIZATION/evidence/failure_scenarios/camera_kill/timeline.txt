@@ -1,0 +1,5 @@
+2026-11-30T23:18:34.936Z mission bccca4ae-425c-4d42-a952-7d9ce9b5e3c3 planifiée
+2026-11-30T23:18:37.133Z vol lancé
+2026-11-30T23:21:01.467Z en vol : [54.03175153092859,-44.02662375644184,4.42753002761896]
+2026-11-30T23:21:06.203Z panne injectée : docker exec uas_sim pkill -KILL -f camera_bridge
+2026-11-30T23:26:00.758Z état final : mission=recovery_required run=navigation_failed landing={"status":"outside_H","horizontal_error_m":100.39927753006032,"vertical_error_m":0.03800098710894486,"position_world":[1.0170151237205616,41.28081989614088,-0.0180009864085805],"pad_center_world_m":[54,-44,0.02500000000000977]} disarm=true

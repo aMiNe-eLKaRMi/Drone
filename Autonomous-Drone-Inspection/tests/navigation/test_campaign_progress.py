@@ -12,7 +12,7 @@ import ast
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/navigation'))
-from saada_sorties import choose,commit,atomic_write,campaign_paths
+from saada_sorties import choose,commit,atomic_write,campaign_paths,collect_result
 from capture_evidence import verify_run,sha256,source_digest
 from safety.config import load_config
 from safety.recovery import Recovery
@@ -68,6 +68,10 @@ class CampaignProgressTests(unittest.TestCase):
         with self.assertRaises(ValueError):commit(checkpoint,dict(asset_sha256='two'))
         self.assertEqual(checkpoint,before)
 
+    def test_interrupted_startup_is_not_misreported_as_scene_change(self):
+        with self.assertRaisesRegex(ValueError,'no finalized scene/configuration identity'):
+            collect_result(dict(run='/missing/run',mission='operator_stop'), 'asset', 'config', 'inventory')
+
     def test_budget_limits_sortie_without_limiting_campaign(self):
         config=load_config(ROOT/'config/environments/residence_saada.yaml')
         config['navigation']['sortie_flight_budget_s']=100.
@@ -76,6 +80,35 @@ class CampaignProgressTests(unittest.TestCase):
         self.assertGreater(len(selected['waypoints']),0)
         self.assertLess(len(selected['waypoints']),8)
         self.assertIsNone(selected['sortie']['max_points'])
+
+    def test_failed_capture_remains_in_next_sortie_until_verified(self):
+        original=choose(plan(),{},None)['sortie']['selected_keys']
+        checkpoint={'completed':[original[0]],'failed':[original[1]]}
+        resumed=choose(plan(),checkpoint,2)
+        self.assertNotIn(original[0],resumed['sortie']['selected_keys'])
+        self.assertIn(original[1],resumed['sortie']['selected_keys'])
+        self.assertEqual(resumed['sortie']['remaining_before'],7)
+
+    def test_sortie_history_records_battery_and_retryable_failures(self):
+        sortie=choose(plan(),{},2)['sortie'];key=sortie['selected_keys'][1]
+        checkpoint={'completed':[],'failed':[]}
+        commit(checkpoint,dict(sortie=dict(sortie,failed_keys=[key]),run='/run',
+            battery_start=100.,battery_end=72.,
+            landing_result=dict(status='landed_on_H',horizontal_error_m=.1),
+            verified_observations=[dict(coverage_key=sortie['selected_keys'][0],image='/run/a.jpg')]))
+        self.assertEqual(checkpoint['sorties'][0]['battery_end'],72.)
+        self.assertEqual(checkpoint['sorties'][0]['failed_keys'],[key])
+        self.assertEqual(checkpoint['stop_cause'],None)
+
+    def test_end_of_sortie_commit_counts_live_checkpointed_photos_as_new(self):
+        sortie=choose(plan(),{},2)['sortie'];key=sortie['selected_keys'][0]
+        checkpoint={'completed':[key],'failed':[],'active_sortie_start_completed':[],
+                    'observations':[dict(coverage_key=key,image='/run/a.jpg')]}
+        commit(checkpoint,dict(sortie=sortie,run='/run',battery_start=100.,battery_end=85.,
+            landing_result=dict(status='landed_on_H',horizontal_error_m=.1),
+            verified_observations=[dict(coverage_key=key,image='/run/a.jpg')]))
+        self.assertIsNone(checkpoint['stop_cause'])
+        self.assertEqual(checkpoint['sorties'][0]['new_photographed'],1)
 
     def test_recovery_target_reserves_tracking_error_and_confirmation_inset(self):
         config=load_config(ROOT/'config/environments/residence_saada.yaml')
@@ -107,8 +140,20 @@ class CampaignProgressTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('ffmpeg'),'ffmpeg required for whole-image decoding')
     def test_corrupted_jpeg_and_wrong_reference_are_not_coverage(self):
-        source=ROOT/'rosbags/full_inspection_20261107_151019_6019'
-        if not source.exists():self.skipTest('saved run fixture unavailable')
+        # Real recorded evidence: the most recent run on disk carrying a plan,
+        # its metadata snapshot and an initial capture (the original fixture
+        # run full_inspection_20261107_151019_6019 no longer exists).
+        required=('navigation_config.yaml','environment.metadata.json','coverage_plan.json','environment.glb')
+        # Pinned reference: validated L13/L14 flight of 30 Nov 2026 (kept as
+        # evidence). "Most recent run" alone was not deterministic: a later
+        # test-mode flight with an empty plan has captures that are rightly
+        # not coverage.
+        pinned=[ROOT/'rosbags'/'full_inspection_20261130_030006_34717']
+        newest=sorted((ROOT/'rosbags').glob('full_inspection_*'),reverse=True)
+        source=next((r for r in pinned+newest
+                     if all((r/n).is_file() for n in required) and any((r/'inspection_frames').glob('initial_*.json'))
+                     and json.loads((r/'coverage_plan.json').read_text()).get('waypoints')),None)
+        if source is None:self.skipTest('no recorded run with an initial capture on disk')
         with tempfile.TemporaryDirectory() as folder:
             run=Path(folder)/source.name;run.mkdir();(run/'inspection_frames').mkdir()
             for name in ('navigation_config.yaml','environment.metadata.json','coverage_plan.json'):

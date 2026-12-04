@@ -5,6 +5,14 @@ export const setToken = (token: string | null) =>
     ? sessionStorage.setItem(TOKEN_KEY, token)
     : sessionStorage.removeItem(TOKEN_KEY);
 
+/** Error of an API call; ``detail`` keeps structured server details (e.g. a confirmation request). */
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number, readonly detail: unknown = null) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 export async function api<T = any>(
   path: string,
   options: RequestInit = {},
@@ -30,10 +38,15 @@ export async function api<T = any>(
       window.dispatchEvent(new Event("residia-session-expired"));
     }
     const data = await response.json().catch(() => null);
-    throw new Error(
-      typeof data?.detail === "string"
-        ? data.detail
-        : `La requête a échoué (${response.status}).`,
+    const detail = data?.detail;
+    throw new ApiError(
+      typeof detail === "string"
+        ? detail
+        : typeof detail?.message === "string"
+          ? detail.message
+          : `La requête a échoué (${response.status}).`,
+      response.status,
+      detail ?? null,
     );
   }
   if (

@@ -68,9 +68,9 @@ class CampaignRevalidationTests(unittest.TestCase):
         before=deepcopy(self.checkpoint)
         state,report=self.revalidate()
         self.assertEqual(self.checkpoint,before)
-        self.assertEqual(state['completed'],[])
-        self.assertEqual(state['unverified_completed_keys'],self.keys[:1])
-        self.assertEqual(state['unverified_observations'],before['observations'])
+        self.assertEqual(state['completed'],before['completed'])
+        self.assertTrue(report['revalidation_blocked'])
+        self.assertEqual(state['observations'],before['observations'])
         self.assertIn('directory is missing',report['runs'][0]['reason'])
         self.assertEqual(state['sorties'],before['sorties'])
 
@@ -100,6 +100,21 @@ class CampaignRevalidationTests(unittest.TestCase):
         self.assertEqual(state['completed'],[])
         self.assertIn('different GLB',report['runs'][0]['reason'])
         self.assertEqual(photo.read_bytes(),b'preserve original')
+
+    def test_zero_verified_evidence_preserves_existing_checkpoint_and_blocks(self):
+        self.run_dir()
+        self.checkpoint.update(completed=self.keys[:2],observations=[
+            dict(image='/archived/one.jpg',coverage_key=self.keys[0]),
+            dict(image='/archived/two.jpg',coverage_key=self.keys[1])])
+        with patch('saada_sorties.collect_result',return_value=dict(
+                verified_observations=[],rejected_evidence=[dict(reason="[Errno 2] No such file or directory: 'ffmpeg'")],
+                landing_result=None)):
+            state,report=revalidate_checkpoint(self.checkpoint,self.root,'asset','cfg','inventory')
+        self.assertTrue(report['revalidation_blocked'])
+        self.assertEqual(state['completed'],self.keys[:2])
+        self.assertEqual(state['observations'],self.checkpoint['observations'])
+        self.assertEqual(report['verified_points'],0)
+        self.assertEqual(self.checkpoint['completed'],self.keys[:2])
 
     def test_checkpoint_backup_is_immutable_and_content_addressed(self):
         path=self.root/'coverage_checkpoint.json';original=json.dumps(self.checkpoint).encode()

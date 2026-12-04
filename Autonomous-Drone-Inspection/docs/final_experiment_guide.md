@@ -11,8 +11,8 @@ Ensure your system is ready by verifying you can run `nvidia-smi` inside a gener
 Before executing the pipeline, the trained AI weights and the 3D world must be injected into the repository. The provided master script strictly expects them at these locations:
 
 ### 3.1. YOLOv11s Weights
-Copy the PyTorch `.pt` file generated from the 50-epoch earthen dataset training to:
-`models/yolo/yolo_earthen_v11.pt`
+The flight loads the file named by `yolo_weights_path` in
+`src/uas_earthen_inspection/config/inspection_params.yaml` (currently `models/yolo/yolo_saada_ft1.pt`).
 
 ### 3.2. Custom 3D Map (Earthen Houses)
 Copy the `.glb` mesh containing the structural defects to:

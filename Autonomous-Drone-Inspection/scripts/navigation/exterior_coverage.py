@@ -61,7 +61,25 @@ def summarize(plan, visited=(), photographed=(), failures=()):
             zone['inaccessible'] += 1
             zone['reasons'].append(item.get('reason','no_safe_view'))
     apartments = []
+    targets = {t['reference']: t for t in plan.get('apartment_targets', [])}
     for apt in plan.get('apartment_inventory',[]):
+        if apt['reference'] in targets:
+            # Selected unit: its own verified cells, photographed or not.
+            rows = targets[apt['reference']]['surfaces']
+            done = [r for r in rows if r['waypoints'] and set(r['waypoints']) <= photographed]
+            # Complete only when every sector is photographed AND fully in
+            # frame (ground floor: the geofence leaves its lower part unseen).
+            full = all(r['horizontal_coverage'] >= .99 and r['vertical_coverage'] >= .99 for r in rows)
+            apartments.append(dict(reference=apt['reference'], floor_ref=apt['floor_reference'], exterior_only=True,
+                coverage=('presumed_sector_complete' if rows and len(done) == len(rows) and full else
+                          'presumed_sector_incomplete' if rows and len(done) == len(rows) else
+                          'partial' if any(set(r['waypoints']) & photographed for r in rows) else 'not_photographed'),
+                surfaces=[dict(surface_id=r['surface_id'], facade_ref=r['facade_ref'],
+                               photographed=bool(r['waypoints']) and set(r['waypoints']) <= photographed,
+                               horizontal_coverage=r['horizontal_coverage'], vertical_coverage=r['vertical_coverage'])
+                          for r in rows],
+                reason='Secteur présumé (repère le plus proche) : la source ne fournit ni cloisons ni lien fenêtres-logement'))
+            continue
         related = [z for z in zones.values() if z['building_ref']==apt['building_reference'] and
                    z['floor_ref']==apt['floor_reference']]
         apartments.append(dict(reference=apt['reference'],floor_ref=apt['floor_reference'],

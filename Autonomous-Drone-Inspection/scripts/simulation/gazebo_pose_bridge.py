@@ -8,6 +8,7 @@ import argparse
 import json
 import time
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node as RosNode
 from rclpy.qos import qos_profile_sensor_data
 from geometry_msgs.msg import TransformStamped
@@ -24,11 +25,36 @@ class PoseBridge(RosNode):
         self.pub = self.create_publisher(TFMessage, '/gazebo/dynamic_pose', qos_profile_sensor_data)
         self.timing = self.create_publisher(String, '/navigation/gazebo_pose_timing', 10)
         self.last = -1
+        self.topic = topic
+        self.received_at = None
+        self.started_at = time.monotonic()
+        self.resubscriptions = 0
+        self.gz = None
+        self._subscribe()
+        # Phase 2 (1 Dec 2026, mission f005501d): a subscription created while
+        # the heavy world was loading never received a single Pose_V, although
+        # Gazebo published it at 45 Hz and a fresh subscriber received it.
+        # Frame alignment then failed ("No synchronized Gazebo/PX4 pose
+        # pairs"). Re-create the subscription when nothing arrives for 2 s.
+        self.create_timer(1.0, self._watchdog, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def _subscribe(self):
         self.gz = GzNode()
-        if not self.gz.subscribe(Pose_V, topic, self.receive):
-            raise RuntimeError('Cannot subscribe to '+topic)
+        if not self.gz.subscribe(Pose_V, self.topic, self.receive):
+            raise RuntimeError('Cannot subscribe to '+self.topic)
+
+    def _watchdog(self):
+        last = self.received_at if self.received_at is not None else self.started_at
+        if time.monotonic() - last > 2.0:
+            self.resubscriptions += 1
+            self.get_logger().warning(f'[POSE_BRIDGE] no Pose_V for {time.monotonic()-last:.1f} s on {self.topic}; '
+                                      f're-creating the Gazebo subscription (#{self.resubscriptions})')
+            self._subscribe()
+            self.started_at = time.monotonic()
+            self.received_at = None
 
     def receive(self, msg):
+        self.received_at = time.monotonic()
         received_wall = time.monotonic_ns()
         received_sim = self.get_clock().now().nanoseconds
         stamp = msg.header.stamp

@@ -14,9 +14,10 @@ What it publishes:
     odom -> base_link                                dynamic, from MAVROS pose
     base_link -> depth_camera                        static, SDF joint offset
 
-    The identity rotation is deliberate: the gz point payload is already in
-    body-axis convention (x forward, y left, z up), verified empirically
-    against known maze geometry (pillar at (1.2, 0.4)).
+    `depth_camera` is the SDF/body-axis camera link. `sensor_frame` is the
+    optical frame named by CameraInfo and used by depth_image_to_points:
+    x right, y down, z forward. Its fixed rotation converts those optical
+    axes into base_link (x forward, y left, z up).
 
 Timing note:
     Gazebo publishes /clock and all ROS nodes consume it through use_sim_time.
@@ -29,13 +30,18 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from geometry_msgs.msg import PoseStamped, TransformStamped, TwistStamped
 import math
 from copy import deepcopy
-from sensor_msgs.msg import PointCloud2
 from tf2_msgs.msg import TFMessage
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from safety.config import node_config
-from frame_sync import FrameSynchronizer,FrameUnavailable,stamp,finite_pose
+from frame_sync import FrameSynchronizer,FrameUnavailable
 from mavros_msgs.msg import State
 import time
+
+
+# Rotation of camera optical coordinates into the vehicle body convention.
+# optical +x (right) -> body -y; optical +y (down) -> body -z;
+# optical +z (forward) -> body +x.
+OPTICAL_TO_BODY_QUATERNION = (-0.5, 0.5, -0.5, 0.5)
 
 
 class TfBridge(Node):
@@ -43,8 +49,13 @@ class TfBridge(Node):
     def __init__(self):
         super().__init__('tf_bridge')
         config = node_config(self)
-        self.world_offset = tuple(config['world_to_odom']) if config else None
         self.truth_navigation = bool(config and config['navigation'].get('ground_truth_navigation',False))
+        # ISS-43 (30 Nov 2026): ground truth may drive the camera/base TF only
+        # in the stable (ground-truth) profile. In the sensor profile the TF,
+        # hence exposure poses, defect localisation and the OctoMap, follow
+        # the PX4 EKF2 estimate like on a real vehicle; ground truth stays an
+        # independent evaluation reference recorded in the bag.
+        self.world_offset = tuple(config['world_to_odom']) if (config and self.truth_navigation) else None
         self._previous_truth = None
         self._truth_velocity = [0.]*6
         self._estimated_pose = None
@@ -89,6 +100,7 @@ class TfBridge(Node):
                     self.get_parameter('sensor_x').value,
                     self.get_parameter('sensor_y').value,
                     self.get_parameter('sensor_z').value,
+                    OPTICAL_TO_BODY_QUATERNION,
                 )
             )
         # Alias MAVROS 'map' frame as 'odom' (navigation world frame) — the stack
@@ -114,14 +126,16 @@ class TfBridge(Node):
             f'{self.get_parameter("camera_frame").value}'
         )
 
-    def _make_static(self, parent: str, child: str, x: float, y: float, z: float) -> TransformStamped:
+    def _make_static(self, parent: str, child: str, x: float, y: float, z: float,
+                     rotation=(0.0, 0.0, 0.0, 1.0)) -> TransformStamped:
         t = TransformStamped()
         t.header.frame_id = parent
         t.child_frame_id = child
         t.transform.translation.x = float(x)
         t.transform.translation.y = float(y)
         t.transform.translation.z = float(z)
-        t.transform.rotation.w = 1.0
+        (t.transform.rotation.x, t.transform.rotation.y,
+         t.transform.rotation.z, t.transform.rotation.w) = map(float, rotation)
         return t
 
     def _pose_cb(self, msg: PoseStamped):

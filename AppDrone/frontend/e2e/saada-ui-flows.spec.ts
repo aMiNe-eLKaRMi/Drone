@@ -32,10 +32,12 @@ test("planification par appartements : portée réelle affichée et plan calcul�
   await boxes.nth(0).check();
   await boxes.nth(1).check();
   const notice = page.getByTestId("apartment-scope-notice");
-  await expect(notice).toContainText("Appartement à confirmer");
-  await expect(notice).toContainText("SAADA-PREVIEW-42-B03-E01");
+  // Since 29 Nov: only the selected units' own facade cells, never the floor.
+  await expect(notice).toContainText("Seules les surfaces extérieures de chaque logement choisi");
+  await expect(notice).not.toContainText("toutes les vues de façade");
   console.log("APARTMENT_NOTICE", (await notice.innerText()).replace(/\s+/g, " "));
   await planAndWait(page);
+  await expect(page.getByTestId("apartment-plan-scope")).toContainText("Façade");
   await page.screenshot({ path: path.join(evidenceDir, "01-plan-appartements.png") });
   console.log("PLAN_SUMMARY", (await page.locator(".saada-launchbar").innerText()).replace(/\s+/g, " ").slice(0, 400));
 });
@@ -45,7 +47,13 @@ test("vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retou
   await login(page);
   await page.goto("/app/inspections");
   await chooseScope(page, "Bâtiments");
-  await page.getByRole("checkbox", { name: /SAADA-PREVIEW-42-B03/ }).check();
+  // The list shows building labels (« Bâtiment C »), not source references
+  // (30 Nov 2026): resolve the label of B03 through the API.
+  const treeToken = await sessionToken(page);
+  const tree = await (await page.request.get("/api/saada/tree", { headers: { Authorization: `Bearer ${treeToken}` } })).json();
+  const b03 = tree.buildings.find((b: any) => b.reference === "SAADA-PREVIEW-42-B03");
+  await page.locator(".saada-target").filter({ has: page.locator("strong", { hasText: new RegExp(`^${b03.label || b03.reference}$`) }) })
+    .locator("input[type=checkbox]").check();
   await planAndWait(page);
   const token = await sessionToken(page);
   const auth = { Authorization: `Bearer ${token}` };

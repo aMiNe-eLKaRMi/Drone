@@ -34,7 +34,7 @@ def main():
     sent = set()
     publisher = node.create_publisher(Detection2DArray, '/inspection/detections', 10)
     buffer = Buffer()
-    listener = TransformListener(buffer,node)
+    _listener = TransformListener(buffer,node)  # keeps the TF subscription alive
     calibration = None
     def camera_info(msg):
         nonlocal calibration

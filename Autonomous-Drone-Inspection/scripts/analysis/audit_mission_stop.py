@@ -14,7 +14,8 @@ def audit(run):
     if not (run/'bag/metadata.yaml').exists():
         raise RuntimeError('Bag is not finalized; stop the recorder before SQLite audits')
     navigation = (run/'navigation.log').read_text(errors='replace')
-    yolo = (run/'yolo.log').read_text(errors='replace')
+    log = run/'perception.log' if (run/'perception.log').exists() else run/'yolo.log'
+    perception = log.read_text(errors='replace') if log.exists() else ''
     paths, validated, setpoints, topics = [],[],[],{}
     def xyz(p): return tuple(getattr(p,a) for a in 'xyz')
     for database in (run/'bag').glob('*.db3'):
@@ -42,7 +43,7 @@ def audit(run):
         validated_routes=len(validated), validated_inspection_endpoints_sent=len(sent),
         px4_setpoint_messages=len(setpoints), inspection_waypoints_reached=reached,
         frames_captured=topics.get('/inspection/captured_frame',0),
-        yolo_frames_processed=len(re.findall(r'\[YOLO\] frame=\d+',yolo)),
+        frames_processed=len(re.findall(r'\[(?:CAPTURE|YOLO)\] frame=\d+',perception)),
         inference_messages=topics.get('/inspection/inference_result',0),
         battery_start=percentages[0],battery_min=min(percentages),battery_end=percentages[-1],
         stopping_evidence=[line for line in navigation.splitlines() if any(s in line for s in

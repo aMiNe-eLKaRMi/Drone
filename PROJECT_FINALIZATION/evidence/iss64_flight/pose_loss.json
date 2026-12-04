@@ -1,0 +1,20 @@
+{
+ "mission_id": "d7540104-c585-4a50-8bfb-6994ef08511c",
+ "status": "recovery_required",
+ "sorties": [
+  {
+   "run_id": "full_inspection_20261203_220909_11488",
+   "mission": "navigation_failed",
+   "stop_reason": "physical landing did not settle within 5 seconds",
+   "landing": "unconfirmed",
+   "horizontal_error_m": 0.022124483203883598,
+   "disarm_confirmed": false,
+   "points": {
+    "status": "incomplete",
+    "completed_points": 0,
+    "planned_points": 3
+   }
+  }
+ ],
+ "verdict": "FAILED"
+}

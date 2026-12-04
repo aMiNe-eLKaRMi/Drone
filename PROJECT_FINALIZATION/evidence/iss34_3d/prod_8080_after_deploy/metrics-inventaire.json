@@ -1,0 +1,32 @@
+{
+  "first": {
+    "colours": 223,
+    "nonBackground": 0.24909775049584496,
+    "modelShare": 0.16103035324244935
+  },
+  "rotateButton": 0.1601029976651352,
+  "rotateMouse": 0.2505915618488112,
+  "zoomButton": 0.5481204965981271,
+  "zoomWheel": 0.5820890135823856,
+  "keyboardPan": 0.13725333283121188,
+  "ordinateur-1920": {
+    "colours": 223,
+    "nonBackground": 0.18541120548040962,
+    "modelShare": 0.1192734729066909
+  },
+  "portable-1366": {
+    "colours": 211,
+    "nonBackground": 0.2194416998133651,
+    "modelShare": 0.13686208439951694
+  },
+  "tablette-768": {
+    "colours": 224,
+    "nonBackground": 0.38838555707782735,
+    "modelShare": 0.251756750784461
+  },
+  "mobile-390": {
+    "colours": 205,
+    "nonBackground": 0.5629429892141756,
+    "modelShare": 0.33878402670775554
+  }
+}

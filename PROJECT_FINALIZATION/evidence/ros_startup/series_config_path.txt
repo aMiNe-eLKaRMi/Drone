@@ -1,0 +1,1 @@
+/home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/dacef752-e2f1-490b-bb95-b22544beb68c/navigation_config.json

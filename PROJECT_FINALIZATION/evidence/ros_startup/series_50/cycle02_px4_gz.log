@@ -1,0 +1,73 @@
+{
+  "camera": "inspection",
+  "quality": "fluide",
+  "width": 1280,
+  "height": 720,
+  "horizontal_fov": 1.3089969389957472,
+  "update_rate": 4,
+  "near": 0.1,
+  "far": 150.0,
+  "depth_far": 19.1,
+  "anti_aliasing": 4,
+  "fx": 834.0642386183716,
+  "fy": 834.0642386183716,
+  "cx": 640.0,
+  "cy": 360.0,
+  "yolo_image_size": 640
+}
+[run_obstacle_flight] Gazebo OpenGL renderer=software (requested; CUDA unchanged)
+[run_obstacle_flight] PX4_GZ_WORLD=custom_inspection_runtime target=gz_x500_depth
+[run_obstacle_flight] GZ_SIM_RESOURCE_PATH=/home/uas/PX4-Autopilot/Tools/simulation/gz/models:/home/uas/inspection/gazebo_simulation/models:/home/uas/gz_worlds:/home/uas/.gz/models:/usr/share/gz/gz-sim8/models
+[run_obstacle_flight] Starting Gazebo server in background...
+[run_obstacle_flight] Waiting for Gazebo server to initialize...
+[run_obstacle_flight] Gazebo world ready (1s)
+[run_obstacle_flight] Waiting for the Gazebo clock...
+[run_obstacle_flight] Gazebo clock running (attempt 1)
+[run_obstacle_flight] Starting PX4 SITL...
+INFO  [px4] assuming working directory is rootfs, no symlinks needed.
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh /home/uas/rosbags/full_inspection_20261201_113258_16251/px4_startup.sh 0
+INFO  [init] found model autostart file as SYS_AUTOSTART=4002
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] selected parameter backup file parameters_backup.bson
+  SYS_AUTOCONFIG: curr: 0 -> new: 1
+  SYS_AUTOSTART: curr: 0 -> new: 4002
+  CAL_ACC0_ID: curr: 0 -> new: 1310988
+  CAL_GYRO0_ID: curr: 0 -> new: 1310988
+  CAL_ACC1_ID: curr: 0 -> new: 1310996
+  CAL_GYRO1_ID: curr: 0 -> new: 1310996
+  CAL_ACC2_ID: curr: 0 -> new: 1311004
+  CAL_GYRO2_ID: curr: 0 -> new: 1311004
+  CAL_MAG0_ID: curr: 0 -> new: 197388
+  CAL_MAG0_PRIO: curr: -1 -> new: 50
+  CAL_MAG1_ID: curr: 0 -> new: 197644
+  CAL_MAG1_PRIO: curr: -1 -> new: 50
+  SENS_BOARD_X_OFF: curr: 0.0000 -> new: 0.0000
+  SENS_DPRES_OFF: curr: 0.0000 -> new: 0.0010
+  COM_OF_LOSS_T: curr: 1.0000 -> new: 0.5000
+  COM_ARM_SWISBTN: curr: 0 -> new: 1
+  COM_RCL_EXCEPT: curr: 0 -> new: 4
+  NAV_RCL_ACT: curr: 2 -> new: 0
+  EKF2_GPS_CHECK: curr: 245 -> new: 0
+  EKF2_MAG_CHECK: curr: 1 -> new: 0
+  EKF2_REQ_NSATS: curr: 6 -> new: 0
+  COM_ARM_MAG_STR: curr: 2 -> new: 0
+INFO  [dataman] data manager file './dataman' size is 7872608 bytes
+INFO  [init] Gazebo simulator
+INFO  [init] gazebo already running world: custom_inspection_runtime
+INFO  [init] PX4_GZ_MODEL_POSE set, spawning at: 54.0,-44.0,0.3100000007003643,0,0,3.141592653589793
+INFO  [gz_bridge] world: custom_inspection_runtime, model name: x500_depth_0, simulation model: x500_depth
+INFO  [gz_bridge] Requested Model Position: 54.0,-44.0,0.3100000007003643,0,0,3.141592653589793
+ERROR [gz_bridge] timed out waiting for clock message
+ERROR [gz_bridge] Task start failed (-1)
+ERROR [init] gz_bridge failed to start and spawn model
+ERROR [px4] Startup script returned with return value: 256

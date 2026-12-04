@@ -26,6 +26,28 @@ def synthetic_revisits_passed(anomalies):
                 (a['initial_image'], a['revisit_image'], b['initial_image'], b['revisit_image'])))
 
 
+def sortie_coverage_verified(anomalies, plan):
+    """Check the executed sortie's capture set, not whole-building campaign state."""
+    navigation=anomalies.get('navigation',{})
+    expected=len(plan.get('waypoints',[]))
+    return bool(expected>0
+        and navigation.get('inspection_waypoints_generated')==expected
+        and navigation.get('inspection_waypoints_completed')==expected
+        and navigation.get('inspection_waypoints_failed')==0
+        and not navigation.get('pending_waypoints')
+        and not anomalies.get('pending_revisits')
+        and not anomalies.get('pending_confirmations')
+        and not anomalies.get('pending_captures')
+        and not anomalies.get('unresolved')
+        and anomalies.get('frames_valid', anomalies.get('frames_valid_for_yolo', 0))>=expected)
+
+
+def video_export_valid(videos, raw_video_requested):
+    """No MP4 is expected when the disk-saving recorder profile omits raw RGB."""
+    return (bool(videos) if raw_video_requested else True) and all(
+        video.get('valid') is True for video in videos.values())
+
+
 def validate(run):
     report = {'run': run.name, 'topics': {}, 'statuses': [], 'videos': {}, 'critical_errors': []}
     for database in sorted((run/'bag').glob('*.db3')):
@@ -47,11 +69,14 @@ def validate(run):
                     else:
                         report['final_landed_state'] = message.landed_state
         connection.close()
-    for name in ('navigation.log', 'yolo.log'):
+    # perception.log since 4 Dec. 2026 (capture validation, no onboard model);
+    # yolo.log in older runs.
+    perception = 'perception.log' if (run/'perception.log').exists() else 'yolo.log'
+    for name in ('navigation.log', perception):
         content = (run/name).read_text(errors='replace') if (run/name).exists() else ''
         active = content.split('user interrupted with ctrl-c')[0]
         report['critical_errors'] += [line for line in active.splitlines() if any(x in line for x in ('Traceback', 'AttributeError', 'process has died', '[REVISIT] Planning failed', 'Flight envelope violated'))]
-        if name == 'yolo.log':
+        if name == perception:
             report['accepted_detections'] = content.count('[REVISIT] Detection accepted')
             report['rejected_detections'] = content.count('[REVISIT] Rejected:')
         else:
@@ -82,17 +107,7 @@ def validate(run):
         plan_path = run/'coverage_plan.json'
         if plan_path.exists():
             plan = json.loads(plan_path.read_text())
-            navigation = a.get('navigation',{})
-            expected = len(plan.get('waypoints',[]))
-            report['coverage_verified'] = bool(expected > 0
-                and navigation.get('inspection_waypoints_generated') == expected
-                and navigation.get('inspection_waypoints_completed') == expected
-                and navigation.get('inspection_waypoints_failed') == 0
-                and navigation.get('buildings_inspected') == plan.get('buildings_planned')
-                and not navigation.get('pending_waypoints')
-                and not a.get('pending_revisits') and not a.get('pending_confirmations')
-                and not a.get('pending_captures') and not a.get('unresolved')
-                and a.get('frames_valid_for_yolo',0) >= expected)
+            report['coverage_verified'] = sortie_coverage_verified(a,plan)
 
         summary = dict(a.get('navigation',{}))
         summary.update({k:v for k,v in a.items() if k not in ('navigation','anomalies')})
@@ -105,14 +120,19 @@ def validate(run):
                 summary['battery_min'] = min(values)
         (run/'mission_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     report['landed_and_disarmed'] = (report.get('final_landed_state') == 1 and report.get('final_state', {}).get('armed') is False)
+    try:
+        recorder_profile=json.loads((run/'recorder_profile.json').read_text())
+        raw_video_requested=recorder_profile.get('record_raw_camera',True) is True
+    except (OSError,json.JSONDecodeError):
+        raw_video_requested=True
+    report['video_export_valid']=video_export_valid(report['videos'],raw_video_requested)
     if (run/'synthetic_test.txt').exists():
         report['synthetic_test_passed'] = synthetic_revisits_passed(report.get('anomalies', {}))
     target = run/'validation.json'
     target.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2))
     if (report.get('coverage_verified') is False or report.get('synthetic_test_passed') is False or report.get('inspection_work_complete') is False or report['critical_errors'] or not report['landed_and_disarmed']
-            or not report.get('mission_complete_log') or not report['videos']
-            or not all(video['valid'] for video in report['videos'].values())):
+            or not report.get('mission_complete_log') or not report['video_export_valid']):
         raise SystemExit(1)
 
 

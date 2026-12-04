@@ -243,7 +243,9 @@ python3 scripts/train_yolov11.py \
   --output models/yolo/yolo_earthen_v11.pt
 ```
 
-Training artifacts are written under `models/yolo/train_run/`. The detector runtime expects `models/yolo/yolo_earthen_v11.pt`.
+Training artifacts are written under `models/yolo/train_run/`. The detector runtime loads the file named by `yolo_weights_path` in
+`src/uas_earthen_inspection/config/inspection_params.yaml` (currently `models/yolo/yolo_saada_ft1.pt`);
+the launcher refuses to start if that file is missing.
 
 ## CLIP Knowledge Base Embeddings
 

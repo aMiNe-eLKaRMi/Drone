@@ -1,0 +1,51 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-building-flight-validation.spec.ts:18:1 › Saada : une mission bâtiment depuis le navigateur avec retour vérifié
+e2e/saada-building-flight-validation.spec.ts:18:1 › Saada : une mission bâtiment depuis le navigateur avec retour vérifié
+BUILDING_TARGET=SAADA-PREVIEW-42-B01 PLAN=1 bâtiment(s) sélectionné(s)
+
+112 points photo · 5 segments de transit
+
+Calculer le plan
+
+BUILDING_MISSION_ID=d2d11e9b-b39f-40b5-8420-5ce13c2c1db1
+
+BUILDING_FINAL={"mission_id":"d2d11e9b-b39f-40b5-8420-5ce13c2c1db1","status":"recovery_required","executor":{"id":"d2d11e9b-b39f-40b5-8420-5ce13c2c1db1","state":"recovery_required","pid":87715,"error":"","imports":[],"runs":[]}}
+
+  1) e2e/saada-building-flight-validation.spec.ts:18:1 › Saada : une mission bâtiment depuis le navigateur avec retour vérifié 
+
+    Error: mission bâtiment terminée
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "finished"
+    Received: "recovery_required"
+
+       95 |   // 200 or a terminal state is never enough: the mission must be finished
+       96 |   // and EVERY sortie must end on the H (< 0.5 m), disarmed.
+    >  97 |   expect(final.status, "mission bâtiment terminée").toBe("finished");
+          |                                                     ^
+       98 |   const runs = final.executor?.runs || [];
+       99 |   expect(runs.length, "au moins une sortie").toBeGreaterThan(0);
+      100 |   console.log(`BUILDING_SORTIES=${runs.length}`);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-building-flight-validation.spec.ts:97:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-final_building_B01/saada-building-flight-vali-b69c9-igateur-avec-retour-vérifié/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-final_building_B01/saada-building-flight-vali-b69c9-igateur-avec-retour-vérifié/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-final_building_B01/saada-building-flight-vali-b69c9-igateur-avec-retour-vérifié/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-final_building_B01/saada-building-flight-vali-b69c9-igateur-avec-retour-vérifié/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/saada-building-flight-validation.spec.ts:18:1 › Saada : une mission bâtiment depuis le navigateur avec retour vérifié 

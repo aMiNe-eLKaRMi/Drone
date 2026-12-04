@@ -31,10 +31,41 @@ def campaign_paths(root, identity, checkpoint_override=None):
     return folder,folder/'coverage_checkpoint.json'
 
 
+MAX_UNARMED_STARTUP_RETRIES=2
+
+
+def unarmed_startup_retry_reason(result):
+    """Why a sortie that never armed may be retried in a fresh session, or None.
+
+    Only transient bring-up failures qualify (PX4 first start, arming denied,
+    navigation not launched). The vehicle must be proven on H and disarmed by
+    the EXIT trap, with no photograph. A rejected coverage preflight is
+    deterministic and is not retried.
+    """
+    landing=result.get('landing_result') or {}
+    failure=str(result.get('navigation_failure_reason') or result.get('stop_reason') or '')
+    if (result.get('flight_attempted') is not False or result.get('coverage_keys_photographed') or
+            landing.get('status')!='landed_on_H' or
+            not isinstance(landing.get('horizontal_error_m'),(int,float)) or landing['horizontal_error_m']>.5 or
+            result.get('landing_result_source')!='verified_exit_trap_contact' or
+            result.get('disarm_confirmed') is not True or
+            failure.startswith('coverage_preflight_failed')):
+        return None
+    if failure.startswith(('px4_first_start_failed','navigation_launch_not_started','startup_OFFBOARD_not_confirmed')):
+        return failure[:200]
+    return None
+
+
+PRELIMINARY_DETOUR=1.3
+PRELIMINARY_CAPTURE_S=9.
+
+
 def choose(plan,checkpoint,limit=None,config=None):
     if limit is not None and limit<1:
         raise ValueError('SORTIE_MAX_POINTS must be positive')
-    done=set(checkpoint.get('completed',[]))|set(checkpoint.get('failed',[]))
+    # Failed attempts remain pending coverage. Only verified photographs
+    # suppress a waypoint; inaccessible views are kept outside waypoints.
+    done=set(checkpoint.get('completed',[]))
     total=[];remaining=[]
     for w in plan['waypoints']:
         w['coverage_key']=coverage_key(w)
@@ -51,8 +82,13 @@ def choose(plan,checkpoint,limit=None,config=None):
         home=tuple(config['mission']['takeoff']);last=home;elapsed=45.;selected=[]
         for view in remaining:
             goal=tuple(view[k] for k in ('x','y','z'))
-            candidate=elapsed+2*math.dist(last,goal)/speed+15.
-            if candidate+2*math.dist(goal,home)/speed>budget:
+            # Same per-photo allowance as the preflight estimate (9 s) and a
+            # 1.3 detour factor; the former 15 s and 2x bounds stopped every
+            # Saada sortie near 55 points with 50-65 % battery left. The
+            # preflight still trims on collision-checked routes, and the live
+            # battery/reserve gate ends the flight.
+            candidate=elapsed+PRELIMINARY_DETOUR*math.dist(last,goal)/speed+PRELIMINARY_CAPTURE_S
+            if candidate+PRELIMINARY_DETOUR*math.dist(goal,home)/speed>budget:
                 break
             selected.append(view);elapsed=candidate;last=goal
         if remaining and not selected:
@@ -85,6 +121,7 @@ def commit(checkpoint,result):
             not selected<=set(sortie.get('total_keys',[]))):
         raise ValueError('Capture keys absent from the executed sortie inventory')
     completed=set(checkpoint.get('completed',[]))
+    sortie_start=set(checkpoint.pop('active_sortie_start_completed',completed))
     by_image={o['image']:o for o in checkpoint.get('observations',[])}
     by_image.update({o['image']:o for o in observations})
     checkpoint['observations']=list(by_image.values())
@@ -101,12 +138,13 @@ def commit(checkpoint,result):
         initial_return_reason=result.get('initial_return_reason'),run=result.get('run'),
         horizontal_error_m=landing.get('horizontal_error_m'))
     checkpoint['stop_cause']=('return_to_H_failed: '+str(outcome['reason']) if not returned else
-        ('no_new_validated_observation' if not keys-completed else None))
-    if result.get('navigation_failure_reason'):
-        checkpoint['stop_cause']='navigation_failure: '+result['navigation_failure_reason']
+        ('no_new_validated_observation' if not keys-sortie_start else None))
     checkpoint.setdefault('sorties',[]).append(dict(run=result.get('run'),
         initial_return_reason=result.get('initial_return_reason'),landing_result=landing,
-        photographed=len(keys),new_photographed=len(keys-completed)))
+        battery_start=result.get('battery_start'),battery_end=result.get('battery_end'),
+        navigation_failure_reason=result.get('navigation_failure_reason'),
+        photographed=len(keys),new_photographed=len(keys-sortie_start),
+        failed_keys=sorted(set(sortie.get('failed_keys',[]))-keys)))
     return checkpoint
 
 
@@ -124,6 +162,11 @@ def atomic_write(path,value):
 
 
 def collect_result(result,asset_hash,configuration_hash,inventory_hash,camera_settings=None):
+    # A cancelled/failed startup can have a run_status.json without ever
+    # producing navigation evidence. Do not label that as a changed scene or
+    # attempt to reconcile it into the campaign checkpoint.
+    if not result.get('asset_sha256') or not result.get('source_configuration_sha256'):
+        raise ValueError('Sortie has no finalized scene/configuration identity; checkpoint unchanged')
     from capture_evidence import verify_run
     observations,rejected=verify_run(result['run'],asset_hash,configuration_hash,inventory_hash,camera_settings)
     result=dict(result,verified_observations=observations,rejected_evidence=rejected,source_json_sha256=inventory_hash)
@@ -210,6 +253,15 @@ def revalidate_checkpoint(checkpoint,runs_root,asset_hash,configuration_hash,inv
         report['runs'].append(entry)
     by_image={o['image']:o for o in state['observations']}
     state['observations']=list(by_image.values())
+    # commit() appends each sortie's rejections forever. After a revalidation
+    # the list must state the CURRENT verdict: 44 photos rejected by an older
+    # pose computation stayed listed while the verifier accepted them (28 Nov).
+    # Earlier verdicts are kept, separately, as history.
+    current={str(r.get('sidecar')) for r in report['rejected_evidence']}
+    history={json.dumps(r,sort_keys=True):r for r in
+             state.get('rejected_evidence_history',[])+state.get('rejected_evidence',[])}
+    state['rejected_evidence_history']=[r for r in history.values() if str(r.get('sidecar')) not in current]
+    state['rejected_evidence']=list(report['rejected_evidence'])
     state['completed']=sorted({o['coverage_key'] for o in state['observations']})
     state['failed']=sorted(set(state.get('failed',[]))-set(state['completed']))
     # Keep old claims separately; they are not eligible to suppress new work
@@ -228,6 +280,14 @@ def revalidate_checkpoint(checkpoint,runs_root,asset_hash,configuration_hash,inv
                   unverified_completed_keys=state['unverified_completed_keys'],
                   removed_from_verified=sorted(previous-verified),
                   added_to_verified=sorted(verified-previous))
+    # Never let a tooling/configuration outage silently turn a previously
+    # populated campaign into an empty checkpoint.  Keep the prior checkpoint
+    # intact and require an operator-visible retry after the verifier is fixed.
+    # This does not claim that the new audit verified those records.
+    if previous and not verified:
+        report['revalidation_blocked']=True
+        report['revalidation_block_reason']='zero evidence verified; prior checkpoint preserved for explicit retry'
+        return deepcopy(checkpoint),report
     state['revalidation_summary']=dict(verified_points=report['verified_points'],
         verified_images=report['verified_images'],
         unverifiable_runs=[r for r in report['runs'] if r['status']=='unverifiable'],
@@ -260,7 +320,7 @@ def global_report(checkpoint,metadata):
     report=summarize(plan,checkpoint['completed'],checkpoint['completed'],
                      [dict(waypoint=key,reason='see sortie report') for key in checkpoint['failed']])
     report.update(inventory_counts={k:len(metadata['residia'][k]) for k in ('buildings','facades','floors','apartments')},
-        remaining=len(set(checkpoint.get('total_keys',[]))-set(checkpoint['completed'])-set(checkpoint['failed'])),
+        remaining=len(set(checkpoint.get('total_keys',[]))-set(checkpoint['completed'])),
         unresolved=len(checkpoint['failed']),last_return=checkpoint.get('last_return'),
         evidence_count=len(checkpoint.get('observations',[])),source_json_sha256=checkpoint.get('source_json_sha256'))
     return report
@@ -272,10 +332,11 @@ def main():
     p.add_argument('--audit-only',action='store_true',help='Verify saved exposures and checkpoint without launching a sortie')
     a=p.parse_args()
     config=load_config(a.config)
+    app_mission=os.environ.get('MISSION_PROFILE')=='targeted' and bool(os.environ.get('APP_MISSION_ID'))
     if config['mission'].get('coverage_scope')!='all_exterior':
         raise SystemExit(subprocess.run(['bash',str(ROOT/'scripts/run_full_inspection.sh'),str(a.glb.resolve())],
             env=dict(os.environ,UAS_SORTIE_CHILD='1')).returncode)
-    if any(config['mission'].get(k) for k in ('building_ids','facade_ids','facade_samples','inspection_altitudes')):
+    if not app_mission and any(config['mission'].get(k) for k in ('building_ids','facade_ids','facade_samples','inspection_altitudes','apartment_refs')):
         raise SystemExit('Complete campaign refuses selected-building/facade/height filters; use an explicit short test profile')
     asset_sha256=hashlib.sha256(a.glb.read_bytes()).hexdigest()
     configuration_sha256=hashlib.sha256(a.config.read_bytes()).hexdigest()
@@ -300,6 +361,7 @@ def main():
     if max_sorties<0:
         raise SystemExit('CAMPAIGN_MAX_SORTIES must be nonnegative')
     sorties_started=0
+    unarmed_retries=0
     with (folder/'campaign.lock').open('w') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         checkpoint=json.loads(checkpoint_path.read_text()) if checkpoint_path.exists() else dict(identity=identity,
@@ -307,10 +369,15 @@ def main():
             source_json_sha256=inventory_hash,completed=[],failed=[],sorties=[])
         if checkpoint.get('identity')!=identity:
             raise SystemExit('Campaign identity mismatch')
+        # Snapshot the durable progress before any revalidation attempt.
+        backup_checkpoint(checkpoint_path)
         checkpoint,revalidation=revalidate_checkpoint(checkpoint,ROOT/'rosbags',asset_sha256,
             configuration_sha256,inventory_hash,camera_settings)
-        backup_checkpoint(checkpoint_path)
         atomic_write(folder/'revalidation_report.json',revalidation)
+        if revalidation.get('revalidation_blocked'):
+            print('[CAMPAIGN] Revalidation verified zero evidence; existing checkpoint preserved. '
+                  'No sortie started. Resolve the verifier issue and retry.',file=sys.stderr,flush=True)
+            raise SystemExit(1)
         for entry in revalidation['runs']:
             if entry['status']=='unverifiable' and entry['historical']:
                 print(f'[CAMPAIGN] Evidence unavailable: {entry["run"]}: {entry["reason"]}',flush=True)
@@ -319,6 +386,7 @@ def main():
                       f'images={entry["verified_images"]} unique_points={entry["verified_points"]}',flush=True)
         if not a.audit_only:
             checkpoint['stop_cause']=None
+        stop_request=Path(os.environ.get('APP_STOP_REQUEST_FILE','')) if app_mission else None
         atomic_write(checkpoint_path,checkpoint)
         print('[CAMPAIGN] total_inventory='+json.dumps({k:len(metadata['residia'][k]) for k in ('buildings','facades','floors','apartments')})+
               ' simulation_reset=fresh_PX4_Gazebo_and_battery_after_confirmed_H_landing',flush=True)
@@ -326,7 +394,7 @@ def main():
         if a.audit_only:
             print(f'[CAMPAIGN] audit acquired={len(checkpoint["completed"])} checkpoint={checkpoint_path}',flush=True)
             return
-        print(f'[CAMPAIGN] total_points={len(checkpoint.get("total_keys",[]))} acquired={len(checkpoint["completed"])} remaining={len(set(checkpoint.get("total_keys",[]))-set(checkpoint["completed"])-set(checkpoint["failed"]))}',flush=True)
+        print(f'[CAMPAIGN] total_points={len(checkpoint.get("total_keys",[]))} acquired={len(checkpoint["completed"])} remaining={len(set(checkpoint.get("total_keys",[]))-set(checkpoint["completed"]))}',flush=True)
         docker=subprocess.run(['docker','info'],capture_output=True,text=True)
         if docker.returncode:
             checkpoint['stop_cause']='docker_unavailable: '+docker.stderr.strip()
@@ -334,24 +402,52 @@ def main():
             print(docker.stderr,file=sys.stderr,end='')
             raise SystemExit('[CAMPAIGN] Docker unavailable; saved exposures verified; no sortie started')
         while True:
-            total=set(checkpoint.get('total_keys',[]));done=set(checkpoint['completed'])|set(checkpoint['failed'])
+            if stop_request and stop_request.exists():
+                checkpoint['stop_cause']='operator_stop_before_next_sortie'
+                atomic_write(checkpoint_path,checkpoint)
+                print(f'[OPERATOR_STOP] no new sortie started; checkpoint={checkpoint_path}',flush=True)
+                raise SystemExit(0)
+            total=set(checkpoint.get('total_keys',[]));done=set(checkpoint['completed'])
             if total and total<=done:
                 print(f'[CAMPAIGN] photographed={len(checkpoint["completed"])} unresolved={len(checkpoint["failed"])} checkpoint={checkpoint_path}',flush=True)
                 raise SystemExit(1 if checkpoint['failed'] else 0)
             if not checkpoint_path.exists():
                 atomic_write(checkpoint_path,checkpoint)
             result_path=folder/'last_sortie.json';result_path.unlink(missing_ok=True)
+            checkpoint['active_sortie_start_completed']=list(checkpoint['completed'])
+            atomic_write(checkpoint_path,checkpoint)
             env=dict(os.environ,UAS_SIM_SPEED=os.environ.get('UAS_SIM_SPEED','1'),
                      UAS_SORTIE_CHILD='1',UAS_SORTIE_RESULT=str(result_path),
                      SAADA_CHECKPOINT=str(checkpoint_path),SAADA_TEST_MODE='1' if test_mode else '0',
+                     # Saada navigation uses the surveyed GLB plus the live
+                     # depth/OctoMap pipeline; no planner or controller
+                     # consumes RTAB-Map output. Leave it off by default to
+                     # avoid unrelated CPU/RAM work during long campaigns.
+                     UAS_ENABLE_SLAM=os.environ.get('UAS_ENABLE_SLAM','false'),
                      SORTIE_MAX_POINTS=os.environ.get('SORTIE_MAX_POINTS','2') if test_mode else '',
                      UAS_SOURCE_JSON_SHA256=inventory_hash)
+            if app_mission:
+                env['MISSION_PROFILE']='targeted'
+                env['APP_MISSION_ID']=os.environ['APP_MISSION_ID']
+                env['APP_STOP_REQUEST_FILE']=str(stop_request)
             print(f'[CAMPAIGN] sortie={len(checkpoint["sorties"])+1} completed={len(checkpoint["completed"])} checkpoint={checkpoint_path}',flush=True)
+            preflight=subprocess.run([sys.executable,str(ROOT/'scripts/navigation/resource_preflight.py'),str(ROOT/'rosbags')],
+                                     capture_output=True,text=True,env=env)
+            if preflight.returncode!=0:
+                raise SystemExit(f'Ressources insuffisantes avant la sortie {len(checkpoint["sorties"])+1}; aucun décollage; '
+                                 f'checkpoint inchangé ({checkpoint_path}) : {preflight.stdout.strip() or preflight.stderr.strip()}')
             sorties_started+=1
             child=subprocess.run(['bash',str(ROOT/'scripts/run_full_inspection.sh'),str(a.glb.resolve())],env=env)
             if not result_path.exists():
                 raise SystemExit(f'Sortie stopped without landing/capture evidence (exit={child.returncode}); checkpoint unchanged: {checkpoint_path}')
             result=json.loads(result_path.read_text())
+            retry_reason=unarmed_startup_retry_reason(result)
+            if retry_reason and unarmed_retries<MAX_UNARMED_STARTUP_RETRIES and child.returncode not in (130,143):
+                unarmed_retries+=1
+                print(f'[CAMPAIGN] sortie ended before arming ({retry_reason}); vehicle confirmed on H and '
+                      f'disarmed; fresh SITL session retry {unarmed_retries}/{MAX_UNARMED_STARTUP_RETRIES}; '
+                      f'journal={result.get("run")}',flush=True)
+                continue
             try:
                 result=collect_result(result,asset_sha256,configuration_sha256,inventory_hash,camera_settings)
                 checkpoint=commit(checkpoint,result)
@@ -362,15 +458,36 @@ def main():
             metadata=json.loads(metadata_path.read_text())
             report_path=folder/'exterior_coverage.json'
             atomic_write(report_path,global_report(checkpoint,metadata))
-            remaining=set(checkpoint['total_keys'])-set(checkpoint['completed'])-set(checkpoint['failed'])
-            print(f'[CAMPAIGN] total_points={len(checkpoint["total_keys"])} acquired={len(checkpoint["completed"])} remaining={len(remaining)} unresolved={len(checkpoint["failed"])}',flush=True)
+            remaining=set(checkpoint['total_keys'])-set(checkpoint['completed'])
+            retryable=len(set(checkpoint['failed']) & remaining)
+            print(f'[CAMPAIGN] total_points={len(checkpoint["total_keys"])} acquired={len(checkpoint["completed"])} remaining={len(remaining)} retryable_failed={retryable}',flush=True)
             if child.returncode in (130,143):
                 raise SystemExit(f'Operator stop; verified photos saved; checkpoint={checkpoint_path}')
+            if stop_request and stop_request.exists():
+                checkpoint['stop_cause']='operator_stop_after_confirmed_landing'
+                atomic_write(checkpoint_path,checkpoint)
+                print(f'[OPERATOR_STOP] confirmed landing recorded; no new sortie started; checkpoint={checkpoint_path}',flush=True)
+                raise SystemExit(0)
             if checkpoint.get('stop_cause'):
                 raise SystemExit(f'{checkpoint["stop_cause"]}; photos saved; checkpoint={checkpoint_path}')
             reason=result.get('initial_return_reason') or ''
-            if child.returncode and not reason.startswith(('battery_return_reserve','work_blocked_after_retries','all_inspection_waypoints','sortie_time_budget_return')):
+            landing=result.get('landing_result') or {}
+            return_result=result.get('return_result') or {}
+            start_completed=set(checkpoint.get('active_sortie_start_completed',[]))
+            made_progress=bool(set(checkpoint.get('completed',[]))-start_completed)
+            confirmed_safe_landing=(return_result.get('status')=='returned' and
+                landing.get('status')=='landed_on_H' and
+                isinstance(landing.get('horizontal_error_m'),(int,float)) and
+                landing['horizontal_error_m']<=0.5)
+            if result.get('navigation_failure_reason') and not (confirmed_safe_landing and made_progress):
+                raise SystemExit(f'Navigation failure without safe landing and verified progress: '
+                    f'{result["navigation_failure_reason"]}; checkpoint={checkpoint_path}')
+            recoverable_reason=reason.startswith(('battery_return_reserve','work_blocked_after_retries','all_inspection_waypoints','sortie_time_budget_return','host_memory_reserve'))
+            if child.returncode and not recoverable_reason and not (confirmed_safe_landing and made_progress):
                 raise SystemExit(f'Critical sortie failure: {reason}; verified captures saved, campaign stopped; journal={result.get("run")}')
+            if child.returncode and confirmed_safe_landing and made_progress and not recoverable_reason:
+                print(f'[CAMPAIGN] sortie_failure_after_confirmed_H_landing={reason}; validated_photos={len(set(checkpoint.get("completed",[]))-start_completed)}; continuing from checkpoint',flush=True)
+            unarmed_retries=0
             if max_sorties and sorties_started>=max_sorties:
                 print(f'[CAMPAIGN] Requested sortie limit reached; checkpoint={checkpoint_path}',flush=True)
                 return

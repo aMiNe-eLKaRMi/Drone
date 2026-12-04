@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 from sqlalchemy import select
-from .models import Building, Zone, Inspection, User, Intervention, Residence, now
+from .models import Building, Zone, Inspection, User
 
 
 def extend_demo(db):

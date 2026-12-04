@@ -82,6 +82,22 @@ class CollisionTests(unittest.TestCase):
         self.assertTrue(self.map.point_free((5, 0, 5)))
         self.assertFalse(self.map.segment_free((-5, 0, 5), (5, 0, 5)))
 
+    def test_segment_optimization_matches_exact_static_and_sampled_dynamic_checks(self):
+        cfg = copy.deepcopy(self.config)
+        cfg['navigation']['resolution'] = .25
+        obs = ObstacleMap(cfg, [Box((-1., -1., 0.), (1., 1., 6.), 'wall')])
+        obs.update([(3.0, 2.0, 5.0), (4.0, -2.0, 5.0)])
+        segments = [((-4., -3., 5.), (4., -3., 5.)),
+                    ((-4., 0., 5.), (-3., 0., 5.)),
+                    ((-4., 2., 5.), (4., 2., 5.)),
+                    ((-4., -2., 3.), (4., 2., 3.))]
+        for start, end in segments:
+            exact_static_free = not any(box.intersects(start, end) for box in obs._static_near(start, end))
+            count = max(1, math.ceil(math.dist(start, end)/min(.1, cfg['navigation']['resolution']/2)))
+            sampled_free = all(obs.point_free(tuple(a+(b-a)*i/count for a,b in zip(start,end)))
+                               for i in range(count+1))
+            self.assertEqual(obs.segment_free(start, end), exact_static_free and sampled_free)
+
     def test_grid_route_never_hugs_inner_geofence_after_takeoff(self):
         cfg = copy.deepcopy(self.config)
         cfg['navigation'].update(obstacle_clearance=.5, min_wall_distance=.5,
@@ -125,6 +141,17 @@ class CollisionTests(unittest.TestCase):
         dynamic = self.map.clearance_diagnostics((10., 0., 6.))
         self.assertEqual(dynamic['blocking_reason'], 'live_occupied_voxel_clearance')
         self.assertLessEqual(dynamic['dynamic_conflicts'][0]['clearance_margin_m'], 0.)
+
+    def test_takeoff_diagnostic_respects_ground_exemption_and_reports_dynamic_blocker(self):
+        self.map.update([(10., 0., 1.)])
+        report = self.map.clearance_diagnostics((10., 0., .5), ground_exempt=True)
+        self.assertFalse(report['ground_conflict'])
+        self.assertEqual(report['blocking_reason'], 'live_occupied_voxel_clearance')
+        segment = self.map.segment_clearance_diagnostics(
+            (10., 0., .5), (10., 0., 6.), ground_exempt=True)
+        self.assertEqual(segment['blocking_reason'], 'sampled_clearance')
+        self.assertEqual(segment['clearance']['blocking_reason'],
+                         'live_occupied_voxel_clearance')
 
     def test_spatial_index_preserves_exact_static_and_voxel_collision_decisions(self):
         import random

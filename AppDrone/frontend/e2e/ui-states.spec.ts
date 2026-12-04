@@ -2,7 +2,9 @@ import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import { login } from "./saada-helpers";
 // Light test mission (28 photos) so the intercepted detail response is fast.
-const missionId = process.env.UI_MISSION_ID || "8b800c0f-b027-4e1b-8d51-96c1d58918d0";
+// Telemetry is mocked below; any mission of the target stack will do. The old
+// pinned id existed only in the local production database (30 Nov 2026).
+let missionId = process.env.UI_MISSION_ID || "";
 
 const evidenceDir = "../docs/validation/audit_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
@@ -42,6 +44,12 @@ for (const [label, flight, active, expected] of [
   test(`télémétrie ${label}`, async ({ page }) => {
     test.setTimeout(120_000);
     await login(page);
+    if (!missionId) {
+      const token = await page.evaluate(() => sessionStorage.getItem("residia.session") || "");
+      const history = await (await page.request.get("/api/saada/missions", { headers: { Authorization: `Bearer ${token}` } })).json();
+      missionId = history.find((h: any) => ["finished", "failed"].includes(h.status))?.mission_id || "";
+      expect(missionId, "une mission terminée doit exister dans l’historique").toBeTruthy();
+    }
     await page.route(`**/api/saada/missions/${missionId}`, async route => {
       const response = await route.fetch();
       const body = await response.json();

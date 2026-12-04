@@ -197,7 +197,7 @@ echo "[Step 8] Launching navigation stack..."
 $RUN_PREFIX bash -c "
     source /opt/ros/humble/setup.bash
     export PYTHONPATH=\${PYTHONPATH:-}:/home/uas/scripts
-    export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+    export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
     ros2 launch /home/uas/scripts/navigation/navigation_launch.py \\
         has_depth:=true \\
         enable_coverage_planner:=false \\

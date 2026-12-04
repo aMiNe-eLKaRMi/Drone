@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
 source /opt/ros/humble/setup.bash
 sleep 5
 # MAVROS plugin topics are private to the node name. Naming the root node

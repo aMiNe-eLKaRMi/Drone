@@ -1,0 +1,112 @@
+{
+  "mission_id": "e15054f8-c4b1-42f7-9704-a3a939bfbcf5",
+  "status": "recovery_required",
+  "executor_state": "recovery_required",
+  "error": "",
+  "run": {
+    "mission": "operator_stop",
+    "stop_reason": "frame_sync_invalid: physical:no_acquisition_interpolation_bracket:target=73.472000,samples=26,range=[73.484000,73.968000]",
+    "navigation_failure_reason": "frame_sync_invalid: physical:no_acquisition_interpolation_bracket:target=73.472000,samples=26,range=[73.484000,73.968000]",
+    "inspection_result": {
+      "status": "incomplete",
+      "completed_points": 0,
+      "planned_points": 3
+    },
+    "return_result": {
+      "status": "pending",
+      "reason": null
+    },
+    "buildings_visited": 0,
+    "buildings_inspected": 0,
+    "buildings_completely_covered": 0,
+    "exit_code": 130,
+    "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261130_224141_62411",
+    "simulation_time": {
+      "requested_factor": 1,
+      "achieved_factor": 0.9628181699028163,
+      "average_factor": 0.9229257977761968,
+      "sim_elapsed_s": 840.14,
+      "wall_elapsed_s": 910.3007002560007,
+      "topics": {
+        "camera": {
+          "count": 3357,
+          "stamp": 852.5,
+          "first_stamp": 11.752,
+          "max_gap_sim_s": 0.5,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.17200000000002547,
+          "hz_sim": 3.9916835960359105
+        },
+        "imu": {
+          "count": 3084,
+          "stamp": 73.492,
+          "first_stamp": 11.832,
+          "max_gap_sim_s": 0.027999999999998693,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 779.1800000000001,
+          "hz_sim": 50
+        },
+        "px4_pose": {
+          "count": 1850,
+          "stamp": 73.472,
+          "first_stamp": 11.84,
+          "max_gap_sim_s": 0.04000000000000625,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 779.2,
+          "hz_sim": 30.000649013499487
+        },
+        "truth_pose": {
+          "count": 41862,
+          "stamp": 852.66,
+          "first_stamp": 38.836,
+          "max_gap_sim_s": 0.02400000000000091,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0,
+          "previous_offboard": false,
+          "stamp_age_sim_s": 0.012000000000057298,
+          "hz_sim": 51.43741152878264
+        },
+        "setpoint": {
+          "count": 688,
+          "stamp": 73.904,
+          "first_stamp": 39.56,
+          "max_gap_sim_s": 0.11199999999999477,
+          "backwards": 0,
+          "max_offboard_gap_sim_s": 0.11199999999999477,
+          "previous_offboard": true,
+          "stamp_age_sim_s": 778.768,
+          "hz_sim": 20.003494060097836
+        }
+      },
+      "below_requested": false
+    },
+    "initial_return_reason": "frame_sync_invalid: physical:no_acquisition_interpolation_bracket:target=73.472000,samples=26,range=[73.484000,73.968000]",
+    "landing_result": null,
+    "flight_attempted": true,
+    "landing_result_source": null,
+    "disarm_confirmed": false,
+    "coverage_keys_photographed": [],
+    "sortie": {
+      "source_total": 3,
+      "remaining_before": 3,
+      "max_points": null,
+      "estimated_flight_s": 298.1941794253344,
+      "flight_budget_s": 2200,
+      "return_reserve_s": 170.8390090210208,
+      "selected_count": 0,
+      "campaign_total_count": 0,
+      "failed_count": 0
+    },
+    "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+    "source_configuration_sha256": "532976aafeb7098d1498fd25d82c3a6d802bf671598966e45f423d7e5e87249f",
+    "export": "csv_only",
+    "video_quality": null,
+    "video_path": null
+  }
+}

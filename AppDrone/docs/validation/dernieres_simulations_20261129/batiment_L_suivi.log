@@ -1,0 +1,19 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-building-resume.spec.ts:21:1 › bâtiment jusqu'à couverture complète 0b11b898
+e2e/saada-building-resume.spec.ts:21:1 › bâtiment jusqu'à couverture complète 0b11b898
+EVENT {"step":"avant","status":"running","checkpoint":{"completed":0,"total":0},"runs":["full_inspection_20261129_164256_49656"]}
+
+EVENT {"status":"running","checkpoint":{"completed":0,"total":0},"run":"full_inspection_20261129_164256_49656","video":"not_recorded"}
+
+EVENT {"status":"running","checkpoint":{"completed":54,"total":112},"run":"full_inspection_20261129_170049_55596","video":"not_recorded"}
+
+EVENT {"status":"finished","checkpoint":{"completed":112,"total":112},"run":"full_inspection_20261129_170049_55596","run_mission":"succeeded","stop":"all_inspection_waypoints_and_revisits_completed","landing":"landed_on_H","error_m":0.02979395079874471,"disarm":true,"video":"available"}
+
+EVENT {"step":"fin","status":"finished","checkpoint":{"completed":112,"total":112},"runs":[{"run":"full_inspection_20261129_164256_49656","mission":"succeeded","stop":"host_memory_reserve: 3386 MB RAM available < 3500 MB (swap would stall telemetry)","landing":"landed_on_H","error_m":0.02487811400777583,"disarm":true,"photographed":54,"video":"available"},{"run":"full_inspection_20261129_170049_55596","mission":"succeeded","stop":"all_inspection_waypoints_and_revisits_completed","landing":"landed_on_H","error_m":0.02979395079874471,"disarm":true,"photographed":58,"video":"available"}]}
+
+  Slow test file: e2e/saada-building-resume.spec.ts (33.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (33.9m)
+EXIT 0

@@ -53,7 +53,9 @@ RUN apt-get update && apt-get install -y \
 # Rebuild the bridge against Gazebo Harmonic. The Ubuntu ROS Humble binary
 # defaults to the Fortress message family unless GZ_VERSION is set, which
 # produces silent image drops and "Unknown message type" warnings here.
-RUN git clone --depth=1 --branch humble https://github.com/gazebosim/ros_gz.git /tmp/ros_gz_src && \
+# Pinned to the release installed in the validated image (0.244.27): the
+# moving humble branch later added a marine_acoustic_msgs dependency (4 Dec.).
+RUN git clone --depth=1 --branch 0.244.27 https://github.com/gazebosim/ros_gz.git /tmp/ros_gz_src && \
     source /opt/ros/humble/setup.bash && \
     colcon build \
       --base-paths /tmp/ros_gz_src \
@@ -81,18 +83,20 @@ RUN pip3 install --no-cache-dir \
 
 RUN pip3 install --no-cache-dir --upgrade 'setuptools<80' packaging
 
-# 4. Python dependencies for the inspection package and offline analysis
+# 4. Python dependencies for the inspection package and analysis scripts.
+# Since 4 Dec. 2026 the drone runs no onboard model (capture validation only;
+# photos are analysed after the flight by AppDrone). torch, torchvision and
+# ultralytics (~6 GB with CUDA wheels) are therefore no longer installed here.
+# Historical YOLO training/evaluation scripts run in uas/ai_stack
+# (docker/ai/Dockerfile); the previous image stays tagged uas/sim_stack:latest
+# until this one has passed the startup and flight validation.
 RUN pip3 install --no-cache-dir \
-    torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
-
-RUN pip3 install --no-cache-dir \
-    ultralytics \
     pyyaml \
     matplotlib \
-    pandas \
-    scipy
+    scipy \
+    'pillow>=12.3.0'  # newest for Python 3.10 (Humble); 13.x needs a newer Python
 
-# ROS Humble cv_bridge is built against NumPy 1.x. Keep the Python ML stack
+# ROS Humble cv_bridge is built against NumPy 1.x. Keep the Python stack
 # compatible with that ABI and with the system OpenCV bindings.
 RUN pip3 install --no-cache-dir --force-reinstall \
     'numpy<2' \

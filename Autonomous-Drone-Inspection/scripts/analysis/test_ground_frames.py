@@ -5,7 +5,6 @@ Run manually while the inspection nodes are active, before arming. This test is
 not part of normal missions. Its injected image must be skipped by inference.
 """
 import time
-from pathlib import Path
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data

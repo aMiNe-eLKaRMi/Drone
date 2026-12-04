@@ -1,0 +1,243 @@
+{
+  "dataset": {
+    "name": "Özgenel 2019 Concrete Crack Images for Classification",
+    "doi": "10.17632/5y9wdsg2zt.2",
+    "licence": "CC BY 4.0",
+    "positives": 20000,
+    "negatives": 20000,
+    "subsample_per_class": "all",
+    "seed": 20261201
+  },
+  "model": {
+    "weights": "yolo_saada_ft1.pt",
+    "classes": {
+      "0": "crack",
+      "1": "leakage",
+      "2": "abscission",
+      "3": "corrosion",
+      "4": "bulge"
+    },
+    "imgsz": 640,
+    "score_floor": 0.01
+  },
+  "protocol": "image-level: crack predicted if >=1 crack box with confidence >= threshold; no boxes in ground truth, no mAP",
+  "curves": {
+    "roc_auc": 0.5438649900000001,
+    "pr_auc": 0.7487357411640402
+  },
+  "by_threshold": [
+    {
+      "threshold": 0.05,
+      "tp": 541,
+      "fp": 16,
+      "fn": 19459,
+      "tn": 19984,
+      "precision": 0.9712746858168761,
+      "recall": 0.02705,
+      "f1": 0.05263413922264922,
+      "accuracy": 0.513125,
+      "fpr": 0.0008
+    },
+    {
+      "threshold": 0.1,
+      "tp": 242,
+      "fp": 10,
+      "fn": 19758,
+      "tn": 19990,
+      "precision": 0.9603174603174603,
+      "recall": 0.0121,
+      "f1": 0.02389887418526565,
+      "accuracy": 0.5058,
+      "fpr": 0.0005
+    },
+    {
+      "threshold": 0.15,
+      "tp": 148,
+      "fp": 5,
+      "fn": 19852,
+      "tn": 19995,
+      "precision": 0.9673202614379085,
+      "recall": 0.0074,
+      "f1": 0.014687639557385999,
+      "accuracy": 0.503575,
+      "fpr": 0.00025
+    },
+    {
+      "threshold": 0.2,
+      "tp": 98,
+      "fp": 3,
+      "fn": 19902,
+      "tn": 19997,
+      "precision": 0.9702970297029703,
+      "recall": 0.0049,
+      "f1": 0.009750758668722949,
+      "accuracy": 0.502375,
+      "fpr": 0.00015
+    },
+    {
+      "threshold": 0.25,
+      "tp": 67,
+      "fp": 2,
+      "fn": 19933,
+      "tn": 19998,
+      "precision": 0.9710144927536232,
+      "recall": 0.00335,
+      "f1": 0.006676964472569636,
+      "accuracy": 0.501625,
+      "fpr": 0.0001
+    },
+    {
+      "threshold": 0.3,
+      "tp": 46,
+      "fp": 0,
+      "fn": 19954,
+      "tn": 20000,
+      "precision": 1.0,
+      "recall": 0.0023,
+      "f1": 0.004589444278160232,
+      "accuracy": 0.50115,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "tp": 27,
+      "fp": 0,
+      "fn": 19973,
+      "tn": 20000,
+      "precision": 1.0,
+      "recall": 0.00135,
+      "f1": 0.0026963599141159437,
+      "accuracy": 0.500675,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "tp": 6,
+      "fp": 0,
+      "fn": 19994,
+      "tn": 20000,
+      "precision": 1.0,
+      "recall": 0.0003,
+      "f1": 0.0005998200539838048,
+      "accuracy": 0.50015,
+      "fpr": 0.0
+    }
+  ],
+  "false_positives_on_negatives_by_class": {
+    "0.25": {
+      "crack": 2,
+      "leakage": 14,
+      "abscission": 5
+    },
+    "0.5": {
+      "leakage": 2,
+      "abscission": 2
+    }
+  },
+  "by_brightness_tertile": {
+    "sombre": {
+      "luminance_range": [
+        69.09645080566406,
+        164.4326171875
+      ],
+      "images": 13334,
+      "at_0_25": {
+        "threshold": 0.25,
+        "tp": 24,
+        "fp": 0,
+        "fn": 9816,
+        "tn": 3494,
+        "precision": 1.0,
+        "recall": 0.0024390243902439024,
+        "f1": 0.004866180048661801,
+        "accuracy": 0.26383680815959204,
+        "fpr": 0.0
+      },
+      "at_0_50": {
+        "threshold": 0.5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 9838,
+        "tn": 3494,
+        "precision": 1.0,
+        "recall": 0.0002032520325203252,
+        "f1": 0.000406421459053038,
+        "accuracy": 0.26218689065546724,
+        "fpr": 0.0
+      }
+    },
+    "moyen": {
+      "luminance_range": [
+        164.43431091308594,
+        182.91873168945312
+      ],
+      "images": 13334,
+      "at_0_25": {
+        "threshold": 0.25,
+        "tp": 22,
+        "fp": 0,
+        "fn": 7238,
+        "tn": 6074,
+        "precision": 1.0,
+        "recall": 0.0030303030303030303,
+        "f1": 0.006042296072507554,
+        "accuracy": 0.45717714114294283,
+        "fpr": 0.0
+      },
+      "at_0_50": {
+        "threshold": 0.5,
+        "tp": 1,
+        "fp": 0,
+        "fn": 7259,
+        "tn": 6074,
+        "precision": 1.0,
+        "recall": 0.0001377410468319559,
+        "f1": 0.00027544415369783773,
+        "accuracy": 0.45560221988900557,
+        "fpr": 0.0
+      }
+    },
+    "clair": {
+      "luminance_range": [
+        182.92018127441406,
+        253.96971130371094
+      ],
+      "images": 13332,
+      "at_0_25": {
+        "threshold": 0.25,
+        "tp": 21,
+        "fp": 2,
+        "fn": 2879,
+        "tn": 10430,
+        "precision": 0.9130434782608695,
+        "recall": 0.007241379310344828,
+        "f1": 0.014368799178925761,
+        "accuracy": 0.7839033903390339,
+        "fpr": 0.00019171779141104295
+      },
+      "at_0_50": {
+        "threshold": 0.5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2897,
+        "tn": 10432,
+        "precision": 1.0,
+        "recall": 0.0010344827586206897,
+        "f1": 0.002066827419910438,
+        "accuracy": 0.7827032703270327,
+        "fpr": 0.0
+      }
+    }
+  },
+  "performance": {
+    "latency_ms_batch1_median": 8.655949000001328,
+    "latency_ms_batch1_p95": 21.702062999992222,
+    "throughput_img_per_s_batched": 132.21306035459497,
+    "batch": 64,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_peak_memory_mb": 2768.0400390625,
+    "process_max_rss_mb": 1684.82421875,
+    "torch": "2.7.1+cu128",
+    "python": "3.10.12"
+  }
+}

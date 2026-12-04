@@ -1,0 +1,8 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : executor_restart
+  Slow test file: e2e/saada-failure-injection.spec.ts (9.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (9.4m)

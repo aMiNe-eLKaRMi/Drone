@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
 COPY --chown=residia:residia . .
 USER residia
 EXPOSE 8000

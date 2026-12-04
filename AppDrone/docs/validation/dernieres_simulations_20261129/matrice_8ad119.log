@@ -1,0 +1,23 @@
+
+Running 11 tests using 1 worker
+
+[1/11] e2e/session-security.spec.ts:17:1 › session expirée côté serveur : retour à la connexion
+e2e/session-security.spec.ts:17:1 › session expirée côté serveur : retour à la connexion
+
+
+EXPIRED_UI résidia. L’immobilier, dans la durée. Chaque adresse mérite toute votre attention. Un espace commun pour suivre vos biens, entretenir la confiance et voir plus loin. GESTION IMMOBILIÈRE & MAINTENANCE 
+
+[2/11] e2e/session-security.spec.ts:27:1 › déconnexion : l'ancien jeton est refusé par le serveur
+[3/11] e2e/session-security.spec.ts:37:1 › limitation des essais de connexion : message après 10 échecs
+e2e/session-security.spec.ts:37:1 › limitation des essais de connexion : message après 10 échecs
+RATE_LIMIT_UI Trop de tentatives. Réessayez dans 15 minutes.
+
+[4/11] e2e/ux-tour.spec.ts:15:3 › tour admin
+[5/11] e2e/ux-tour.spec.ts:15:3 › tour client
+[6/11] e2e/ux-tour.spec.ts:15:3 › tour technicien
+[7/11] e2e/ux-tour.spec.ts:31:1 › admin Saada inventory uses Bâtiment A / A1 codes
+[8/11] e2e/ux-tour.spec.ts:42:3 › responsive tablette
+[9/11] e2e/ux-tour.spec.ts:42:3 › responsive mobile
+[10/11] e2e/ux-tour.spec.ts:54:1 › dashboard overview per role
+[11/11] e2e/ux-tour.spec.ts:80:1 › 3D viewer: labelled buildings, zoom/rotate buttons, keyboard focus
+  11 passed (1.4m)

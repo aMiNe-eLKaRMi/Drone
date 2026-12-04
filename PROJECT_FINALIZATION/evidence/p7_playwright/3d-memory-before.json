@@ -1,0 +1,170 @@
+{
+ "samples": [
+  {
+   "visit": 1,
+   "heap_mb": 6.7,
+   "dom_nodes": 595,
+   "webgl_created": 1,
+   "live_contexts": 1,
+   "live_canvases": 0
+  },
+  {
+   "visit": 2,
+   "heap_mb": 7,
+   "dom_nodes": 595,
+   "webgl_created": 2,
+   "live_contexts": 2,
+   "live_canvases": 0
+  },
+  {
+   "visit": 3,
+   "heap_mb": 7.1,
+   "dom_nodes": 595,
+   "webgl_created": 3,
+   "live_contexts": 3,
+   "live_canvases": 0
+  },
+  {
+   "visit": 4,
+   "heap_mb": 7.3,
+   "dom_nodes": 595,
+   "webgl_created": 4,
+   "live_contexts": 4,
+   "live_canvases": 0
+  },
+  {
+   "visit": 5,
+   "heap_mb": 7.4,
+   "dom_nodes": 595,
+   "webgl_created": 5,
+   "live_contexts": 5,
+   "live_canvases": 0
+  },
+  {
+   "visit": 6,
+   "heap_mb": 7.5,
+   "dom_nodes": 595,
+   "webgl_created": 6,
+   "live_contexts": 6,
+   "live_canvases": 0
+  },
+  {
+   "visit": 7,
+   "heap_mb": 7.5,
+   "dom_nodes": 547,
+   "webgl_created": 7,
+   "live_contexts": 7,
+   "live_canvases": 0
+  },
+  {
+   "visit": 8,
+   "heap_mb": 7.5,
+   "dom_nodes": 595,
+   "webgl_created": 8,
+   "live_contexts": 8,
+   "live_canvases": 0
+  },
+  {
+   "visit": 9,
+   "heap_mb": 7.9,
+   "dom_nodes": 595,
+   "webgl_created": 9,
+   "live_contexts": 9,
+   "live_canvases": 0
+  },
+  {
+   "visit": 10,
+   "heap_mb": 7.9,
+   "dom_nodes": 595,
+   "webgl_created": 10,
+   "live_contexts": 10,
+   "live_canvases": 0
+  },
+  {
+   "visit": 11,
+   "heap_mb": 7.9,
+   "dom_nodes": 595,
+   "webgl_created": 11,
+   "live_contexts": 11,
+   "live_canvases": 0
+  },
+  {
+   "visit": 12,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 12,
+   "live_contexts": 12,
+   "live_canvases": 0
+  },
+  {
+   "visit": 13,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 13,
+   "live_contexts": 13,
+   "live_canvases": 0
+  },
+  {
+   "visit": 14,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 14,
+   "live_contexts": 14,
+   "live_canvases": 0
+  },
+  {
+   "visit": 15,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 15,
+   "live_contexts": 15,
+   "live_canvases": 0
+  },
+  {
+   "visit": 16,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 16,
+   "live_contexts": 16,
+   "live_canvases": 0
+  },
+  {
+   "visit": 17,
+   "heap_mb": 8,
+   "dom_nodes": 595,
+   "webgl_created": 17,
+   "live_contexts": 16,
+   "live_canvases": 0
+  },
+  {
+   "visit": 18,
+   "heap_mb": 8.1,
+   "dom_nodes": 595,
+   "webgl_created": 18,
+   "live_contexts": 16,
+   "live_canvases": 0
+  },
+  {
+   "visit": 19,
+   "heap_mb": 8.1,
+   "dom_nodes": 595,
+   "webgl_created": 19,
+   "live_contexts": 16,
+   "live_canvases": 0
+  },
+  {
+   "visit": 20,
+   "heap_mb": 8.1,
+   "dom_nodes": 595,
+   "webgl_created": 20,
+   "live_contexts": 16,
+   "live_canvases": 0
+  }
+ ],
+ "warnings": [
+  "WARNING: Too many active WebGL contexts. Oldest context will be lost.",
+  "WARNING: Too many active WebGL contexts. Oldest context will be lost.",
+  "WARNING: Too many active WebGL contexts. Oldest context will be lost.",
+  "WARNING: Too many active WebGL contexts. Oldest context will be lost."
+ ]
+}

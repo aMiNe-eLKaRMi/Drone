@@ -1,0 +1,130 @@
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/cc43ea51-62aa-4deb-9344-054cbceef3aa/navigation_config.json
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef ; YOLO=cuda:0 (RTX 4060 vérifiée au démarrage)
+{"ok": true, "measured": {"mem_available_mb": 11925, "run_disk_free_gb": 783.7, "host_disk_free_gb": 77.9, "gpu_free_mb": 7942, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+environment.glb: lien physique (diagnostic au sol léger)
+[SORTIE_BUDGET] 2200.0s (mode=normal; battery return threshold remains 15% and return reserve is preserved)
+[NAV_PROFILE] visual_odometry=false
+Carte : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+Journaux et résultats : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_000849_37609
+Préparation Docker/PX4/ROS (la première compilation peut être longue)…
+ Container uas_sim Recreate 
+ Container uas_sim Recreated 
+ Container uas_sim Starting 
+ Container uas_sim Started 
+PX4_WORKQUEUE_PATCH=already_applied
+PX4 déjà compilé : réutilisation du binaire.
+Starting >>> uas_earthen_inspection
+Finished <<< uas_earthen_inspection [1.88s]
+
+Summary: 1 package finished [1.95s]
+ROS workspace built: uas_earthen_inspection
+[GPU] CUDA available: True
+[GPU] Device: NVIDIA GeForce RTX 4060 Laptop GPU
+[YOLO] Device: cuda:0
+{"cuda_available": true, "device": "cuda:0", "name": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.7.1+cu128", "cuda": "12.8", "tensor_device": "cuda:0"}
+Préparation visuelle haute fidélité : géométrie originale, UV et normales conservés…
+[PHYSICS] mode=static_boxes, boxes=408
+simulation runtime clean
+tmux session 'uas_obstacle' — windows: 0=px4_gz (gz_x500_depth)  1=mavros  2=camera_bridge  3=fly.
+After pxh> appears: you can still set params manually if the script skips them.
+Switch: Ctrl-b 0|1|2   detach: Ctrl-b d   attach: tmux attach -t uas_obstacle
+Chargement réel de Gazebo et de la caméra… (jusqu’à 10 minutes pour une carte lourde)
+En attente des images RGB… (589 s restantes)
+[GAZEBO_GPU_RENDERER] ACTIVE (software): llvmpipe (LLVM 15.0.7, 256 bits)
+Diagnostic léger : capture GNSS native omise (aucun vol).
+ROS depth tap disabled: the converter, sanitizer and communication preflight provide consumer-side timing without an extra subscriber.
+[NAV] Measured Gazebo -> odom translation: (-54.05230478762369, 44.39001555740691, -0.6078809181053448)
+[NAV] Drone spawned at Gazebo (54.00000000006239, -43.99999999999858, 0.019999859650831342); local ENU (-0.05230478756129742, 0.3900155574083328, -0.5878810584545135)
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} total_points=3 remaining_before=3 sortie_points=3
+[INVENTORY] {"buildings": 16, "facades": 64, "floors": 56, "apartments": 224}
+[PREFLIGHT_ROUTE] index=1/3 waypoint=WP_0001 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC1 elapsed_s=0.001 route_valid segments=6
+[PREFLIGHT_ROUTE] index=2/3 waypoint=WP_0002 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC1 elapsed_s=0.000 route_valid segments=1
+[PREFLIGHT_ROUTE] index=3/3 waypoint=WP_0003 building=SAADA-PREVIEW-42-B12 facade=SAADA-PREVIEW-42-B12-FAC4 elapsed_s=0.000 route_valid segments=2
+[PREFLIGHT_RETURN] {"strategy": "astar_return_margin", "start": [-53.132835871760655, 85.6184155574069, 9.438089081894654], "goal": [-0.052304787623690174, 0.39001555740691174, 3.892119081894655], "attempts": [{"candidate": [-0.052304787623690174, 0.39001555740691174, 3.892119081894655], "status": "found", "elapsed_s": 0.4022, "expanded": 5417, "frontier": 10054, "limit": 200000, "segments": 8, "edge_checks": 5419}], "history_points": 9, "elapsed_s": 0.4043, "margin_m": 1.0, "segments": 8, "length_m": 112.775, "outcome": "route_found"}
+[CAMPAIGN] validated_sortie_points=3 estimated_flight_s=299.1 budget_s=2200.0
+{
+  "buildings_planned": 1,
+  "facades_planned": 2,
+  "inspection_waypoints_generated": 3,
+  "validated_routes": 3,
+  "search_retries": [],
+  "inventory_counts": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "return_search": {
+    "strategy": "astar_return_margin",
+    "start": [
+      -53.132835871760655,
+      85.6184155574069,
+      9.438089081894654
+    ],
+    "goal": [
+      -0.052304787623690174,
+      0.39001555740691174,
+      3.892119081894655
+    ],
+    "attempts": [
+      {
+        "candidate": [
+          -0.052304787623690174,
+          0.39001555740691174,
+          3.892119081894655
+        ],
+        "status": "found",
+        "elapsed_s": 0.4022,
+        "expanded": 5417,
+        "frontier": 10054,
+        "limit": 200000,
+        "segments": 8,
+        "edge_checks": 5419
+      }
+    ],
+    "history_points": 9,
+    "elapsed_s": 0.4043,
+    "margin_m": 1.0,
+    "segments": 8,
+    "length_m": 112.775,
+    "outcome": "route_found"
+  },
+  "collision_volumes": 408,
+  "mode": "buildings"
+}
+[PREFLIGHT] valid_points=3 unavailable_views=0
+Chargement de YOLO…
+Images caméra et position PX4 reçues ; mission simulée en cours. Ctrl+C arrête et exporte aussi la vidéo.
+Suivi : tail -f '/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_000849_37609/navigation.log' '/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_000849_37609/yolo.log'
+[SIM] demandé=×1 obtenu=×0.782 moyenne=×0.831 — inférieur au facteur demandé (charge/pauses)
+Diagnostic capteur terminé après prévol réussi; aucun armement demandé.
+Arrêt de l’enregistrement et export vidéo…
+recorders clean
+stopped tmux session uas_obstacle
+simulation runtime clean
+{"reset_count": 4, "gps_streams": {"sensor_gps": {"count": 48, "first_timestamp_s": 7.672, "last_timestamp_s": 54.672, "median_interval_s": 1.0, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 54648000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.04612899199128151, "latitude_deg": 31.629104384981435, "longitude_deg": -7.980527946817185, "altitude_msl_m": 467.09735107421875}}, "vehicle_gps_position": {"count": 387, "first_timestamp_s": 6.672, "last_timestamp_s": 54.92, "median_interval_s": 0.124, "max_interval_s": 0.128, "last_sample": {"timestamp_sample": 54912000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.08484998345375061, "latitude_deg": 31.629099810333322, "longitude_deg": -7.980529116758476, "altitude_msl_m": 465.6808166503906}}}, "mag_stream": {"count": 48, "first_timestamp_s": 7.624, "last_timestamp_s": 54.624, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 54604000, "device_id": 197388, "x": 0.005103427451103926, "y": 0.2757834196090698, "z": 0.26282426714897156, "error_count": 0}}}
+RAPPORT : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_000849_37609/anomalies/inspection_report.md
+Mission summary
+inspection_waypoints_generated: 3
+inspection_waypoints_completed: 0
+inspection_waypoints_failed: 0
+buildings_planned: 1
+buildings_inspected: 0
+frames_captured: 0
+frames_valid_for_yolo: 0
+raw_detections: 0
+candidate_anomalies: 0
+merged_observations: 0
+revisits_completed: 0
+false_positives: 0
+unique_confirmed_anomalies: 0
+unresolved: 0
+battery_start: 100.0
+battery_end: 100.0
+mission_status: ABORT_LANDING
+stop_reason: ground_sensor_diagnostic_complete
+[SIM] Bilan : demandé ×1, moyenne obtenue ×0.811
+Dossier de cette exécution : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261204_000849_37609

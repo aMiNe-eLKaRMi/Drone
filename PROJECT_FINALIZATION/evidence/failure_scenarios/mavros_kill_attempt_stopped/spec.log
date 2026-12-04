@@ -1,0 +1,39 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill
+  1) e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill ──────────────
+
+    Error: le drone doit être en vol avant l’injection
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      60 |     if (["failed", "finished", "recovery_required"].includes(mission.status)) break;
+      61 |   }
+    > 62 |   expect(mission.executor?.flight?.armed, "le drone doit être en vol avant l’injection").toBeTruthy();
+         |                                                                                          ^
+      63 |   expect(Number((mission.executor?.flight?.position_world || [])[2]), "plus de 2 m au-dessus du sol").toBeGreaterThan(2);
+      64 |   note(`en vol : ${JSON.stringify(mission.executor.flight.position_world)}`);
+      65 |   await page.goto("/app/inspections");
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-failure-injection.spec.ts:62:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill ───────────────

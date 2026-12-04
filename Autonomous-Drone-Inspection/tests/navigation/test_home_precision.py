@@ -1,3 +1,4 @@
+import tempfile
 """Regression of the measured Saada AUTO.LAND drift and reporting semantics."""
 import copy
 import importlib.util
@@ -82,6 +83,34 @@ class HomePrecisionTests(unittest.TestCase):
         wall=ObstacleMap(cfg,[Box((53.9,-44.1,.5),(54.1,-43.9,.6),'obstruction')])
         self.assertFalse(home_corridor_safe((54.,-44.,1.),self.approach,cfg,wall))
 
+    def test_real_H_support_slab_is_allowed_only_at_contact(self):
+        # Geometry and frame offsets recorded by the sortie that reported
+        # home_descent_corridor_unsafe: position=(-0.778..., at the H slab).
+        home=(.2609433829160466,-.1819544956102277,3.6890588423412036)
+        world_to_odom=(-53.73905661708395,43.81804550438977,-.8109411576587964)
+        cfg={
+            'geofence':dict(min_x=-10.,max_x=10.,min_y=-10.,max_y=10.,min_z=-10.,max_z=10.,safety_margin=.5),
+            'world_to_odom':world_to_odom,
+            'drone_home':dict(collision_surface_world_z=.033000000700364344,skid_offset_m=.227),
+        }
+        contact=.033000000700364344-(.24-.227)+world_to_odom[2]
+        approach=HomeApproach(home,contact,0.)
+        support=Box((.1784433796377911,-.2144544944181348,-.789941156958432),
+                    (.34344338619430204,-.1494544944181348,-.777941156958432),'Drone_Pad_H.002')
+        class Obstacles:
+            boxes=(support,)
+            def segment_free(self,*args,**kwargs):return True
+        point=(.24952233092798082,-.1633778524115641,-.77803298951138)
+        self.assertAlmostEqual(point[2]-contact,.012908167447052,places=5)
+        self.assertTrue(home_corridor_safe(point,approach,cfg,Obstacles()))
+        obstruction=Box((.23,-.19,-.65),(.29,-.13,-.60),'unrelated_obstruction')
+        blocked=type('Obstacles',(),{'boxes':(support,obstruction),'segment_free':lambda *_a,**_k:True})()
+        self.assertFalse(home_corridor_safe(point,approach,cfg,blocked))
+        wrong_support=Box((support.low[0],support.low[1],contact+.07),
+                          (support.high[0],support.high[1],contact+.09),'Drone_Pad_H.002')
+        above=type('Obstacles',(),{'boxes':(wrong_support,),'segment_free':lambda *_a,**_k:True})()
+        self.assertFalse(home_corridor_safe((point[0],point[1],contact+.08),approach,cfg,above))
+
     @patch('navigation_frames.time.monotonic',return_value=1.)
     def test_H_feedback_uses_measured_frame_and_brakes_physical_motion(self,clock):
         node=NS(pose=pose(54.1,-44.,1.),_local_pose=pose(.5,2.,3.),_local_pose_received=1.,
@@ -112,8 +141,19 @@ class HomePrecisionTests(unittest.TestCase):
     def test_inspection_completion_is_separate_from_landing_failure(self):
         p=ROOT/'scripts/analysis/write_run_status.py';spec=importlib.util.spec_from_file_location('status_home',p)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-        run=ROOT/'rosbags/full_inspection_20261107_154659_17409'
-        if not run.exists():self.skipTest('recorded run unavailable')
+        # The recorded run full_inspection_20261107_154659_17409 no longer
+        # exists. Synthetic fixture (not a flight record) reproducing its
+        # situation: every selected point photographed, landing 0.685 m off H.
+        folder=tempfile.TemporaryDirectory();self.addCleanup(folder.cleanup)
+        run=Path(folder.name)/'full_inspection_20261107_154659_17409';(run/'anomalies').mkdir(parents=True)
+        keys=[json.dumps(['B','F0','L',s]) for s in (.25,.75,.5)]
+        (run/'coverage_plan.json').write_text(json.dumps(dict(waypoints=[dict(waypoint_id=f'WP_{i}',building_id='B',
+            facade_id='F0',floor_ref='L',sample=s,coverage_key=k) for i,(s,k) in enumerate(zip((.25,.75,.5),keys))])))
+        (run/'anomalies/inspection_report.json').write_text(json.dumps(dict(navigation=dict(
+            landing_result=dict(status='outside_H',horizontal_error_m=.6854152106445397),
+            inspection_waypoints_generated=2,inspection_waypoints_completed=2,coverage_keys_photographed=keys[:2]))))
+        (run/'navigation.log').write_text('[MISSION] Stopping because: all_inspection_waypoints_and_revisits_completed\n'
+            '[MISSION] Incomplete: landing=outside_H\n')
         result=module.summarize(run,1,'succeeded')
         self.assertEqual(result['inspection_result']['status'],'completed')
         self.assertEqual(result['return_result']['reason'],'landing_outside_H')

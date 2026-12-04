@@ -102,7 +102,6 @@ def test_residia_source_preserved_without_inventing_business_ids(tmp_path):
 
 # Keep these geometry checks runnable with the repository's stdlib test runner.
 import tempfile
-import unittest
 
 
 class ResidenceTests(unittest.TestCase):

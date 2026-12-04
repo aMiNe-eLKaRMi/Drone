@@ -32,6 +32,12 @@ def test_delayed_and_disordered_acquisition_rejected_without_retiming():
         sync.current(2.3,2.3)
 
 
+def test_missing_interpolation_bracket_reports_target_and_available_sample_range():
+    sync=FrameSynchronizer()
+    with pytest.raises(FrameUnavailable,match=r'physical:no_acquisition_interpolation_bracket:target=157\.484000,samples=2,range=\[157\.452000,157\.468000\]'):
+        sync._interpolate([(pose(157.452),157.46),(pose(157.468),157.48)],157.484,'physical')
+
+
 def test_reception_does_not_refresh_acquisition_and_pause_does_not_refresh_receipt():
     sync=FrameSynchronizer()
     paired(sync,1.,{},dict(z=10.))
@@ -120,7 +126,7 @@ def test_bridged_clock_callback_may_lag_acquisition_within_declared_skew():
     assert tf[2]==1.
     assert info['physical_age_s']==pytest.approx(-.024)
     # A future stamp outside the measured clock/transport allowance is rejected.
-    assert not sync.add('physical',pose(10.2),10.,20.)
+    assert not sync.add('physical',pose(10.26),10.,20.)
 
 
 def test_transform_interpolates_both_sources_to_the_same_acquisition_time():
@@ -149,6 +155,24 @@ def test_measured_transport_gap_interpolates_without_relaxing_clock_freshness():
     assert info['px4_acquisition_s']==pytest.approx(1.08)
     # The separate /clock future-stamp gate remains at 100 ms.
     assert not sync.add('physical',pose(1.181),1.08,1.2)
+
+
+def test_bounded_local_clock_lag_keeps_aligned_pose_pair_fresh():
+    sync=FrameSynchronizer(position_yaw=0.)
+    assert sync.max_skew==pytest.approx(.25)
+    # Gazebo/PX4 stamps are mutually aligned; only the consumer's /clock is
+    # 200 ms behind, as measured in the failed Saada run.
+    for t in (100.16,100.20):
+        assert sync.add('physical',pose(t,x=1.),100.0,10.+t-100.)
+        assert sync.add('px4',pose(t,z=1.,x=11.),100.0,10.+t-100.)
+    transform,info=sync.current(100.0,10.21)
+    assert transform[:3]==pytest.approx((10.,0.,1.))
+    assert info['physical_age_s']==pytest.approx(-.20)
+    assert info['px4_age_s']==pytest.approx(-.20)
+
+    # The original positive-age freshness bound is not widened.
+    with pytest.raises(FrameUnavailable,match='no_fresh_acquisition'):
+        sync.current(100.701,10.901)
 
 
 def test_interpolation_gap_above_measured_bound_fails_closed():
@@ -243,6 +267,95 @@ def test_small_heading_alignment_retains_fixed_target_and_rejects_late_reset_pac
     assert sync.current(10.,10.)[0][2]==1.
     assert monitor.observe(odometry_message(10.02,11)) is None
     assert xyz(apply_transform(pose(10.,z=4.5),sync.reference))[2]==5.5
+
+
+def test_takeoff_velocity_change_does_not_invalidate_continuous_position_frame():
+    from frame_sync import OdometryResetMonitor
+    monitor=OdometryResetMonitor();sync=FrameSynchronizer()
+    paired(sync,10.,{},dict(z=1.));sync.set_armed(True)
+    counter,_,_=monitor.observe(odometry_message(10.,11,velocity=(0.,0.,-.4)))
+    sync.estimator_reset(counter)
+    # Reproduces the ULog-backed takeoff case: the position and attitude frame
+    # stay continuous, while vertical velocity changes by 0.2 m/s in 36 ms.
+    counter,benign,info=monitor.observe(odometry_message(10.036,12,
+        position=(0.,0.,-.0144),velocity=(0.,0.,-.2),angle=.0004))
+    assert info['checks']['velocity_continuity'] is False
+    assert info['checks']['position_continuity'] is True
+    assert info['decision_reason']=='velocity_change_without_frame_discontinuity'
+    assert benign is True
+    sync.estimator_reset(counter,retain_fixed_reference=benign,evidence=info)
+    assert sync.invalid is None
+    assert sync.current(10.036,10.036)[0][2]==pytest.approx(1.)
+
+
+def test_combined_xy_and_velocity_counter_advance_preserves_continuous_frame():
+    from frame_sync import OdometryResetMonitor
+    monitor=OdometryResetMonitor()
+    # Values measured in full_inspection_20261119_152429_52673/px4_reset_audit.json:
+    # PX4 advanced its XY and VXY reset counters together. The aggregate MAVLink
+    # counter consequently jumped 11 -> 13, while XY correction was zero and
+    # the position/yaw transform stayed continuous.
+    before_position=(-1.3402118683,-0.6192402840,0.4144970179)
+    after_position=(-1.3543084860,-0.6261576414,0.4066864848)
+    before_velocity=(-0.3701543808,-0.1809932739,0.0940520391)
+    after_velocity=(-0.0101765320,-0.0072217816,0.0924816951)
+    counter,benign,_=monitor.observe(odometry_message(
+        74.464,11,position=before_position,velocity=before_velocity,angle=-1.536875))
+    assert counter==11 and not benign
+    counter,benign,info=monitor.observe(odometry_message(
+        74.528,13,position=after_position,velocity=after_velocity,angle=-1.5368735))
+    assert counter==13 and info['counter_delta']==2
+    assert info['checks']['bounded_counter_advance'] is True
+    assert info['checks']['position_continuity'] is True
+    assert info['checks']['velocity_continuity'] is False
+    assert info['decision_reason']=='combined_xy_velocity_counter_advance_without_frame_discontinuity'
+    assert benign is True
+
+
+def test_more_than_two_aggregated_reset_counters_still_fails_closed():
+    from frame_sync import OdometryResetMonitor
+    monitor=OdometryResetMonitor()
+    monitor.observe(odometry_message(10.,11))
+    counter,benign,info=monitor.observe(odometry_message(10.032,14))
+    assert counter==14 and benign is False
+    assert info['checks']['bounded_counter_advance'] is False
+
+
+def test_fresh_reset_after_measured_208ms_callback_gap_uses_continuity_checks():
+    from frame_sync import OdometryResetMonitor
+    monitor=OdometryResetMonitor()
+    # Captured from full_inspection_20261120_163143_5061. Raw MAVLink ODOMETRY
+    # packets were present every 28–72 ms, while the navigation callback
+    # observed a 208 ms gap. The reset packet itself was only 12 ms old.
+    before_position=(.1021257862,-.2905658782,-1.0681715012)
+    after_position=(.0898734406,-.2828005850,-1.2495599985)
+    before_velocity=(-.0658695549,.0521537326,-.7360571623)
+    after_velocity=(-.0653812736,.0459668301,-.7670525908)
+    monitor.observe(odometry_message(77.376,11,position=before_position,
+        velocity=before_velocity,angle=-1.6013913),received_monotonic=1.0,received_sim=77.4)
+    counter,usable,info=monitor.observe(odometry_message(77.584,12,
+        position=after_position,velocity=after_velocity,angle=-1.5930206),
+        received_monotonic=1.196,received_sim=77.596)
+    assert counter==12 and info['counter_delta']==1
+    assert info['interval_s']==pytest.approx(.208)
+    assert 0 < 77.596-info['acquisition_s'] <= .025
+    assert info['checks']['ordered_interval'] is True
+    assert info['checks']['position_continuity'] is True
+    assert info['position_step_after_velocity_m']==pytest.approx(.0285,abs=.001)
+    assert info['checks']['velocity_continuity'] is True
+    assert info['checks']['tilt_continuity'] is True
+    assert info['checks']['bounded_heading_reset'] is True
+    assert usable is True
+
+
+def test_reset_observation_gap_above_250ms_still_fails_closed():
+    from frame_sync import OdometryResetMonitor
+    monitor=OdometryResetMonitor()
+    monitor.observe(odometry_message(10.,11))
+    counter,usable,info=monitor.observe(odometry_message(10.251,12))
+    assert counter==12 and usable is False
+    assert info['checks']['ordered_interval'] is False
+    assert info['decision_reason']=='ordered_interval'
 
 
 def test_origin_jump_or_missing_reset_interval_requires_fallback():

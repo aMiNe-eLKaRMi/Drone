@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-building-resume.spec.ts:21:1 › bâtiment jusqu'à couverture complète Bâtiment L
+  1) e2e/saada-building-resume.spec.ts:21:1 › bâtiment jusqu'à couverture complète Bâtiment L ──────
+
+    Error: page.evaluate: SecurityError: Failed to read the 'sessionStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at sessionToken (/home/amine/Project/AppDrone/frontend/e2e/saada-helpers.ts:35:15)
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-building-resume.spec.ts:38:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-building-resume-bâti-de87f-verture-complète-Bâtiment-L/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-building-resume-bâti-de87f-verture-complète-Bâtiment-L/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-building-resume-bâti-de87f-verture-complète-Bâtiment-L/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-building-resume-bâti-de87f-verture-complète-Bâtiment-L/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/saada-building-resume.spec.ts:21:1 › bâtiment jusqu'à couverture complète Bâtiment L ───────
+EXIT 1

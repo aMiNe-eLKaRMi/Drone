@@ -6,14 +6,13 @@ those in a production replay; only calculate the fixed-transform invariant
 from the known launch reference, explicitly labelled counterfactual.
 """
 import argparse
-import bisect
 import json
 import math
 from pathlib import Path
 import sqlite3
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'navigation'))
-from frame_sync import FrameSynchronizer,apply_transform,xyz
+from frame_sync import apply_transform,xyz
 from geometry_msgs.msg import PoseStamped
 from tf2_msgs.msg import TFMessage
 from rclpy.serialization import deserialize_message
@@ -26,7 +25,6 @@ def main():
     def rows(name,cls):
         return [(t/1e9,deserialize_message(d,cls)) for t,d in db.execute(
             'select timestamp,data from messages where topic_id=? order by timestamp',(names[name],))]
-    truth=rows('/navigation/vehicle_pose',PoseStamped);local=rows('/uas1/local_position/pose',PoseStamped)
     commands=rows('/uas1/setpoint_position/local',PoseStamped)
     raw=rows('/gazebo/dynamic_pose',TFMessage)
     stamps=[tr.header.stamp.sec+tr.header.stamp.nanosec/1e9 for _,m in raw for tr in m.transforms if tr.child_frame_id=='x500_depth_0']

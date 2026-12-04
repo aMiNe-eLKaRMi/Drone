@@ -15,7 +15,6 @@ import os
 import json
 import time
 import argparse
-import numpy as np
 
 # 3x2 Evaluation Matrix Conditions (C1 - C6)
 MATRIX_CONDITIONS = [
@@ -48,7 +47,8 @@ def run_sweep(output_dir: str, mock: bool = True):
         print(f"\n[RUNNING {cid}] Backend: {backend:<8} | Strategy: {strategy:<11} ({cond['desc']})")
 
         if mock:
-            # Simulate evaluation metrics based on experimental baseline expectations
+            # PLACEHOLDER constants for pipeline smoke tests only. They are NOT
+            # experimental results and are tagged measured=false below.
             time.sleep(0.5)
             if cid == "C1": # raw_vlm, single_pass
                 precision, recall, f1, latency, flight_m = 0.62, 0.58, 0.60, 480.0, 120.0
@@ -64,6 +64,10 @@ def run_sweep(output_dir: str, mock: bool = True):
                 precision, recall, f1, latency, flight_m = 0.89, 0.86, 0.87, 45.0,  134.0
 
         cond_log = {
+            # Mock values are fixed constants, not measurements (audit 29 Nov):
+            # every artefact derived from them must say so.
+            "measured": not mock,
+            "provenance": "mock_constants_not_measured" if mock else "measured",
             "condition_id": cid,
             "backend": backend,
             "strategy": strategy,

@@ -1,0 +1,254 @@
+{
+  "links": [
+    "/app",
+    "/app/saada",
+    "/app/inspections",
+    "/app/inspections-terrain",
+    "/app/anomalies",
+    "/app/reports",
+    "/app/clients",
+    "/app/technicians",
+    "/app/interventions",
+    "/app/audit",
+    "/app/profil"
+  ],
+  "report": [
+    {
+      "width": "desktop",
+      "href": "/app",
+      "heading": "Bonjour, Lina",
+      "ms": 703,
+      "chars": 2782
+    },
+    {
+      "width": "desktop",
+      "href": "/app/saada",
+      "heading": "Résidence Saada",
+      "ms": 3025,
+      "chars": 1331
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections",
+      "heading": "Inspections Saada",
+      "ms": 3274,
+      "chars": 3924
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections-terrain",
+      "heading": "Inspections terrain",
+      "ms": 662,
+      "chars": 1180
+    },
+    {
+      "width": "desktop",
+      "href": "/app/anomalies",
+      "heading": "Détections et anomalies",
+      "ms": 1157,
+      "chars": 12591
+    },
+    {
+      "width": "desktop",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 634,
+      "chars": 1294
+    },
+    {
+      "width": "desktop",
+      "href": "/app/clients",
+      "heading": "Clients",
+      "ms": 619,
+      "chars": 1172
+    },
+    {
+      "width": "desktop",
+      "href": "/app/technicians",
+      "heading": "Techniciens",
+      "ms": 614,
+      "chars": 1633
+    },
+    {
+      "width": "desktop",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 621,
+      "chars": 1402
+    },
+    {
+      "width": "desktop",
+      "href": "/app/audit",
+      "heading": "Journal d’activité",
+      "ms": 615,
+      "chars": 1595
+    },
+    {
+      "width": "desktop",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 617,
+      "chars": 641
+    },
+    {
+      "width": "tablet",
+      "href": "/app",
+      "heading": "Bonjour, Lina",
+      "ms": 673,
+      "chars": 2766
+    },
+    {
+      "width": "tablet",
+      "href": "/app/saada",
+      "heading": "Résidence Saada",
+      "ms": 2885,
+      "chars": 1331
+    },
+    {
+      "width": "tablet",
+      "href": "/app/inspections",
+      "heading": "Inspections Saada",
+      "ms": 3394,
+      "chars": 3924
+    },
+    {
+      "width": "tablet",
+      "href": "/app/inspections-terrain",
+      "heading": "Inspections terrain",
+      "ms": 658,
+      "chars": 1180
+    },
+    {
+      "width": "tablet",
+      "href": "/app/anomalies",
+      "heading": "Détections et anomalies",
+      "ms": 1096,
+      "chars": 12591
+    },
+    {
+      "width": "tablet",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 626,
+      "chars": 1294
+    },
+    {
+      "width": "tablet",
+      "href": "/app/clients",
+      "heading": "Clients",
+      "ms": 615,
+      "chars": 1172
+    },
+    {
+      "width": "tablet",
+      "href": "/app/technicians",
+      "heading": "Techniciens",
+      "ms": 607,
+      "chars": 1633
+    },
+    {
+      "width": "tablet",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 623,
+      "chars": 1402
+    },
+    {
+      "width": "tablet",
+      "href": "/app/audit",
+      "heading": "Journal d’activité",
+      "ms": 613,
+      "chars": 1595
+    },
+    {
+      "width": "tablet",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 605,
+      "chars": 641
+    },
+    {
+      "width": "mobile",
+      "href": "/app",
+      "heading": "Bonjour, Lina",
+      "ms": 675,
+      "chars": 2692
+    },
+    {
+      "width": "mobile",
+      "href": "/app/saada",
+      "heading": "Résidence Saada",
+      "ms": 2879,
+      "chars": 1331
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections",
+      "heading": "Inspections Saada",
+      "ms": 3129,
+      "chars": 3924
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections-terrain",
+      "heading": "Inspections terrain",
+      "ms": 658,
+      "chars": 1082
+    },
+    {
+      "width": "mobile",
+      "href": "/app/anomalies",
+      "heading": "Détections et anomalies",
+      "ms": 1077,
+      "chars": 12591
+    },
+    {
+      "width": "mobile",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 623,
+      "chars": 1196
+    },
+    {
+      "width": "mobile",
+      "href": "/app/clients",
+      "heading": "Clients",
+      "ms": 605,
+      "chars": 1090
+    },
+    {
+      "width": "mobile",
+      "href": "/app/technicians",
+      "heading": "Techniciens",
+      "ms": 609,
+      "chars": 1633
+    },
+    {
+      "width": "mobile",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 619,
+      "chars": 1281
+    },
+    {
+      "width": "mobile",
+      "href": "/app/audit",
+      "heading": "Journal d’activité",
+      "ms": 613,
+      "chars": 1528
+    },
+    {
+      "width": "mobile",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 612,
+      "chars": 641
+    }
+  ],
+  "problems": [
+    "tablet /app/reports · 39 cellule(s) de tableau hors de l’écran",
+    "tablet /app/clients · 13 cellule(s) de tableau hors de l’écran",
+    "tablet /app/interventions · 26 cellule(s) de tableau hors de l’écran",
+    "tablet /app/audit · 39 cellule(s) de tableau hors de l’écran"
+  ]
+}

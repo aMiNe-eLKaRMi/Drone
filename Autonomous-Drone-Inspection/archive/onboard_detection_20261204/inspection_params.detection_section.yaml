@@ -1,0 +1,13 @@
+    # Knowledge Base & Model Paths
+    ontology_json_path: "knowledge_base/defect_ontology.json"
+    prompts_yaml_path: "knowledge_base/prompts.yaml"
+    clip_embeddings_path: "models/embeddings/clip_kb_embeddings.pt"
+    yolo_confidence: 0.5
+    yolo_iou: 0.45
+    yolo_image_size: 640
+    yolo_device: "cuda:0"
+    yolo_gpu_name: "RTX 4060"
+    # 29 Nov 2026: Saada fine-tune (held-out buildings B11-B16: mAP50 0.690,
+    # F1 0.676 at conf 0.5). The former weights scored 0/136 there and are kept
+    # in models/yolo/. Evidence: PROJECT_FINALIZATION/04_AI_EVALUATION.md.
+    yolo_weights_path: "models/yolo/yolo_saada_ft1.pt"

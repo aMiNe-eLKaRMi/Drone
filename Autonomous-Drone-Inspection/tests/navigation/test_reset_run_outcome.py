@@ -23,7 +23,7 @@ def test_final_stop_reason_keeps_failure_and_initial_return_reason(tmp_path):
     assert result['mission']=='navigation_failed'
 
 
-def test_checkpoint_retains_verified_images_but_blocks_next_sortie_on_frame_failure():
+def test_checkpoint_retains_failure_and_allows_restart_after_safe_return_with_progress():
     checkpoint=dict(completed=[],failed=[])
     result=dict(verified_observations=[dict(coverage_key='key',image='preserved.jpg')],
         sortie=dict(selected_keys=['key'],total_keys=['key','next'],failed_keys=[]),
@@ -33,4 +33,17 @@ def test_checkpoint_retains_verified_images_but_blocks_next_sortie_on_frame_fail
     assert checkpoint['completed']==['key']
     assert checkpoint['observations'][0]['image']=='preserved.jpg'
     assert checkpoint['last_return']['confirmed']
-    assert checkpoint['stop_cause']=='navigation_failure: frame_sync_invalid: drift'
+    assert checkpoint['stop_cause'] is None
+    assert checkpoint['sorties'][0]['navigation_failure_reason']=='frame_sync_invalid: drift'
+
+
+def test_checkpoint_still_blocks_after_navigation_failure_without_safe_return():
+    checkpoint=dict(completed=[],failed=[])
+    result=dict(verified_observations=[dict(coverage_key='key',image='preserved.jpg')],
+        sortie=dict(selected_keys=['key'],total_keys=['key','next'],failed_keys=[]),
+        navigation_failure_reason='frame_sync_invalid: drift',
+        landing_result=dict(status='outside_H',horizontal_error_m=2.))
+    commit(checkpoint,result)
+    assert checkpoint['completed']==['key']
+    assert checkpoint['last_return']['confirmed'] is False
+    assert checkpoint['stop_cause'].startswith('return_to_H_failed:')

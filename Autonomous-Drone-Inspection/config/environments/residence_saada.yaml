@@ -111,10 +111,6 @@
     "capture_after_yaw_alignment": true,
     "max_yaw_error_deg": 8.0
   },
-  "yolo": {
-    "confidence_threshold": 0.25,
-    "iou_threshold": 0.45
-  },
   "physics": {
     "collision_mode": "static_boxes"
   },

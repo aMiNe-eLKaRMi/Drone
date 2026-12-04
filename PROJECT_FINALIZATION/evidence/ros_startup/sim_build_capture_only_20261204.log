@@ -1,0 +1,145 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.85kB 0.0s done
+#1 DONE 0.1s
+
+#2 [auth] library/ros:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ros:humble-ros-base
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 235B 0.0s done
+#4 DONE 0.0s
+
+#5 [ 1/18] FROM docker.io/library/ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c
+#5 resolve docker.io/library/ros:humble-ros-base@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c 0.0s done
+#5 DONE 0.0s
+
+#6 [ 3/18] RUN curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg &&     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
+#6 CACHED
+
+#7 [ 4/18] RUN apt-get update && apt-get install -y     ffmpeg     libgz-sim8-dev     gz-harmonic     python3-gz-msgs10     python3-gz-transport13     ros-humble-rtabmap-ros     ros-humble-octomap-server     ros-humble-octomap-ros     ros-humble-octomap-msgs     ros-humble-mavros     ros-humble-mavros-msgs     ros-humble-vision-msgs     ros-humble-rosbag2     ros-humble-rosbag2-storage-default-plugins     ros-humble-cv-bridge     ros-humble-ros-gz-bridge     ros-humble-ros-gz-image     ros-humble-rviz2      && /opt/ros/humble/lib/mavros/install_geographiclib_datasets.sh      && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [ 5/18] RUN git clone --depth=1 --branch 0.244.27 https://github.com/gazebosim/ros_gz.git /tmp/ros_gz_src &&     source /opt/ros/humble/setup.bash &&     colcon build       --base-paths /tmp/ros_gz_src       --packages-select ros_gz_bridge ros_gz_image       --build-base /tmp/ros_gz_build       --install-base /opt/ros_gz_harmonic       --merge-install       --cmake-args -DBUILD_TESTING=OFF &&     rm -rf /tmp/ros_gz_src /tmp/ros_gz_build
+#8 CACHED
+
+#9 [ 6/18] RUN pip3 install --no-cache-dir     kconfiglib     jinja2     PyYAML     jsonschema     future     toml     numpy     packaging     empy==3.3.4     pyros-genmsg     setuptools
+#9 CACHED
+
+#10 [ 2/18] RUN apt-get update && apt-get install -y     python3-pip     python3-setuptools     python3-rosdep     python3-colcon-common-extensions     git     cmake     ninja-build     wget     lsb-release     gnupg     curl     sudo     && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [ 7/18] RUN pip3 install --no-cache-dir --upgrade 'setuptools<80' packaging
+#11 CACHED
+
+#12 [internal] load build context
+#12 transferring context: 68B 0.0s done
+#12 DONE 0.0s
+
+#13 [ 8/18] RUN pip3 install --no-cache-dir     pyyaml     matplotlib     scipy     'pillow>=12.3.0'  # newest for Python 3.10 (Humble); 13.x needs a newer Python
+#13 0.708 Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (5.4.1)
+#13 1.307 Collecting matplotlib
+#13 1.470   Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+#13 2.339      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 10.2 MB/s eta 0:00:00
+#13 2.603 Collecting scipy
+#13 2.641   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+#13 5.876      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 11.4 MB/s eta 0:00:00
+#13 6.233 Collecting pillow>=12.3.0
+#13 6.269   Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+#13 6.910      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 10.8 MB/s eta 0:00:00
+#13 6.923 Requirement already satisfied: python-dateutil>=2.7 in /usr/lib/python3/dist-packages (from matplotlib) (2.8.1)
+#13 7.334 Collecting numpy>=1.23
+#13 7.368   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#13 8.921      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 11.0 MB/s eta 0:00:00
+#13 9.244 Collecting fonttools>=4.22.0
+#13 9.284   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+#13 9.759      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 11.1 MB/s eta 0:00:00
+#13 9.810 Collecting cycler>=0.10
+#13 9.850   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#13 10.01 Collecting kiwisolver>=1.3.1
+#13 10.04   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#13 10.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 11.7 MB/s eta 0:00:00
+#13 10.19 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/dist-packages (from matplotlib) (26.4)
+#13 10.27 Collecting pyparsing>=3
+#13 10.32   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#13 10.32      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 KB 70.6 MB/s eta 0:00:00
+#13 10.47 Collecting contourpy>=1.0.1
+#13 10.51   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+#13 10.55      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 KB 9.8 MB/s eta 0:00:00
+#13 10.84 Installing collected packages: pyparsing, pillow, numpy, kiwisolver, fonttools, cycler, scipy, contourpy, matplotlib
+#13 10.84   Attempting uninstall: pyparsing
+#13 10.84     Found existing installation: pyparsing 2.4.7
+#13 10.84     Not uninstalling pyparsing at /usr/lib/python3/dist-packages, outside environment /usr
+#13 10.84     Can't uninstall 'pyparsing'. No files were found to uninstall.
+#13 11.17   Attempting uninstall: numpy
+#13 11.17     Found existing installation: numpy 1.21.5
+#13 11.17     Not uninstalling numpy at /usr/lib/python3/dist-packages, outside environment /usr
+#13 11.17     Can't uninstall 'numpy'. No files were found to uninstall.
+#13 16.27 Successfully installed contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 kiwisolver-1.5.1 matplotlib-3.10.9 numpy-2.2.6 pillow-12.3.0 pyparsing-3.3.3 scipy-1.15.3
+#13 16.27 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 DONE 19.7s
+
+#14 [ 9/18] RUN pip3 install --no-cache-dir --force-reinstall     'numpy<2'     'opencv-python==4.10.0.84'
+#14 1.180 Collecting numpy<2
+#14 1.306   Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+#14 2.971      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 11.3 MB/s eta 0:00:00
+#14 3.133 Collecting opencv-python==4.10.0.84
+#14 3.171   Downloading opencv_python-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (62.5 MB)
+#14 12.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 MB 8.3 MB/s eta 0:00:00
+#14 12.43 Installing collected packages: numpy, opencv-python
+#14 12.43   Attempting uninstall: numpy
+#14 12.43     Found existing installation: numpy 2.2.6
+#14 12.79     Uninstalling numpy-2.2.6:
+#14 13.26       Successfully uninstalled numpy-2.2.6
+#14 15.32 Successfully installed numpy-1.26.4 opencv-python-4.10.0.84
+#14 15.32 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#14 DONE 18.4s
+
+#15 [10/18] RUN useradd -m uas && echo "uas:uas" | chpasswd && adduser uas sudo
+#15 0.490 Adding user `uas' to group `sudo' ...
+#15 0.493 Adding user uas to group sudo
+#15 0.503 Done.
+#15 DONE 0.5s
+
+#16 [11/18] RUN echo "uas ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+#16 DONE 0.3s
+
+#17 [12/18] WORKDIR /home/uas
+#17 DONE 0.1s
+
+#18 [13/18] RUN mkdir -p /home/uas/PX4-Autopilot
+#18 DONE 0.2s
+
+#19 [14/18] RUN mkdir -p /home/uas/ros2_ws && chown -R uas:uas /home/uas/ros2_ws
+#19 DONE 0.4s
+
+#20 [15/18] RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+#20 DONE 0.3s
+
+#21 [16/18] RUN echo "[ -f /home/uas/ros2_ws/install/setup.bash ] && source /home/uas/ros2_ws/install/setup.bash" >> ~/.bashrc
+#21 DONE 0.3s
+
+#22 [17/18] COPY docker/entrypoint.sh /entrypoint.sh
+#22 DONE 0.1s
+
+#23 [18/18] RUN chmod +x /entrypoint.sh
+#23 DONE 0.2s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 166.8s done
+#24 exporting manifest sha256:eddf9661bf430139832a96043793882a6208529327753bbcfa7dbcce0274dd93 0.0s done
+#24 exporting config sha256:c801d72c9d848b137430c9cff259be06d443cf7537cc8bcfa45cecf449a733f4 0.0s done
+#24 exporting attestation manifest sha256:c16fa5cfdd20667c1e8affd69337d6b17a432740542d7dd71d54295da189eeb8 0.0s done
+#24 exporting manifest list sha256:1fda9e12fedce04bf17e713c92622826d41af2d76ef241f673644c9a196c338c 0.0s done
+#24 naming to docker.io/uas/sim_stack:capture_only_20261204 done
+#24 unpacking to docker.io/uas/sim_stack:capture_only_20261204
+#24 unpacking to docker.io/uas/sim_stack:capture_only_20261204 164.3s done
+#24 DONE 331.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/vcnha59bkljvksagtgx2cpjxi
+exit=0

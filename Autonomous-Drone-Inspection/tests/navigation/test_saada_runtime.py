@@ -1,7 +1,6 @@
 """Runtime asset preparation, real Saada routes and independent run outcomes."""
 import copy
 import importlib.util
-import json
 from pathlib import Path
 import sys
 import tempfile
@@ -104,6 +103,16 @@ class SaadaRuntimeTests(unittest.TestCase):
             r=summarize(p,1,'succeeded')
             self.assertEqual((r['mission'],r['export']),('navigation_failed','succeeded'))
             self.assertEqual(summarize(p,130,'succeeded')['mission'],'operator_stop')
+            startup=p/'startup';startup.mkdir()
+            interrupted=summarize(startup,130,'succeeded')
+            self.assertEqual(interrupted['mission'],'startup_failed')
+            self.assertEqual(interrupted['navigation_failure_reason'],'navigation_launch_not_started')
+            bootstrap=p/'bootstrap';bootstrap.mkdir()
+            (bootstrap/'navigation.log').write_text('[navigation-bootstrap] reached container shell')
+            (bootstrap/'navigation_launch_transport.log').write_text('[navigation-bootstrap] reached container shell')
+            failed_bootstrap=summarize(bootstrap,1,'succeeded')
+            self.assertEqual(failed_bootstrap['mission'],'startup_failed')
+            self.assertIn('navigation-bootstrap',failed_bootstrap['navigation_failure_reason'])
             (p/'navigation.log').write_text('[MISSION] Mission complete')
             r=summarize(p,0,'failed')
             self.assertEqual((r['mission'],r['export']),('succeeded','failed'))

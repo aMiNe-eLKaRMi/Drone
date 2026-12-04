@@ -13,28 +13,12 @@ if [ -d "$PX4_DIR" ] && [ ! -w "$PX4_DIR" ]; then
   sudo chown -R "$(id -un):$(id -gn)" "$PX4_DIR"
 fi
 
-if [ ! -f /home/uas/fastdds_udp.xml ]; then
-  echo "[bootstrap_px4] Creating FastDDS UDP-only transport profile in /home/uas/fastdds_udp.xml"
-  cat << 'EOF' > /home/uas/fastdds_udp.xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<profiles xmlns="http://www.eprosima.com/XMLStringName">
-    <transport_descriptors>
-        <transport_descriptor>
-            <transport_id>udp_transport</transport_id>
-            <type>UDPv4</type>
-        </transport_descriptor>
-    </transport_descriptors>
-    <participant profile_name="default_profile" is_default_profile="true">
-        <rtps>
-            <userTransports>
-                <transport_id>udp_transport</transport_id>
-            </userTransports>
-            <useBuiltinTransports>false</useBuiltinTransports>
-        </rtps>
-    </participant>
-</profiles>
-EOF
+FASTDDS_PROFILE=/home/uas/docker/fastdds_udp.xml
+if [ ! -r "$FASTDDS_PROFILE" ]; then
+  echo "[bootstrap_px4] Fast DDS transport profile is unavailable: $FASTDDS_PROFILE" >&2
+  exit 1
 fi
+echo "[bootstrap_px4] Using Fast DDS profile $FASTDDS_PROFILE"
 
 if [ ! -d "$PX4_DIR/.git" ]; then
   if [ -d "$PX4_DIR" ]; then
@@ -63,11 +47,6 @@ if [ -d "$SRC_MODELS_DIR" ]; then
   echo "[bootstrap_px4] Installing custom simulation models from $SRC_MODELS_DIR"
   mkdir -p "$PX4_GZ_MODELS_DIR"
   cp -rf "$SRC_MODELS_DIR"/. "$PX4_GZ_MODELS_DIR"/
-fi
-
-if [ -f "/home/uas/docker/fastdds_udp.xml" ] && \
-   [ ! -f "/home/uas/fastdds_udp.xml" ]; then
-  cp -f /home/uas/docker/fastdds_udp.xml /home/uas/fastdds_udp.xml
 fi
 
 if [ -d "$CUSTOM_GZ_WORLDS_DIR" ]; then

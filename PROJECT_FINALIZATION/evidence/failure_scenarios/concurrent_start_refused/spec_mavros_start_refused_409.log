@@ -1,0 +1,40 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill
+  1) e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill ──────────────
+
+    Error: {"detail":"Une autre mission utilise déjà le simulateur."}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   409
+
+      45 |   expect(plan.status).toBe("planned");
+      46 |   const started = await api(page, "post", `/saada/missions/${id}/start`);
+    > 47 |   expect(started.status, JSON.stringify(started.body)).toBeLessThan(300);
+         |                                                        ^
+      48 |   note("vol lancé");
+      49 |
+      50 |   // Wait until airborne in coverage (armed, live telemetry, coverage phase).
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-failure-injection.spec.ts:47:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios/saada-failure-injection-scénario-d’échec-en-vol-mavros-kill/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/saada-failure-injection.spec.ts:29:1 › scénario d’échec en vol : mavros_kill ───────────────

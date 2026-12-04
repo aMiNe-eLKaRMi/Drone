@@ -1,0 +1,6 @@
+PREFLIGHT True []
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-yolo-review-chain.spec.ts:36:1 › détection YOLO réelle → revue humaine → rapport publié → PDF client → intervention
+  1 passed (8.7s)

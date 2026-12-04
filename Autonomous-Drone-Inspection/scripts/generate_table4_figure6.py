@@ -14,7 +14,7 @@ import json
 import argparse
 
 
-def generate_table4_and_figure6(input_dir: str, output_dir: str):
+def generate_table4_and_figure6(input_dir: str, output_dir: str, allow_unmeasured: bool = False):
     summary_file = os.path.join(input_dir, "sweep_summary.json")
 
     if not os.path.exists(summary_file):
@@ -23,6 +23,13 @@ def generate_table4_and_figure6(input_dir: str, output_dir: str):
 
     with open(summary_file, 'r', encoding='utf-8') as f:
         data = json.load(f)
+    # A table built from mock constants once looked like real results
+    # (results/table4_summary.json, audit 29 Nov). Refuse unmeasured rows
+    # unless explicitly allowed, and then label every output NOT MEASURED.
+    unmeasured = [cid for cid, info in data.items() if info.get("measured") is not True]
+    if unmeasured and not allow_unmeasured:
+        raise SystemExit(f"[REFUSED] conditions without measured results: {', '.join(unmeasured)}; "
+                         "pass --allow-unmeasured to produce a labelled NOT MEASURED preview")
 
     os.makedirs(output_dir, exist_ok=True)
 
@@ -49,7 +56,9 @@ def generate_table4_and_figure6(input_dir: str, output_dir: str):
             "recall": m["recall"],
             "f1_score": m["f1_score"],
             "latency_ms": m["latency_ms_per_frame"],
-            "flight_distance_m": m["total_flight_distance_m"]
+            "flight_distance_m": m["total_flight_distance_m"],
+            "measured": info.get("measured") is True,
+            "provenance": info.get("provenance", "unknown")
         })
 
     print("=" * 90)
@@ -70,12 +79,16 @@ def generate_table4_and_figure6(input_dir: str, output_dir: str):
         labels = [f"{r['condition']} ({r['backend']})" for r in table4_rows]
 
         plt.figure(figsize=(9, 6))
-        scatter = plt.scatter(latencies, f1_scores, c=range(len(cids)), cmap='viridis', s=180, edgecolors='black', zorder=3)
+        plt.scatter(latencies, f1_scores, c=range(len(cids)), cmap='viridis', s=180, edgecolors='black', zorder=3)
 
         for i, txt in enumerate(labels):
             plt.annotate(txt, (latencies[i] + 10, f1_scores[i] - 0.01), fontsize=10, fontweight='bold')
 
-        plt.title("Figure 6: Defect Detection F1-Score vs. Inference Latency (ms)", fontsize=13, fontweight='bold')
+        title = "Figure 6: Defect Detection F1-Score vs. Inference Latency (ms)"
+        if unmeasured:
+            title = "NON MESURÉ / NOT MEASURED — placeholder values\n" + title
+            plt.figtext(0.5, 0.5, "NOT MEASURED", fontsize=60, color="red", alpha=0.25, ha="center", va="center", rotation=30)
+        plt.title(title, fontsize=13, fontweight='bold')
         plt.xlabel("Latency per Frame (ms)", fontsize=11)
         plt.ylabel("F1-Score", fontsize=11)
         plt.grid(True, linestyle='--', alpha=0.6)
@@ -94,9 +107,10 @@ def main():
     parser = argparse.ArgumentParser(description="Generate Table 4 & Figure 6")
     parser.add_argument("--input-dir", default="results/sweeps", help="Input directory containing sweep summary")
     parser.add_argument("--output-dir", default="results", help="Output directory for table4 and figure6")
+    parser.add_argument("--allow-unmeasured", action="store_true", help="Preview only: outputs are labelled NOT MEASURED")
     args = parser.parse_args()
 
-    generate_table4_and_figure6(args.input_dir, args.output_dir)
+    generate_table4_and_figure6(args.input_dir, args.output_dir, args.allow_unmeasured)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,5 @@
 """Run under the ROS environment: pytest -q test/test_revisit_pipeline.py."""
 import math
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -33,7 +32,10 @@ def generator():
     transform.child_frame_id = 'camera'
     transform.transform.translation.y = 10.
     transform.transform.translation.z = 3.
-    transform.transform.rotation.z = math.sqrt(.5)
+    # Optical camera frame (x right, y down, z forward) looking along world +y,
+    # as recorded in flight (e.g. C2 exposure quaternion -0.707,-0.015,0.011,0.707).
+    # Former fixture: a FLU frame, which the real TF tree never publishes.
+    transform.transform.rotation.x = -math.sqrt(.5)
     transform.transform.rotation.w = math.sqrt(.5)
     node.tf_buffer.set_transform_static(transform, 'test')
     depth = node.bridge.cv2_to_imgmsg(np.full((480, 640), 3., dtype=np.float32), encoding='32FC1')
@@ -211,7 +213,7 @@ def test_stale_depth_rejected(generator):
 
 
 def test_optical_right_maps_to_negative_body_y(generator):
-    # With yaw=+pi/2, optical right points towards world +X.
+    # Camera looking along +Y: image right (optical +x) points towards world +X.
     msg = detection()
     msg.detections[0].bbox.center.position.x = 400.
     generator.detections_callback(msg)

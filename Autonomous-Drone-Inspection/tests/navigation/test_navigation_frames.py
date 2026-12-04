@@ -77,6 +77,74 @@ def test_missing_acquisition_never_publishes(monkeypatch):
     node.guard.fail.assert_called_once()
 
 
+def test_home_velocity_received_between_clock_reads_is_not_marked_future(monkeypatch):
+    import navigation_frames
+    from frame_sync import xyz
+    from test_frame_sync import pose as timed_pose
+
+    elapsed=iter((10.0,10.013))
+    monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:next(elapsed))
+    node=SimpleNamespace(environment_config={},_sim_seconds=lambda:10.,
+        state=SimpleNamespace(armed=True,mode='OFFBOARD'),
+        guard=SimpleNamespace(fail=Mock(),fallback_mode=None,recovery=SimpleNamespace(active=False)),
+        _home_approach=SimpleNamespace(phase='descending'),
+        _velocity_sample=lambda:((0.,0.,0.),10.012),
+        get_logger=Mock(),get_clock=Mock(),_frame_diagnostics_pub=Mock(),
+        _frame_diagnostics_type=lambda **kw:SimpleNamespace(**kw))
+    sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
+    publisher.sync.add('physical',timed_pose(10.,z=2.),10.,9.99)
+    publisher.sync.add('px4',timed_pose(10.,z=3.),10.,9.99)
+    publisher.publish(timed_pose(10.,z=5.))
+
+    sink.publish.assert_called_once()
+    assert xyz(sink.publish.call_args.args[0])[2]==6.
+    node.guard.fail.assert_not_called()
+
+
+def test_home_approach_snapshots_receipt_before_monotonic_read(monkeypatch):
+    import json
+    import path_follower
+    from flight_gates import HomeApproach
+
+    clock=[10.0]
+    def monotonic():
+        value=clock[0]
+        clock[0]=10.012  # simulate a ROS pose callback between the two reads
+        return value
+    monkeypatch.setattr(path_follower.time,'monotonic',monotonic)
+
+    class Guard:
+        fallback_mode=None
+        def fail(self,*args,**kwargs):
+            raise AssertionError((args,kwargs))
+        def pose_command(self,target,home):
+            return pose(target[0],target[1],target[2])
+        @property
+        def pose_time(self):
+            return clock[0]
+
+    node=path_follower.PathFollower.__new__(path_follower.PathFollower)
+    node._home_approach=HomeApproach((0.,0.,1.),.1,0.)
+    node._home_approach.phase='descending'
+    node._velocity_sample=lambda:((0.,0.,0.),10.)
+    node.guard=Guard()
+    node.sp_pub=Mock()
+    node.pose=pose(1.)
+    node._local_pose=None
+    node.environment_config={'world_to_odom':[0.,0.,0.]}
+    node.state=SimpleNamespace(armed=True,mode='OFFBOARD')
+    node._sim_seconds=lambda:10.
+    node.get_logger=Mock()
+
+    node._home_approach_tick((0.,0.,1.))
+
+    outcome=node._home_approach
+    assert outcome.failure is None
+    logged=json.loads(node.get_logger().info.call_args.args[0].removeprefix('[HOME_APPROACH] '))
+    assert logged['pose_age_s']==0.
+    assert logged['velocity_age_s']==0.
+
+
 def test_navigation_velocity_comes_from_physical_motion_not_estimator(tmp_path):
     import json
     import rclpy
@@ -112,6 +180,56 @@ def test_navigation_velocity_comes_from_physical_motion_not_estimator(tmp_path):
     finally:
         bridge.destroy_node()
         rclpy.shutdown()
+
+
+def test_depth_camera_info_optical_axes_are_rotated_into_body_axes():
+    from tf_bridge_node import OPTICAL_TO_BODY_QUATERNION
+
+    x, y, z, w = OPTICAL_TO_BODY_QUATERNION
+
+    def rotate(vector):
+        # Quaternion-vector rotation, matching the TF interpretation.
+        qv = (x, y, z)
+        cross = (qv[1]*vector[2]-qv[2]*vector[1],
+                 qv[2]*vector[0]-qv[0]*vector[2],
+                 qv[0]*vector[1]-qv[1]*vector[0])
+        twice = tuple(2*v for v in cross)
+        second = (qv[1]*twice[2]-qv[2]*twice[1],
+                  qv[2]*twice[0]-qv[0]*twice[2],
+                  qv[0]*twice[1]-qv[1]*twice[0])
+        return tuple(vector[i] + w*twice[i] + second[i] for i in range(3))
+
+    assert rotate((1., 0., 0.)) == (0., -1., 0.)  # optical right -> body right
+    assert rotate((0., 1., 0.)) == (0., 0., -1.)  # optical down -> body down
+    assert rotate((0., 0., 1.)) == (1., 0., 0.)   # optical forward -> body forward
+
+
+def test_navigation_depth_receipt_trace_uses_monotonic_and_acquisition(monkeypatch):
+    from safety.ros_guard import NavigationGuard
+
+    received = iter((100.0, 100.25))
+    monkeypatch.setattr('safety.ros_guard.time.monotonic', lambda: next(received))
+    logger = Mock()
+    node = SimpleNamespace(_sim_seconds=lambda: 10.3, get_logger=lambda: logger,
+                           get_publishers_info_by_topic=lambda topic: [])
+    guard = SimpleNamespace(node=node, depth_time=None, depth_stamp=None,
+                            depth_count=0, depth_last_gap=None, _depth_log_at=0.,
+                            depth_qos_logged=False)
+    msg = SimpleNamespace(header=SimpleNamespace(
+        stamp=SimpleNamespace(sec=10, nanosec=0), frame_id='depth_optical'))
+
+    NavigationGuard.depth_cb(guard, msg)
+    msg.header.stamp.sec = 10
+    msg.header.stamp.nanosec = 250_000_000
+    NavigationGuard.depth_cb(guard, msg)
+
+    assert guard.depth_count == 2
+    assert guard.depth_last_gap == pytest.approx(0.25)
+    assert guard.depth_stamp == pytest.approx(10.25)
+    assert guard.depth_time == pytest.approx(100.25)
+    assert any('[NAV_DEPTH_QOS]' in call.args[0] for call in logger.info.call_args_list)
+    assert any('[NAV_DEPTH_RECEIPT]' in call.args[0] and 'acquisition=10.000000' in call.args[0]
+               for call in logger.info.call_args_list)
 
 
 def test_capture_uses_consistent_physical_pose_despite_large_ekf_offset(tmp_path,monkeypatch):
@@ -151,3 +269,36 @@ def test_capture_uses_consistent_physical_pose_despite_large_ekf_offset(tmp_path
         node.guard.close()
         node.destroy_node()
         rclpy.shutdown()
+
+
+def test_sensor_profile_tf_follows_the_ekf_estimate_not_ground_truth(tmp_path):
+    """ISS-43: in the sensor profile, exposure poses, defect localisation and
+    the OctoMap must come from the EKF2 estimate; ground truth only in the
+    stable profile."""
+    import json, rclpy
+    from geometry_msgs.msg import PoseStamped
+    from safety.config import load_config, ROOT
+    from tf_bridge_node import TfBridge
+    results = {}
+    for name in ('residence_saada.yaml', 'residence_saada_sensors_experimental.yaml'):
+        cfg = load_config(ROOT/'config/environments'/name)
+        cfg['world_to_odom'] = [1., 2., 3.]
+        path = tmp_path/f'{name}.json'
+        path.write_text(json.dumps(cfg))
+        rclpy.init(args=['--ros-args', '-p', f'environment_config:={path}'])
+        bridge = TfBridge()
+        try:
+            sent = []
+            bridge.tf_broadcaster = type('B', (), {'sendTransform': lambda self, t: sent.append(t)})()
+            pose = PoseStamped()
+            pose.pose.position.x, pose.pose.position.y, pose.pose.position.z = 4., 5., 6.
+            pose.pose.orientation.w = 1.
+            bridge._pose_cb(pose)
+            results[name] = (bridge.world_offset, [(t.child_frame_id, t.transform.translation.x) for t in sent])
+        finally:
+            bridge.destroy_node()
+            rclpy.shutdown()
+    assert results['residence_saada.yaml'][0] == (1., 2., 3.)
+    assert results['residence_saada.yaml'][1] == []                      # TF comes from ground truth
+    assert results['residence_saada_sensors_experimental.yaml'][0] is None
+    assert results['residence_saada_sensors_experimental.yaml'][1] == [('base_link', 4.)]   # TF = EKF pose

@@ -21,6 +21,23 @@
 
 services:
 
+  # Docker Desktop correctly translates WSL bind mounts when this helper is
+  # created by the WSL CLI. The inspection container then shares these mounts
+  # with volumes_from instead of resolving nested binds inside another container.
+  source_files:
+    image: alpine:3.21
+    container_name: uas_source_files
+    profiles: [source-files]
+    command: ["sh", "-c", "while :; do sleep 3600; done"]
+    volumes:
+      - .:/home/uas/inspection:ro
+      - ./scripts:/home/uas/scripts:ro
+      - ./src:/home/uas/ros2_ws/src:ro
+      - ./docker:/home/uas/docker:ro
+      - ./gazebo_simulation/worlds:/home/uas/gz_worlds:ro
+      - ./rosbags:/home/uas/rosbags
+    restart: unless-stopped
+
   # ─────────────────────────────────────────────────────────
   #  SIM STACK  (Members 1 & 2)
   # ─────────────────────────────────────────────────────────
@@ -34,6 +51,8 @@ services:
     init: true
     stop_signal: SIGINT
     stop_grace_period: 30s
+    # Fast DDS shared-memory segments carry local high-volume PointCloud2 data.
+    shm_size: 1gb
 
     # host networking = ROS2 DDS works across containers
     # and with the host machine without any config
@@ -51,7 +70,10 @@ services:
               capabilities: [gpu]
 
     environment:
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Gazebo's Ogre camera renderer needs graphics/display in addition to
+      # CUDA/management. Omitting them can leave YOLO on the RTX while cameras
+      # silently use a software EGL device.
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,display,video
       - CUDA_DEVICE_ORDER=PCI_BUS_ID
       - CUDA_VISIBLE_DEVICES=0
       - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA GeForce RTX 4060
@@ -59,7 +81,8 @@ services:
       - QT_X11_NO_MITSHM=1
       - LIBGL_ALWAYS_SOFTWARE=0          # Use real OpenGL
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      - GAZEBO_IP=127.0.0.1
+      - GAZEBO_IP=127.0.0.1  # Gazebo Classic only: ignored by Harmonic
+      - GZ_IP=127.0.0.1      # gz-transport on loopback (ISS-69)
       # Avoid ccache/temp writing into /run/user/<uid> on some hosts
       - TMPDIR=/tmp
       - CCACHE_TEMPDIR=/tmp/ccache-tmp
@@ -75,21 +98,13 @@ services:
       # X11 display forwarding (Gazebo GUI + RViz2)
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       # Mount into uas home — processes run as user uas (not root)
-      - ${HOME}/.Xauthority:/home/uas/.Xauthority:rw
+      - ${HOME:-/home/amine}/.Xauthority:/home/uas/.Xauthority:rw
       # Persistent PX4 build — cloned once, survives rebuilds
       - px4_build:/home/uas/PX4-Autopilot
-      # Custom Gazebo worlds live outside PX4 and are copied in after PX4 is cloned.
-      # Do not bind-mount inside /home/uas/PX4-Autopilot; it makes the PX4 volume non-empty/busy.
-      - ./gazebo_simulation/worlds:/home/uas/gz_worlds:ro
-      # Build the ROS package from the canonical source tree.
-      - ./src:/home/uas/ros2_ws/src:ro
-      # Rosbags written here by sim, read by AI
-      - ./rosbags:/home/uas/rosbags
-      - ./scripts:/home/uas/scripts:ro
-      - ./docker:/home/uas/docker:ro
-      - ./docker/fastdds_udp.xml:/home/uas/fastdds_udp.xml:ro
-      - .:/home/uas/inspection:ro
       - /dev/dri:/dev/dri
+
+    volumes_from:
+      - container:uas_source_files
 
     stdin_open: true
     tty: true
@@ -177,7 +192,8 @@ services:
 
     environment:
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      - GAZEBO_IP=127.0.0.1
+      - GAZEBO_IP=127.0.0.1  # Gazebo Classic only: ignored by Harmonic
+      - GZ_IP=127.0.0.1      # gz-transport on loopback (ISS-69)
       - TMPDIR=/tmp
       - CCACHE_TEMPDIR=/tmp/ccache-tmp
       - PX4_GZ_MODEL=x500
@@ -191,7 +207,6 @@ services:
       - ./rosbags:/home/uas/rosbags
       - ./scripts:/home/uas/scripts:ro
       - ./docker:/home/uas/docker:ro
-      - ./docker/fastdds_udp.xml:/home/uas/fastdds_udp.xml:ro
       - .:/home/uas/inspection:ro
 
     stdin_open: true
@@ -217,7 +232,8 @@ services:
 
     environment:
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      - GAZEBO_IP=127.0.0.1
+      - GAZEBO_IP=127.0.0.1  # Gazebo Classic only: ignored by Harmonic
+      - GZ_IP=127.0.0.1      # gz-transport on loopback (ISS-69)
       - PX4_GZ_MODEL=x500
       - PX4_GZ_WORLD=${PX4_GZ_WORLD:-default}
       - UAS_INSPECTION_ROOT=/home/uas/inspection
@@ -235,7 +251,6 @@ services:
       - ./rosbags:/home/uas/rosbags
       - ./scripts:/home/uas/scripts:ro
       - ./docker:/home/uas/docker:ro
-      - ./docker/fastdds_udp.xml:/home/uas/fastdds_udp.xml:ro
       - .:/home/uas/inspection:ro
       - ${XDG_RUNTIME_DIR:-/run/user/1000}:${XDG_RUNTIME_DIR:-/run/user/1000}:rw
       - /dev/dri:/dev/dri
@@ -268,7 +283,8 @@ services:
 
     environment:
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      - GAZEBO_IP=127.0.0.1
+      - GAZEBO_IP=127.0.0.1  # Gazebo Classic only: ignored by Harmonic
+      - GZ_IP=127.0.0.1      # gz-transport on loopback (ISS-69)
       - PX4_GZ_MODEL=x500
       - PX4_GZ_WORLD=${PX4_GZ_WORLD:-default}
       - UAS_INSPECTION_ROOT=/home/uas/inspection
@@ -290,7 +306,6 @@ services:
       - ./rosbags:/home/uas/rosbags
       - ./scripts:/home/uas/scripts:ro
       - ./docker:/home/uas/docker:ro
-      - ./docker/fastdds_udp.xml:/home/uas/fastdds_udp.xml:ro
       - .:/home/uas/inspection:ro
       - /dev/dri:/dev/dri
 

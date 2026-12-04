@@ -1,0 +1,57 @@
+PREFLIGHT True []
+
+Running 2 tests using 1 worker
+
+[1/2] e2e/saada-ui-flows.spec.ts:23:1 › planification par appartements : portée réelle affichée et plan calculé
+e2e/saada-ui-flows.spec.ts:23:1 › planification par appartements : portée réelle affichée et plan calculé
+APARTMENT_NOTICE Portée de la sélection : 2 appartement(s) (C5, C6). Seules les surfaces extérieures de chaque logement choisi sont planifiées, jamais l’étage entier : son secteur présumé (partie de façade la plus proche de son repère). La source ne fournit ni cloisons ni lien fenêtres-logement : ce secteur sert à cadrer et à mesurer la couverture, pas à attribuer un défaut au client. Les limites entre logements et les parties communes (entrée, acrotère) sont exclues.
+
+PLAN_SUMMARY 2 appartement(s) sélectionné(s) 8 points photo · 8 segments de transit Calculer le plan
+
+[2/2] e2e/saada-ui-flows.spec.ts:45:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H
+e2e/saada-ui-flows.spec.ts:45:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H
+START_RESPONSES [202]
+
+CONCURRENT_START 202
+
+QUEUED_CANCELLED finished operator_stop_before_first_sortie
+
+  1) e2e/saada-ui-flows.spec.ts:45:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 1500000ms exceeded while waiting on the predicate
+
+      92 |     const s = await snap();
+      93 |     return (s.executor?.runs || []).reduce((n: number, r: any) => n + (r.frames?.length || 0), 0) + (s.executor?.flight?.captured || 0);
+    > 94 |   }, { timeout: 25 * 60_000, intervals: [15_000] }).toBeGreaterThan(0);
+         |                                                     ^
+      95 |   await page.goto("/app/inspections");
+      96 |   await page.locator(`[data-mission-id="${active.mission_id}"]`).click().catch(() => undefined);
+      97 |   await page.waitForTimeout(5_000);
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-ui-flows.spec.ts:94:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios_double_launch/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios_double_launch/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios_double_launch/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-failure_scenarios_double_launch/saada-ui-flows-vol-court-d-487a7-ivi-3D-arrêt-et-retour-au-H/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  Slow test file: e2e/saada-ui-flows.spec.ts (25.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-ui-flows.spec.ts:45:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H 
+  1 passed (25.0m)

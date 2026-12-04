@@ -1,0 +1,328 @@
+{
+  "image": "uas/sim_stack:no_onboard_ai_20261204",
+  "cycles": 12,
+  "passed": 11,
+  "failed": [
+    {
+      "cycle": 1,
+      "cause": "capture_validation_node.py non exécutable (644) ; corrigé avant le cycle 2"
+    }
+  ],
+  "passed_after_fix": "11/11",
+  "duration_s": {
+    "median": 145,
+    "max": 171
+  },
+  "preflight_wait_s": {
+    "median": 5.35,
+    "max": 6.88
+  },
+  "stage_offsets_from_container_ready": {
+    "assets_ready": {
+      "n": 11,
+      "median": 4.3,
+      "min": 4.1,
+      "max": 5.2
+    },
+    "rgb_ready": {
+      "n": 11,
+      "median": 36.1,
+      "min": 35.7,
+      "max": 47.9
+    },
+    "alignment_ready": {
+      "n": 11,
+      "median": 54.3,
+      "min": 53.4,
+      "max": 72.1
+    },
+    "capture_validation_ready": {
+      "n": 11,
+      "median": 69.1,
+      "min": 68.4,
+      "max": 87.5
+    },
+    "csv_exported": {
+      "n": 11,
+      "median": 108.6,
+      "min": 106.8,
+      "max": 132.7
+    }
+  },
+  "launcher_exit_code_note": "Code 1 = validate_inspection_run.py (aucun travail d'inspection en diagnostic au sol) ; identique avec l'ancienne image (run 021759).",
+  "rows": [
+    {
+      "cycle": 1,
+      "outcome": "not_reached",
+      "duration_s": 786,
+      "preflight_wait_s": null,
+      "capture_validation_ready": false,
+      "stop_reason": "navigation_launch_not_started",
+      "host_clean_after": true,
+      "shm_transport_errors": 0,
+      "stages_s": {
+        "selected": -35.0,
+        "container_ready": 0.0,
+        "assets_ready": 5.5,
+        "rgb_ready": 52.6,
+        "alignment_ready": 74.7,
+        "cleanup_started": 688.1,
+        "csv_exported": 745.3
+      },
+      "run": "full_inspection_20261204_154555_237862"
+    },
+    {
+      "cycle": 2,
+      "outcome": "passed",
+      "duration_s": 171,
+      "preflight_wait_s": 5.98,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 8,
+      "stages_s": {
+        "selected": -35.0,
+        "container_ready": 0.0,
+        "assets_ready": 5.2,
+        "rgb_ready": 47.9,
+        "alignment_ready": 72.1,
+        "capture_validation_ready": 87.5,
+        "navigation_launch_ready": 90.1,
+        "mission_started": 90.2,
+        "cleanup_started": 101.9,
+        "csv_exported": 132.7
+      },
+      "run": "full_inspection_20261204_155922_242874"
+    },
+    {
+      "cycle": 3,
+      "outcome": "passed",
+      "duration_s": 156,
+      "preflight_wait_s": 5.16,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 4,
+      "stages_s": {
+        "selected": -33.7,
+        "container_ready": 0.0,
+        "assets_ready": 4.9,
+        "rgb_ready": 37.6,
+        "alignment_ready": 57.0,
+        "capture_validation_ready": 72.3,
+        "navigation_launch_ready": 76.3,
+        "mission_started": 76.5,
+        "cleanup_started": 86.0,
+        "csv_exported": 118.6
+      },
+      "run": "full_inspection_20261204_160236_243866"
+    },
+    {
+      "cycle": 4,
+      "outcome": "passed",
+      "duration_s": 147,
+      "preflight_wait_s": 5.62,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.7,
+        "container_ready": 0.0,
+        "assets_ready": 4.3,
+        "rgb_ready": 36.1,
+        "alignment_ready": 53.5,
+        "capture_validation_ready": 68.4,
+        "navigation_launch_ready": 70.5,
+        "mission_started": 70.5,
+        "cleanup_started": 78.3,
+        "csv_exported": 110.1
+      },
+      "run": "full_inspection_20261204_160534_244675"
+    },
+    {
+      "cycle": 5,
+      "outcome": "passed",
+      "duration_s": 145,
+      "preflight_wait_s": 5.35,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.4,
+        "rgb_ready": 36.2,
+        "alignment_ready": 54.3,
+        "capture_validation_ready": 69.1,
+        "navigation_launch_ready": 71.1,
+        "mission_started": 71.1,
+        "cleanup_started": 78.6,
+        "csv_exported": 108.6
+      },
+      "run": "full_inspection_20261204_160823_245434"
+    },
+    {
+      "cycle": 6,
+      "outcome": "passed",
+      "duration_s": 144,
+      "preflight_wait_s": 5.34,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 4,
+      "stages_s": {
+        "selected": -33.2,
+        "container_ready": 0.0,
+        "assets_ready": 4.2,
+        "rgb_ready": 36.1,
+        "alignment_ready": 53.9,
+        "capture_validation_ready": 68.7,
+        "navigation_launch_ready": 70.6,
+        "mission_started": 70.7,
+        "cleanup_started": 78.1,
+        "csv_exported": 107.3
+      },
+      "run": "full_inspection_20261204_161110_246179"
+    },
+    {
+      "cycle": 7,
+      "outcome": "passed",
+      "duration_s": 143,
+      "preflight_wait_s": 5.19,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.1,
+        "container_ready": 0.0,
+        "assets_ready": 4.1,
+        "rgb_ready": 35.7,
+        "alignment_ready": 54.2,
+        "capture_validation_ready": 68.9,
+        "navigation_launch_ready": 70.9,
+        "mission_started": 70.9,
+        "cleanup_started": 78.2,
+        "csv_exported": 107.0
+      },
+      "run": "full_inspection_20261204_161356_246905"
+    },
+    {
+      "cycle": 8,
+      "outcome": "passed",
+      "duration_s": 143,
+      "preflight_wait_s": 6.01,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.3,
+        "rgb_ready": 35.9,
+        "alignment_ready": 53.4,
+        "capture_validation_ready": 68.4,
+        "navigation_launch_ready": 70.4,
+        "mission_started": 70.4,
+        "cleanup_started": 77.7,
+        "csv_exported": 106.8
+      },
+      "run": "full_inspection_20261204_161641_247790"
+    },
+    {
+      "cycle": 9,
+      "outcome": "passed",
+      "duration_s": 147,
+      "preflight_wait_s": 6.88,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.4,
+        "rgb_ready": 36.1,
+        "alignment_ready": 54.2,
+        "capture_validation_ready": 69.0,
+        "navigation_launch_ready": 70.9,
+        "mission_started": 71.0,
+        "cleanup_started": 78.3,
+        "csv_exported": 110.5
+      },
+      "run": "full_inspection_20261204_161926_248511"
+    },
+    {
+      "cycle": 10,
+      "outcome": "passed",
+      "duration_s": 144,
+      "preflight_wait_s": 5.27,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.2,
+        "rgb_ready": 36.2,
+        "alignment_ready": 54.8,
+        "capture_validation_ready": 69.6,
+        "navigation_launch_ready": 71.5,
+        "mission_started": 71.6,
+        "cleanup_started": 79.4,
+        "csv_exported": 108.5
+      },
+      "run": "full_inspection_20261204_162215_249250"
+    },
+    {
+      "cycle": 11,
+      "outcome": "passed",
+      "duration_s": 144,
+      "preflight_wait_s": 5.61,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.1,
+        "rgb_ready": 35.8,
+        "alignment_ready": 54.8,
+        "capture_validation_ready": 69.6,
+        "navigation_launch_ready": 71.6,
+        "mission_started": 71.6,
+        "cleanup_started": 79.0,
+        "csv_exported": 107.9
+      },
+      "run": "full_inspection_20261204_162501_249997"
+    },
+    {
+      "cycle": 12,
+      "outcome": "passed",
+      "duration_s": 150,
+      "preflight_wait_s": 5.2,
+      "capture_validation_ready": true,
+      "stop_reason": "ground_sensor_diagnostic_complete",
+      "host_clean_after": true,
+      "shm_transport_errors": 3,
+      "stages_s": {
+        "selected": -33.0,
+        "container_ready": 0.0,
+        "assets_ready": 4.3,
+        "rgb_ready": 36.1,
+        "alignment_ready": 56.7,
+        "capture_validation_ready": 71.5,
+        "navigation_launch_ready": 73.5,
+        "mission_started": 73.5,
+        "cleanup_started": 80.9,
+        "csv_exported": 113.4
+      },
+      "run": "full_inspection_20261204_162747_250735"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/PROJECT_FINALIZATION/evidence/ros_startup/cycle_config.json
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef ; YOLO=cuda:0 (RTX 4060 vérifiée au démarrage)
+{"ok": true, "measured": {"mem_available_mb": 11850, "run_disk_free_gb": 791.1, "host_disk_free_gb": 91.0, "gpu_free_mb": 7580, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+environment.glb: lien physique (diagnostic au sol léger)
+[SORTIE_BUDGET] 2200.0s (mode=normal; battery return threshold remains 15% and return reserve is preserved)
+[NAV_PROFILE] visual_odometry=false
+Carte : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+Journaux et résultats : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261201_111918_12741
+Préparation Docker/PX4/ROS (la première compilation peut être longue)…
+ Container uas_sim Recreate 
+ Container uas_sim Recreated 
+ Container uas_sim Starting 
+ Container uas_sim Started 
+PX4_WORKQUEUE_PATCH=already_applied
+PX4 déjà compilé : réutilisation du binaire.
+Starting >>> uas_earthen_inspection
+Finished <<< uas_earthen_inspection [1.94s]
+
+Summary: 1 package finished [2.01s]
+ROS workspace built: uas_earthen_inspection
+[GPU] CUDA available: True
+[GPU] Device: NVIDIA GeForce RTX 4060 Laptop GPU
+[YOLO] Device: cuda:0
+{"cuda_available": true, "device": "cuda:0", "name": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.7.1+cu128", "cuda": "12.8", "tensor_device": "cuda:0"}
+Préparation visuelle haute fidélité : géométrie originale, UV et normales conservés…
+[PHYSICS] mode=static_boxes, boxes=408
+simulation runtime clean
+tmux session 'uas_obstacle' — windows: 0=px4_gz (gz_x500_depth)  1=mavros  2=camera_bridge  3=fly.
+After pxh> appears: you can still set params manually if the script skips them.
+Switch: Ctrl-b 0|1|2   detach: Ctrl-b d   attach: tmux attach -t uas_obstacle
+Chargement réel de Gazebo et de la caméra… (jusqu’à 10 minutes pour une carte lourde)
+En attente des images RGB… (589 s restantes)
+[GAZEBO_GPU_RENDERER] ACTIVE (software): llvmpipe (LLVM 15.0.7, 256 bits)
+Diagnostic léger : capture GNSS native omise (aucun vol).
+ROS depth tap disabled: the converter, sanitizer and communication preflight provide consumer-side timing without an extra subscriber.
+[NAV] Measured Gazebo -> odom translation: (-54.2376156002907, 43.66331066191054, 1.1072120091121387)
+[NAV] Drone spawned at Gazebo (54.00000000006239, -43.99999999999858, 0.019999859650831342); local ENU (-0.23761560022830963, -0.3366893380880356, 1.12721186876297)
+Traceback (most recent call last):
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 327, in <module>
+    plan = app_mission_plan(config)
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 264, in app_mission_plan
+    raise ValueError('AppDrone validated plan/configuration snapshot is missing')
+ValueError: AppDrone validated plan/configuration snapshot is missing
+Arrêt de l’enregistrement et export vidéo…
+recorders clean
+stopped tmux session uas_obstacle
+simulation runtime clean
+{"reset_count": 4, "gps_streams": {"sensor_gps": {"count": 20, "first_timestamp_s": 7.704, "last_timestamp_s": 26.704, "median_interval_s": 1.0, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 26700000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.14090389013290405, "latitude_deg": 31.629102195333104, "longitude_deg": -7.980532070412836, "altitude_msl_m": 466.07470703125}}, "vehicle_gps_position": {"count": 167, "first_timestamp_s": 6.704, "last_timestamp_s": 27.452, "median_interval_s": 0.124, "max_interval_s": 0.128, "last_sample": {"timestamp_sample": 27424000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.04218987375497818, "latitude_deg": 31.629103419138936, "longitude_deg": -7.980531945571643, "altitude_msl_m": 466.22216796875}}}, "mag_stream": {"count": 20, "first_timestamp_s": 7.676, "last_timestamp_s": 26.676, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 26664000, "device_id": 197388, "x": 0.03502761945128441, "y": 0.28779101371765137, "z": 0.2771007716655731, "error_count": 0}}}
+[SIM] Bilan : demandé ×1, moyenne obtenue ×0.861
+Dossier de cette exécution : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261201_111918_12741

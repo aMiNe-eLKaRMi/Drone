@@ -7,7 +7,6 @@ import sys
 import unittest
 from unittest.mock import Mock
 import ast
-import json
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/navigation'))
@@ -93,9 +92,12 @@ class ExteriorMissionTests(unittest.TestCase):
         first,second=pose(1),pose(2)
         node=NS(path=[first,second],_primary_done=False,_capture_outcome=dict(outcome='processed',detections=0),
             _completed_waypoints=set(),_waypoint_sequence=0,guard=NS(reset=Mock(),replans={}),
-            _inspection_key=lambda p:'WP_0001' if p is first else 'WP_0002',get_logger=Mock(),_on_path_complete=Mock())
+            _inspection_key=lambda p:'WP_0001' if p is first else 'WP_0002',get_logger=Mock(),_on_path_complete=Mock(),
+            _persist_verified_campaign_capture=Mock())
         namespace['_release_inspection_waypoint'](node)
         self.assertEqual(node.path,[second])
+        # The validated photo is persisted to the checkpoint before advancing.
+        node._persist_verified_campaign_capture.assert_called_once_with(first)
         self.assertEqual(node._completed_waypoints,{'WP_0001'})
         self.assertEqual(node._waypoint_sequence,1)
         node._on_path_complete.assert_not_called()

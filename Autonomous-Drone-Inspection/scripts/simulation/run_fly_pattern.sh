@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
 source /opt/ros/humble/setup.bash
 export MAVROS_NS="${MAVROS_NS:-/uas1}"
 export FLY_PATTERN_SKIP_PARAM="${FLY_PATTERN_SKIP_PARAM:-1}"

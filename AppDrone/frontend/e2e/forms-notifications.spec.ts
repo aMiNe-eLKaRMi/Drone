@@ -25,8 +25,10 @@ test("formulaire : données invalides refusées et double clic sans doublon", as
   await dialog.getByLabel("Adresse complète").fill("1 rue du Test, Casablanca");
   await dialog.getByRole("button", { name: "Enregistrer", exact: true }).dblclick();
   await expect(dialog).toBeHidden({ timeout: 15_000 });
-  await page.goto("/app/residences");
   await expect.poll(count).toBe(before + 1);                // exactly one record
+  // Residences are listed by name, 12 per page: with accumulated test data the
+  // new one may sit on page 2. Search it as a user would (30 Nov 2026).
+  await page.goto(`/app/residences?q=${encodeURIComponent(name)}`);
   await expect(page.getByText(name)).toHaveCount(1);
 });
 

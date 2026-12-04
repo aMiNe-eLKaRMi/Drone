@@ -1,0 +1,67 @@
+{
+  "links": [
+    "/app",
+    "/app/interventions",
+    "/app/inspections",
+    "/app/profil"
+  ],
+  "report": [
+    {
+      "width": "desktop",
+      "href": "/app",
+      "heading": "Bonjour, Amine 👋",
+      "ms": 629,
+      "chars": 1547
+    },
+    {
+      "width": "desktop",
+      "href": "/app/interventions",
+      "heading": "Mes interventions",
+      "ms": 589,
+      "chars": 514
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 584,
+      "chars": 317
+    },
+    {
+      "width": "desktop",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 583,
+      "chars": 456
+    },
+    {
+      "width": "mobile",
+      "href": "/app",
+      "heading": "Bonjour, Amine 👋",
+      "ms": 665,
+      "chars": 1480
+    },
+    {
+      "width": "mobile",
+      "href": "/app/interventions",
+      "heading": "Mes interventions",
+      "ms": 586,
+      "chars": 456
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 589,
+      "chars": 274
+    },
+    {
+      "width": "mobile",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 577,
+      "chars": 456
+    }
+  ],
+  "problems": []
+}

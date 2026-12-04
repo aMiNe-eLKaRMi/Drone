@@ -737,14 +737,21 @@ export function DetailPage() {
             </Panel>
           )}
           {kind === "anomalies" && data.source === "simulator_yolo" && (
-            <Panel title="Détection YOLO — à examiner">
-              <Badge value="on_hold">Candidate non confirmée</Badge>
+            <Panel title={data.status === "to_review" ? "Détection YOLO — à examiner" : "Détection YOLO — revue humaine effectuée"}>
+              {data.status === "to_review" ? <Badge value="on_hold">Candidate non confirmée</Badge> : <Badge value={data.status}>Revue humaine effectuée</Badge>}
               <dl className="info-grid">
                 <div><dt>Classe</dt><dd>{data.source_metadata?.class_name || "Inconnue"}</dd></div>
                 <div><dt>Score</dt><dd>{typeof data.source_metadata?.confidence === "number" ? `${(data.source_metadata.confidence*100).toFixed(1)} %` : "Non fourni"}</dd></div>
                 <div><dt>Run</dt><dd>{data.source_metadata?.run_id || "—"}</dd></div>
                 <div><dt>Localisation simulée</dt><dd>{data.source_metadata?.world_position?.join(", ") || "Non fournie"}</dd></div>
-                <div className="wide"><dt>Attribution</dt><dd>Ambiguë : aucune attribution automatique à un appartement.</dd></div>
+                <div className="wide"><dt>Attribution</dt><dd>{data.apartment_codes?.length
+                  ? `Rattachée par un administrateur à : ${data.apartment_codes.join(", ")} (décision humaine).`
+                  : data.source_metadata?.attribution === "presumed_sector" && data.source_metadata?.apartment_candidates?.length
+                    ? `Secteur présumé de ${data.source_metadata.apartment_candidates.join(", ")} : appartement à confirmer, aucune attribution automatique.`
+                    : data.source_metadata?.attribution === "common"
+                      ? "Partie commune (localisation de la détection)."
+                      : "Aucune attribution automatique à un appartement."}</dd></div>
+                {data.source_metadata?.attribution_reason && <div className="wide"><dt>Motif</dt><dd>{data.source_metadata.attribution_reason}</dd></div>}
               </dl>
             </Panel>
           )}

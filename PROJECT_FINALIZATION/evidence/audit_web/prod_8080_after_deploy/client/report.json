@@ -1,0 +1,127 @@
+{
+  "links": [
+    "/app",
+    "/app/apartments",
+    "/app/inspections",
+    "/app/reports",
+    "/app/tickets",
+    "/app/interventions",
+    "/app/reopens",
+    "/app/profil"
+  ],
+  "report": [
+    {
+      "width": "desktop",
+      "href": "/app",
+      "heading": "Bonjour, Yasmine",
+      "ms": 674,
+      "chars": 1720
+    },
+    {
+      "width": "desktop",
+      "href": "/app/apartments",
+      "heading": "Mes biens",
+      "ms": 597,
+      "chars": 475
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 592,
+      "chars": 378
+    },
+    {
+      "width": "desktop",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 588,
+      "chars": 327
+    },
+    {
+      "width": "desktop",
+      "href": "/app/tickets",
+      "heading": "Mes signalements",
+      "ms": 595,
+      "chars": 324
+    },
+    {
+      "width": "desktop",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 606,
+      "chars": 510
+    },
+    {
+      "width": "desktop",
+      "href": "/app/reopens",
+      "heading": "Demandes de reprise",
+      "ms": 601,
+      "chars": 256
+    },
+    {
+      "width": "desktop",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 582,
+      "chars": 458
+    },
+    {
+      "width": "mobile",
+      "href": "/app",
+      "heading": "Bonjour, Yasmine",
+      "ms": 658,
+      "chars": 1653
+    },
+    {
+      "width": "mobile",
+      "href": "/app/apartments",
+      "heading": "Mes biens",
+      "ms": 588,
+      "chars": 475
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 588,
+      "chars": 330
+    },
+    {
+      "width": "mobile",
+      "href": "/app/reports",
+      "heading": "Rapports",
+      "ms": 585,
+      "chars": 279
+    },
+    {
+      "width": "mobile",
+      "href": "/app/tickets",
+      "heading": "Mes signalements",
+      "ms": 590,
+      "chars": 280
+    },
+    {
+      "width": "mobile",
+      "href": "/app/interventions",
+      "heading": "Interventions",
+      "ms": 596,
+      "chars": 452
+    },
+    {
+      "width": "mobile",
+      "href": "/app/reopens",
+      "heading": "Demandes de reprise",
+      "ms": 591,
+      "chars": 256
+    },
+    {
+      "width": "mobile",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 579,
+      "chars": 458
+    }
+  ],
+  "problems": []
+}

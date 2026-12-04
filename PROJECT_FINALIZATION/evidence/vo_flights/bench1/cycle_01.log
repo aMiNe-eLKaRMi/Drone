@@ -1,0 +1,66 @@
+[SIM] Facteur demandé : ×1 (secondes simulées / seconde réelle)
+Environnement sélectionné : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+[NAV] Navigation config: /home/amine/Project/Autonomous-Drone-Inspection/rosbags/app_missions/5084b094-2688-4a9e-b36a-2a602b5e2574/navigation_config.json
+[RENDER] UAS_GZ_RENDERER=software
+[GPU] NVIDIA_GPU_ID=GPU-a7ab70fe-25eb-4442-84c1-8225ac4861ef ; YOLO=cuda:0 (RTX 4060 vérifiée au démarrage)
+{"ok": true, "measured": {"mem_available_mb": 11661, "run_disk_free_gb": 785.0, "host_disk_free_gb": 70.4, "gpu_free_mb": 7956, "training_running": false}, "limits": {"mem_mb": 10500, "run_disk_gb": 10.0, "host_disk_gb": 15.0, "gpu_mb": 2000}, "refusals": []}
+environment.glb: lien physique (diagnostic au sol léger)
+[SORTIE_BUDGET] 2200.0s (mode=normal; battery return threshold remains 15% and return reserve is preserved)
+[NAV_PROFILE] visual_odometry=true
+Carte : /home/amine/Project/Autonomous-Drone-Inspection/gazebo_simulation/worlds/environments/residence_saada.glb
+Journaux et résultats : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261203_230319_22759
+Préparation Docker/PX4/ROS (la première compilation peut être longue)…
+ Container uas_sim Recreate 
+ Container uas_sim Recreated 
+ Container uas_sim Starting 
+ Container uas_sim Started 
+PX4_WORKQUEUE_PATCH=already_applied
+PX4 déjà compilé : réutilisation du binaire.
+Starting >>> uas_earthen_inspection
+Finished <<< uas_earthen_inspection [2.00s]
+
+Summary: 1 package finished [2.09s]
+ROS workspace built: uas_earthen_inspection
+[GPU] CUDA available: True
+[GPU] Device: NVIDIA GeForce RTX 4060 Laptop GPU
+[YOLO] Device: cuda:0
+{"cuda_available": true, "device": "cuda:0", "name": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.7.1+cu128", "cuda": "12.8", "tensor_device": "cuda:0"}
+Préparation visuelle haute fidélité : géométrie originale, UV et normales conservés…
+[PHYSICS] mode=static_boxes, boxes=408
+simulation runtime clean
+tmux session 'uas_obstacle' — windows: 0=px4_gz (gz_x500_depth)  1=mavros  2=camera_bridge  3=fly.
+After pxh> appears: you can still set params manually if the script skips them.
+Switch: Ctrl-b 0|1|2   detach: Ctrl-b d   attach: tmux attach -t uas_obstacle
+Chargement réel de Gazebo et de la caméra… (jusqu’à 10 minutes pour une carte lourde)
+En attente des images RGB… (589 s restantes)
+[GAZEBO_GPU_RENDERER] ACTIVE (software): llvmpipe (LLVM 15.0.7, 256 bits)
+Diagnostic léger : capture GNSS native omise (aucun vol).
+ROS depth tap disabled: the converter, sanitizer and communication preflight provide consumer-side timing without an extra subscriber.
+[NAV] Measured Gazebo -> odom translation: (-54.14208341396134, 43.780556604264746, -0.47666322978327763)
+[NAV] Drone spawned at Gazebo (54.00000000006239, -43.99999999999858, 0.019999859650831342); local ENU (-0.14208341389894485, -0.2194433957338333, -0.4566633701324463)
+[CAMPAIGN] total_inventory={"buildings": 16, "facades": 64, "floors": 56, "apartments": 224} total_points=3 remaining_before=0 sortie_points=0
+[INVENTORY] {"buildings": 16, "facades": 64, "floors": 56, "apartments": 224}
+[PREFLIGHT_RETURN] {"strategy": "astar_return_margin", "start": [-0.1420834139613376, -0.2194433957352544, 4.023336770216722], "goal": [-0.1420834139613376, -0.2194433957352544, 4.023336770216722], "attempts": [{"candidate": [-0.1420834139613376, -0.2194433957352544, 4.023336770216722], "status": "direct", "elapsed_s": 0.0001, "expanded": 0}], "history_points": 0, "elapsed_s": 0.0002, "margin_m": 1.0, "segments": 1, "length_m": 0.0, "outcome": "route_found"}
+Traceback (most recent call last):
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 344, in <module>
+    estimate=estimate_sortie_flight_s(report,plan,speed)
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 36, in estimate_sortie_flight_s
+    home_distance = sortie_home_distance(report, plan)
+  File "/home/uas/scripts/navigation/preflight_city_coverage.py", line 44, in sortie_home_distance
+    report['routes'][-1]['points'] else plan.get('waypoints', [{}])[-1])
+IndexError: list index out of range
+Arrêt de l’enregistrement et export vidéo…
+recorders clean
+stopped tmux session uas_obstacle
+simulation runtime clean
+{"reset_count": 4, "gps_streams": {"sensor_gps": {"count": 44, "first_timestamp_s": 7.784, "last_timestamp_s": 50.784, "median_interval_s": 1.0, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 50756000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.13369566202163696, "latitude_deg": 31.62909963161265, "longitude_deg": -7.980530606952875, "altitude_msl_m": 466.92657470703125}}, "vehicle_gps_position": {"count": 359, "first_timestamp_s": 6.784, "last_timestamp_s": 51.532, "median_interval_s": 0.124, "max_interval_s": 0.132, "last_sample": {"timestamp_sample": 51516000, "fix_type": 3, "satellites_used": 10, "eph": 0.8999999761581421, "epv": 1.7799999713897705, "vel_m_s": 0.04802750423550606, "latitude_deg": 31.629102897405556, "longitude_deg": -7.980531952908174, "altitude_msl_m": 466.4734191894531}}}, "mag_stream": {"count": 44, "first_timestamp_s": 7.712, "last_timestamp_s": 50.712, "max_interval_s": 1.0, "last_sample": {"timestamp_sample": 50704000, "device_id": 197388, "x": 0.006162445060908794, "y": 0.2921315133571625, "z": 0.3024733364582062, "error_count": 0}}}
+Traceback (most recent call last):
+  File "/home/amine/Project/Autonomous-Drone-Inspection/scripts/analysis/write_run_status.py", line 244, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/amine/Project/Autonomous-Drone-Inspection/scripts/analysis/write_run_status.py", line 237, in main
+    if result.get('landing_result',{}).get('status')=='outside_H':
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[SIM] Bilan : demandé ×1, moyenne obtenue ×0.865
+Dossier de cette exécution : /home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261203_230319_22759

@@ -119,7 +119,7 @@ def main() -> None:
             print(f"  encoded {n_out} ({time.time()-t0:.0f}s)", flush=True)
 
     if ff is None:
-        sys.exit(f"no decodable {encoding if False else ''}frames for {topic}")
+        sys.exit(f"no decodable frames for {topic}")
     ff.stdin.close()
     ff.wait()
     con.close()

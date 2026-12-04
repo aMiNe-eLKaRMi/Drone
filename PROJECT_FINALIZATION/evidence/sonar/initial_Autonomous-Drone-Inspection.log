@@ -1,0 +1,303 @@
+[INFO]  Bootstrapper: Unable to read "package.json" file: Error: ENOENT: no such file or directory, open '/home/amine/Project/Autonomous-Drone-Inspection/package.json'
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://localhost:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 26.11.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Using JRE from the cache
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13 Eclipse Adoptium (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=67ms
+[INFO]  ScannerEngine: Server id: 147B411E-AaHaXSvr3VqdKTkrP3Sp
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=15ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=5ms
+[INFO]  ScannerEngine: Load project settings for component key: 'Autonomous-Drone-Inspection'
+[INFO]  ScannerEngine: Failed to load settings with NOT_FOUND error, which can happen if the project does not exist yet
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=9ms
+[INFO]  ScannerEngine: Project key: Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Base dir: /home/amine/Project/Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Working dir: /home/amine/Project/Autonomous-Drone-Inspection/.scannerwork
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=38ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=158ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache (404) | time=9ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 5 languages detected in 298 preprocessed files (done) | time=192ms
+[INFO]  ScannerEngine: 0 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 10 directories skipped because of exclusion patterns (content not counted)
+[INFO]  ScannerEngine: 62 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=65ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=7ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/__pycache__/**, scripts/rosbags/**, src/uas_earthen_inspection/test/**, **/*.glb, **/*.blend, **/*.pt, **/*.onnx, **/build/**, **/install/**, **/.env*
+[INFO]  ScannerEngine: 298 files indexed (done) | time=34ms
+[INFO]  ScannerEngine: Quality profile for docker: Sonar way core
+[INFO]  ScannerEngine: Quality profile for json: Sonar way comprehensive
+[INFO]  ScannerEngine: Quality profile for py: Sonar way core
+[INFO]  ScannerEngine: Quality profile for xml: Sonar way core
+[INFO]  ScannerEngine: Quality profile for yaml: Sonar way comprehensive
+[INFO]  ScannerEngine: ------------- Run sensors on module Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=19ms
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=33ms
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the CloudFormation language
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Azure Resource Manager language
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Java language
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=320ms
+[INFO]  ScannerEngine: Sensor Python Sensor [python]
+[INFO]  ScannerEngine: Starting global symbols computation
+[INFO]  ScannerEngine: 242 source files to be analyzed
+[INFO]  ScannerEngine: 242/242 source files have been analyzed
+[INFO]  ScannerEngine: Finished step global symbols computation in 1495ms
+[INFO]  ScannerEngine: Starting rules execution
+[INFO]  ScannerEngine: 242 source files to be analyzed
+[INFO]  ScannerEngine: 242/242 source files have been analyzed
+[INFO]  ScannerEngine: Finished step rules execution in 2935ms
+[INFO]  ScannerEngine: The Python analyzer was able to leverage cached data from previous analyses for 0 out of 242 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor Python Sensor [python] (done) | time=5158ms
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python]
+[INFO]  ScannerEngine: Python test coverage
+[INFO]  ScannerEngine: Parsing report '/home/amine/Project/Autonomous-Drone-Inspection/coverage-reports/coverage.xml'
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python] (done) | time=218ms
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python]
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python] (done) | time=129ms
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python]
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python] (done) | time=2ms
+[INFO]  ScannerEngine: Sensor XML Sensor [xml]
+[INFO]  ScannerEngine: 3 source files to be analyzed
+[INFO]  ScannerEngine: 3/3 source files have been analyzed
+[INFO]  ScannerEngine: Sensor XML Sensor [xml] (done) | time=78ms
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Kubernetes language
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac] (done) | time=37ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 24
+[INFO]  ScannerEngine: Using 24 threads for analysis.
+[INFO]  ScannerEngine: Start fetching files for the text and secrets analysis
+[INFO]  ScannerEngine: Using Git CLI to retrieve dirty files
+[INFO]  ScannerEngine: Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: Starting the text and secrets analysis
+[INFO]  ScannerEngine: 275 source files to be analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: 275/275 source files have been analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: 16 files are ignored because they are untracked by git or has been modified
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=464ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO]  ScannerEngine: No input files found for analysis
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=7ms
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=7ms
+[INFO]  ScannerEngine: ------------- Gather SCA dependencies on project
+[INFO]  ScannerEngine: Dependency analysis skipped
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 247 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 84/247 source files have been analyzed (done) | time=284ms
+[WARN]  ScannerEngine: Missing blame information for the following files:
+[WARN]  ScannerEngine:   * scripts/navigation/vo_velocity.py
+[WARN]  ScannerEngine:   * scripts/evaluation/ekf_vs_truth.py
+[WARN]  ScannerEngine:   * tests/navigation/test_home_precision.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/visualization.py
+[WARN]  ScannerEngine:   * scripts/analysis/flight_video_recorder.py
+[WARN]  ScannerEngine:   * scripts/evaluation/export_defects.py
+[WARN]  ScannerEngine:   * scripts/navigation/sortie_budget.py
+[WARN]  ScannerEngine:   * tests/navigation/test_campaign_progress.py
+[WARN]  ScannerEngine:   * scripts/navigation/capture_evidence.py
+[WARN]  ScannerEngine:   * scripts/analysis/audit_unarmed_preflight.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/test_revisit_pipeline.py
+[WARN]  ScannerEngine:   * tests/navigation/test_campaign_revalidation.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/uas_earthen_inspection/anomaly_tracking.py
+[WARN]  ScannerEngine:   * tests/navigation/test_stop_request_resume.py
+[WARN]  ScannerEngine:   * tests/analysis/test_kept_session_stop.py
+[WARN]  ScannerEngine:   * tests/analysis/test_executor_single_instance.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/trajectory.py
+[WARN]  ScannerEngine:   * scripts/navigation/navigation_frames.py
+[WARN]  ScannerEngine:   * tests/analysis/test_capture_gz_points_chain.py
+[WARN]  ScannerEngine:   * scripts/navigation/mavlink_odometry.py
+[WARN]  ScannerEngine:   * scripts/evaluation/real_crack_experiments.py
+[WARN]  ScannerEngine:   * tests/simulation/test_prepare_glb_parapet_material.py
+[WARN]  ScannerEngine:   * tests/navigation/test_attribution_copies_agree.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/work_status.py
+[WARN]  ScannerEngine:   * scripts/navigation/land_and_wait.py
+[WARN]  ScannerEngine:   * scripts/navigation/apartment_surfaces.py
+[WARN]  ScannerEngine:   * scripts/appdrone_executor.py
+[WARN]  ScannerEngine:   * tests/navigation/test_depth_cloud_sanitizer.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_ros_depth_chain.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/obstacle_freshness.py
+[WARN]  ScannerEngine:   * tests/analysis/test_executor_fallback_on_h.py
+[WARN]  ScannerEngine:   * scripts/run_6condition_sweep.py
+[WARN]  ScannerEngine:   * scripts/evaluation/list.py
+[WARN]  ScannerEngine:   * scripts/navigation/exterior_coverage.py
+[WARN]  ScannerEngine:   * tests/navigation/test_preflight_route_retry.py
+[WARN]  ScannerEngine:   * scripts/navigation/saada_sorties.py
+[WARN]  ScannerEngine:   * scripts/simulation/camera_profiles.py
+[WARN]  ScannerEngine:   * scripts/evaluation/bench_return_planning.py
+[WARN]  ScannerEngine:   * tests/navigation/test_saada_return.py
+[WARN]  ScannerEngine:   * tests/navigation/test_sensor_profile.py
+[WARN]  ScannerEngine:   * tests/analysis/test_surface_coverage.py
+[WARN]  ScannerEngine:   * scripts/navigation/vo_alignment.py
+[WARN]  ScannerEngine:   * scripts/generate_table4_figure6.py
+[WARN]  ScannerEngine:   * scripts/simulation/import_saada.py
+[WARN]  ScannerEngine:   * tests/navigation/test_vo_velocity.py
+[WARN]  ScannerEngine:   * tests/navigation/test_safety.py
+[WARN]  ScannerEngine:   * tests/analysis/test_run_status_null_landing.py
+[WARN]  ScannerEngine:   * scripts/analysis/check_gazebo_renderer.py
+[WARN]  ScannerEngine:   * tests/analysis/test_capture_ros_depth_image_chain.py
+[WARN]  ScannerEngine:   * tests/navigation/test_return_planning_performance.py
+[WARN]  ScannerEngine:   * tests/navigation/test_depth_projection.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/recovery.py
+[WARN]  ScannerEngine:   * tests/navigation/test_sensor_landing_gate.py
+[WARN]  ScannerEngine:   * scripts/navigation/tf_bridge_node.py
+[WARN]  ScannerEngine:   * scripts/analysis/classify_startup_cycle.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/test_camera_model.py
+[WARN]  ScannerEngine:   * tests/simulation/test_gazebo_pose_bridge_watchdog.py
+[WARN]  ScannerEngine:   * scripts/navigation/stream_drain.py
+[WARN]  ScannerEngine:   * tests/simulation/test_executor_json_cache.py
+[WARN]  ScannerEngine:   * scripts/analysis/api_mission_validation.py
+[WARN]  ScannerEngine:   * tests/navigation/test_unarmed_startup_retry.py
+[WARN]  ScannerEngine:   * docker/fastdds_udp.xml
+[WARN]  ScannerEngine:   * scripts/evaluation/gt_project.py
+[WARN]  ScannerEngine:   * scripts/navigation/communication_preflight.py
+[WARN]  ScannerEngine:   * tests/navigation/test_sortie_preflight_estimate.py
+[WARN]  ScannerEngine:   * docker/fastdds_udp_only.xml
+[WARN]  ScannerEngine:   * tests/analysis/test_write_run_status_terminal_contact.py
+[WARN]  ScannerEngine:   * scripts/navigation/vo_bridge.py
+[WARN]  ScannerEngine:   * scripts/simulation/fly_pattern.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/planning_worker.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/battery_reserve.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/ros_guard.py
+[WARN]  ScannerEngine:   * scripts/navigation/make_sensor_profile.py
+[WARN]  ScannerEngine:   * scripts/analysis/surface_coverage.py
+[WARN]  ScannerEngine:   * tests/analysis/test_map_quality.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_gz_points_chain.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/latest_snapshot.py
+[WARN]  ScannerEngine:   * scripts/navigation/campaign_checkpoint.py
+[WARN]  ScannerEngine:   * tests/navigation/test_navigation_map_worker.py
+[WARN]  ScannerEngine:   * tests/navigation/test_saada_runtime.py
+[WARN]  ScannerEngine:   * scripts/evaluation/ekf_ground_settling.py
+[WARN]  ScannerEngine:   * scripts/evaluation/eval_localization_replay.py
+[WARN]  ScannerEngine:   * tests/navigation/test_stream_drain.py
+[WARN]  ScannerEngine:   * scripts/simulation/prepare_px4_startup.py
+[WARN]  ScannerEngine:   * tests/navigation/test_latest_pose_queue.py
+[WARN]  ScannerEngine:   * tests/navigation/test_resource_preflight.py
+[WARN]  ScannerEngine:   * tests/analysis/test_executor_process_alive.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/uas_earthen_inspection/per_waypoint_capture_node.py
+[WARN]  ScannerEngine:   * tests/navigation/test_landing_deadline.py
+[WARN]  ScannerEngine:   * tests/simulation/test_camera_fluid_profile.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_gz_depth_chain.py
+[WARN]  ScannerEngine:   * scripts/analysis/video_status_check.py
+[WARN]  ScannerEngine:   * tests/navigation/test_gazebo_acquisition_bridge.py
+[WARN]  ScannerEngine:   * tests/analysis/test_executor_safe_resume.py
+[WARN]  ScannerEngine:   * tests/navigation/test_apartment_surfaces.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/test_managed_inspection.py
+[WARN]  ScannerEngine:   * scripts/navigation/navigation_launch.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/uas_earthen_inspection/inspection_geometry.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_gz_frequency.py
+[WARN]  ScannerEngine:   * scripts/evaluation/eval_surface_normal_replay.py
+[WARN]  ScannerEngine:   * tests/navigation/test_return_search_outcome.py
+[WARN]  ScannerEngine:   * tests/navigation/test_vo_alignment.py
+[WARN]  ScannerEngine:   * tests/simulation/test_saada_px4_profile.py
+[WARN]  ScannerEngine:   * scripts/simulation/gazebo_pose_bridge.py
+[WARN]  ScannerEngine:   * scripts/navigation/safety/obstacles.py
+[WARN]  ScannerEngine:   * tests/navigation/test_reset_heading.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/uas_earthen_inspection/revisit_waypoint_generator.py
+[WARN]  ScannerEngine:   * tests/navigation/test_frame_sync.py
+[WARN]  ScannerEngine:   * scripts/navigation/flight_gates.py
+[WARN]  ScannerEngine:   * tests/simulation/test_prepare_px4_startup_battery.py
+[WARN]  ScannerEngine:   * tests/analysis/test_capture_gz_depth_chain.py
+[WARN]  ScannerEngine:   * tests/analysis/test_validate_inspection_run.py
+[WARN]  ScannerEngine:   * scripts/analysis/write_run_status.py
+[WARN]  ScannerEngine:   * scripts/navigation/frame_sync.py
+[WARN]  ScannerEngine:   * scripts/evaluation/attrs.py
+[WARN]  ScannerEngine:   * tests/navigation/test_battery_reserve.py
+[WARN]  ScannerEngine:   * scripts/navigation/city_coverage.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_ros_depth_image_chain.py
+[WARN]  ScannerEngine:   * scripts/navigation/resource_preflight.py
+[WARN]  ScannerEngine:   * scripts/analysis/validate_inspection_run.py
+[WARN]  ScannerEngine:   * tests/navigation/test_campaign_checkpoint.py
+[WARN]  ScannerEngine:   * scripts/analysis/eval_detector_operational.py
+[WARN]  ScannerEngine:   * scripts/simulation/prepare_glb.py
+[WARN]  ScannerEngine:   * tests/analysis/test_flight_video.py
+[WARN]  ScannerEngine:   * tests/navigation/test_latest_snapshot.py
+[WARN]  ScannerEngine:   * scripts/navigation/depth_image_to_points.py
+[WARN]  ScannerEngine:   * tests/simulation/test_executor_renderer.py
+[WARN]  ScannerEngine:   * scripts/analysis/storage_inventory.py
+[WARN]  ScannerEngine:   * scripts/navigation/probe_vehicle_state.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/conftest.py
+[WARN]  ScannerEngine:   * scripts/analysis/build_datasum.py
+[WARN]  ScannerEngine:   * tests/navigation/test_exterior_mission.py
+[WARN]  ScannerEngine:   * scripts/evaluation/trajectory_metrics.py
+[WARN]  ScannerEngine:   * scripts/analysis/monitor_resources.py
+[WARN]  ScannerEngine:   * tests/navigation/test_telemetry_visualization.py
+[WARN]  ScannerEngine:   * scripts/analysis/map_quality.py
+[WARN]  ScannerEngine:   * scripts/simulation/patch_px4_workqueue_diagnostics.py
+[WARN]  ScannerEngine:   * tests/analysis/test_sitl_loss_recovery.py
+[WARN]  ScannerEngine:   * tests/navigation/test_capture_camera_compatibility.py
+[WARN]  ScannerEngine:   * scripts/evaluation/analyze_detector_errors.py
+[WARN]  ScannerEngine:   * tests/navigation/test_sortie_budget.py
+[WARN]  ScannerEngine:   * tests/navigation/test_reset_run_outcome.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/uas_earthen_inspection/managed_inspection.py
+[WARN]  ScannerEngine:   * tests/navigation/test_launch_parameters.py
+[WARN]  ScannerEngine:   * tests/simulation/test_gazebo_renderer.py
+[WARN]  ScannerEngine:   * tests/analysis/test_write_run_status_ground_diagnostic.py
+[WARN]  ScannerEngine:   * tests/analysis/test_run_status_not_flown.py
+[WARN]  ScannerEngine:   * scripts/navigation/depth_projection.py
+[WARN]  ScannerEngine:   * tests/analysis/test_trajectory_metrics.py
+[WARN]  ScannerEngine:   * scripts/navigation/path_follower.py
+[WARN]  ScannerEngine:   * scripts/evaluation/eval_real_crack_patches.py
+[WARN]  ScannerEngine:   * tests/simulation/test_launcher_probe_set_e.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/test_anomaly_completion_decoupling.py
+[WARN]  ScannerEngine:   * scripts/analysis/capture_gps_chain.py
+[WARN]  ScannerEngine:   * tests/analysis/test_unmeasured_metrics_are_refused.py
+[WARN]  ScannerEngine:   * scripts/navigation/preflight_city_coverage.py
+[WARN]  ScannerEngine:   * tests/simulation/test_appdrone_executor_stop.py
+[WARN]  ScannerEngine:   * tests/analysis/test_monitor_resources.py
+[WARN]  ScannerEngine:   * src/uas_earthen_inspection/test/test_inspection_lifecycle.py
+[WARN]  ScannerEngine:   * scripts/analysis/audit_estimator_reset.py
+[WARN]  ScannerEngine:   * scripts/navigation/depth_cloud_sanitizer.py
+[WARN]  ScannerEngine:   * scripts/evaluation/prepare_crack_segmentation.py
+[WARN]  ScannerEngine:   * tests/navigation/test_navigation_frames.py
+[WARN]  ScannerEngine: This may lead to missing/broken features in SonarQube
+[INFO]  ScannerEngine: CPD Executor 5 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 147 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=51ms
+[INFO]  ScannerEngine: SCM revision ID '56d7f5e4aaff92dd53b6ae682b04eb1553d78ca1'
+[INFO]  ScannerEngine: Analysis report generated in 164ms, dir size=5.4 MB
+[INFO]  ScannerEngine: Analysis report compressed in 261ms, zip size=3.1 MB
+[INFO]  ScannerEngine: Analysis report uploaded in 316ms
+[INFO]  ScannerEngine: ------------- Check Quality Gate status
+[INFO]  ScannerEngine: Waiting for the analysis report to be processed (max 900s)
+[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://localhost:9000/dashboard?id=Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Analysis total time: 14.923 s
+[INFO]  ScannerEngine: SonarScanner Engine completed successfully

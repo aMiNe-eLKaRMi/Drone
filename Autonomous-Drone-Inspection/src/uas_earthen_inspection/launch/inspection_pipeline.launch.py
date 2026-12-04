@@ -21,13 +21,6 @@ def generate_launch_description():
     pkg_dir = get_package_share_directory('uas_earthen_inspection')
     default_config = os.path.join(pkg_dir, 'config', 'inspection_params.yaml')
 
-    # Launch arguments for 3x2 Matrix Evaluation
-    detector_backend_arg = DeclareLaunchArgument(
-        'detector_backend',
-        default_value='rag_vlm',
-        description='Detector backend model: raw_vlm | rag_vlm | yolo'
-    )
-
     flight_strategy_arg = DeclareLaunchArgument(
         'flight_strategy',
         default_value='revisit',
@@ -40,7 +33,6 @@ def generate_launch_description():
         description='Path to ROS2 YAML parameters configuration file'
     )
 
-    detector_backend = LaunchConfiguration('detector_backend')
     flight_strategy = LaunchConfiguration('flight_strategy')
     config_file = LaunchConfiguration('config_file')
 
@@ -71,17 +63,14 @@ def generate_launch_description():
         parameters=[config_file, {**telemetry, 'use_sim_time': True, 'min_wall_distance': clearance,
             'explicit_capture_control': managed, 'output_dir': PathJoinSubstitution([run_dir, 'inspection_frames'])}]
     ), Node(
-
+        # No onboard inference: frames are validated here and analysed after the flight (AppDrone/Groq).
         package='uas_earthen_inspection',
-        executable='detection_node.py',
-        name='detection_node',
+        executable='capture_validation_node.py',
+        name='capture_validation_node',
         output='screen',
         parameters=[
             config_file,
-            {**telemetry, 'detector_backend': detector_backend, 'use_sim_time': True, 'min_wall_distance': clearance,
-             'yolo_confidence': float(cfg.get('yolo',{}).get('confidence_threshold',.5)),
-             'yolo_iou': float(cfg.get('yolo',{}).get('iou_threshold',.45)),
-             'yolo_image_size': int(cfg.get('rendering',{}).get('camera',{}).get('yolo_image_size',640)),
+            {**telemetry, 'use_sim_time': True, 'min_wall_distance': clearance,
              'detections_topic': LaunchConfiguration('detector_output_topic')}
         ]
     )]
@@ -107,7 +96,6 @@ def generate_launch_description():
                 'max_confirmation_attempts': int(cfg.get('revisit', {}).get('max_attempts', 3)),
                 'revisit_target_distance': float(cfg.get('revisit', {}).get('target_distance', 2.5)),
                 'revisit_max_distance': float(cfg.get('revisit',{}).get('max_distance',3.0)),
-                'confidence_threshold': float(cfg.get('yolo',{}).get('confidence_threshold',.5)),
             }
         return [Node(
             package='uas_earthen_inspection', executable='revisit_waypoint_generator.py',
@@ -121,7 +109,6 @@ def generate_launch_description():
         DeclareLaunchArgument('explicit_capture_control', default_value='true'),
         DeclareLaunchArgument('detector_output_topic', default_value='/inspection/detections'),
         DeclareLaunchArgument('run_dir', default_value='/home/uas/rosbags/inspection_'+datetime.now().strftime('%Y%m%d_%H%M%S')),
-        detector_backend_arg,
         flight_strategy_arg,
         config_file_arg,
         waypoint_reached_node,

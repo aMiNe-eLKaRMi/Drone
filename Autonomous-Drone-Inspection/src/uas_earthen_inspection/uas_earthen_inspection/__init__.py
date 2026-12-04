@@ -1,8 +1,5 @@
 """
-uas_earthen_inspection Package
-Autonomous UAV Monitoring of Earthen Heritage Architecture.
+uas_earthen_inspection package: autonomous facade capture, capture validation and
+revisit coordination. Defect analysis runs after the flight in AppDrone (Groq);
+the former onboard detectors are archived in archive/onboard_detection_20261204/.
 """
-
-from .rag_knowledge_base import RAGKnowledgeBase
-
-__all__ = ["RAGKnowledgeBase"]

@@ -1,0 +1,31 @@
+MISSION_ID dacef752-e2f1-490b-bb95-b22544beb68c
+PLAN planned 3
+FAULT_INJECTED mavros_kill_permanent height 4.15 10:53:20
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE recovery_required sorties 2
+VERDICT FAILED {"mission_id": "dacef752-e2f1-490b-bb95-b22544beb68c", "status": "recovery_required", "sorties": [{"run_id": "full_inspection_20261201_104924_6470", "mission": "startup_failed", "stop_reason": "navigation_launch_not_started", "landing": "landed_on_H", "horizontal_error_m": 6.240893916924651e-11, "disarm_confirmed": true, "points": {"status": "incomplete", "completed_points": 0, "planned_points": 0}}, {"run_id": "full_inspection_20261201_105056_6856", "mission": null, "stop_reason": null, "landing": null, "horizontal_error_m": null, "disarm_confirmed": null, "points": null}], "verdict": "FAILED"}
+exit=1

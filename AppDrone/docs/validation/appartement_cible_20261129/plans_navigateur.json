@@ -1,0 +1,89 @@
+{
+  "C5": {
+    "missionId": "c0725430-262d-4e72-af6a-2c0fe6792440",
+    "keys": [
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",16192280]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",33449699]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC4\",\"SAADA-PREVIEW-42-B03-E01\",27807377]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC4\",\"SAADA-PREVIEW-42-B03-E01\",28170351]"
+    ],
+    "facades": [
+      "SAADA-PREVIEW-42-B03-FAC1",
+      "SAADA-PREVIEW-42-B03-FAC4"
+    ],
+    "associations": [
+      "primary",
+      "primary",
+      "primary",
+      "primary"
+    ],
+    "summary": "4 points photo 6 segments de transit 1 bâtiments Surfaces planifiées par appartement C5 · 4 point(s) · Façade 1 + Façade 4 Façade 1 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur Façade 4 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur Lancer l’inspection"
+  },
+  "C6": {
+    "missionId": "cc95eb55-0f9a-40c7-82b8-f1a1a0338bf0",
+    "keys": [
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC2\",\"SAADA-PREVIEW-42-B03-E01\",27648318]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC2\",\"SAADA-PREVIEW-42-B03-E01\",28249706]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",66590761]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",83848180]"
+    ],
+    "facades": [
+      "SAADA-PREVIEW-42-B03-FAC2",
+      "SAADA-PREVIEW-42-B03-FAC1"
+    ],
+    "associations": [
+      "primary",
+      "primary",
+      "primary",
+      "primary"
+    ],
+    "summary": "4 points photo 7 segments de transit 1 bâtiments Surfaces planifiées par appartement C6 · 4 point(s) · Façade 1 + Façade 2 Façade 1 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur Façade 2 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur Lancer l’inspection"
+  },
+  "C5+C6": {
+    "missionId": "504549fe-4684-493a-ac4a-4f6b68f55a97",
+    "keys": [
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC2\",\"SAADA-PREVIEW-42-B03-E01\",27648318]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC2\",\"SAADA-PREVIEW-42-B03-E01\",28249706]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",16192280]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",33449699]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",66590761]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E01\",83848180]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC4\",\"SAADA-PREVIEW-42-B03-E01\",27807377]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC4\",\"SAADA-PREVIEW-42-B03-E01\",28170351]"
+    ],
+    "facades": [
+      "SAADA-PREVIEW-42-B03-FAC2",
+      "SAADA-PREVIEW-42-B03-FAC1",
+      "SAADA-PREVIEW-42-B03-FAC4"
+    ],
+    "associations": [
+      "primary",
+      "primary",
+      "primary",
+      "primary",
+      "primary",
+      "primary",
+      "primary",
+      "primary"
+    ],
+    "summary": "8 points photo 8 segments de transit 1 bâtiments Surfaces planifiées par appartement C5 · 4 point(s) · Façade 1 + Façade 4 Façade 1 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur Façade 4 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · image principalement dans le secteur C6 · 4 point(s) · Façade 1 + Façade 2 Façade 1 : 2 point(s), secteur présumé couvert à 100 % en largeur × 100 % en hauteur · imag"
+  },
+  "C1": {
+    "missionId": "e13e6b31-8d92-49b6-83e1-2299c5678988",
+    "keys": [
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E00\",18946769]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC1\",\"SAADA-PREVIEW-42-B03-E00\",30695209]",
+      "[\"SAADA-PREVIEW-42-B03\",\"SAADA-PREVIEW-42-B03-FAC4\",\"SAADA-PREVIEW-42-B03-E00\",27988864]"
+    ],
+    "facades": [
+      "SAADA-PREVIEW-42-B03-FAC1",
+      "SAADA-PREVIEW-42-B03-FAC4"
+    ],
+    "associations": [
+      "to_confirm",
+      "to_confirm",
+      "to_confirm"
+    ],
+    "summary": "3 points photo 6 segments de transit 1 bâtiments Certains points couvrent des surfaces communes ou plusieurs appartements. Une anomalie restera « Attribution à confirmer » si les métadonnées ne permettent pas de la localiser. Surfaces planifiées par appartement C1 · 3 point(s) · Façade 1 + Façade 4 Façade 1 : 2 point(s), secteur présumé couvert à 100 % en largeur × 56 % en hauteur — couverture incomplète · image partagée avec un logement voisin : attribution à confirmer Façade 4 : 1 point(s), se"
+  }
+}

@@ -27,6 +27,9 @@ LABELS = {
     "completed": "Travaux terminés, à valider",
     "closed": "Travaux clôturés",
     "cancelled": "Annulée",
+    "to_review": "À examiner",
+    "confirmed": "Confirmée",
+    "resolved": "Résolue",
 }
 
 
@@ -77,7 +80,7 @@ def build_pdf(db, report, viewer):
         Spacer(1, 0.4 * cm),
         p("Observations", "Heading2"),
         p(ins.get("observations")),
-        p("Anomalies constatées manuellement", "Heading2"),
+        p("Anomalies constatées", "Heading2"),
     ]
     for a in snap.get("anomalies", []):
         story.extend(
@@ -89,9 +92,20 @@ def build_pdf(db, report, viewer):
                 p(
                     f"{LABELS.get(a['category'],a['category'])} · {a.get('location','')}"
                 ),
-                p(a["description"]),
             ]
         )
+        # Versions published before 30 Nov 2026 lack these fields: nothing is invented.
+        if a.get("status"):
+            story.append(p(f"État : {LABELS.get(a['status'], a['status'])}"))
+        if a.get("apartment_codes"):
+            story.append(p("Logement(s) concerné(s) : " + ", ".join(sorted(a["apartment_codes"].values()))))
+        if a.get("source") == "simulator_yolo":
+            story.append(p("Origine : détection automatique (YOLO) lors d’une inspection par drone ; "
+                           "état et logements fixés par revue humaine d’un administrateur."))
+        elif a.get("source") == "ai_groq":
+            story.append(p("Origine : analyse post-vol d’une photographie du drone par un modèle de vision (Groq) ; "
+                           "constat validé par un administrateur."))
+        story.append(p(a["description"]))
     if not snap.get("anomalies"):
         story.append(p("Aucune anomalie publiée concernant vos biens."))
     story.append(p("Interventions associées", "Heading2"))

@@ -26,8 +26,13 @@ from prepare_world import prepare
 
 
 def sha256(path):
+    # hashlib.file_digest exists only from Python 3.11; the simulator
+    # container runs Python 3.10 (import failed there with AttributeError).
+    digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def home_geometry(glb, source, config, output):

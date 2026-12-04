@@ -24,8 +24,13 @@ matches_runtime() {
     *"/home/uas/scripts/navigation/coverage_planner.py"*|\
     *"/home/uas/scripts/navigation/tf_bridge_node.py"*|\
     *"/home/uas/scripts/navigation/depth_cloud_sanitizer.py"*|\
+    *"/home/uas/scripts/navigation/depth_image_to_points.py"*|\
+    *"/home/uas/scripts/analysis/capture_ros_depth_chain.py"*|\
+    *"/home/uas/scripts/analysis/capture_gz_points_chain.py"*|\
+    *"/home/uas/scripts/analysis/capture_gz_frequency.py"*|\
     *"/home/uas/scripts/navigation/truth_watchdog.py"*|\
     *"/home/uas/scripts/analysis/monitor_simulation_time.py"*|\
+    *"/home/uas/scripts/analysis/flight_video_recorder.py"*|\
     *"ros_gz_bridge parameter_bridge"*|\
     *"/opt/ros_gz_harmonic/lib/ros_gz_bridge/parameter_bridge"*|\
     *"rosbag2_transport/record"*|\

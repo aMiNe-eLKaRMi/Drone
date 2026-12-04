@@ -1,0 +1,5 @@
+2026-11-30T23:28:23.551Z mission 8bcb7416-337a-4491-a11f-dfb6c967d480 planifiée
+2026-11-30T23:28:25.783Z vol lancé
+2026-11-30T23:30:55.407Z en vol : [53.97814403037792,-43.988794889175445,4.355637196515507]
+2026-11-30T23:30:59.935Z panne injectée : systemctl --user restart appdrone-executor
+2026-11-30T23:37:42.797Z état final : mission=finished run=succeeded landing={"status":"landed_on_H","horizontal_error_m":0.012912880940117322,"vertical_error_m":3.2434530796571215e-7,"position_world":[54.00185998264144,-43.98722177795047,0.019999676355056395],"pad_center_world_m":[54,-44,0.02500000000000977]} disarm=true

@@ -1,0 +1,28 @@
+MISSION_ID d06ef0f0-eb5c-43f0-b6d0-7339cee2962a
+PLAN planned 3
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE finished sorties 1
+VERDICT PASSED {"mission_id": "d06ef0f0-eb5c-43f0-b6d0-7339cee2962a", "status": "finished", "sorties": [{"run_id": "full_inspection_20261203_215637_7726", "mission": "succeeded", "stop_reason": "all_inspection_waypoints_and_revisits_completed", "landing": "landed_on_H", "horizontal_error_m": 0.019484838689124966, "disarm_confirmed": true, "points": {"status": "completed", "completed_points": 3, "planned_points": 3}}], "verdict": "PASSED"}
+exit=0

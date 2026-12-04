@@ -88,7 +88,7 @@ tmux new-window -t "$SESSION" -n nav \
     "docker exec -i '$CONTAINER' bash -c '
 source /opt/ros/humble/setup.bash
 export PYTHONPATH=\${PYTHONPATH:-}:/home/uas/scripts
-export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
 
 echo \"[nav] tf_bridge...\"
 python3 /home/uas/scripts/navigation/tf_bridge_node.py \
@@ -189,7 +189,7 @@ MISSION_EXIT=1
 docker exec "$CONTAINER" bash -c "
 source /opt/ros/humble/setup.bash
 export PYTHONPATH=\${PYTHONPATH:-}:/home/uas/scripts
-export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
 python3 /home/uas/scripts/navigation/maze_navigator.py \
     --ros-args -p use_sim_time:=true \
     -- \

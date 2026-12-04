@@ -29,18 +29,16 @@ set -u
 RGB_ROS_TOPIC="${ROS_CAMERA_TOPIC:-/camera/color/image_raw}"
 RGB_INFO_ROS_TOPIC="${ROS_CAMERA_INFO_TOPIC:-/camera/color/camera_info}"
 DEPTH_ROS_TOPIC="${ROS_DEPTH_TOPIC:-/camera/depth/image_raw}"
-POINTS_ROS_TOPIC="${ROS_POINTS_TOPIC:-/points}"
 CLOCK_BRIDGE_PID=""
 POSE_BRIDGE_PID=""
-POINTS_BRIDGE_PID=""
 
 cleanup_children() {
-  for pid in "$CLOCK_BRIDGE_PID" "$POSE_BRIDGE_PID" "$POINTS_BRIDGE_PID"; do
+  for pid in "$CLOCK_BRIDGE_PID" "$POSE_BRIDGE_PID"; do
     if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
       kill "$pid" 2>/dev/null || true
     fi
   done
-  for pid in "$CLOCK_BRIDGE_PID" "$POSE_BRIDGE_PID" "$POINTS_BRIDGE_PID"; do
+  for pid in "$CLOCK_BRIDGE_PID" "$POSE_BRIDGE_PID"; do
     if [[ -n "$pid" ]]; then wait "$pid" 2>/dev/null || true; fi
   done
 }
@@ -74,8 +72,6 @@ select_topic() {
     override="${GZ_CAMERA_TOPIC:-}"
   elif [[ "$kind" == depth ]]; then
     override="${GZ_DEPTH_TOPIC:-}"
-  elif [[ "$kind" == points ]]; then
-    override="${GZ_POINTS_TOPIC:-}"
   fi
 
   if [[ -n "$override" ]]; then
@@ -99,13 +95,6 @@ select_topic() {
     elif [[ "$kind" == depth ]]; then
       case "$candidate" in
         *depth_camera*|*depth_image|*/depth|*/depth_raw)
-          printf '%s' "$candidate"
-          return 0
-          ;;
-      esac
-    elif [[ "$kind" == points ]]; then
-      case "$candidate" in
-        */points|*/point_cloud|*/pointcloud)
           printf '%s' "$candidate"
           return 0
           ;;
@@ -144,6 +133,17 @@ bridge_topic() {
   printf '[camera_bridge] %s -> %s (%s)\n' "$gz_topic" "$ros_topic" "$gz_type"
   BRIDGE_ARGS+=("${gz_topic}@${ros_type}[${gz_type}")
   BRIDGE_REMAPS+=(-r "${gz_topic}:=${ros_topic}")
+  if [[ "$ros_type" == sensor_msgs/msg/Image ]]; then
+    # Camera payloads are large. Use a reliable writer with a one-sample
+    # history so DDS can recover transport loss without accumulating an old
+    # backlog. Consumers still reject samples by their acquisition age.
+    BRIDGE_QOS_ARGS+=(
+      -p "qos_overrides.${ros_topic}.publisher.reliability:=reliable"
+      -p "qos_overrides.${ros_topic}.publisher.history:=keep_last"
+      -p "qos_overrides.${ros_topic}.publisher.depth:=1"
+      -p "qos_overrides.${ros_topic}.publisher.durability:=volatile"
+    )
+  fi
 }
 
 echo "[camera_bridge] Starting discovered GZ-to-ROS bridge (${TYPE_PREFIX}.msgs)..."
@@ -160,7 +160,6 @@ while true; do
   rgb_topic="$(select_topic rgb "$gz_topics" || true)"
   rgb_info_topic="${GZ_CAMERA_INFO_TOPIC:-}"
   depth_topic="$(select_topic depth "$gz_topics" || true)"
-  points_topic="$(select_topic points "$gz_topics" || true)"
   clock_topic="$(select_clock_topic "$gz_topics" || true)"
 
   if [[ -z "$rgb_topic" ]]; then
@@ -192,8 +191,7 @@ while true; do
 
   BRIDGE_ARGS=()
   BRIDGE_REMAPS=()
-  POINTS_BRIDGE_ARGS=()
-  POINTS_BRIDGE_REMAPS=()
+  BRIDGE_QOS_ARGS=()
   IMAGE_BRIDGE_ARGS=()
   IMAGE_BRIDGE_REMAPS=()
   # Preserve Gazebo's named, simulation-stamped model transforms. Inspection
@@ -218,28 +216,17 @@ while true; do
   else
     echo "[camera_bridge] No depth topic found; depth remains unavailable for this model"
   fi
-  # Phase 2: PointCloud2 bridge for OctoMap (gz_x500_depth model only).
-  # The gz_x500_mono_cam model does not publish a /points topic; this is silently skipped.
   IMAGE_BRIDGE_ARGS=("${BRIDGE_ARGS[@]}")
   IMAGE_BRIDGE_REMAPS=("${BRIDGE_REMAPS[@]}")
   BRIDGE_ARGS=()
   BRIDGE_REMAPS=()
-  if [[ -n "$points_topic" ]]; then
-    # PointCloudPacked is the largest sensor message (22 MB at the normal
-    # inspection profile). Give it a separate executor so conversion and ROS
-    # publication cannot stall RGB/depth delivery on the shared bridge.
-    bridge_topic "$points_topic" "$POINTS_ROS_TOPIC" sensor_msgs/msg/PointCloud2 "${TYPE_PREFIX}.msgs.PointCloudPacked"
-    POINTS_BRIDGE_ARGS=("${BRIDGE_ARGS[@]}")
-    POINTS_BRIDGE_REMAPS=("${BRIDGE_REMAPS[@]}")
-  else
-    echo "[camera_bridge] No pointcloud topic found; /points will remain unpublished (mono-cam model)"
-  fi
+  echo '[camera_bridge] Skipping 22 MiB PointCloudPacked bridge; depth_image_to_points projects the existing depth image into /points.'
   BRIDGE_ARGS=("${IMAGE_BRIDGE_ARGS[@]}")
   BRIDGE_REMAPS=("${IMAGE_BRIDGE_REMAPS[@]}")
 
   if [[ -n "$clock_topic" ]]; then
     if [[ "$TYPE_PREFIX" == gz ]]; then
-      # Keep high-volume images/points from head-of-line blocking /clock.
+      # Keep high-volume images from head-of-line blocking /clock.
       # Clock timestamps are copied verbatim by a dedicated best-effort,
       # keep-last-1 process. Gazebo remains the only clock authority.
       if [[ -z "$CLOCK_BRIDGE_PID" ]] || ! kill -0 "$CLOCK_BRIDGE_PID" 2>/dev/null; then
@@ -254,23 +241,9 @@ while true; do
     echo "[camera_bridge] No Gazebo clock topic found; simulation time unavailable" >&2
   fi
 
-  if [[ ${#POINTS_BRIDGE_ARGS[@]} -gt 0 ]]; then
-    if [[ -z "$POINTS_BRIDGE_PID" ]] || ! kill -0 "$POINTS_BRIDGE_PID" 2>/dev/null; then
-      ros2 run ros_gz_bridge parameter_bridge "${POINTS_BRIDGE_ARGS[@]}" \
-        --ros-args "${POINTS_BRIDGE_REMAPS[@]}" &
-      POINTS_BRIDGE_PID=$!
-      echo "[camera_bridge] Point cloud has its own bridge process (latest sensor data remains freshness checked downstream)."
-    fi
-  fi
-
-  if ! ros2 run ros_gz_bridge parameter_bridge "${BRIDGE_ARGS[@]}" --ros-args "${BRIDGE_REMAPS[@]}"; then
+  if ! ros2 run ros_gz_bridge parameter_bridge "${BRIDGE_ARGS[@]}" --ros-args \
+       "${BRIDGE_REMAPS[@]}" "${BRIDGE_QOS_ARGS[@]}"; then
     echo "[camera_bridge] Bridge process exited; reconnecting after 2 seconds..." >&2
-  fi
-
-  if [[ -n "$POINTS_BRIDGE_PID" ]] && kill -0 "$POINTS_BRIDGE_PID" 2>/dev/null; then
-    kill "$POINTS_BRIDGE_PID" 2>/dev/null || true
-    wait "$POINTS_BRIDGE_PID" 2>/dev/null || true
-    POINTS_BRIDGE_PID=""
   fi
 
   sleep 2

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/amine/Project/PROJECT_FINALIZATION/evidence/global_campaign/follow.py", line 15, in <module>
+    print(json.dumps(dict(t=time.strftime('%FT%T'),event='start',answer=call('POST',f'/saada/missions/{M}/start',token))),flush=True)
+                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amine/Project/PROJECT_FINALIZATION/evidence/global_campaign/follow.py", line 11, in call
+    with urllib.request.urlopen(r,timeout=120) as resp: return json.loads(resp.read() or b'{}')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib64/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib64/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib64/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib64/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 409: Conflict

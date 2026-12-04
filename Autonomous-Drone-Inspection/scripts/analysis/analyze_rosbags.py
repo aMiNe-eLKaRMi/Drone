@@ -17,7 +17,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 import sys
-from typing import Any, Callable
+from typing import Any
 
 # Ensure ROS 2 python site-packages are in sys.path even if setup.bash was not sourced
 ros_site_packages = '/opt/ros/humble/lib/python3.10/site-packages'

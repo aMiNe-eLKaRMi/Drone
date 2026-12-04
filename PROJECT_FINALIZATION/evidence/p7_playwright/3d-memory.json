@@ -1,0 +1,62 @@
+[
+ {
+  "visit": 1,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 2,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 3,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 4,
+  "heap_mb": 5.7,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 5,
+  "heap_mb": 5.7,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 6,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 7,
+  "heap_mb": 5.7,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 8,
+  "heap_mb": 5.7,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 9,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 10,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 11,
+  "heap_mb": 5.6,
+  "dom_nodes": 547
+ },
+ {
+  "visit": 12,
+  "heap_mb": 5.7,
+  "dom_nodes": 547
+ }
+]

@@ -103,3 +103,46 @@ def test_delayed_heading_reset_packet_during_takeoff_uses_bounded_continuity_win
     assert info['position_step_after_velocity_m']==pytest.approx(.021818,abs=1e-5)
     assert info['checks']['ordered_interval'] and info['checks']['position_continuity']
     assert info['decision']=='heading_reset'
+
+
+def test_archived_20261115_heading_only_reset_accepts_measured_33mm_residual():
+    """PX4 ULog had heading counter +1 and no XY reset at t=82.356 s."""
+    monitor=OdometryResetMonitor()
+    monitor.observe(odometry_message(82.292,11,
+        position=(.1503483951,-.1916926503,-.9824358225),
+        velocity=(-.0868508741,.1331271231,-.7012012005)))
+    counter,usable,info=monitor.observe(odometry_message(82.38,12,
+        position=(.1531994194,-.1837189645,-1.0755875111),
+        velocity=(-.0874293223,.1340947151,-.7159513831),angle=-.0143307127))
+    assert counter==12 and usable
+    assert info['position_step_after_velocity_m']==pytest.approx(.03336,abs=.0001)
+    assert info['position_continuity_limit_m']==.05
+    assert info['decision']=='heading_reset'
+
+
+def test_20261121_takeoff_heading_reset_accepts_measured_observation_gap():
+    """ULog confirms heading-only reset; position residual came from takeoff dynamics."""
+    monitor=OdometryResetMonitor()
+    monitor.observe(odometry_message(131.024,11,
+        position=(.1492645741,.0662043765,-1.9820069075),
+        velocity=(.0337286443,.0280811954,-.813962698)))
+    counter,usable,info=monitor.observe(odometry_message(131.392,12,
+        position=(.1535296887,.0667023435,-2.236173868),
+        velocity=(.0253094956,.0174759906,-.8499121666),angle=-.0072497504))
+    assert counter==12 and usable
+    assert info['interval_s']==pytest.approx(.368)
+    assert info['position_step_after_velocity_m']==pytest.approx(.04713465,abs=1e-5)
+    assert info['checks']['ordered_interval'] and info['checks']['position_continuity']
+    assert info['observation_interval_limit_s']==.4
+    assert info['position_continuity_limit_m']==.05
+    assert info['decision']=='heading_reset'
+
+
+def test_small_heading_signature_does_not_admit_large_xy_reset():
+    monitor=OdometryResetMonitor()
+    monitor.observe(odometry_message(82.292,11,velocity=(0.,0.,0.)))
+    counter,usable,info=monitor.observe(odometry_message(82.38,12,
+        position=(.1,0.,0.),velocity=(0.,0.,0.),angle=-.0143307))
+    assert counter==12 and not usable
+    assert not info['checks']['position_continuity']
+    assert info['position_continuity_limit_m']==.05

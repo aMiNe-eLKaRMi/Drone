@@ -3,17 +3,12 @@
 from datetime import timedelta, date, timezone
 from fastapi import HTTPException
 from sqlalchemy import select
-from .access import accessible, scoped_query, owned_ids
+from .access import accessible
 from .models import (
-    Apartment,
     CaseEvent,
     Inspection,
     Intervention,
-    Notification,
-    ReopenRequest,
     ResolutionDecision,
-    Ticket,
-    Anomaly,
     User,
     Zone,
     now,

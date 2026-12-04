@@ -1,0 +1,25 @@
+MISSION_ID 530420da-220d-4529-8633-6eeb454cda60
+PLAN planned 3
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE finished sorties 1
+VERDICT PASSED {"mission_id": "530420da-220d-4529-8633-6eeb454cda60", "status": "finished", "sorties": [{"run_id": "full_inspection_20261204_042011_98745", "mission": "succeeded", "stop_reason": "all_inspection_waypoints_and_revisits_completed", "landing": "landed_on_H", "horizontal_error_m": 0.10256043911448685, "disarm_confirmed": true, "points": {"status": "completed", "completed_points": 3, "planned_points": 3}}], "verdict": "PASSED"}
+exit=0

@@ -31,7 +31,7 @@ export function AnomaliesPage() {
     {loading ? <div className="panel saada-empty" role="status">Chargement des détections…</div> : detections.length ? <div className="saada-anomaly-list">
       {detections.map((item) => {
         const meta = item.source_metadata || {};
-        const attribution = meta.attribution === "common" ? "Partie commune" : meta.apartment_reference ? `Appartement ${placeLabel(meta.apartment_reference)}` : "Appartement à confirmer";
+        const attribution = meta.attribution === "common" ? "Partie commune" : meta.apartment_reference ? `Appartement ${placeLabel(meta.apartment_reference)}` : meta.attribution === "presumed_sector" && meta.apartment_candidates?.length ? `Secteur présumé de ${placeLabel(meta.apartment_candidates[0])} · appartement à confirmer` : "Appartement à confirmer";
         const confirmed = item.status === "confirmed" || item.status === "in_progress" || item.status === "resolved";
         const clientGroups = item.apartment_clients || [];
         return <article className="panel saada-anomaly-card" key={item.id}>

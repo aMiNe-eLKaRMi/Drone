@@ -8,8 +8,6 @@ from .models import (
     Anomaly,
     AuditLog,
     Building,
-    ClientApartment,
-    Comment,
     Inspection,
     Intervention,
     Notification,

@@ -1,0 +1,66 @@
+
+Running 6 tests using 1 worker
+
+[1/6] e2e/anomalies-probe.spec.ts:3:1 › anomalies : résultats, attribution, photo
+e2e/anomalies-probe.spec.ts:3:1 › anomalies : résultats, attribution, photo
+COUNTS {"aConfirmer":0,"partieCommune":0,"appartement":0,"imgs":0}
+
+HEAD Détections et anomalies Les résultats YOLO restent des candidats jusqu’à leur validation humaine. Aucune détection YOLO importée Les nouvelles détections apparaîtront après l’import des résultats d’une sortie.
+
+ERRORS 0 []
+
+[2/6] e2e/client-crash-probe.spec.ts:4:3 › client login desktop
+e2e/client-crash-probe.spec.ts:4:3 › client login desktop
+desktop URL http://localhost:8081/app H1 [ 'Bonjour, Yasmine' ]
+
+[3/6] e2e/client-crash-probe.spec.ts:4:3 › client login mobile
+e2e/client-crash-probe.spec.ts:4:3 › client login mobile
+mobile URL http://localhost:8081/app H1 [ 'Bonjour, Yasmine' ]
+
+[4/6] e2e/page-titles-probe.spec.ts:3:1 › titres des pages admin
+e2e/page-titles-probe.spec.ts:3:1 › titres des pages admin
+PAGE clients ["Clients"] error_state=0 pageerrors=0
+
+PAGE technicians ["Techniciens"] error_state=0 pageerrors=0
+
+PAGE residences ["Résidences"] error_state=0 pageerrors=0
+
+PAGE buildings ["Bâtiments"] error_state=0 pageerrors=0
+
+PAGE zones ["Zones communes"] error_state=0 pageerrors=0
+
+PAGE reopens ["Demandes de reprise"] error_state=0 pageerrors=0
+
+PAGE email-deliveries ["Envois email"] error_state=0 pageerrors=0
+
+PAGE apartments ["Appartements"] error_state=0 pageerrors=0
+
+PAGE purchases ["Achats & propriétaires"] error_state=0 pageerrors=0
+
+PAGE inspections ["Inspections Saada"] error_state=0 pageerrors=0
+
+PAGE anomalies ["Détections et anomalies"] error_state=0 pageerrors=0
+
+PAGE tickets ["Signalements"] error_state=0 pageerrors=0
+
+PAGE interventions ["Interventions"] error_state=0 pageerrors=0
+
+PAGE reports ["Rapports"] error_state=0 pageerrors=0
+
+PAGE notifications ["Notifications"] error_state=0 pageerrors=0
+
+PAGE audit ["Journal d’activité"] error_state=0 pageerrors=0
+
+PAGE profil ["Mon profil"] error_state=0 pageerrors=0
+
+PAGE saada ["Résidence Saada"] error_state=0 pageerrors=0
+
+[5/6] e2e/role-inspections-probe.spec.ts:4:3 › inspections page as yasmine@residia.demo
+e2e/role-inspections-probe.spec.ts:4:3 › inspections page as yasmine@residia.demo
+ROLEPAGE yasmine@residia.demo ["Inspections"] errors= []
+
+[6/6] e2e/role-inspections-probe.spec.ts:4:3 › inspections page as amine@residia.demo
+e2e/role-inspections-probe.spec.ts:4:3 › inspections page as amine@residia.demo
+ROLEPAGE amine@residia.demo ["Inspections"] errors= []
+
+  6 passed (54.7s)

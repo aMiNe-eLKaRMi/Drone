@@ -41,7 +41,7 @@ class AnomalyRegistry:
         self.active = None
         self.navigation = {}
         self.pending_captures = 0
-        self.frames_captured = self.frames_valid_for_yolo = 0
+        self.frames_captured = self.frames_valid = 0
 
     def match(self, class_name, position, excluded=(), normal=()):
         candidates = [a for a in self.anomalies.values() if a.class_name == class_name
@@ -109,6 +109,15 @@ class AnomalyRegistry:
         self.active = None
         return a
 
+    def refuse(self, key, reason):
+        """Terminal outcome without flying: the candidate is out of scope."""
+        a = self.anomalies[key]
+        a.status = 'UNRESOLVED'
+        a.history.append(dict(event='OUT_OF_SCOPE', reason=reason))
+        if self.active == key:
+            self.active = None
+        return a
+
     def work(self):
         return dict(pending_revisits=sum(a.status == 'CANDIDATE' for a in self.anomalies.values()),
                     pending_confirmations=sum(a.status in ('SCHEDULED_FOR_REVISIT','QUEUED_FOR_REVISIT','REVISITING') for a in self.anomalies.values()),
@@ -118,12 +127,16 @@ class AnomalyRegistry:
         complete = (mission_ready(self.navigation.get('initial_finished', False),
                     self.navigation.get('pending_waypoints', 0), self.work()['pending_revisits'],
                     self.work()['pending_confirmations'], self.pending_captures)
-                    and not self.work()['unresolved'] and not self.navigation.get('failed_waypoints')
+                    # UNRESOLVED is a terminal anomaly-review outcome. Keep
+                    # it visible in the report, but do not make a fully
+                    # photographed inspection incomplete because a candidate
+                    # could not be confirmed.
+                    and not self.navigation.get('failed_waypoints')
                     and not self.navigation.get('pending_revisit_legs', 0))
         return dict(navigation=self.navigation, mission_status=self.navigation.get('status', 'STARTING'),
                     inspection_work_complete=bool(complete),
                     pending_captures=self.pending_captures, frames_captured=self.frames_captured,
-                    frames_valid_for_yolo=self.frames_valid_for_yolo, candidate_anomalies=len(self.anomalies),
+                    frames_valid=self.frames_valid, candidate_anomalies=len(self.anomalies),
                     revisits_completed=sum(a.status in ('CONFIRMED','INSPECTED','FALSE_POSITIVE') for a in self.anomalies.values()),
                     raw_detections=self.raw_detections, merged_observations=self.merged_observations,
                     rejected_observations=self.rejected_observations,
@@ -146,7 +159,7 @@ class AnomalyRegistry:
         for key,value in self.navigation.items():
             if key not in ('failed_waypoints',):
                 lines.append(f'{key}: {value}')
-        lines += [f'frames_captured: {self.frames_captured}',f'frames_valid_for_yolo: {self.frames_valid_for_yolo}',
+        lines += [f'frames_captured: {self.frames_captured}',f'frames_valid: {self.frames_valid}',
                   f'candidate_anomalies: {len(self.anomalies)}',f'revisits_completed: {report["revisits_completed"]}', '',
                   'Raw detections (after NMS at diagnostic confidence floor, before confidence/tracking filters): '+str(self.raw_detections),
                  f'Merged observations: {self.merged_observations}', f'False positives: {report["false_positives"]}',

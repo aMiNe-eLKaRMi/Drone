@@ -100,6 +100,7 @@ class NavigationSetpointPublisher:
     def __init__(self,publisher,node):
         from frame_sync import FrameSynchronizer
         self.publisher,self.node = publisher,node
+        self._last_observation = {}
         config=getattr(node,'environment_config',None) or {}
         self.sync = FrameSynchronizer(position_yaw=0.,receipt_timeout=config
             .get('navigation',{}).get('pose_timeout',2.))
@@ -107,10 +108,21 @@ class NavigationSetpointPublisher:
     def observe(self, name, message):
         from frame_sync import stamp
         received=time.monotonic();sim_now=self.node._sim_seconds()
+        acquisition=stamp(message)
+        previous=self._last_observation.get(name)
+        callback_gap=None if previous is None else received-previous[0]
+        acquisition_gap=None if previous is None else acquisition-previous[1]
+        self._last_observation[name]=(received,acquisition)
         accepted = self.sync.add(name,message,sim_now,received)
+        if callback_gap is not None and callback_gap > .10:
+            self.node.get_logger().warning(
+                '[FRAME_INPUT_GAP] stream=%s callback_gap=%.3fs acquisition_gap=%.3fs '
+                'acquisition=%.6f sim_now=%.6f age=%.3fs accepted=%s' %
+                (name,callback_gap,acquisition_gap,acquisition,sim_now,
+                 sim_now-acquisition,accepted),throttle_duration_sec=1.)
         if not accepted:
             import json
-            info=dict(event='pose_rejected',source=name,acquisition_s=stamp(message),
+            info=dict(event='pose_rejected',source=name,acquisition_s=acquisition,
                 receipt_monotonic_s=received,receipt_sim_s=sim_now,
                 acquisition_age_s=sim_now-stamp(message),rejections=dict(self.sync.rejections))
             self.node._frame_diagnostics_pub.publish(self.node._frame_diagnostics_type(data=json.dumps(info)))
@@ -131,8 +143,16 @@ class NavigationSetpointPublisher:
             physical_target=desired
             approach=getattr(node,'_home_approach',None)
             if approach is not None and approach.phase in ('centering','descending'):
-                velocity_age=now-getattr(node,'_velocity_received',0.)
-                velocity=getattr(node,'_physical_velocity',(float('inf'),)*3)
+                sample=getattr(node,'_velocity_sample',None)
+                if sample is None:
+                    velocity=getattr(node,'_physical_velocity',(float('inf'),)*3)
+                    velocity_received=getattr(node,'_velocity_received',0.)
+                else:
+                    velocity,velocity_received=sample()
+                # Take the age timestamp after reading the sample. A concurrent
+                # ROS velocity callback can otherwise update its receipt time
+                # after `now` above and make a fresh sample appear future-dated.
+                velocity_age=time.monotonic()-velocity_received
                 if velocity_age < 0 or velocity_age > .2 or not all(math.isfinite(v) for v in velocity):
                     raise FrameUnavailable(
                         'home_velocity_stale_or_invalid:age=%.3fs phase=%s finite=%s' %

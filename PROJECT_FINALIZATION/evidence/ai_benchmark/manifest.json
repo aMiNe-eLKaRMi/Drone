@@ -1,0 +1,2336 @@
+{
+ "seed": 20261204,
+ "sets": {
+  "dev": [
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E01_p0.0625.jpg",
+    "name": "B10_FAC1_E01_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.8604685000000001,
+       "y": 0.008195000000000001,
+       "w": 0.012031,
+       "h": 0.077222
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "b45620bc56311968d67f8a19a9f330fb9c1e4ea657e5a7acab0b7678e121aec0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E02_p0.0625.jpg",
+    "name": "B10_FAC1_E02_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.8814839999999999,
+       "y": 0.2331945,
+       "w": 0.012188,
+       "h": 0.075833
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "ec44aad93e2a60397df5a682caa177f548ea6caa1d89e68711f2e19cc55ead86"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC4_E03_p0.75.jpg",
+    "name": "B10_FAC4_E03_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.715468,
+       "y": 0.08291699999999999,
+       "w": 0.118438,
+       "h": 0.362778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c78ea96c117eacd7affa3953b8431d5f287f20ee353c35a308c8c9338c843e04"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E03_p0.8125.jpg",
+    "name": "B10_FAC3_E03_p0.8125.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.7988284999999999,
+       "y": 0.061111,
+       "w": 0.098203,
+       "h": 0.335278
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.9887495,
+       "y": 0.65125,
+       "w": 0.010469,
+       "h": 0.092778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "0de671fc24b676803a03c3a124e9fa54326e7a0df93ba3d9d24a5c1272360f87"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E00_p0.9375.jpg",
+    "name": "B10_FAC3_E00_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.871719,
+       "y": 0.311528,
+       "w": 0.017734,
+       "h": 0.075
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.8682815,
+       "y": 0.0649995,
+       "w": 0.020859,
+       "h": 0.095139
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "d5a8788bce1770eb5b239e0d5321d9e1697b6a47da48bca6dc562ca77f5ea74d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E01_p0.9375.jpg",
+    "name": "B10_FAC3_E01_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.903906,
+       "y": 0.430695,
+       "w": 0.018594,
+       "h": 0.075694
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.9014845,
+       "y": 0.179861,
+       "w": 0.021719,
+       "h": 0.094722
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c2e77064caf2a1048f675b4c30ddac29212fe9d94c47e09d1a9848ac6b99a59b"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E02_p0.0625.jpg",
+    "name": "B10_FAC3_E02_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.0899215,
+       "y": 0.21875,
+       "w": 0.011563,
+       "h": 0.061528
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "d7d433373f9ed1111568e9df483d8f59e2fdb941e6f33405be8fdbcfbf126fde"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E03_p0.0625.jpg",
+    "name": "B10_FAC3_E03_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.4360935,
+       "y": 0.283611,
+       "w": 0.029609,
+       "h": 0.203472
+      }
+     }
+    ],
+    "ambiguous": [
+     "bulge",
+     "corrosion"
+    ],
+    "sha256": "455e65f2f7f0f22129fde78732e480847aff3b9681d835ed3b428114dc8d3333"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E03_p0.1875.jpg",
+    "name": "B10_FAC1_E03_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.9253125,
+       "y": 0.462222,
+       "w": 0.013203,
+       "h": 0.071944
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.740625,
+       "y": 0.3148615,
+       "w": 0.0475,
+       "h": 0.278889
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "ebe00e8d5b79e9b669ef32992384f1ac9822f0e99ac30f79b5e722df0edef5a6"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E03_p0.9375.jpg",
+    "name": "B10_FAC3_E03_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.5046090000000001,
+       "y": 0.06833349999999999,
+       "w": 0.097422,
+       "h": 0.333333
+      }
+     },
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.904844,
+       "y": 0.8991669999999999,
+       "w": 0.018594,
+       "h": 0.079444
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.9011715,
+       "y": 0.6490279999999999,
+       "w": 0.021953,
+       "h": 0.0925
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "eab1d106d177382cf69b04a008fb5e27be1a765d47497d1a5089d68626d6e3b5"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B09_FAC4_E01_p0.75.jpg",
+    "name": "B09_FAC4_E01_p0.75.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "e965db51c4a2fd4996ec0b8589c2c53e1ecabc33eac1b63f067f7bac92ffe844"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC2_E01_p0.75.jpg",
+    "name": "B10_FAC2_E01_p0.75.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "a3f533e254ca9733f20a60ff746b99778940bc487ef7033c68868a03b2a44635"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E00_p0.6875.jpg",
+    "name": "B10_FAC1_E00_p0.6875.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "0c4cbf398fabbf1bd552e5fe45642e9a99d6bf283eef2400685a65ba9bcdc78a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E02_p0.9375.jpg",
+    "name": "B10_FAC1_E02_p0.9375.jpg",
+    "gt": [],
+    "ambiguous": [
+     "abscission",
+     "crack"
+    ],
+    "sha256": "28cd3f99319d84ce1aeb880e76823442ba82cd33fde9ca92d38b821db2c58641"
+   }
+  ],
+  "sim": [
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC4_E03_p0.21428571.jpg",
+    "name": "B15_FAC4_E03_p0.21428571.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.6441405,
+       "y": 0.2258335,
+       "w": 0.064219,
+       "h": 0.435139
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "a72db6753435c914e36da9e17a927b97df83f0df23697f1e4524ca250d30030c"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E02_p0.25.jpg",
+    "name": "B14_FAC2_E02_p0.25.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.751406,
+       "y": 0.2226385,
+       "w": 0.048516,
+       "h": 0.425417
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "dadc45a831c41f8902f760b8af1314d5e1504a74e86e7859dbbbfcb5263d5965"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E02_p0.1875.jpg",
+    "name": "B11_FAC1_E02_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.0207815,
+       "y": 0.4336115,
+       "w": 0.019141,
+       "h": 0.109583
+      }
+     },
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.1614065,
+       "y": 0.359028,
+       "w": 0.039141,
+       "h": 0.234444
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "63e77e976e81e2fdc4a5c1d787f2e1e11d440a6b064662e0a2bb7f7d18f12d93"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC1_E03_p0.1875.jpg",
+    "name": "B12_FAC1_E03_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.196094,
+       "y": 0.33041699999999996,
+       "w": 0.038984,
+       "h": 0.20125
+      }
+     }
+    ],
+    "ambiguous": [
+     "abscission"
+    ],
+    "sha256": "c75f65210c768d875e3e385a2a4cbe0d5d6fe5ce43ce9ce0f8615d5df985b163"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E02_p0.08333333.jpg",
+    "name": "B14_FAC2_E02_p0.08333333.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.413281,
+       "y": 0.198472,
+       "w": 0.047734,
+       "h": 0.419028
+      }
+     }
+    ],
+    "ambiguous": [
+     "bulge"
+    ],
+    "sha256": "56033a6c61bab3e2fc668f11974b6e8a55165f6eb18ae69d5762e78544502424"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC2_E02_p0.21428571.jpg",
+    "name": "B11_FAC2_E02_p0.21428571.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.2296875,
+       "y": 0.35263849999999997,
+       "w": 0.043203,
+       "h": 0.242361
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "e263c0b59411aae6e6a35968d502a39aabee32dac35a7ee4355e199507685b93"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC3_E02_p0.9375.jpg",
+    "name": "B14_FAC3_E02_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.5148440000000001,
+       "y": 0.32513849999999994,
+       "w": 0.048984,
+       "h": 0.363611
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "a7ebc477e0e123b85df27b6ccafe1b32e37e2dd245f11ce17632327b3e1be360"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E02_p0.05555556.jpg",
+    "name": "B13_FAC3_E02_p0.05555556.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.436562,
+       "y": 0.254167,
+       "w": 0.044766,
+       "h": 0.245278
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion",
+     "leakage"
+    ],
+    "sha256": "067e1e14cc09de9badd94e36726819d913cc3863eaaea6422ab250bb45f1679a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E02_p0.0625.jpg",
+    "name": "B11_FAC1_E02_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.145469,
+       "y": 0.43111099999999997,
+       "w": 0.016328,
+       "h": 0.106944
+      }
+     },
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.4427345,
+       "y": 0.3448615,
+       "w": 0.038359,
+       "h": 0.232639
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "2a8355e56d8c5cd794243176c3d060cc788c8ef68ca67a7537707b98fbc84f17"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC1_E03_p0.0625.jpg",
+    "name": "B12_FAC1_E03_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.4673435,
+       "y": 0.34402750000000004,
+       "w": 0.038047,
+       "h": 0.199861
+      }
+     }
+    ],
+    "ambiguous": [
+     "abscission"
+    ],
+    "sha256": "9d05de924214aafc48f2e208ea62d4a89f2348ed6fe4d4b51e01a60bce57405b"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC4_E03_p0.35714286.jpg",
+    "name": "B15_FAC4_E03_p0.35714286.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.9110155000000001,
+       "y": 0.242083,
+       "w": 0.061875,
+       "h": 0.428056
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "2d9abc4788e5b70eae521a721bc02a6fe73c2a4fecde127ca2500532e1cc604d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC4_E03_p0.07142857.jpg",
+    "name": "B15_FAC4_E03_p0.07142857.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.3896875,
+       "y": 0.2140275,
+       "w": 0.065703,
+       "h": 0.440139
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "0b7f497dc55a0ba4f9e1d8afd7e86606811a9d3a1e6501fb8bc759d3d7f97825"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC3_E03_p0.0625.jpg",
+    "name": "B11_FAC3_E03_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.836172,
+       "y": 0.670278,
+       "w": 0.01,
+       "h": 0.056528
+      }
+     },
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.5013285,
+       "y": 0.2325,
+       "w": 0.082187,
+       "h": 0.267222
+      }
+     }
+    ],
+    "ambiguous": [
+     "bulge"
+    ],
+    "sha256": "61104ced5a1a38dafcbdaad86583113d5c2e5bdf22991bd26c1a8012224245ff"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC3_E03_p0.8125.jpg",
+    "name": "B15_FAC3_E03_p0.8125.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.152031,
+       "y": 0.15,
+       "w": 0.071328,
+       "h": 0.294444
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c5be31ce6a366067f19a7b444978eb71045a488264f44b62077a82bf5feceb8a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E01_p0.05555556.jpg",
+    "name": "B13_FAC3_E01_p0.05555556.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.443047,
+       "y": 0.10166700000000001,
+       "w": 0.073672,
+       "h": 0.292778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "4d67cabbaad2dd08799e0bd1240df8812f47c5bcfc3869d7caea5976e2633179"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC1_E02_p0.9375.jpg",
+    "name": "B14_FAC1_E02_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.4485935,
+       "y": 0.18013900000000002,
+       "w": 0.067969,
+       "h": 0.295556
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "43ece986099c9dc520d5742d0836682cccae68c1e8d696993e31061c71d5be0f"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC3_E02_p0.05555556.jpg",
+    "name": "B16_FAC3_E02_p0.05555556.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.4968755,
+       "y": 0.09624950000000002,
+       "w": 0.113203,
+       "h": 0.347639
+      }
+     }
+    ],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "3ea9ebd8550999e23e48563a464d5d7eec3099a3579efddd3f429ae7558656ed"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC1_E02_p0.8125.jpg",
+    "name": "B14_FAC1_E02_p0.8125.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.193438,
+       "y": 0.180139,
+       "w": 0.066328,
+       "h": 0.291806
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "f38f4680006c7b6bf0137d182dfdfd0675e68b9517eb8f700b1320cfbc4945e9"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC4_E02_p0.75.jpg",
+    "name": "B12_FAC4_E02_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.25820299999999996,
+       "y": 0.07805599999999999,
+       "w": 0.063672,
+       "h": 0.465694
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "cbbff0443320091dd78eaa59ad5d2652df1a8650bc00842b0ff6028ee048c489"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E01_p0.16666667.jpg",
+    "name": "B13_FAC3_E01_p0.16666667.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.1636715,
+       "y": 0.08916650000000001,
+       "w": 0.072031,
+       "h": 0.287639
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "652a83493ee6f0b9a33cfcb8dbe09fe255cd4d29a0327e96b8601f55be9552a7"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC4_E03_p0.07142857.jpg",
+    "name": "B11_FAC4_E03_p0.07142857.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.36210899999999996,
+       "y": 0.1022225,
+       "w": 0.078516,
+       "h": 0.295139
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "ba4ecafc2b2457daa64c49e63d5e2ec13bd111bdc8dfb13785892495e20e5e2e"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC1_E02_p0.16666667.jpg",
+    "name": "B13_FAC1_E02_p0.16666667.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.951719,
+       "y": 0.41416600000000003,
+       "w": 0.018906,
+       "h": 0.090556
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "5eeabb10fd32bdcc81f7327718eaf72ceb5316ed7432767ac94e115e7b20f2e0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC1_E01_p0.05555556.jpg",
+    "name": "B13_FAC1_E01_p0.05555556.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.814766,
+       "y": 0.180417,
+       "w": 0.013984,
+       "h": 0.090694
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "75eac20080f5001c196ad88d03453df903c88052bfc740301c948262d20dc8ee"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC4_E03_p0.21428571.jpg",
+    "name": "B11_FAC4_E03_p0.21428571.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.6489845,
+       "y": 0.120556,
+       "w": 0.076875,
+       "h": 0.2925
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "e1c03aa5329eb49e1bcc9600bff3af756aac539b0fb9435300e6b24932781cd2"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC2_E02_p0.78571429.jpg",
+    "name": "B13_FAC2_E02_p0.78571429.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.282578,
+       "y": 0.333472,
+       "w": 0.087188,
+       "h": 0.226944
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "bd36bf2de7c70ab6c67842a3f313d0cf37d75cc1c20f0dc27e46f52d44f51516"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC2_E03_p0.78571429.jpg",
+    "name": "B11_FAC2_E03_p0.78571429.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.6993755,
+       "y": 0.29055549999999997,
+       "w": 0.081953,
+       "h": 0.277361
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "46cf6455929a5698b27f4c788837444d00cc9d0b62165bb30f023e23a7c7da23"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E00_p0.91666667.jpg",
+    "name": "B14_FAC2_E00_p0.91666667.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.548906,
+       "y": 0.0,
+       "w": 0.097266,
+       "h": 0.124028
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "1819932324bc646eda27e0f531fe45e4e357db4cffba380794da006ee593b0e9"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC4_E02_p0.78571429.jpg",
+    "name": "B16_FAC4_E02_p0.78571429.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.153515,
+       "y": 0.331528,
+       "w": 0.095938,
+       "h": 0.25
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "fb507b6c56b37984b29c1d0b455f7e1726e188ea7a9a8a6cd1b01d240f70d80d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC3_E00_p0.1875.jpg",
+    "name": "B14_FAC3_E00_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.10656299999999999,
+       "y": 0.0,
+       "w": 0.096484,
+       "h": 0.165278
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "fd2dcd21834d28639599835870e1dbc220cedbd64265d2310c5bc412dddb36c9"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC2_E03_p0.92857143.jpg",
+    "name": "B15_FAC2_E03_p0.92857143.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.3788275,
+       "y": 0.368472,
+       "w": 0.077891,
+       "h": 0.176944
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "ef5976fdb9e1bb4bbe08d31b0ae74feef5a3aee09a2955febce9d5fa951ab723"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC4_E03_p0.08333333.jpg",
+    "name": "B12_FAC4_E03_p0.08333333.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.40484400000000004,
+       "y": 0.3227775,
+       "w": 0.055078,
+       "h": 0.196111
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "4dfb03280812962848c27e51ebb07ba64ac4ad96e7f85a0e54f0829a40222ac4"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E00_p0.58333333.jpg",
+    "name": "B14_FAC2_E00_p0.58333333.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.056094,
+       "h": 0.152778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "bced56e077773c81d80ba7308cb96c27839dd954a4101aea5a62cb578ac2d005"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E00_p0.75.jpg",
+    "name": "B14_FAC2_E00_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.241328,
+       "y": 5.000000000005e-07,
+       "w": 0.093828,
+       "h": 0.136111
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "4dc062cc3274995a73069653e052fa3fd9060005497b1db0893474cec91102e6"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC2_E03_p0.92857143.jpg",
+    "name": "B11_FAC2_E03_p0.92857143.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.38140650000000004,
+       "y": 0.291528,
+       "w": 0.078359,
+       "h": 0.275
+      }
+     }
+    ],
+    "ambiguous": [
+     "bulge"
+    ],
+    "sha256": "67b0c21bfe9fceaac6d07d92b717ef785719d4eff50b4c661ad65ef9b3192892"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC3_E01_p0.1875.jpg",
+    "name": "B14_FAC3_E01_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.18148399999999998,
+       "y": 0.390694,
+       "w": 0.09,
+       "h": 0.186528
+      }
+     }
+    ],
+    "ambiguous": [
+     "leakage"
+    ],
+    "sha256": "95ab3ee50ec80a747e675a0bb860283727f45719bd4de598544ea27a1f4d46e1"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E03_p0.0625.jpg",
+    "name": "B12_FAC3_E03_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.835469,
+       "y": 0.679028,
+       "w": 0.010156,
+       "h": 0.056944
+      }
+     },
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.469922,
+       "y": 0.411528,
+       "w": 0.068672,
+       "h": 0.15
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion",
+     "crack"
+    ],
+    "sha256": "c576e8ee34daf88d1d31107064c847060777f33b6c8a98bf750f64890a74b81d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC3_E01_p0.1875.jpg",
+    "name": "B15_FAC3_E01_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.9216405,
+       "y": 0.060556,
+       "w": 0.010625,
+       "h": 0.055972
+      }
+     }
+    ],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "aca60e38892b9e45011a13ccc923d58155987101065089e5358c9f90b605b1fa"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC4_E02_p0.21428571.jpg",
+    "name": "B16_FAC4_E02_p0.21428571.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.751562,
+       "y": 0.29500000000000004,
+       "w": 0.037188,
+       "h": 0.205972
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "f68d0f9fce94473015e196f52c127e37a48838a906226ebab00a1189f1bb485a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E01_p0.9375.jpg",
+    "name": "B12_FAC3_E01_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.162031,
+       "y": 0.21597249999999998,
+       "w": 0.009688,
+       "h": 0.056111
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "dffe02ddc976be4973bc33231cea5f00e742b60ce312e81f2184c5cc9e52d941"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E00_p0.1875.jpg",
+    "name": "B12_FAC3_E00_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.9604685,
+       "y": 0.11458299999999999,
+       "w": 0.011641,
+       "h": 0.059722
+      }
+     }
+    ],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "5855b1068668a90191da9a99b6f4ba1f9e6a71b9a6e81feef9d81ca5d20a2a97"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC1_E01_p0.1875.jpg",
+    "name": "B14_FAC1_E01_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.955391,
+       "y": 0.0008340000000000014,
+       "w": 0.011562,
+       "h": 0.060694
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c3955eb524f21521740896942891481e6ebf2a98474190a935896085ad5290f2"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E00_p0.8125.jpg",
+    "name": "B12_FAC3_E00_p0.8125.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.1128125,
+       "y": 0.1195835,
+       "w": 0.010391,
+       "h": 0.056111
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "202ec93b5fc39aa76d27eaa6f0827d959bb2ccea1dc9b6834d34c0f125ab8489"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC3_E02_p0.1875.jpg",
+    "name": "B15_FAC3_E02_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.983281,
+       "y": 0.259722,
+       "w": 0.011484,
+       "h": 0.05625
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "557c8c8cd225c7cf10a5acd161a518e6bc84160c64b36e9f9d94a0243c235e9b"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC3_E02_p0.1875.jpg",
+    "name": "B11_FAC3_E02_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.9124225,
+       "y": 0.43722249999999996,
+       "w": 0.010859,
+       "h": 0.054583
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "cc8cec6c5cfea6203de592867adc1ac99833d02cc62f0e847b53c4dcfd89cda0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E02_p0.8125.jpg",
+    "name": "B12_FAC3_E02_p0.8125.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.111172,
+       "y": 0.434722,
+       "w": 0.010312,
+       "h": 0.052778
+      }
+     },
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.2188285,
+       "y": 0.1875,
+       "w": 0.065625,
+       "h": 0.245
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "08d1c52d0704cf3a9ca7fe3f27232e7c608e78b0e1104b6021741639c67462c5"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E01_p0.1875.jpg",
+    "name": "B12_FAC3_E01_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.9124225,
+       "y": 0.23805549999999998,
+       "w": 0.010937,
+       "h": 0.056667
+      }
+     }
+    ],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "530df77c99aa1fafbd3da277da006e8c548fa202fb52bf13e4c73c8fe57ffa02"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E03_p0.9375.jpg",
+    "name": "B12_FAC3_E03_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.155703,
+       "y": 0.6522224999999999,
+       "w": 0.009766,
+       "h": 0.055417
+      }
+     }
+    ],
+    "ambiguous": [
+     "bulge",
+     "corrosion",
+     "leakage"
+    ],
+    "sha256": "794e822b2813481bd53532a0774c467c6ed001dd0159fe2d6b034eae5047435d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC3_E01_p0.1875.jpg",
+    "name": "B11_FAC3_E01_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.8860935,
+       "y": 0.24180599999999997,
+       "w": 0.010469,
+       "h": 0.055694
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "dad0f74a79acbf589c8518faaaf1cb20a0fe3a20ac38fe269cfb9f79b284fc70"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC2_E02_p0.75.jpg",
+    "name": "B14_FAC2_E02_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.228359,
+       "y": 0.30333299999999996,
+       "w": 0.11125,
+       "h": 0.29375
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "3332a57dbab39609c54157c0dd76b1294deb323414a99bbd478e20bd54b93c03"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E02_p0.83333333.jpg",
+    "name": "B13_FAC3_E02_p0.83333333.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.7416405,
+       "y": 0.299444,
+       "w": 0.089375,
+       "h": 0.34875
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "54b2e56173705e530834fe0a15ba5589febc3ef67e529bdae2555b684d37cfc9"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC4_E03_p0.78571429.jpg",
+    "name": "B11_FAC4_E03_p0.78571429.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.1935155,
+       "y": 0.27541699999999997,
+       "w": 0.101641,
+       "h": 0.400278
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "0a29b80d488856d1e33d30299dc209603d3ea2705aa01f07edc6e9157d75df61"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E00_p0.0625.jpg",
+    "name": "B11_FAC1_E00_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.15148399999999998,
+       "y": 0.12416649999999999,
+       "w": 0.016172,
+       "h": 0.106667
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "9cf174d4c9b4481f04d202b172122b8f35507ab6d2bfe9da2d8c36eac20124f2"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC1_E02_p0.16666667.jpg",
+    "name": "B16_FAC1_E02_p0.16666667.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.043437500000000004,
+       "y": 0.23541700000000002,
+       "w": 0.022031,
+       "h": 0.116528
+      }
+     }
+    ],
+    "ambiguous": [
+     "abscission",
+     "corrosion"
+    ],
+    "sha256": "e5279ea87979af40abc4de7b50748e158765f0b431a22bdc10bb254ed25e4537"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC2_E03_p0.91666667.jpg",
+    "name": "B12_FAC2_E03_p0.91666667.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.391562,
+       "y": 0.2858335,
+       "w": 0.109922,
+       "h": 0.400833
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "d34794282d30ab791192870d3d08b5700cca6c9fec2a3d5298b53fb47ab7fa9a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E02_p0.94444444.jpg",
+    "name": "B13_FAC3_E02_p0.94444444.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.47273450000000006,
+       "y": 0.2936105,
+       "w": 0.093359,
+       "h": 0.359167
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "af55162350a0fde547ab62a1e4e810dca6ebdfd567132d96709de39dbc3f0d83"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E03_p0.0625.jpg",
+    "name": "B11_FAC1_E03_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.17703149999999998,
+       "y": 0.6480555,
+       "w": 0.015703,
+       "h": 0.106667
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "5081150bbc5c98f895363592a642edf666245620d802a02108f4f23b3b4b050b"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC3_E02_p0.0625.jpg",
+    "name": "B14_FAC3_E02_p0.0625.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.1085935,
+       "y": 0.176945,
+       "w": 0.019453,
+       "h": 0.100972
+      }
+     },
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.408984,
+       "y": 0.32999999999999996,
+       "w": 0.095,
+       "h": 0.26375
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "66ea88951f0b65abee19a4df69997c821960f0c107406aad477efe0268e26bf0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC3_E03_p0.9375.jpg",
+    "name": "B11_FAC3_E03_p0.9375.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.4121095,
+       "y": 0.3927775,
+       "w": 0.093125,
+       "h": 0.221389
+      }
+     }
+    ],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "35389ce527b8412dab26b72ad3867de4976330fcb640e73a898bf851d56630c2"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC1_E01_p0.05555556.jpg",
+    "name": "B16_FAC1_E01_p0.05555556.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.13257850000000002,
+       "y": 0.009583500000000009,
+       "w": 0.019375,
+       "h": 0.117917
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "fdeac630b84aab3367275dbc9c8fcb07de8166226c11dc2d749a71a92dc3cab4"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC1_E01_p0.16666667.jpg",
+    "name": "B16_FAC1_E01_p0.16666667.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.0896095,
+       "y": 0.024861,
+       "w": 0.020547,
+       "h": 0.114444
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "2f3f6b803c1c870cd6802ee1dd367c376e2c2b5d72989ff62f4ca9361f1c3b09"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC1_E02_p0.72222222.jpg",
+    "name": "B13_FAC1_E02_p0.72222222.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "27eeafe591eac10f3842916bb7d4d4d6db14c79e7a7260d3a8efc6901c1d94c3"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC2_E01_p0.21428571.jpg",
+    "name": "B13_FAC2_E01_p0.21428571.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "2507c7d94f323258e9a3d0caf2b5a580ccdb136e7011767372ae661ea56dc5e0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E01_p0.3125.jpg",
+    "name": "B12_FAC3_E01_p0.3125.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "a27a558745d9bd248131de295c6b95fd6122306a3bbfaa2ebca64030a74737e9"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC1_E01_p0.5625.jpg",
+    "name": "B15_FAC1_E01_p0.5625.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "68f3cf0ab5fad37e4aa5e4330400a3e1775226c90cc49f387e251dbdabe4e337"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC3_E01_p0.27777778.jpg",
+    "name": "B16_FAC3_E01_p0.27777778.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "223a00484059c726db0aebdd5c9da0e5177fcc36a07f8d191dc36393ba5dd474"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC4_E01_p0.07142857.jpg",
+    "name": "B16_FAC4_E01_p0.07142857.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "d7cb9c610c4d30c071a2b94d1df7e3c1416cb30ebc5c7409f5a5fee5c681b8a8"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC3_E02_p0.4375.jpg",
+    "name": "B15_FAC3_E02_p0.4375.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "25ff1820c1be22ed7d6b4e4b15ca8577c8207fe9da78c1c0d4ccadab55462948"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC3_E03_p0.6875.jpg",
+    "name": "B12_FAC3_E03_p0.6875.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "49f04391486769a8bdc633c17caf14e5d5fcd8dd9899307113cba2f7e728b119"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC1_E01_p0.4375.jpg",
+    "name": "B12_FAC1_E01_p0.4375.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "0fc49465511cfd8cc7489460424d6d8e76a4e043bdc11fc34f819270e8c17bec"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC1_E00_p0.61111111.jpg",
+    "name": "B16_FAC1_E00_p0.61111111.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "43be3cca094f0026c6b6d86cecf212ba737c873c1cac837e3b13d64d1ba017f4"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC1_E00_p0.5.jpg",
+    "name": "B16_FAC1_E00_p0.5.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "443ae3c9cc7ec0149d05882ac203e47705df9014efd08e794f55fc064e3fd6ca"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC4_E02_p0.64285714.jpg",
+    "name": "B16_FAC4_E02_p0.64285714.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "43e1b09cdea9d3f86596d16c0cebe14ba7da3e3308bc16d937fcd7a9264a9446"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E00_p0.5625.jpg",
+    "name": "B11_FAC1_E00_p0.5625.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "fc298f3da60d872929f321ba3fad0ed171338b75ddb6e6b585add7293bbb29f3"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC1_E02_p0.61111111.jpg",
+    "name": "B13_FAC1_E02_p0.61111111.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "fa9df2214707057088c67ddd7207d1e1cf63da0554a859accba0b94bb94f3d48"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E02_p0.4375.jpg",
+    "name": "B11_FAC1_E02_p0.4375.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "aa3938e0212e68d6a29dbcf1971d3c20bac8de417bda04e73a719fea149acf13"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC4_E00_p0.25.jpg",
+    "name": "B14_FAC4_E00_p0.25.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "2fb96560cf6287291e5bcb7f12f59671e0672408a723b6cfe06bca8f641e2f4e"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC2_E00_p0.08333333.jpg",
+    "name": "B12_FAC2_E00_p0.08333333.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "f75f1672509fc4dd585207e4f3526d0e049d86883b5b7954bdb9e3b2774e2b50"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B16_FAC2_E01_p0.5.jpg",
+    "name": "B16_FAC2_E01_p0.5.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "14a69f5c2757dd1b1ab887c275ae7220e1c6853df0b7d51bc180f4ccafd8ff7d"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B14_FAC1_E00_p0.6875.jpg",
+    "name": "B14_FAC1_E00_p0.6875.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "7825f1e59e7ff9a705845c7785a1cde0d05b3bd127cf665a2184134069cd5ee8"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC2_E02_p0.41666667.jpg",
+    "name": "B12_FAC2_E02_p0.41666667.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "75624d0fc052e0609c85e217f6b496ef1dd036eb5e7f016647dfe763558d174f"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC1_E01_p0.9375.jpg",
+    "name": "B15_FAC1_E01_p0.9375.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "707135f49186e19456d337dd5e31bd753d53f96d6ae5ea7ed8193306a318e4f2"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC2_E01_p0.07142857.jpg",
+    "name": "B11_FAC2_E01_p0.07142857.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "af636f76905ffbb3a1ec952a31db78784d46270dc39bf1c834c30bd67ccab137"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC2_E02_p0.92857143.jpg",
+    "name": "B11_FAC2_E02_p0.92857143.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "3a48c0e2770b9b7e6468e396653b7c7d8fe07d776309c97ced000a8f98e80281"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC4_E01_p0.78571429.jpg",
+    "name": "B11_FAC4_E01_p0.78571429.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "5b8f9ae29a5963378916500695ca7a46f075fe136dcd62a72c2c5a9293c16eaf"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B13_FAC3_E00_p0.83333333.jpg",
+    "name": "B13_FAC3_E00_p0.83333333.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "827f12bd3e1dc2020d8bbe167a0aa98a23cc0de142ebb6f307a2719f90959916"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC3_E00_p0.0625.jpg",
+    "name": "B15_FAC3_E00_p0.0625.jpg",
+    "gt": [],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "a0d3d4c04efca9e134eef754fb0fd46c17e89d47cf5435d6d4f27803b33e1117"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B15_FAC1_E01_p0.0625.jpg",
+    "name": "B15_FAC1_E01_p0.0625.jpg",
+    "gt": [],
+    "ambiguous": [
+     "abscission"
+    ],
+    "sha256": "a44a993398032e20acfb484c11d534e79aa499488859d4cc4e548555186fbc50"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC1_E01_p0.1875.jpg",
+    "name": "B12_FAC1_E01_p0.1875.jpg",
+    "gt": [],
+    "ambiguous": [
+     "abscission"
+    ],
+    "sha256": "f824d4c1b786d8a4306aa7d579edbfaf9261871793024a34b46487db8b84d2fd"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E01_p0.9375.jpg",
+    "name": "B11_FAC1_E01_p0.9375.jpg",
+    "gt": [],
+    "ambiguous": [
+     "leakage"
+    ],
+    "sha256": "f056e18450ae326e3d38397edc548114bc2f36015e767bef11509b5aa1dfdb44"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B12_FAC1_E01_p0.9375.jpg",
+    "name": "B12_FAC1_E01_p0.9375.jpg",
+    "gt": [],
+    "ambiguous": [
+     "abscission"
+    ],
+    "sha256": "4e79b4782d1933afb6dead821fe11c0475fff4729567d288ea7cd4f887621625"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E01_p0.8125.jpg",
+    "name": "B11_FAC1_E01_p0.8125.jpg",
+    "gt": [],
+    "ambiguous": [
+     "leakage"
+    ],
+    "sha256": "98b4fe18bbcd75ae4d9e755120aefd7e8083a365e6453a7229a223f138c2ebd3"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC3_E01_p0.8125.jpg",
+    "name": "B11_FAC3_E01_p0.8125.jpg",
+    "gt": [],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "7a9097f120295f9fb1cff7b8eabae5b1628e7609fa1124c234925b3d8cdfb4fd"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/test/B11_FAC1_E03_p0.3125.jpg",
+    "name": "B11_FAC1_E03_p0.3125.jpg",
+    "gt": [],
+    "ambiguous": [
+     "crack"
+    ],
+    "sha256": "55f615216ce15f0334d2421259227bde602fc38c86fff35cad3bd3c029e69aa0"
+   }
+  ],
+  "real": [
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/15528_1.jpg",
+    "name": "P_15528_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "fae1a01949c227d8bde61a5dcfff9bdde7fb702936a3e5ca2c7effe5e9e58eea"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/10472_1.jpg",
+    "name": "P_10472_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "6e9e845cdbbcc93bcedf440851c85d8e82b037566833cd3a15b1295eccb71edc"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/18862_1.jpg",
+    "name": "P_18862_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "e2f6b5b4794e6bae20268ff8d1ba73ac433d3f3632eaa4e5b8749a729c89846f"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/16874_1.jpg",
+    "name": "P_16874_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "7d0b4bf4c0d0eaee90c28a2cc6eb9d182063a0608610024f731396c1c6a6cc77"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/14473_1.jpg",
+    "name": "P_14473_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "ab158ca6ed4147b3a7a95a660120df851288825c470db86ab6d48743c708c4bf"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/19025_1.jpg",
+    "name": "P_19025_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "2a19b8d98fde8c5b18e497ae0391d0c8fa85c4cfa4c5bd769c67a9beb4afef49"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/13702_1.jpg",
+    "name": "P_13702_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "41a3d9b66b4fb76a5898ee4db0ac447558bdc140c54dc478ad622438423539ab"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/12686_1.jpg",
+    "name": "P_12686_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "48f5f02878bd9142e276f9f4b2cedc2332507a319ba2d81704b54cf61de1a54b"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/14865_1.jpg",
+    "name": "P_14865_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "f655b66c057b81317d780b8d5faa997af6f368fa64121e7b168961d08a8bcafb"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/05356.jpg",
+    "name": "P_05356.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "a1f02fb1f3cf3363edb33468716aeaa01505663a80ae67fe251040a8f19d6628"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/02700.jpg",
+    "name": "P_02700.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c38fb6a7ca46c10f5dd9e84a9cda61857ce65020953acf26566db9962d12764d"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/16480_1.jpg",
+    "name": "P_16480_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "3cf5e51ba0bb1dad010ff1bd101eaef804256553669e328dadb1db074876fcbc"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/13557_1.jpg",
+    "name": "P_13557_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "36216506aeebb4c568db186b43c643395001258fe1e5f9d94f448b80705a8f52"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/01326.jpg",
+    "name": "P_01326.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "85d142d7d24e2ede61463ae371c481955e881384530ddae3fa3794d543f1e195"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/06426.jpg",
+    "name": "P_06426.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "19094fabce6560860e9705247245d9772cd814e2e194dc0f73a327ef50ef5434"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/06923.jpg",
+    "name": "P_06923.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "5650e1cea953007bf147dd48f6a8842c7ddbfb2ccefefa0f7def954e4ba84abf"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/18836_1.jpg",
+    "name": "P_18836_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "126d9ddda7b03983686a961e011f4e1d19062e9d1a1a1123ea47aba6073f5808"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/02211.jpg",
+    "name": "P_02211.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "3598622a9d2db2402af9ebe5753767253732af40283046311edc07cba045fe96"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/17511_1.jpg",
+    "name": "P_17511_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "dc96d63146937a75b1c4992f6af8449fd3f29e1c8c094417c3a1529a7a5874a0"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/09571.jpg",
+    "name": "P_09571.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "69f95aa7005b7722c8c14bbb5e1edda391966b62d64288f3bc63f9000627f57b"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/15155_1.jpg",
+    "name": "P_15155_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "6de816684e45a3e6f22ece63b910557db6b735aec86d5b52426de27bed61566e"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/19172_1.jpg",
+    "name": "P_19172_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "8d34e943377268a5923b3921e4086f8fea633a5715a8fc3b796b870762f00772"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/12594_1.jpg",
+    "name": "P_12594_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "67d32ed710f178a9953702cea1e0e31c2f8893b913a4131fcea5f0bf0b7aa17e"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/16251_1.jpg",
+    "name": "P_16251_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "3d56c006e927b832cd727e7690d2e6d609195749e6ccb204e3a53a4c31574558"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/11446_1.jpg",
+    "name": "P_11446_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "e002a04bc4d83a93e0c26631a541bb46dd00fd7f11a07929221b1e2067aa6b25"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/18489_1.jpg",
+    "name": "P_18489_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "6935fbc690d68b084666780026913eca199e5305adb17ecd2bfdf633faad518d"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/03272.jpg",
+    "name": "P_03272.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "98610435e9eb8b0ce9b5984413517b25751e39bd606417df1cda12dd4446b090"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/03267.jpg",
+    "name": "P_03267.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "5367a222f83bcc7acb76d8e5ec420dd4fb64b10dc8ac9092c023583201a610fb"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/12397_1.jpg",
+    "name": "P_12397_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "0690d52e94628f075e46e343feaa8d1b000d44b88ea291a213d1887ac8fa38cd"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Positive/12290_1.jpg",
+    "name": "P_12290_1.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": null
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "068b2ebe17a4e75c2e6882396dafd9cc60fe62ff74c360191b510327c6de7847"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/03212.jpg",
+    "name": "N_03212.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "a9b7f0bdecaec600671859d8b740724fc91fa37bb9a36ea07980d434f727c38b"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/17261.jpg",
+    "name": "N_17261.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "1f8249090ccdd270c794a62056d0544c84b29a7c577a8c553c99c13026f10a91"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/13731.jpg",
+    "name": "N_13731.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "8035f4d3fa867c97be8469387d1599ea6601d0b85b75970102b93633e30892f8"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/02310.jpg",
+    "name": "N_02310.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "eaaa1dfa677c253fa71733b592579b4c65e2ee7b85578391bb85816e19070cef"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/19334.jpg",
+    "name": "N_19334.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "cb920afa9a2c29fb4418d18bfb2701e8df43eff1cf015ad3762d1035bf15ef67"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/14077.jpg",
+    "name": "N_14077.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "992420de26f14b4f9d2363e8d48cf4e52cf85a5b6fdfa5c4495737b0f8149000"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/03017.jpg",
+    "name": "N_03017.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "1e769860b5744f0e1d11c132fe3b9d8a51cd1ec8527ca3f39f09d1fcf539130b"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/13401.jpg",
+    "name": "N_13401.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "e692b4ce16ac91b27d8f874310c5b724c737bc0a2811b96d5e5818623917ae7c"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/07227.jpg",
+    "name": "N_07227.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "7d600219ed409ba68a93e82e92e5cd3f9a07296b62ecec19fd4999bb46138ad7"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/02381.jpg",
+    "name": "N_02381.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "6bf342f35ee56035d3792e218c8aeea3870d6bce037d97d16b063dffabdad922"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/10586.jpg",
+    "name": "N_10586.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "0c3492da3901fc9c94f34a8cffa1f11c335aefbc35c137f5d16f879ba6274062"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/05267.jpg",
+    "name": "N_05267.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "e85feef6b0568762194d8b76fe1e3b3c8f19c303fadcd3a45cc44c1c83504444"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/09704.jpg",
+    "name": "N_09704.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "f677650c752672dabbb4d91d2c3f3402c1d738ea22e07993ccfca47e9c75bce3"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/12490.jpg",
+    "name": "N_12490.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "d22559731a8cd4cde8e6b9b3f574f25ebf96d1cda5f4896f1ee4d652b119446e"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/16650.jpg",
+    "name": "N_16650.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "183b7d4b469eca8f830e66cbba629e4b9db2f93cd7ed1878d495c55a0851d6ae"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/00719.jpg",
+    "name": "N_00719.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "086db7b11727a1c0200056b425ee6ff9b9b3ecf8cbbca5046b72be4f36bd01d9"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/13547.jpg",
+    "name": "N_13547.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "d3e26474b95f3700fe9acc799bc2f92f04e5e726053380b865f43bf792aed895"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/06370.jpg",
+    "name": "N_06370.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "cab7c83b080aae9b615bdc6145d35ceda08461389e9019f3a279a20f29c6117d"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/00236.jpg",
+    "name": "N_00236.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "f9c6b0b53b5a102efa037ec0410f831270153d3add7b8feabf9dde20bf4220bc"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/14298.jpg",
+    "name": "N_14298.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "66e348cb0a04acb13f13136ade69661c80b3c7feaad7044b095f1c16e52f4952"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/10689.jpg",
+    "name": "N_10689.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "64498d4a4860abc264726a6d13eb66c6f5ebd4543ee7840c5f564190c6e70a4b"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/05510.jpg",
+    "name": "N_05510.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "f774124976af8c6b03f5e1f7dac3e172ba9fc9e9f55cb9ae70ce3c4f6055c292"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/02303.jpg",
+    "name": "N_02303.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "73a3136d0f7231fe7efaef07ae4b7f6302d73a56ba639fddab94d0668a0501a4"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/08964.jpg",
+    "name": "N_08964.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "1ffdae62072db6040cacf6bb8b994f43cdbd37cdb091d995957e1275524937f2"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/00570.jpg",
+    "name": "N_00570.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "80005bf1de54645a4b0903fe094de3ffdd23f13956dfcc7510c4836acc34c880"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/11743.jpg",
+    "name": "N_11743.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "837ebf2d9b773659c042712b0faf0479fdc5e47f62e9f6d91595d1f592100f99"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/14757.jpg",
+    "name": "N_14757.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "eec6268ba92479ace778bbcd117eb4b99c66f7bb2d1e49f7df7cdadda7f7e31d"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/16545.jpg",
+    "name": "N_16545.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "51edbbcf9909a908d560ef859dd06b3247fcf620010c41e1b6d21b44a9c74cd3"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/10925.jpg",
+    "name": "N_10925.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "66d9d3d1c07c7f6910bddc6263dc81ac70556d2a7001b18b6285e18a6d342af3"
+   },
+   {
+    "image": "/home/amine/Project/ai_evaluation/datasets/ozgenel_concrete_crack_v2/extracted/Negative/09216.jpg",
+    "name": "N_09216.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "3658d77d07097f587fa7d99bc2fed208c487576d499941b3d130a636e2356117"
+   }
+  ],
+  "dev8": [
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B09_FAC4_E02_p0.91666667.jpg",
+    "name": "B09_FAC4_E02_p0.91666667.jpg",
+    "gt": [
+     {
+      "class_name": "crack",
+      "bbox": {
+       "x": 0.420391,
+       "y": 0.245833,
+       "w": 0.047812,
+       "h": 0.367778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "9bcbaeaa7c3aaa40e7cc2d7db3856f333c9f0e13704278faae5bdbf54c93de8a"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC4_E03_p0.75.jpg",
+    "name": "B10_FAC4_E03_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "leakage",
+      "bbox": {
+       "x": 0.715468,
+       "y": 0.08291699999999999,
+       "w": 0.118438,
+       "h": 0.362778
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "c78ea96c117eacd7affa3953b8431d5f287f20ee353c35a308c8c9338c843e04"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC2_E02_p0.75.jpg",
+    "name": "B10_FAC2_E02_p0.75.jpg",
+    "gt": [
+     {
+      "class_name": "abscission",
+      "bbox": {
+       "x": 0.24875,
+       "y": 0.3019445,
+       "w": 0.078594,
+       "h": 0.286389
+      }
+     }
+    ],
+    "ambiguous": [],
+    "sha256": "ea076bfa50f5ec66642f64d540250f6bf366b5fe796174115e3548ad47edf7a0"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC3_E03_p0.1875.jpg",
+    "name": "B10_FAC3_E03_p0.1875.jpg",
+    "gt": [
+     {
+      "class_name": "corrosion",
+      "bbox": {
+       "x": 0.13789099999999999,
+       "y": 0.281667,
+       "w": 0.038984,
+       "h": 0.201528
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "92f22812e94f0469b3188cb9dfa3e08ae0ec34685594bb3a2b84980b8e297e70"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC2_E03_p0.08333333.jpg",
+    "name": "B10_FAC2_E03_p0.08333333.jpg",
+    "gt": [
+     {
+      "class_name": "bulge",
+      "bbox": {
+       "x": 0.47312499999999996,
+       "y": 0.258889,
+       "w": 0.096094,
+       "h": 0.368472
+      }
+     }
+    ],
+    "ambiguous": [
+     "corrosion"
+    ],
+    "sha256": "216d66b0135ebb93f7f8fa8304d0711fea2b8a4217ec55a00f9081aee225513e"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B10_FAC1_E02_p0.5625.jpg",
+    "name": "B10_FAC1_E02_p0.5625.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "87cb9e4045d63b1e8f598199a244da1b3c67718722f340239baa063486cdcb3c"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B09_FAC4_E00_p0.75.jpg",
+    "name": "B09_FAC4_E00_p0.75.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "92e18781029bac76a766c368e652d49de3aa44815cf57e3cf4812330a77d3715"
+   },
+   {
+    "image": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/ai_eval_20261129/split/images/val/B09_FAC3_E02_p0.8125.jpg",
+    "name": "B09_FAC3_E02_p0.8125.jpg",
+    "gt": [],
+    "ambiguous": [],
+    "sha256": "a34da07b95b58c8b0915bcd9f0b094726920c5575278629e54ae4973dca94d3a"
+   }
+  ]
+ },
+ "notes": {
+  "dev8": "4 Dec. 2026: strategy selection subset from val (B09-B10): largest box per class + 3 random clean (seed 20261204). Never used for test claims."
+ }
+}

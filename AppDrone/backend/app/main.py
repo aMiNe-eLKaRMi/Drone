@@ -1,5 +1,6 @@
 import logging
 import traceback
+from contextlib import asynccontextmanager
 from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -7,18 +8,35 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
-from . import api, auth, files, business, simulator
+from . import api, auth, files, business, simulator, archive_gallery, run_map
 from . import nomenclature  # noqa: F401 — registers automatic code assignment
 from .config import settings
 from .database import SessionLocal
+from .ai import router as ai_router
+from .ai.service import engine as ai_engine
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # The worker runs only when the analysis is enabled and a key is present;
+    # tests drive the engine synchronously instead.
+    worker = settings.ai_analysis_enabled and bool(settings.groq_api_key.get_secret_value())
+    if worker:
+        ai_engine().start()
+    yield
+    if worker:
+        ai_engine().stop()
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Résidia — Gestion immobilière et maintenance",
     version="2.0.0",
     description="Inspections manuelles, suivi des biens et maintenance. Trois rôles et fichiers privés.",
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
-    redoc_url="/api/redoc",
+    # The interactive schema lists every route: not published in production.
+    docs_url=None if settings.environment == "production" else "/api/docs",
+    openapi_url=None if settings.environment == "production" else "/api/openapi.json",
+    redoc_url=None if settings.environment == "production" else "/api/redoc",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -99,7 +117,11 @@ def health():
 
 
 app.include_router(auth.router, prefix="/api")
+# Before the generic /{kind}/{ident}/… routes of the other routers.
+app.include_router(ai_router.router, prefix="/api")
 app.include_router(files.router, prefix="/api")
 app.include_router(business.router, prefix="/api")
 app.include_router(simulator.router, prefix="/api")
+app.include_router(archive_gallery.router, prefix="/api")
+app.include_router(run_map.router, prefix="/api")
 app.include_router(api.router, prefix="/api")

@@ -272,7 +272,8 @@ test("client : biens privés, rapport PDF, filtres et navigation mobile", async 
     .click();
   const downloaded = await downloadPromise;
   expect(downloaded.suggestedFilename()).toMatch(/\.pdf$/);
-  await page.goto("/app/inspections");
+  // Earlier runs publish more inspections (12 per page): search like a user.
+  await page.goto("/app/inspections?q=" + encodeURIComponent("Contrôle d’étanchéité"));
   await expect(
     page.getByRole("link", {
       name: "Contrôle d’étanchéité des façades",
@@ -285,6 +286,12 @@ test("client : biens privés, rapport PDF, filtres et navigation mobile", async 
       exact: true,
     }),
   ).toHaveCount(0);
+  // Isolation over every page, not only the filtered view.
+  const token = await page.evaluate(() => sessionStorage.getItem("residia.session"));
+  const all = await (await page.request.get("/api/inspections?page_size=100", { headers: { Authorization: `Bearer ${token}` } })).json();
+  expect(all.total).toBeLessThanOrEqual(100);
+  expect(all.items.map((i: any) => i.title)).not.toContain("Diagnostic humidité · Appartement A-202");
+  expect(all.items.map((i: any) => i.title)).toContain("Contrôle d’étanchéité des façades");
 });
 
 test("inspection manuelle avec anomalie et publication du PDF au client concerné", async ({

@@ -1,0 +1,45 @@
+MISSION_ID 09c513d3-c490-4ea8-a404-4bd13d0d66d0
+PLAN planned 3
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE running sorties 2
+STATE stop_requested sorties 2
+STATE stop_requested sorties 2
+STATE stop_requested sorties 2
+STATE stop_requested sorties 2
+STATE stop_requested sorties 2
+STATE stop_requested sorties 2
+STATE finished sorties 2
+VERDICT PASSED {"mission_id": "09c513d3-c490-4ea8-a404-4bd13d0d66d0", "status": "finished", "sorties": [{"run_id": "full_inspection_20261203_222337_13307", "mission": "succeeded", "stop_reason": "all_inspection_waypoints_and_revisits_completed", "landing": "landed_on_H", "horizontal_error_m": 0.0679116926080351, "disarm_confirmed": true, "points": {"status": "completed", "completed_points": 3, "planned_points": 3}}, {"run_id": "full_inspection_20261203_223220_15916", "mission": "succeeded", "stop_reason": "all_inspection_waypoints_and_revisits_completed", "landing": "landed_on_H", "horizontal_error_m": 0.17984381383784745, "disarm_confirmed": true, "points": {"status": "completed", "completed_points": 2, "planned_points": 2}}], "verdict": "PASSED"}
+exit=0

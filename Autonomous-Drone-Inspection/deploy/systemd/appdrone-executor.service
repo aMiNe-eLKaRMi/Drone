@@ -1,0 +1,18 @@
+[Unit]
+Description=AppDrone Saada mission executor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/amine/Project/Autonomous-Drone-Inspection
+ExecStart=/usr/bin/python3 /home/amine/Project/Autonomous-Drone-Inspection/scripts/appdrone_executor.py --root /home/amine/Project/Autonomous-Drone-Inspection --secret-file /home/amine/Project/AppDrone/data/simulator_executor.secret
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib
+
+[Install]
+WantedBy=default.target

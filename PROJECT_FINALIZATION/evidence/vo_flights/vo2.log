@@ -1,0 +1,23 @@
+MISSION_ID 5084b094-2688-4a9e-b36a-2a602b5e2574
+PLAN planned 3
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE running sorties 1
+STATE finished sorties 1
+VERDICT FAILED {"mission_id": "5084b094-2688-4a9e-b36a-2a602b5e2574", "status": "finished", "sorties": [{"run_id": "full_inspection_20261203_224549_19641", "mission": "succeeded", "stop_reason": "sensor_height_inconsistent_with_px4_on_ground", "landing": "unconfirmed", "horizontal_error_m": 0.07054727136365589, "disarm_confirmed": false, "points": {"status": "completed", "completed_points": 3, "planned_points": 3}}], "verdict": "FAILED"}
+exit=1

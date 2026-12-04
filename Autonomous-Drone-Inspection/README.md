@@ -69,7 +69,7 @@ Autonomous-Drone-Inspection/
 ├── gazebo_simulation/      # PX4 worlds, earthen facade, and legacy obstacle worlds
 ├── knowledge_base/         # Defect taxonomy JSON, prompts YAML & reference crops
 ├── models/                 # Cached CLIP embeddings & trained YOLO weights
-├── results/                # 6-condition sweep logs, Table 4 summaries & Figure 6 plots
+├── results/                # 6-condition sweep logs and figures (see results/README.md: earlier Table 4 values were NOT measured)
 ├── rosbags/                # Flight bags, including migrated legacy evidence
 ├── scripts/
 │   ├── simulation/         # PX4 launch, flight, camera bridge, curated recorder, cleanup tools
@@ -97,8 +97,11 @@ Ensure the host Ubuntu machine has the [NVIDIA Container Toolkit](https://docs.n
 Before running the master script, you must place the trained weights and the custom map exactly in the following directories (the script will refuse to run without them):
 
 *   **YOLOv11s Weights:**
-    Place the `.pt` file containing the weights trained by the Data Lead here:
-    `models/yolo/yolo_earthen_v11.pt`
+    The deployed weights are set by `yolo_weights_path` in
+    `src/uas_earthen_inspection/config/inspection_params.yaml`
+    (since 30 Nov 2026: `models/yolo/yolo_saada_ft1.pt`, measured mAP50 0.690 on
+    held-out buildings B11-B16; the former `yolo_earthen_v11.pt`, kept, measured 0.0021;
+    see the project finalisation report 04_AI_EVALUATION.md).
     *(The YOLO detection node will automatically lazy-load this file into the AI container's VRAM).*
 
 *   **Custom Houses GLB Map:**

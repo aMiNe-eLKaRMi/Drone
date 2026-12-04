@@ -1,0 +1,2 @@
+{"cycle": 1, "exit_code": 2, "duration_s": 2, "host_clean_after": true, "free_c_gb": "58", "run": "none", "outcome": "no_run_directory", "cause": "le lanceur n’a créé aucun run"}
+{"cycle": 2, "exit_code": 2, "duration_s": 2, "host_clean_after": true, "free_c_gb": "58", "run": "none", "outcome": "no_run_directory", "cause": "le lanceur n’a créé aucun run"}

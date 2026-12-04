@@ -15,6 +15,7 @@ import rclpy
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformListener, TransformException
 from rclpy.node import Node
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
 from sensor_msgs.msg import Image
 from std_msgs.msg import String, Int32
 from cv_bridge import CvBridge, CvBridgeError
@@ -82,11 +83,13 @@ class PerWaypointCaptureNode(Node):
                 self.save_frames = False
 
         # Subscribers
+        camera_qos = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=1,
+                                reliability=ReliabilityPolicy.RELIABLE)
         self.sub_rgb = self.create_subscription(
-            Image, self.rgb_topic, self.rgb_callback, 10
+            Image, self.rgb_topic, self.rgb_callback, camera_qos
         )
         self.sub_depth = self.create_subscription(
-            Image, self.depth_topic, self.depth_callback, 10
+            Image, self.depth_topic, self.depth_callback, camera_qos
         )
         self.sub_trigger = self.create_subscription(
             Int32, self.trigger_topic, self.waypoint_reached_callback, 10

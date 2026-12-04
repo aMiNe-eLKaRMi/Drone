@@ -1,0 +1,16 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=Recreate AppDrone containers whose WSL bind mounts are empty after boot
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/amine/Project/AppDrone
+ExecStartPre=/bin/sleep 20
+ExecStart=/home/amine/Project/AppDrone/scripts/ensure_docker_mounts.sh
+TimeoutStartSec=600
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

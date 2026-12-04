@@ -1,0 +1,14 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète D5 avec arrêt
+e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète D5 avec arrêt
+MISSION_ID 2ba91f10-3aad-4e6a-9ef8-b603dd3b678c
+
+RESULT {"mission":"2ba91f10-3aad-4e6a-9ef8-b603dd3b678c","codes":["D5"],"expected":["SAADA-PREVIEW-42-B04-E01-A01"],"state":"finished","runs":["full_inspection_20261128_210730_6043"],"stop":"operator_requested_return_to_H","return":"returned","landing":"landed_on_H","error_m":0.02731114076915238,"disarm":true,"export":"csv_only","photos":3}
+
+IMPORTED_INSPECTIONS []
+
+  Slow test file: e2e/saada-chain-codes.spec.ts (9.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (9.6m)

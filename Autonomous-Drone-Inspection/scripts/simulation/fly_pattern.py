@@ -16,7 +16,6 @@ Env: MAVROS_NS (default /uas1; /uas1/mavros is normalized to /uas1), FLY_PATTERN
 from __future__ import annotations
 
 from datetime import datetime
-import argparse
 import math
 import os
 from pathlib import Path
@@ -168,7 +167,7 @@ class RosbagRecorder:
                 'w', encoding='utf-8'
             )
             env = dict(os.environ)
-            env['FASTRTPS_DEFAULT_PROFILES_FILE'] = '/home/uas/fastdds_udp.xml'
+            env['FASTRTPS_DEFAULT_PROFILES_FILE'] = '/home/uas/docker/fastdds_udp.xml'
             self._process = subprocess.Popen(
                 cmd,
                 env=env,

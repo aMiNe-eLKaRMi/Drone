@@ -1,0 +1,46 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète L13+L14
+e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète L13+L14
+MISSION_ID beb057c4-7ea9-4b32-a365-d189e11af98a
+
+RESULT {"mission":"beb057c4-7ea9-4b32-a365-d189e11af98a","codes":["L13","L14"],"expected":["SAADA-PREVIEW-42-B12-E03-A01","SAADA-PREVIEW-42-B12-E03-A02"],"state":"finished","runs":["full_inspection_20261130_202733_25763","full_inspection_20261130_203856_29062"],"stop":"operator_requested_return_to_H","return":"returned","landing":"landed_on_H","error_m":0.056030183866861046,"disarm":false,"export":"csv_only","photos":0}
+
+IMPORTED_INSPECTIONS []
+
+  1) e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète L13+L14 ──────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       98 |
+       99 |   expect(st.landing_result?.status).toBe("landed_on_H");
+    > 100 |   expect(st.disarm_confirmed).toBe(true);
+          |                               ^
+      101 |   // A mission may legitimately need several sorties (memory or battery
+      102 |   // reserve return, then resume). That is acceptable only if EVERY sortie
+      103 |   // ended on the H, disarmed, and the mission finished.
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-chain-codes.spec.ts:100:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-sensor/saada-chain-codes-chaîne-complète-L13-L14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-sensor/saada-chain-codes-chaîne-complète-L13-L14/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-sensor/saada-chain-codes-chaîne-complète-L13-L14/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/claude-1000/-home-amine-Project/ea8cb2d0-9e75-4ecb-b36d-b222e1d39459/scratchpad/pw-sensor/saada-chain-codes-chaîne-complète-L13-L14/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  Slow test file: e2e/saada-chain-codes.spec.ts (14.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-chain-codes.spec.ts:17:1 › chaîne complète L13+L14 ───────────────────────────────────

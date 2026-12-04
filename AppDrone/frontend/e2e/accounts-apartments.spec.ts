@@ -25,7 +25,11 @@ test("utilisateurs : création, modification, désactivation refusée côté ser
   await page.getByLabel("Adresse email").fill(`tech.${stamp}@residia-test.ma`);
   await page.getByLabel("Téléphone").fill("+212 600 000 999");
   await page.getByLabel("Spécialité").fill("Façades");
+  // Wait for the server's answer: navigating while the POST is in flight
+  // reloaded the list before the row existed (intermittent, 29 Nov).
+  const created = page.waitForResponse(r => r.request().method() === "POST" && /\/api\/users$/.test(new URL(r.url()).pathname));
   await page.getByRole("dialog").getByRole("button", { name: "Enregistrer", exact: true }).click();
+  expect((await created).status()).toBeLessThan(300);
   const formError = page.getByRole("dialog").getByRole("alert");
   if (await formError.isVisible({ timeout: 2_000 }).catch(() => false)) console.log("FORM_ERROR", await formError.innerText());
   const done = page.getByRole("button", { name: "Terminer", exact: true });
@@ -35,6 +39,8 @@ test("utilisateurs : création, modification, désactivation refusée côté ser
 
   // Désactivation d'un compte existant (Nora), refus de connexion, réactivation.
   expect(await apiLogin(page, "nora@residia.demo")).toBe(200);
+  // Test runs add technicians (12 per page, newest first): search like a user.
+  await page.goto("/app/technicians?q=Nora");
   await page.getByText("Nora Mansouri").first().click();
   await page.getByRole("button", { name: "Modifier", exact: true }).click();
   await page.getByRole("checkbox", { name: /Compte actif/ }).uncheck();
@@ -50,7 +56,8 @@ test("utilisateurs : création, modification, désactivation refusée côté ser
 
 test("client possédant plusieurs appartements Saada : association, accès et dissociation", async ({ page, browser }) => {
   await loginAs(page, "admin@residia.demo");
-  await page.goto("/app/clients");
+  // Test runs add clients (12 per page, newest first): search like a user.
+  await page.goto("/app/clients?q=Omar");
   await page.getByText("Omar Alami").first().click();
   await expect(page.getByRole("heading", { name: "Appartements Saada associés" })).toBeVisible();
   const panel = page.locator(".saada-client-apartment-list");

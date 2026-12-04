@@ -20,7 +20,7 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import CameraInfo, Image, PointCloud2
 from sensor_msgs_py import point_cloud2 as pc2
-from std_msgs.msg import Bool
+from std_msgs.msg import Bool, Header
 from tf2_ros import Buffer, TransformException, TransformListener
 from mavros_msgs.msg import State
 from rosgraph_msgs.msg import Clock
@@ -36,6 +36,7 @@ EXPECTED_TYPES = {
     '/camera/depth/image_raw': 'sensor_msgs/msg/Image',
     '/points': 'sensor_msgs/msg/PointCloud2',
     '/points_clean': 'sensor_msgs/msg/PointCloud2',
+    '/depth/image_heartbeat': 'std_msgs/msg/Header',
     '/octomap_point_cloud_centers': 'sensor_msgs/msg/PointCloud2',
     '/planned_path': 'nav_msgs/msg/Path',
     '/navigation/goal': 'geometry_msgs/msg/PoseStamped',
@@ -91,15 +92,27 @@ class CommunicationPreflight(Node):
         self._publish(False)
 
         qos_be = QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT)
+        qos_image = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE)
+        qos_cloud = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.create_subscription(Clock, '/clock', lambda m: self._sample('/clock', m, 'clock'), qos_be)
         self.create_subscription(State, '/uas1/state', self._state_cb, 10)
         self.create_subscription(PoseStamped, '/uas1/local_position/pose', self._pose_cb, qos_be)
-        self.create_subscription(Image, '/camera/color/image_raw', lambda m: self._sample('/camera/color/image_raw', m, 'image'), 10)
+        # Images use a reliable one-sample history at the bridge. Acquisition
+        # freshness remains an explicit preflight condition below.
+        self.create_subscription(Image, '/camera/color/image_raw', lambda m: self._sample('/camera/color/image_raw', m, 'image'), qos_image)
         self.create_subscription(CameraInfo, '/camera/color/camera_info', lambda m: self._sample('/camera/color/camera_info', m, 'camera_info'), 10)
         self.create_subscription(Path, '/planned_path', lambda m: self._sample('/planned_path', m, 'path'), 10)
         if self.require_depth:
-            self.create_subscription(PointCloud2, '/points', lambda m: self._sample('/points', m, 'cloud'), 10)
-            self.create_subscription(PointCloud2, '/points_clean', self._clean_cloud_cb, 10)
+            # PointCloud2 follows sensor-data QoS at the bridge. Freshness is
+            # checked explicitly below; this subscriber must remain compatible.
+            self.create_subscription(PointCloud2, '/points', lambda m: self._sample('/points', m, 'cloud'), qos_cloud)
+            # Match the sensor publisher explicitly; a reliable default here
+            # is incompatible with BEST_EFFORT point-cloud delivery.
+            self.create_subscription(PointCloud2, '/points_clean', self._clean_cloud_cb, qos_cloud)
+            self.create_subscription(
+                Header, '/depth/image_heartbeat',
+                lambda m: self._sample('/depth/image_heartbeat', m, 'depth_heartbeat'),
+                qos_cloud)
             map_qos = QoSProfile(
                 depth=1,
                 reliability=ReliabilityPolicy.RELIABLE,
@@ -123,6 +136,8 @@ class CommunicationPreflight(Node):
     @staticmethod
     def _stamp(msg) -> int:
         stamp = getattr(getattr(msg, 'header', None), 'stamp', None)
+        if stamp is None:
+            stamp = getattr(msg, 'stamp', None)
         if stamp is None:
             stamp = getattr(msg, 'clock', None)
         if stamp is None:
@@ -192,6 +207,7 @@ class CommunicationPreflight(Node):
             required.update({
                 '/points': (1, 1),
                 '/points_clean': (1, 1),
+                '/depth/image_heartbeat': (1, 1),
                 '/octomap_point_cloud_centers': (1, 1),
             })
         for topic, expected in EXPECTED_TYPES.items():
@@ -227,6 +243,7 @@ class CommunicationPreflight(Node):
             required_rates.update({
                 '/points': 1.0,
                 '/points_clean': 1.0,
+                '/depth/image_heartbeat': 1.0,
                 '/octomap_point_cloud_centers': 0.1,
             })
         now = time.monotonic()

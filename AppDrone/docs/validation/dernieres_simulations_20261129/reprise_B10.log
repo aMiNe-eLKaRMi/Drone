@@ -1,0 +1,51 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/saada-building-resume.spec.ts:20:1 › reprise bâtiment jusqu'à couverture complète 42701050
+e2e/saada-building-resume.spec.ts:20:1 › reprise bâtiment jusqu'à couverture complète 42701050
+EVENT {"step":"avant","status":"recovery_required","checkpoint":{"completed":23,"total":112},"runs":["full_inspection_20261129_151623_23712"]}
+
+EVENT {"status":"running","checkpoint":{"completed":23,"total":112},"run":"full_inspection_20261129_151623_23712","run_mission":"navigation_failed","stop":"landing_outside_H","landing":"outside_H","error_m":38.361539075241936,"disarm":true,"video":"not_recorded"}
+
+EVENT {"status":"running","checkpoint":{"completed":23,"total":112},"run":"full_inspection_20261129_154313_29508","video":"not_recorded"}
+
+EVENT {"status":"failed","checkpoint":{"completed":112,"total":112},"run":"full_inspection_20261129_154313_29508","run_mission":"navigation_failed","stop":"frame_sync_invalid: physical:no_acquisition_interpolation_bracket:target=1112.296000,samples=1,range=[1112.372000,1112.372000]","landing":"landed_on_H","error_m":0.03291536047917946,"disarm":true,"video":"failed"}
+
+EVENT {"step":"fin","status":"failed","checkpoint":{"completed":112,"total":112},"runs":[{"run":"full_inspection_20261129_151623_23712","mission":"navigation_failed","stop":"landing_outside_H","landing":"outside_H","error_m":38.361539075241936,"disarm":true,"photographed":23,"video":"not_recorded"},{"run":"full_inspection_20261129_154313_29508","mission":"navigation_failed","stop":"frame_sync_invalid: physical:no_acquisition_interpolation_bracket:target=1112.296000,samples=1,range=[1112.372000,1112.372000]","landing":"landed_on_H","error_m":0.03291536047917946,"disarm":true,"photographed":89,"video":"failed"}]}
+
+  1) e2e/saada-building-resume.spec.ts:20:1 › reprise bâtiment jusqu'à couverture complète 42701050 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "finished"
+    Received: "failed"
+
+      65 |   await page.screenshot({ path: path.join(evidenceDir, `reprise-${missionId.slice(0, 8)}-fin.png`), fullPage: true });
+      66 |   const cp = checkpoint();
+    > 67 |   expect(s.status).toBe("finished");
+         |                    ^
+      68 |   expect(cp.completed).toBe(cp.total);
+      69 | });
+      70 |
+        at /home/amine/Project/AppDrone/frontend/e2e/saada-building-resume.spec.ts:67:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/saada-building-resume-repr-a8966-ouverture-complète-42701050/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/saada-building-resume-repr-a8966-ouverture-complète-42701050/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/saada-building-resume-repr-a8966-ouverture-complète-42701050/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/saada-building-resume-repr-a8966-ouverture-complète-42701050/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  Slow test file: e2e/saada-building-resume.spec.ts (22.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/saada-building-resume.spec.ts:20:1 › reprise bâtiment jusqu'à couverture complète 42701050 ─
+EXIT 1

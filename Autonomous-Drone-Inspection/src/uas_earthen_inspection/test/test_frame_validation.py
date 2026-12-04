@@ -67,22 +67,30 @@ def test_airborne_at_height_allowed_and_landing_rejected(gate):
     assert gate.flight_rejection_reason(header(gate))
 
 
-def test_detector_never_invoked_for_rejected_frame():
-    from uas_earthen_inspection.detection_node import DetectionNode
-    sent = []
-    def forbidden(*args):
-        raise AssertionError('Invalid frame reached inference')
-    detector = SimpleNamespace(
-        frame_gate=SimpleNamespace(flight_rejection_reason=lambda _: 'vehicle on ground'),
-        detector=SimpleNamespace(detect=forbidden),
-        _publish_inference_result=lambda *args: None,
-        get_logger=lambda: SimpleNamespace(warning=lambda _: None),
-        pub_detections=SimpleNamespace(publish=sent.append))
+def _validation_fake(**extra):
+    from types import MethodType
+    from uas_earthen_inspection.capture_validation_node import CaptureValidationNode
+    results, sent = [], []
+    fake = SimpleNamespace(get_logger=lambda: SimpleNamespace(warning=lambda _: None, info=lambda _: None),
+        inference_result_pub=SimpleNamespace(publish=results.append),
+        pub_detections=SimpleNamespace(publish=sent.append), **extra)
+    for name in ('_reject', '_publish', '_drain_pending_frames', '_process_frame'):
+        if name not in extra:
+            setattr(fake, name, MethodType(getattr(CaptureValidationNode, name), fake))
+    return CaptureValidationNode, fake, results, sent
+
+
+def test_rejected_frame_is_acknowledged_as_invalid_without_any_model():
+    import json
+    node, fake, results, sent = _validation_fake(
+        frame_gate=SimpleNamespace(flight_rejection_reason=lambda _: 'vehicle on ground'))
     frame = Image()
     frame.header.frame_id = 'camera'
-    DetectionNode.frame_callback(detector, frame)
-    assert len(sent) == 1 and not sent[0].detections
-    assert sent[0].header == frame.header
+    node.frame_callback(fake, frame)
+    assert len(sent) == 1 and not sent[0].detections and sent[0].header == frame.header
+    result = json.loads(results[0].data)
+    assert result['valid'] is False and result['reason'] == 'vehicle on ground'
+    assert result['onboard_inference'] is False
 
 
 def test_nonfinite_vehicle_pose_rejected(gate):
@@ -110,28 +118,23 @@ def test_capture_rejects_translation_and_rotation(gate, angular):
     assert gate.flight_rejection_reason(header(gate)) == 'camera moving or rotating'
 
 
-def test_rgb_waits_for_matching_depth_before_inference():
+def test_rgb_waits_for_matching_depth_before_validation():
     import time
     from collections import deque
-    from types import MethodType
-    from uas_earthen_inspection.detection_node import DetectionNode
-    processed, rejected = [], []
-    fake = SimpleNamespace(_publish_inference_result=lambda *args: None, pending_frames=deque(), depth_frames=deque(), capture_pair_wait_s=1.,
+    processed = []
+    node, fake, results, rejected = _validation_fake(pending_frames=deque(), depth_frames=deque(), capture_pair_wait_s=1.,
         frame_gate=SimpleNamespace(flight_rejection_reason=lambda _: None, max_capture_depth_skew_s=.1),
-        get_logger=lambda: SimpleNamespace(warning=lambda _: None, debug=lambda _: None),
-        pub_detections=SimpleNamespace(publish=rejected.append),
         _process_frame=lambda frame, depth: processed.append((frame, depth)))
-    fake._drain_pending_frames = MethodType(DetectionNode._drain_pending_frames, fake)
     frame, depth = Image(), Image()
     frame.header.stamp.sec = depth.header.stamp.sec = 4
     old_depth = Image()
     old_depth.header.stamp.sec = 1
     fake.depth_frames.append(old_depth)
-    DetectionNode.frame_callback(fake, frame)
+    node.frame_callback(fake, frame)
     assert not processed and not rejected
-    DetectionNode._captured_depth_callback(fake, depth)
+    node._captured_depth_callback(fake, depth)
     assert processed == [(frame, depth)] and not rejected
-    # Missing depth times out with an empty acknowledgement, never inference.
+    # Missing depth times out with an explicit invalid acknowledgement.
     frame2 = Image()
     frame2.header.stamp.sec = 8
     fake.pending_frames.append((frame2, time.monotonic()-2))

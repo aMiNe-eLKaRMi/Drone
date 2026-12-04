@@ -1,0 +1,104 @@
+{
+  "note": "live voxels reconstructed from collision-box faces (no OctoMap in bags)",
+  "summary": {
+    "cases": 2,
+    "median_s": 42.783,
+    "p95_s": 55.847,
+    "max_s": 55.847,
+    "success_rate": 0.5,
+    "budget_s": 45.0
+  },
+  "results": [
+    {
+      "run": "full_inspection_20261130_213641_45004",
+      "drift": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "worker": "thread-legacy",
+      "gil_duty": 0.8,
+      "start": [
+        -30.586423873901367,
+        85.19524383544922,
+        9.935194969177246
+      ],
+      "goal": [
+        0.007086147724656655,
+        0.07200207933641423,
+        4.288289556483526
+      ],
+      "live_voxels": 135088,
+      "pruned": 118223,
+      "elapsed_s": 55.847,
+      "within_budget": false,
+      "found": true,
+      "strategy": "astar_inspection_margin",
+      "attempts": [
+        {
+          "status": "deadline",
+          "elapsed_s": 31.329,
+          "expanded": 21792
+        },
+        {
+          "status": "deadline",
+          "elapsed_s": 2.1626,
+          "expanded": 800
+        },
+        {
+          "status": "deadline",
+          "elapsed_s": 2.1276,
+          "expanded": 672
+        },
+        {
+          "status": "deadline",
+          "elapsed_s": 2.0238,
+          "expanded": 800
+        },
+        {
+          "status": "deadline",
+          "elapsed_s": 2.1169,
+          "expanded": 768
+        },
+        {
+          "status": "found",
+          "elapsed_s": 16.0484,
+          "expanded": 6667
+        }
+      ]
+    },
+    {
+      "run": "full_inspection_20261130_231839_72202",
+      "drift": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "worker": "thread-legacy",
+      "gil_duty": 0.8,
+      "start": [
+        -52.94222595496078,
+        85.5471085678019,
+        9.849404019889468
+      ],
+      "goal": [
+        0.014422331408603384,
+        0.2950906604514216,
+        4.193402858654756
+      ],
+      "live_voxels": 199045,
+      "pruned": 143945,
+      "elapsed_s": 29.719,
+      "within_budget": true,
+      "found": true,
+      "strategy": "astar_return_margin",
+      "attempts": [
+        {
+          "status": "found",
+          "elapsed_s": 29.7045,
+          "expanded": 13317
+        }
+      ]
+    }
+  ]
+}

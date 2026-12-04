@@ -1,0 +1,48 @@
+
+Running 4 tests using 1 worker
+
+[1/4] e2e/accounts-apartments.spec.ts:18:1 › utilisateurs : création, modification, désactivation refusée côté serveur, réactivation
+[2/4] e2e/accounts-apartments.spec.ts:57:1 › client possédant plusieurs appartements Saada : association, accès et dissociation
+  1) e2e/accounts-apartments.spec.ts:57:1 › client possédant plusieurs appartements Saada : association, accès et dissociation 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByText('Omar Alami').first()
+
+
+      58 |   await loginAs(page, "admin@residia.demo");
+      59 |   await page.goto("/app/clients");
+    > 60 |   await page.getByText("Omar Alami").first().click();
+         |                                              ^
+      61 |   await expect(page.getByRole("heading", { name: "Appartements Saada associés" })).toBeVisible();
+      62 |   const panel = page.locator(".saada-client-apartment-list");
+      63 |   const pick = async (building: string, apartment: string, on: boolean) => {
+        at /home/amine/Project/AppDrone/frontend/e2e/accounts-apartments.spec.ts:60:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/accounts-apartments-client-ebe67-ation-accès-et-dissociation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/accounts-apartments-client-ebe67-ation-accès-et-dissociation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/accounts-apartments-client-ebe67-ation-accès-et-dissociation/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/accounts-apartments-client-ebe67-ation-accès-et-dissociation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/4] e2e/forms-notifications.spec.ts:12:1 › formulaire : données invalides refusées et double clic sans doublon
+[4/4] e2e/forms-notifications.spec.ts:33:1 › notifications : liste et marquage comme lues
+e2e/forms-notifications.spec.ts:33:1 › notifications : liste et marquage comme lues
+UNREAD_BEFORE 15
+
+UNREAD_AFTER 0
+
+  1 failed
+    e2e/accounts-apartments.spec.ts:57:1 › client possédant plusieurs appartements Saada : association, accès et dissociation 
+  3 passed (52.8s)

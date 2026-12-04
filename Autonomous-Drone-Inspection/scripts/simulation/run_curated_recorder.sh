@@ -3,7 +3,7 @@
 set -Eeo pipefail
 
 source /opt/ros/humble/setup.bash
-export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/fastdds_udp.xml
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/uas/docker/fastdds_udp.xml
 
 BAG_ROOT="${FLY_PATTERN_BAG_DIR:-/home/uas/rosbags}"
 BAG_NAME="${UAS_BAG_NAME:-nav_run_$(date +%Y%m%d_%H%M%S)}"

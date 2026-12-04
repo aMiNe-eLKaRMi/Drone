@@ -1,0 +1,63 @@
+
+Running 4 tests using 1 worker
+
+[1/4] e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées
+  1) e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.') with timeout 20000ms
+      - waiting for getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.')
+
+
+       5 |   await login(page);
+       6 |   await page.goto("/app/inspections");
+    >  7 |   await expect(page.getByText("L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.")).toBeVisible({ timeout: 20_000 });
+         |                                                                                                         ^
+       8 |   await page.getByRole("radio", { name: /Bâtiments/ }).click();
+       9 |   await page.getByRole("checkbox", { name: /SAADA-PREVIEW-42-B01/ }).check();
+      10 |   await expect(page.getByRole("button", { name: "Calculer le plan", exact: true })).toBeDisabled();
+        at /home/amine/Project/AppDrone/frontend/e2e/executor-offline.spec.ts:7:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/4] e2e/saada-apartment-scope.spec.ts:46:1 › deux logements du même étage, séparément puis ensemble, et rez-de-chaussée
+e2e/saada-apartment-scope.spec.ts:46:1 › deux logements du même étage, séparément puis ensemble, et rez-de-chaussée
+PLAN C5 {"missionId":"887e6554-eb67-45ba-9b1a-c56b98dcdb89","points":4,"facades":["SAADA-PREVIEW-42-B03-FAC1","SAADA-PREVIEW-42-B03-FAC4"],"associations":["primary","primary","primary","primary"]}
+
+PLAN C6 {"missionId":"f1142778-411a-4448-a6b8-85999e3b2f61","points":4,"facades":["SAADA-PREVIEW-42-B03-FAC2","SAADA-PREVIEW-42-B03-FAC1"],"associations":["primary","primary","primary","primary"]}
+
+PLAN C5+C6 {"missionId":"6d3f030d-c36e-43ec-99d2-3324f159d1f5","points":8,"facades":["SAADA-PREVIEW-42-B03-FAC2","SAADA-PREVIEW-42-B03-FAC1","SAADA-PREVIEW-42-B03-FAC4"],"associations":["primary","primary","primary","primary","primary","primary","primary","primary"]}
+
+PLAN C1 {"missionId":"d16c11ff-0717-4421-97bc-990481fbcb84","points":3,"facades":["SAADA-PREVIEW-42-B03-FAC1","SAADA-PREVIEW-42-B03-FAC4"],"associations":["to_confirm","to_confirm","to_confirm"]}
+
+[3/4] e2e/saada-apartment-scope.spec.ts:78:1 › sélection bâtiment : couverture complète inchangée
+e2e/saada-apartment-scope.spec.ts:78:1 › sélection bâtiment : couverture complète inchangée
+PLAN B03 303403cb-1bb5-46c7-af36-4690398a2f5d 84
+
+[4/4] e2e/saada-apartment-scope.spec.ts:88:1 › sélection résidence : mêmes 1 628 vues que la campagne terminée
+e2e/saada-apartment-scope.spec.ts:88:1 › sélection résidence : mêmes 1 628 vues que la campagne terminée
+PLAN RESIDENCE 06ac3051-e0ab-45ac-b577-1f73818da42a 1628 campaign 1628 unavailable 0
+
+  1 failed
+    e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées 
+  3 passed (52.8s)

@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import {
   Activity,
+  BrainCircuit,
   Bell,
   Building2,
   CalendarCheck2,
@@ -44,6 +45,7 @@ export const pageTitles: Record<string, string> = {
   apartments: "Appartements",
   purchases: "Achats & propriétaires",
   inspections: "Inspections",
+  "inspections-terrain": "Inspections terrain",
   anomalies: "Anomalies",
   tickets: "Signalements",
   interventions: "Interventions",
@@ -51,6 +53,7 @@ export const pageTitles: Record<string, string> = {
   notifications: "Notifications",
   audit: "Journal d’activité",
   profil: "Mon profil",
+  "analyse-ia": "Analyse intelligente",
 };
 const iconMap: Record<string, typeof Building2> = {
   clients: Users,
@@ -66,6 +69,7 @@ const iconMap: Record<string, typeof Building2> = {
   // and crashed (React #130) right after login.
   reopens: CalendarCheck2,
   "inspections-terrain": CalendarCheck2,
+  "analyse-ia": BrainCircuit,
 };
 
 export function Layout() {
@@ -94,7 +98,7 @@ export function Layout() {
   const groups = admin
     ? [
         { title: "RÉSIDENCE", items: ["saada"] },
-        { title: "INSPECTIONS & RÉSULTATS", items: ["inspections", "inspections-terrain", "anomalies", "reports"] },
+        { title: "INSPECTIONS & RÉSULTATS", items: ["inspections", "inspections-terrain", "analyse-ia", "anomalies", "reports"] },
         { title: "CLIENTS & INTERVENTIONS", items: ["clients", "technicians", "interventions"] },
       ]
     : tech

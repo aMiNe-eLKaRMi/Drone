@@ -1,0 +1,33 @@
+{
+ "mission_id": "d266ebf6-3a3a-4a54-a4da-399240c67c02",
+ "status": "recovery_required",
+ "sorties": [
+  {
+   "run_id": "full_inspection_20261201_102753_1936",
+   "mission": "succeeded",
+   "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+   "landing": "landed_on_H",
+   "horizontal_error_m": 0.03285355561007912,
+   "disarm_confirmed": true,
+   "points": {
+    "status": "completed",
+    "completed_points": 6,
+    "planned_points": 6
+   }
+  },
+  {
+   "run_id": "full_inspection_20261201_103742_5235",
+   "mission": "startup_failed",
+   "stop_reason": "navigation_launch_not_started",
+   "landing": null,
+   "horizontal_error_m": null,
+   "disarm_confirmed": false,
+   "points": {
+    "status": "incomplete",
+    "completed_points": 0,
+    "planned_points": 0
+   }
+  }
+ ],
+ "verdict": "FAILED"
+}

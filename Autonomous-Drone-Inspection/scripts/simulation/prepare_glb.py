@@ -13,6 +13,44 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'navigation'))
 from safety.obstacles import multiply, transform
 
 
+# The six Enduit primitives used only by Saada's roof/parapet detail meshes
+# have UVs into the black, unused part of the per-building Details atlas.
+# Use the matching plaster albedo as a flat linear PBR factor for those faces;
+# all facade, window, wood, metal, rust, texture, and collision data is retained.
+PARAPET_ENDUIT_BASE_COLOR = [0.716, 0.680, 0.627, 1.0]
+
+
+def fix_parapet_enduit_materials(document):
+    """Replace black-atlas sampling on the small Enduit parapet submeshes."""
+    changed = []
+    for node in document.get('nodes', []):
+        if not re.fullmatch(r'Details_preview_B\d{3}', node.get('name', '')):
+            continue
+        if 'mesh' not in node:
+            continue
+        for primitive in document['meshes'][node['mesh']].get('primitives', []):
+            material_index = primitive.get('material')
+            if material_index is None:
+                continue
+            material = document.get('materials', [])[material_index]
+            if not material.get('name', '').startswith('Enduit_'):
+                continue
+            pbr = material.get('pbrMetallicRoughness', {})
+            if 'baseColorTexture' not in pbr:
+                continue
+            # Materials can be shared by facade meshes. Clone before changing
+            # the detail primitive so the correction cannot recolor other faces.
+            material = json.loads(json.dumps(material))
+            material['name'] = material.get('name', 'Enduit') + '_parapet_flat'
+            pbr = material.setdefault('pbrMetallicRoughness', {})
+            del pbr['baseColorTexture']
+            pbr['baseColorFactor'] = list(PARAPET_ENDUIT_BASE_COLOR)
+            document['materials'].append(material)
+            primitive['material'] = len(document['materials']) - 1
+            changed.append(dict(node=node['name'], material=material['name']))
+    return changed
+
+
 def orient_flat_roads_up(document, stream, binary_start):
     """Fix Saada's Y-up road sheets; leave positions, UVs and shared data intact."""
     replacements, changes = {}, []
@@ -146,6 +184,10 @@ def prepare(source, target, limit, deduplicate_ground=False, deduplicate_draws=F
             raise ValueError('Expected one embedded binary buffer')
         binary_start = stream.tell()
         removed=[]
+        fixed_parapets = fix_parapet_enduit_materials(document)
+        if fixed_parapets:
+            print('Fixed black atlas sampling on parapet Enduit materials: '
+                  + ', '.join(item['material'] for item in fixed_parapets), flush=True)
         if deduplicate_draws:
             removed=deduplicate_identical(document,stream,binary_start)
             print(f'Removed {len(removed)} identical opaque draw copies',flush=True)

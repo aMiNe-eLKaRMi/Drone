@@ -93,7 +93,6 @@ def main():
         p,q = message.pose.position,message.pose.orientation
         local_samples.append((acquired,(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
     def world_callback(message):
-        now = time.monotonic()
         for item in message.transforms:
             if item.child_frame_id == args.model:
                 acquired=item.header.stamp.sec+item.header.stamp.nanosec/1e9
@@ -103,7 +102,7 @@ def main():
                 p,q=item.transform.translation,item.transform.rotation
                 world_samples.append((acquired,(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
 
-    subscriptions = [
+    _subscriptions = [  # keep the subscriptions alive while spinning
         node.create_subscription(PoseStamped, '/uas1/local_position/pose', local_callback, qos_profile_sensor_data),
         node.create_subscription(TFMessage, '/gazebo/dynamic_pose', world_callback, qos_profile_sensor_data),
         node.create_subscription(State, '/uas1/state', states.append, qos_profile_sensor_data),

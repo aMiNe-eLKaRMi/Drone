@@ -1,0 +1,164 @@
+Tue Dec  1 11:40:43 AM UTC 2026
+-- processes
+    342     417  0.0  3704 bash /home/uas/scripts/simulation/run_mavros.sh
+    353     417  257 3363200 gz sim -v 3 -r -s -s --headless-rendering /home/uas/PX4-Autopilot/Tools/simulation/gz/worlds/custom_inspection_runtime.sdf
+    599     412  0.0 24744 /usr/bin/python3 /opt/ros/humble/bin/ros2 run mavros mavros_node --ros-args -r __ns:=/ -r __node:=uas1 --params-file /home/uas/docker/mavros_sim_time.yam
+    612     412 48.8 231444 /opt/ros/humble/lib/mavros/mavros_node --ros-args -r __ns:=/ -r __node:=uas1 --params-file /home/uas/docker/mavros_sim_time.yaml -p use_sim_time:=true -
+    934     398  0.0 24988 /usr/bin/python3 /opt/ros/humble/bin/ros2 run ros_gz_bridge parameter_bridge /rgbd_camera/image@sensor_msgs/msg/Image[gz.msgs.Image /rgbd_camera/camera_i
+    981     398 12.3 151624 /opt/ros_gz_harmonic/lib/ros_gz_bridge/parameter_bridge /rgbd_camera/image@sensor_msgs/msg/Image[gz.msgs.Image /rgbd_camera/camera_info@sensor_msgs/msg/
+-- ros nodes
+/flight_video_recorder
+/gazebo_acquisition_pose_bridge
+/gazebo_native_clock_bridge
+/ros_gz_bridge
+/rosbag2_recorder
+/simulation_time_monitor
+/transform_listener_impl_5c0ca5629dc0
+/uas1
+/uas1
+/uas1
+/uas1/actuator_control
+/uas1/altitude
+/uas1/cmd
+/uas1/ftp
+/uas1/geofence
+/uas1/global_position
+/uas1/home_position
+/uas1/imu
+/uas1/local_position
+/uas1/manual_control
+/uas1/mission
+/uas1/nav_controller_output
+/uas1/param
+/uas1/rallypoint
+/uas1/rc
+/uas1/setpoint_accel
+/uas1/setpoint_attitude
+/uas1/setpoint_position
+/uas1/setpoint_raw
+/uas1/setpoint_trajectory
+/uas1/setpoint_velocity
+/uas1/sys
+/uas1/time
+/uas1/wind
+WARNING: Be aware that there are nodes in the graph that share an exact name, which can have unintended side effects.
+-- pose topic
+Type: geometry_msgs/msg/PoseStamped
+Publisher count: 1
+Subscription count: 4
+-- state
+header:
+  stamp:
+    sec: 0
+    nanosec: 0
+  frame_id: ''
+connected: false
+armed: false
+guided: false
+manual_input: false
+mode: ''
+system_status: 0
+---
+-- px4 log tail
+  NAV_RCL_ACT: curr: 2 -> new: 0
+  EKF2_GPS_CHECK: curr: 245 -> new: 0
+  EKF2_MAG_CHECK: curr: 1 -> new: 0
+  EKF2_REQ_NSATS: curr: 6 -> new: 0
+  COM_ARM_MAG_STR: curr: 2 -> new: 0
+INFO  [dataman] data manager file './dataman' size is 7872608 bytes
+INFO  [init] Gazebo simulator
+INFO  [init] gazebo already running world: custom_inspection_runtime
+INFO  [init] PX4_GZ_MODEL_POSE set, spawning at: 54.0,-44.0,0.3100000007003643,0,0,3.141592653589793
+INFO  [gz_bridge] world: custom_inspection_runtime, model name: x500_depth_0, simulation model: x500_depth
+INFO  [gz_bridge] Requested Model Position: 54.0,-44.0,0.3100000007003643,0,0,3.141592653589793
+ERROR [gz_bridge] timed out waiting for clock message
+ERROR [gz_bridge] Task start failed (-1)
+ERROR [init] gz_bridge failed to start and spawn model
+ERROR [px4] Startup script returned with return value: 256
+-- mavros tmux
+s left 4
+[WARN] [1796124835.701447005] [uas1.sys]: VER: broadcast request timeout, retrie
+s left 3
+[WARN] [1796124836.701679225] [uas1.sys]: VER: unicast request timeout, retries
+left 2
+[WARN] [1796124837.701640278] [uas1.sys]: VER: unicast request timeout, retries
+left 1
+[WARN] [1796124838.700410789] [uas1.sys]: VER: unicast request timeout, retries
+left 0
+[WARN] [1796124839.702614874] [uas1.sys]: VER: your FCU don't support AUTOPILOT_
+VERSION, switched to default capabilities
+
+-- tmux px4 window
+can't find window: 0
+-- dmesg-like
+total 28
+drwxr-xr-x  4 uas uas 4096 Nov 26 09:08 .
+drwxr-xr-x 20 uas uas 4096 Dec  1 11:33 ..
+-rw-r--r--  1 uas uas   41 Oct 19 17:38 .gdbinit
+-rw-r--r--  1 uas uas   56 Oct 19 17:38 .lldbinit
+/tmp/px4-sock-0
+-- tmux windows
+1: mavros- (1 panes) [80x24] [layout b25e,80x24,0,0,1] @1
+2: camera_bridge* (1 panes) [80x24] [layout b25f,80x24,0,0,2] @2 (active)
+== window 1
+[INFO] [1796124832.685312116] [uas1]: Plugin setpoint_velocity initialized
+[INFO] [1796124832.698630156] [uas1]: Plugin sys_status created
+[INFO] [1796124832.698705092] [uas1]: Plugin sys_status initialized
+[INFO] [1796124832.706457681] [uas1.time]: TM: Timesync mode: PASSTHROUGH
+[INFO] [1796124832.708202954] [uas1]: Plugin sys_time created
+[INFO] [1796124832.708251679] [uas1]: Plugin sys_time initialized
+[INFO] [1796124832.719731494] [uas1]: Plugin waypoint created
+[INFO] [1796124832.719782623] [uas1]: Plugin waypoint initialized
+[INFO] [1796124832.728264114] [uas1]: Plugin wind_estimation created
+[INFO] [1796124832.728419641] [uas1]: Plugin wind_estimation initialized
+[INFO] [1796124832.729578564] [uas1]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1796124832.729592992] [uas1]: Built-in MAVLink package version: 2026.9.9
+[INFO] [1796124832.729597391] [uas1]: Known MAVLink dialects: common ardupilotme
+ga ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh p
+aparazzi standard stemstudios storm32 uAvionix
+[INFO] [1796124832.729600988] [uas1]: MAVROS UAS via /uas1 started. MY ID 1.191,
+ TARGET ID 1.1
+[INFO] [1796124833.692797008] [uas1]: link[1001] detected remote address 1.191
+[WARN] [1796124834.701549491] [uas1.sys]: VER: broadcast request timeout, retrie
+s left 4
+[WARN] [1796124835.701447005] [uas1.sys]: VER: broadcast request timeout, retrie
+s left 3
+[WARN] [1796124836.701679225] [uas1.sys]: VER: unicast request timeout, retries
+left 2
+[WARN] [1796124837.701640278] [uas1.sys]: VER: unicast request timeout, retries
+left 1
+[WARN] [1796124838.700410789] [uas1.sys]: VER: unicast request timeout, retries
+left 0
+[WARN] [1796124839.702614874] [uas1.sys]: VER: your FCU don't support AUTOPILOT_
+VERSION, switched to default capabilities
+== window 2
+[INFO] [1796125260.749886917] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=361.868000 receipt_monotonic=4951.099611 publish_monotonic=4951.099847 publ
+ish_delay_ms=0.236 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125261.906645559] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=362.868000 receipt_monotonic=4952.256552 publish_monotonic=4952.256753 publ
+ish_delay_ms=0.201 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125263.036962129] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=363.868000 receipt_monotonic=4953.386828 publish_monotonic=4953.386974 publ
+ish_delay_ms=0.146 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125264.152585248] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=364.868000 receipt_monotonic=4954.502407 publish_monotonic=4954.502599 publ
+ish_delay_ms=0.192 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125265.353124174] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=365.868000 receipt_monotonic=4955.703037 publish_monotonic=4955.703219 publ
+ish_delay_ms=0.183 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125266.473170160] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=366.868000 receipt_monotonic=4956.822835 publish_monotonic=4956.823024 publ
+ish_delay_ms=0.190 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125267.591178871] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=367.868000 receipt_monotonic=4957.941234 publish_monotonic=4957.941368 publ
+ish_delay_ms=0.134 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125268.717519467] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=368.868000 receipt_monotonic=4959.067479 publish_monotonic=4959.067610 publ
+ish_delay_ms=0.131 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125269.845768490] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=369.868000 receipt_monotonic=4960.195384 publish_monotonic=4960.195630 publ
+ish_delay_ms=0.246 window_sim_s=0.004 window_wall_s=0.004
+[INFO] [1796125270.972102748] [gazebo_native_clock_bridge]: Clock timing: gazebo
+_sim=370.868000 receipt_monotonic=4961.322081 publish_monotonic=4961.322272 publ
+ish_delay_ms=0.192 window_sim_s=0.004 window_wall_s=0.004

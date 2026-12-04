@@ -12,7 +12,6 @@ Description:
 import os
 import argparse
 import json
-import numpy as np
 
 
 def benchmark_vlm(eval_dataset_dir: str, ontology_path: str, mock: bool = False):

@@ -1,0 +1,24 @@
+### 2026-12-04T14:30:00Z sim standard every=1
+B15_FAC4_E03_p0.21428571.jpg defects_found
+B14_FAC2_E02_p0.25.jpg defects_found
+quota: Quota Groq atteint (HTTP 429). Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_***` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198731, Requested 3553. Please try again in 16m26.688s. N — stopping cleanly
+requests sent this run: 2
+### 2026-12-04T14:32:14Z real standard every=1
+quota: Quota Groq atteint (HTTP 429). Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_***` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198690, Requested 3825. Please try again in 18m6.48s. Nee — stopping cleanly
+requests sent this run: 0
+### 2026-12-04T14:32:29Z sim adaptive every=3
+quota: Quota Groq atteint (HTTP 429). Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_***` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198681, Requested 3553. Please try again in 16m5.088s. Ne — stopping cleanly
+requests sent this run: 0
+### 2026-12-04T14:32:33Z sim detailed every=3
+quota: Quota Groq atteint (HTTP 429). Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_***` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198673, Requested 3991. Please try again in 19m10.848s. N — stopping cleanly
+requests sent this run: 0
+### done 2026-12-04T14:32:37Z
+### 2026-12-04T14:37:17Z sim standard every=3
+14:37:18 waiting 465 s for the provider quota
+B15_FAC4_E03_p0.21428571.jpg defects_found
+14:45:07 waiting 1323 s for the provider quota
+B12_FAC1_E03_p0.1875.jpg defects_found
+15:07:15 waiting 1324 s for the provider quota
+B14_FAC3_E02_p0.9375.jpg defects_found
+15:29:22 waiting 1308 s for the provider quota
+### 2026-12-04T15:35:23Z stopped by operator: strategy selection on dev first (results kept)

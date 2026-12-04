@@ -1,0 +1,5 @@
+2026-11-30T23:10:31.879Z mission ab891c61-f516-4fb2-8dab-20a63174d2af planifiée
+2026-11-30T23:10:34.086Z vol lancé
+2026-11-30T23:12:58.353Z en vol : [54.02880795577339,-43.991079669390466,4.286348018429246]
+2026-11-30T23:13:03.143Z panne injectée : docker exec uas_sim pkill -KILL -f mavros_node
+2026-11-30T23:13:49.871Z état final : mission=recovery_required run=navigation_failed landing={"status":"outside_H","horizontal_error_m":6.193993837337178,"vertical_error_m":0.03800046594398556,"position_world":[50.56586933455217,-38.84516671175471,-0.0180004652436212],"pad_center_world_m":[54,-44,0.02500000000000977]} disarm=true

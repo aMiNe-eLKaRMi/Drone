@@ -13,7 +13,9 @@ import re
 import struct
 
 PRIMITIVES={'uint64_t':'Q','int64_t':'q','uint32_t':'I','int32_t':'i','uint16_t':'H','int16_t':'h','uint8_t':'B','int8_t':'b','bool':'?','float':'f','double':'d','char':'c'}
-SELECTED={'vehicle_local_position','vehicle_status','estimator_status_flags','estimator_event_flags'}
+SELECTED={'vehicle_local_position','vehicle_status','estimator_status_flags','estimator_event_flags',
+          'sensor_gps','sensor_mag','vehicle_gps_position','vehicle_global_position_groundtruth',
+          'vehicle_local_position_groundtruth','battery_status','failsafe_flags'}
 
 
 def records(path):
@@ -50,11 +52,20 @@ def records(path):
 
 
 def audit(path):
-    previous=None;resets=[];flags=[];states=[]
+    previous=None;resets=[];flags=[];events=[];states=[];failsafe_flags=[]
+    gps={'sensor_gps':[],'vehicle_gps_position':[]};mag=[]
+    simulator_inputs={'vehicle_global_position_groundtruth':[],
+                      'vehicle_local_position_groundtruth':[]};batteries=[]
     correction={'xy_reset_counter':'delta_xy','z_reset_counter':'delta_z',
                 'vxy_reset_counter':'delta_vxy','vz_reset_counter':'delta_vz','heading_reset_counter':'delta_heading'}
     for name,value in records(path):
         if name=='estimator_status_flags':flags.append(value)
+        elif name=='estimator_event_flags':events.append(value)
+        elif name=='failsafe_flags':failsafe_flags.append(value)
+        elif name in gps:gps[name].append(value)
+        elif name=='sensor_mag':mag.append(value)
+        elif name in simulator_inputs:simulator_inputs[name].append(value)
+        elif name=='battery_status':batteries.append(value)
         elif name=='vehicle_status':states.append(value)
         elif name=='vehicle_local_position':
             if previous is not None:
@@ -68,7 +79,49 @@ def audit(path):
         reset['flags_before']=before[-1] if before else None
         reset['flags_after']=after[0] if after else None
         reset['vehicle_state']=min(states,key=lambda v:abs(v['timestamp']-t)) if states else None
-    return dict(ulog=str(path),sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),resets=resets)
+        nearby_events=[v for v in events if abs(v['timestamp']-t)<=250_000]
+        reset['event_flags_nearby']=min(nearby_events,key=lambda v:abs(v['timestamp']-t)) if nearby_events else None
+    gps_summary={}
+    for name,samples in gps.items():
+        stamps=[v['timestamp'] for v in samples]
+        gaps=[(b-a)/1e6 for a,b in zip(stamps,stamps[1:])]
+        gps_summary[name]=dict(count=len(samples),first_timestamp_s=stamps[0]/1e6 if stamps else None,
+            last_timestamp_s=stamps[-1]/1e6 if stamps else None,
+            median_interval_s=sorted(gaps)[len(gaps)//2] if gaps else None,
+            max_interval_s=max(gaps) if gaps else None,
+            last_sample={k:samples[-1].get(k) for k in ('timestamp_sample','fix_type','satellites_used','eph','epv',
+                'vel_m_s','latitude_deg','longitude_deg','altitude_msl_m') if samples and k in samples[-1]})
+    mag_stamps=[v['timestamp'] for v in mag]
+    mag_gaps=[(b-a)/1e6 for a,b in zip(mag_stamps,mag_stamps[1:])]
+    mag_summary=dict(count=len(mag),first_timestamp_s=mag_stamps[0]/1e6 if mag_stamps else None,
+        last_timestamp_s=mag_stamps[-1]/1e6 if mag_stamps else None,
+        max_interval_s=max(mag_gaps) if mag_gaps else None,
+        last_sample={k:mag[-1].get(k) for k in ('timestamp_sample','device_id','x','y','z','error_count')
+                     if mag and k in mag[-1]})
+    simulator_input_summary={}
+    for name,samples in simulator_inputs.items():
+        stamps=[v.get('timestamp_sample',v.get('timestamp',0)) for v in samples]
+        gaps=[(b-a)/1e6 for a,b in zip(stamps,stamps[1:])]
+        simulator_input_summary[name]=dict(count=len(samples),first_sample_s=stamps[0]/1e6 if stamps else None,
+            last_sample_s=stamps[-1]/1e6 if stamps else None,max_interval_s=max(gaps) if gaps else None)
+    battery_stamps=[v['timestamp'] for v in batteries]
+    battery_gaps=[(b-a)/1e6 for a,b in zip(battery_stamps,battery_stamps[1:])]
+    battery_summary=dict(count=len(batteries),first_timestamp_s=battery_stamps[0]/1e6 if battery_stamps else None,
+        last_timestamp_s=battery_stamps[-1]/1e6 if battery_stamps else None,
+        max_interval_s=max(battery_gaps) if battery_gaps else None,
+        last_sample={k:batteries[-1].get(k) for k in ('voltage_v','current_a','remaining','warning','connected','faults')
+                     if batteries and k in batteries[-1]})
+    first_failsafe=next((v for v in states if v.get('failsafe')),None)
+    first_failsafe_flags=(min(failsafe_flags,key=lambda v:abs(v['timestamp']-first_failsafe['timestamp']))
+                          if first_failsafe and failsafe_flags else None)
+    return dict(ulog=str(path),sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),resets=resets,
+                gps_streams=gps_summary,mag_stream=mag_summary,
+                px4_simulator_inputs=simulator_input_summary,battery_stream=battery_summary,
+                first_failsafe={k:first_failsafe.get(k) for k in ('timestamp','failsafe','nav_state','arming_state')}
+                    if first_failsafe else None,
+                first_failsafe_flags={k:first_failsafe_flags.get(k) for k in ('timestamp','battery_unhealthy',
+                    'offboard_control_signal_lost','local_position_invalid','local_velocity_invalid',
+                    'global_position_invalid')} if first_failsafe_flags else None)
 
 
 if __name__=='__main__':

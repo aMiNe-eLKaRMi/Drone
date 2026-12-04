@@ -1,4 +1,5 @@
 import os
+import tempfile
 from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -25,7 +26,7 @@ def generate_launch_description():
             description='Launch RTAB-Map SLAM and OctoMap nodes'
         ),
         # has_depth: false = gz_x500_mono_cam (RGB only, no /camera/depth topic)
-        #            true  = gz_x500_depth   (RGB+Depth, /points bridged)
+        #            true  = gz_x500_depth   (RGB+Depth, /points projected from depth image)
         # Default is false to match the validated default model.
         DeclareLaunchArgument(
             'has_depth',
@@ -37,6 +38,15 @@ def generate_launch_description():
             default_value='true',
             description='Do not arm until communication_preflight publishes readiness'
         ),
+        DeclareLaunchArgument(
+            'diagnostic_no_arm', default_value='false',
+            description='Ground diagnostic only: require preflight, then report ready without arming'
+        ),
+        DeclareLaunchArgument(
+            'visual_odometry', default_value='false',
+            description='Phase 3 experimental profile: RTAB-Map rgbd_odometry fused by PX4 EKF2 as external vision'
+        ),
+        DeclareLaunchArgument('vo_stats_path', default_value=''),
         DeclareLaunchArgument('explicit_capture_control', default_value='false'),
         DeclareLaunchArgument('environment_config', default_value=''),
         DeclareLaunchArgument('environment_glb', default_value=''),
@@ -84,6 +94,7 @@ def generate_launch_description():
                 'environment_config': LaunchConfiguration('environment_config'),
                 'environment_glb': LaunchConfiguration('environment_glb'),
                 'require_preflight': LaunchConfiguration('require_preflight'),
+                'diagnostic_no_arm': ParameterValue(LaunchConfiguration('diagnostic_no_arm'), value_type=bool),
                 'explicit_capture_control': ParameterValue(LaunchConfiguration('explicit_capture_control'), value_type=bool),
                 **{name: ParameterValue(LaunchConfiguration(name), value_type=float)
                    for name in ('takeoff_x', 'takeoff_y', 'takeoff_z')},
@@ -123,9 +134,15 @@ def generate_launch_description():
 
         if depth_available:
             # ---- Obstacle mapping (independent of SLAM) ----------------
-            # The sanitizer must run before octomap_server: the gz bridge
-            # marks clouds is_dense=true while many pixels are NaN, and
-            # octomap silently drops every such insertion.
+            # Convert the existing camera depth image to a sparse PointCloud2
+            # before sanitization; bridging the 22 MiB packed cloud drops data
+            # under the full ROS graph. Acquisition freshness remains checked.
+            nodes.append(Node(
+                executable='python3',
+                arguments=[os.path.join(nav_dir, 'depth_image_to_points.py')],
+                name='depth_image_to_points', output='screen',
+                parameters=[{'use_sim_time': True}]
+            ))
             nodes.append(Node(
                 executable='python3',
                 arguments=[os.path.join(nav_dir, 'depth_cloud_sanitizer.py')],
@@ -139,6 +156,30 @@ def generate_launch_description():
                 output='screen',
                 parameters=[{'use_sim_time': True, 'resolution': 0.2, 'frame_id': 'odom'}],
                 remappings=[('cloud_in', '/points_clean')]
+            ))
+
+        if depth_available and LaunchConfiguration('visual_odometry').perform(context) == 'true':
+            # ---- Visual odometry -> EKF2 (experimental profile 3) ----------
+            # Camera images only (no ground truth, no MAVROS pose as input);
+            # vo_bridge sends the gated body velocity to PX4 (MAVLink ODOMETRY).
+            nodes.append(Node(
+                package='rtabmap_odom', executable='rgbd_odometry', name='rgbd_odometry', output='screen',
+                parameters=[{'use_sim_time': True, 'frame_id': 'base_link', 'odom_frame_id': 'vo_odom',
+                             'publish_tf': False, 'approx_sync': True, 'approx_sync_max_interval': 0.05,
+                             # The camera bridge writes reliably: a best-effort reader lost
+                             # most large images (1.5 Hz instead of 4 Hz).
+                             'qos': 1, 'qos_camera_info': 1,
+                             'topic_queue_size': 10, 'sync_queue_size': 10, 'wait_for_transform': 0.2,
+                             'Odom/Strategy': '0', 'Odom/ResetCountdown': '1', 'Vis/MinInliers': '15',
+                             'Reg/Force3DoF': 'false'}],
+                remappings=[('rgb/image', '/camera/color/image_raw'), ('depth/image', '/camera/depth/image_raw'),
+                            ('rgb/camera_info', '/camera/color/camera_info'), ('odom', '/vo/odom')],
+            ))
+            nodes.append(Node(
+                executable='python3', arguments=[os.path.join(nav_dir, 'vo_bridge.py')],
+                name='vo_bridge', output='screen',
+                parameters=[{'use_sim_time': True,
+                             'stats_path': LaunchConfiguration('vo_stats_path').perform(context)}],
             ))
 
         nodes.append(Node(
@@ -182,7 +223,7 @@ def generate_launch_description():
                 parameters=rtabmap_params + ([{'publish_tf': False,
                     'database_path': (os.path.join(os.path.dirname(LaunchConfiguration('environment_config').perform(context)), 'rtabmap.db')
                         if os.path.exists(os.path.join(os.path.dirname(LaunchConfiguration('environment_config').perform(context)),'environment.glb'))
-                        else f'/tmp/uas_rtabmap_{os.getpid()}.db')}]
+                        else os.path.join(tempfile.mkdtemp(prefix='uas_rtabmap_'), 'rtabmap.db'))}]
                     if LaunchConfiguration('environment_config').perform(context) else []),
                 remappings=rtabmap_remaps,
             ))

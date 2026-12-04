@@ -1,6 +1,6 @@
 # Override used only for browser verification with separate volumes and ports.
 services:
   api:
-    image: residia-api:latest
+    image: residia-api:e2e   # own tag: never retag the production image
   web:
-    image: residia-web:latest
+    image: residia-web:e2e   # own tag: never retag the production image

@@ -68,7 +68,8 @@ class LaunchParameterTests(unittest.TestCase):
                         context = LaunchContext()
                         values = dict(environment_config=str(path), environment_glb='',
                                       require_preflight='true', queue_planned_paths='true',
-                                      land_on_completion='true', max_flight_z_m='7', explicit_capture_control='false')
+                                      land_on_completion='true', max_flight_z_m='7', explicit_capture_control='false',
+                                      diagnostic_no_arm='false')
                         values.update(zip(('takeoff_x', 'takeoff_y', 'takeoff_z'), map(str, takeoff)))
                         values.update({k: str(cfg['mission'][k]) for k in ('facade_x_min', 'facade_x_max', 'alt_min', 'alt_max', 'wall_y')})
                         values['standoff_d'] = str(cfg['navigation']['inspection_distance'])
@@ -139,6 +140,8 @@ class MissionResultTests(unittest.TestCase):
                 node._failed_captures = []
                 node._work = None
                 node._landing_result = None
+                node._app_stop_file = None  # no AppDrone stop marker in this scenario
+                node.diagnostic_no_arm = False  # normal flight, not a ground diagnostic
                 node.fault, node.startup_complete = fault, started
                 PathFollower._timer_cb(node)
                 node._publish_status.assert_called_once_with(expected)

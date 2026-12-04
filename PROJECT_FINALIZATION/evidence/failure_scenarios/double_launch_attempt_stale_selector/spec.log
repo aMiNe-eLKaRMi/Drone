@@ -1,0 +1,11 @@
+PREFLIGHT True []
+
+Running 2 tests using 1 worker
+
+[1/2] e2e/saada-ui-flows.spec.ts:23:1 › planification par appartements : portée réelle affichée et plan calculé
+e2e/saada-ui-flows.spec.ts:23:1 › planification par appartements : portée réelle affichée et plan calculé
+APARTMENT_NOTICE Portée de la sélection : 2 appartement(s) (C5, C6). Seules les surfaces extérieures de chaque logement choisi sont planifiées, jamais l’étage entier : son secteur présumé (partie de façade la plus proche de son repère). La source ne fournit ni cloisons ni lien fenêtres-logement : ce secteur sert à cadrer et à mesurer la couverture, pas à attribuer un défaut au client. Les limites entre logements et les parties communes (entrée, acrotère) sont exclues.
+
+PLAN_SUMMARY 2 appartement(s) sélectionné(s) 8 points photo · 8 segments de transit Calculer le plan
+
+[2/2] e2e/saada-ui-flows.spec.ts:45:1 › vol court : double clic, vol concurrent refusé, suivi 3D, arrêt et retour au H

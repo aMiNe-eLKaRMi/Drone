@@ -1,5 +1,5 @@
 from pathlib import Path
-from pydantic import model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,8 +24,40 @@ class Settings(BaseSettings):
     simulator_metadata_path: Path = Path("/simulator/residence_saada.metadata.json")
     simulator_root: Path | None = None
     simulator_runs_path: Path = Path("/simulator/rosbags")
+    # DataSum, mounted read-only: archived gallery of the historical campaign.
+    simulator_datasum_path: Path = Path("/simulator/datasum")
     simulator_executor_url: str = "http://host.docker.internal:8765"
     simulator_executor_secret_path: Path = Path("/run/secrets/simulator_executor.secret")
+    # Post-flight vision analysis. The key is read from the environment only
+    # (GROQ_API_KEY), kept as a SecretStr and never sent to the browser.
+    ai_analysis_enabled: bool = False
+    groq_api_key: SecretStr = SecretStr("")
+    groq_model: str = "qwen/qwen3.8-27b"
+    groq_timeout_seconds: float = Field(default=60.0, gt=0, le=300)
+    groq_max_concurrent_requests: int = Field(default=1, ge=1, le=4)
+    groq_max_requests_per_minute: int = Field(default=20, ge=1, le=1000)
+    groq_max_tokens_per_minute: int = Field(default=7000, ge=1000)
+    groq_max_daily_requests: int = Field(default=800, ge=1)
+    groq_max_retries: int = Field(default=3, ge=0, le=10)
+    # Groq also limits tokens per (rolling) day: 200 000 for qwen/qwen3.8-27b on the
+    # free tier, i.e. about 55 photos with reasoning. Local cap kept just below it.
+    groq_max_daily_tokens: int = Field(default=190_000, ge=1)
+    groq_image_token_cost: int = 2048  # Groq: "each image counts as 2048 input tokens"
+    groq_max_completion_tokens: int = Field(default=1200, ge=200, le=8000)
+    # "" = provider default; none|default|low|medium|high (qwen/qwen3.8-27b).
+    groq_reasoning_effort: str = Field(default="", pattern=r"^(|none|default|low|medium|high)$")
+    # Optional few-shot reference sheet (JPEG path, read-only). Empty = none.
+    groq_reference_sheet_path: str = ""
+    # Above this number of photos, a job needs an explicit administrator confirmation.
+    ai_mass_analysis_threshold: int = Field(default=20, ge=1)
+
+    @field_validator("simulator_executor_url")
+    @classmethod
+    def _executor_url_is_http(cls, value: str) -> str:
+        # urllib would also open file:// or ftp:// URLs: only HTTP(S) is a valid executor.
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("SIMULATOR_EXECUTOR_URL doit commencer par http:// ou https://.")
+        return value.rstrip("/")
 
     @model_validator(mode="after")
     def production_secrets(self):
