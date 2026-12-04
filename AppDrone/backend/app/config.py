@@ -24,8 +24,6 @@ class Settings(BaseSettings):
     simulator_metadata_path: Path = Path("/simulator/residence_saada.metadata.json")
     simulator_root: Path | None = None
     simulator_runs_path: Path = Path("/simulator/rosbags")
-    # DataSum, mounted read-only: archived gallery of the historical campaign.
-    simulator_datasum_path: Path = Path("/simulator/datasum")
     simulator_executor_url: str = "http://host.docker.internal:8765"
     simulator_executor_secret_path: Path = Path("/run/secrets/simulator_executor.secret")
     # Post-flight vision analysis. The key is read from the environment only

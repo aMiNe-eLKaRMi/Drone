@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
-from . import api, auth, files, business, simulator, archive_gallery, run_map
+from . import api, auth, files, business, simulator, run_map
 from . import nomenclature  # noqa: F401 — registers automatic code assignment
 from .config import settings
 from .database import SessionLocal
@@ -122,6 +122,5 @@ app.include_router(ai_router.router, prefix="/api")
 app.include_router(files.router, prefix="/api")
 app.include_router(business.router, prefix="/api")
 app.include_router(simulator.router, prefix="/api")
-app.include_router(archive_gallery.router, prefix="/api")
 app.include_router(run_map.router, prefix="/api")
 app.include_router(api.router, prefix="/api")

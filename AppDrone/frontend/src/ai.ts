@@ -17,7 +17,7 @@ export type AnalysisResult = {
   requests_count: number; prompt_tokens: number; completion_tokens: number; findings: Finding[]; disclaimer: string;
 };
 export type AiPhoto = {
-  key: string; source: "archive" | "run"; mission_id: string; run_id: string | null; name: string;
+  key: string; source: "run"; mission_id: string; run_id: string | null; name: string;
   building_ref: string | null; facade_ref: string | null; floor_ref: string | null; point_sample: string | null;
   apartment_association: string; apartment_candidates: string[]; analysis_state: string; result_id: number | null;
   findings: number; task_error: string;

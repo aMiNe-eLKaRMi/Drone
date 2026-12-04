@@ -5,8 +5,8 @@ import pytest
 from sqlalchemy import select, func
 from app.config import settings
 from app.database import SessionLocal
-from app.models import Apartment, Building, ClientApartment, Residence, Zone
-from app.models import Anomaly, Attachment, Inspection, Report, User
+from app.models import Apartment, Building, ClientApartment, Zone
+from app.models import Anomaly, Attachment, Inspection, User
 from app.report_versions import publish_version
 from app.access import accessible
 from fastapi import HTTPException
@@ -220,7 +220,6 @@ def test_recovery_ack_is_admin_only_and_preserves_terminal_failure(client,auth,m
     from uuid import uuid4
     with SessionLocal() as db:
         admin=db.scalar(select(User).where(User.email=="admin@residia.demo"))
-        admin_id=admin.id
         mission_id=str(uuid4())
         db.add(simulator.SimulatorMission(id=mission_id,idempotency_key=uuid4().hex,
             requested_by_id=admin.id,scope="residence",target_references=[],

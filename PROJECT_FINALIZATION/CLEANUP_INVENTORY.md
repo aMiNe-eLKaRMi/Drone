@@ -69,6 +69,21 @@ Chaque suppression a été vérifiée avant d'être appliquée :
 | `uas/sim_stack:latest` (18,6 Go) | conservée (retour arrière) |
 | Cache de construction Docker (34,5 Go, dont 20,8 récupérables) | **non purgé** (commande interdite sans accord) ; décision de l'utilisateur |
 
+## 4 quater. Nettoyage demandé par l'utilisateur (4 déc. 2026, soir)
+
+Décisions explicites de l'utilisateur. Inventaire des références avant suppression : `evidence/storage_before_cleanup_20261204/`.
+
+| Élément | Décision |
+|---|---|
+| 125 runs `full_inspection_*` (44 Go) | **18 conservés**, déplacés dans `/home/amine/Drone_fichiers_locaux/runs_preuves/` : les 5 cités dans les rapports, la série de 12 démarrages et les 2 tentatives du vol de validation. **107 supprimés** (42 Go). 32 d'entre eux étaient référencés par la base de production, mais les 4 706 pièces jointes sont des copies dans le stockage de l'application : rapports et photos intacts ; seules les vidéos et cartes des anciennes sorties disparaissent des pages de mission. |
+| DataSum (1 628 photos) | **Supprimé.** La galerie archivée est retirée de l'application : `archive_gallery.py`, `ArchivedGallery.tsx`, montage `/simulator/datasum`, source « archive » de l'analyse Groq. Les tests sont adaptés (source « run »). |
+| `PROJECT_FINALIZATION/dev_iss45` | supprimé : copie de développement identique au dépôt, déjà appliquée le 3 déc. ; `evidence/iss45_return_planning/run_wide.sh` pointe désormais vers le dépôt. |
+| `PROJECT_FINALIZATION/dev_venv` | supprimé : environnement Python régénérable (numpy, scipy, PyYAML, pillow, libarchive-c). |
+| `adi_nav_repair_worktree/` | supprimé : worktree orphelin du 9 novembre ; aucun fichier plus récent que le dépôt ; ses scripts YOLO sont déjà archivés. |
+| Scripts obsolètes | supprimés (historique Git) : `audit_px4_height.py`, `export_frame_residuals.py`, `fit_frame_geometry.py` (enquête ponctuelle des 8 et 9 nov.), `run_maze_mission.sh` (remplacé par `_v2`), `run_maze_analysis.sh`. |
+| Anciens `.git`, `px4_reference_archive_20261109` | déplacés dans `Drone_fichiers_locaux/archives/`. |
+| Copies de sécurité | `.env`, cartes `.glb`, `backups/`, `map_cache` copiés dans `Drone_fichiers_locaux/`. |
+
 ## 5. Statut
 
 Nettoyage : **PARTIELLEMENT VALIDÉ**. L'archivage du code de détection embarquée est fait et vérifié. Aucune suppression sans accord. Le gain d'espace significatif (anciennes images) attend la décision de l'utilisateur.

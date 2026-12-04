@@ -1,16 +1,10 @@
 from datetime import date, timedelta, timezone
 from io import BytesIO
 from unittest.mock import patch
-import smtplib
 from pypdf import PdfReader
-from sqlalchemy import select
 from app.database import SessionLocal
 from app.models import (
-    Attachment,
-    CaseEvent,
     EmailDelivery,
-    Report,
-    ResolutionDecision,
     now,
 )
 from test_workflows import assert_ok, image_file

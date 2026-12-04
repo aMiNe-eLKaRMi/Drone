@@ -7,7 +7,7 @@ import type { AiJob, AiPhoto, AiStatus, AnalysisResult, Finding } from "../ai";
 
 const MISSION = "3348e5b1-0034-4311-8737-cb3cae4f30c9";
 const photo = (i: number, extra: Partial<AiPhoto> = {}): AiPhoto => ({
-  key: `archive/${MISSION}/B01_FAC1_E0${i}_p0.0625.jpg`, source: "archive", mission_id: MISSION, run_id: null,
+  key: `run/${MISSION}/full_inspection_20261201_000000_1/B01_FAC1_E0${i}_p0.0625.jpg`, source: "run", mission_id: MISSION, run_id: "full_inspection_20261201_000000_1",
   name: `B01_FAC1_E0${i}_p0.0625.jpg`, building_ref: "SAADA-PREVIEW-42-B01", facade_ref: "SAADA-PREVIEW-42-B01-FAC1",
   floor_ref: `SAADA-PREVIEW-42-B01-E0${i}`, point_sample: "0.0625", apartment_association: "to_confirm",
   apartment_candidates: [], analysis_state: "not_analyzed", result_id: null, findings: 0, task_error: "", ...extra,
@@ -171,7 +171,7 @@ describe("AiPhotoViewer", () => {
 
 describe("AiAnalysisPage", () => {
   const listing = { total: 2, items: [photo(0), photo(1, { analysis_state: "failed", task_error: "Délai dépassé." })],
-    missions: [{ mission_id: MISSION, photos: 2, source: "archive" }], buildings: ["SAADA-PREVIEW-42-B01"], facades: ["SAADA-PREVIEW-42-B01-FAC1"] };
+    missions: [{ mission_id: MISSION, photos: 2, source: "run" }], buildings: ["SAADA-PREVIEW-42-B01"], facades: ["SAADA-PREVIEW-42-B01-FAC1"] };
   const setup = (st: Partial<AiStatus> = {}, jobs: AiJob[] = [job()]) => {
     routes.push([/^GET \/ai\/status/, () => status(st)]);
     routes.push([/^GET \/ai\/jobs\/job-1$/, () => job({ errors: [{ task_id: 1, photo_key: photo(1).key, status: "failed",

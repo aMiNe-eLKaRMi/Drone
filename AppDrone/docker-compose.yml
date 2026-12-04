@@ -76,7 +76,6 @@ services:
       - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/gazebo_simulation/worlds/environments:/simulator/environments:ro
       - ${SIMULATOR_HOST_ROOT:-../Autonomous-Drone-Inspection}/rosbags:/simulator/rosbags:ro
       # ISS-39: historical campaign photos, read-only (never written by the app).
-      - ${DATASUM_HOST_PATH:-../DataSum}:/simulator/datasum:ro
     depends_on:
       simulator-files:
         condition: service_started

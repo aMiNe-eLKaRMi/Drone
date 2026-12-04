@@ -5,7 +5,7 @@ from PIL import Image
 from pypdf import PdfReader
 from sqlalchemy import func, select
 from app.database import SessionLocal, engine
-from app.models import ActionToken, Anomaly, Apartment, AuthSession, Purchase, User, now
+from app.models import ActionToken, Purchase, User, now
 
 
 def assert_ok(response, status=200):
@@ -185,7 +185,7 @@ def test_manual_inspection_anomaly_publication_and_filtered_pdf(client, auth, id
         ("DefautVisibleYasmine", "A-101"),
         ("DefautPriveMehdi", "A-202"),
     ):
-        anomaly = assert_ok(
+        assert_ok(
             client.post(
                 "/api/anomalies",
                 headers=auth["admin"],
@@ -696,7 +696,7 @@ def test_crud_validation_pagination_and_preserved_history(client, auth, ids):
         ).status_code
         == 409
     )
-    assert client.delete(f"/api/purchases/1", headers=auth["admin"]).status_code == 405
+    assert client.delete("/api/purchases/1", headers=auth["admin"]).status_code == 405
     assert_ok(
         client.get(f'/api/apartments/{ids["apt"]["A-101"]}', headers=auth["admin"])
     )

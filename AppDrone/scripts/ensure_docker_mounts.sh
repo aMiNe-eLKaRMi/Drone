@@ -25,7 +25,6 @@ fi
 ok=1
 docker exec residia-api-1 test -s /run/secrets/simulator_executor.secret 2>/dev/null || ok=0
 [ "$(docker exec residia-api-1 sh -c 'ls /simulator/rosbags 2>/dev/null | wc -l' 2>/dev/null || echo 0)" -gt 0 ] || ok=0
-[ "$(docker exec residia-api-1 sh -c 'ls /simulator/datasum 2>/dev/null | wc -l' 2>/dev/null || echo 0)" -gt 0 ] || ok=0
 [ "$(docker exec uas_source_files sh -c 'ls /home/uas/scripts 2>/dev/null | wc -l' 2>/dev/null || echo 0)" -gt 0 ] || ok=0
 if [ "$ok" = 1 ]; then
   echo "mounts ok"

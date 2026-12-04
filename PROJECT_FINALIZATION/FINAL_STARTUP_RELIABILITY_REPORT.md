@@ -1,6 +1,6 @@
 # FINAL_STARTUP_RELIABILITY_REPORT — fiabilité du démarrage du simulateur sans IA embarquée (4 déc. 2026)
 
-Preuves : `evidence/ros_startup/` (un dossier par série, `cycles.jsonl`, `summary.json`, un journal par cycle). Chaque run est conservé dans `Autonomous-Drone-Inspection/rosbags/full_inspection_*`.
+Preuves : `evidence/ros_startup/` (un dossier par série, `cycles.jsonl`, `summary.json`, un journal par cycle). Les runs cités ici (série de 12 et vol de validation) ont été déplacés le 4 décembre au soir dans `/home/amine/Drone_fichiers_locaux/runs_preuves/`. Les runs des séries plus anciennes ont été supprimés à la demande de l'utilisateur ; leurs résumés restent dans `evidence/ros_startup/`.
 
 ## 1. Méthode
 

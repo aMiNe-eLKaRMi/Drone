@@ -3830,12 +3830,8 @@ svg {
   .dashboard-table .table-main { max-width: none; white-space: normal; }
 }
 
-/* ISS-39: archived campaign gallery (DataSum, read-only) */
-.saada-archive{margin-top:16px}
-.saada-archive h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.saada-archive-badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #b9cbbf;font-size:12px;font-weight:600;color:#245444;background:#f2f8f3}
-.saada-lightbox .saada-archive-badge{justify-self:start}
-.saada-lightbox a{color:#bfe3cf}
+/* Read-only metadata lists and capture lightbox */
+.saada-lightbox .saada-lightbox a{color:#bfe3cf}
 .saada-archive-meta code{font-size:12px}
 .saada-archive-meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:8px 0}
 .saada-archive-meta dt{font-weight:600}

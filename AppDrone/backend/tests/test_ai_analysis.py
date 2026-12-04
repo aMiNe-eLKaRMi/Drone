@@ -5,7 +5,6 @@ No test reaches the network: the Groq client is exercised with a fake
 DataSum-like folder is used; the real DataSum is never touched.
 """
 import base64
-import csv
 import hashlib
 import io
 import json
@@ -19,7 +18,6 @@ from PIL import Image, ImageDraw
 from pydantic import ValidationError
 from sqlalchemy import select
 
-from app import archive_gallery
 from app.ai import imaging
 from app.ai.groq import GroqVisionProvider, parse_duration, rate_snapshot
 from app.ai.provider import (AuthenticationFailed, InvalidResponse, ProviderCall, ProviderUnavailable, RateLimited,
@@ -75,37 +73,41 @@ def _facade(seed=0):
     return out.getvalue()
 
 
+CAMPAIGN_RUN = "full_inspection_20261201_000000_1"
+
+
 @pytest.fixture()
-def datasum(tmp_path, monkeypatch):
-    root = tmp_path / "DataSum" / "campagne_globale_test"
-    (root / "metadata").mkdir(parents=True)
-    monkeypatch.setattr(settings, "simulator_datasum_path", tmp_path / "DataSum")
+def runs_root(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "simulator_runs_path", tmp_path / "runs")
-    rows = []
+    from app.ai import photos
+    photos._run_cache.clear()
+    return tmp_path / "runs"
+
+
+@pytest.fixture()
+def run_keys(runs_root):
+    """A finished simulator run with four accepted captures (the last one is not a JPEG)."""
+    frames = runs_root / CAMPAIGN_RUN / "inspection_frames"
+    frames.mkdir(parents=True)
+    (runs_root / CAMPAIGN_RUN / "app_mission.json").write_text(json.dumps({"mission_id": MISSION}))
+    keys = []
     for index in range(4):
         name = f"B01_FAC1_E0{index}_p0.0625.jpg"
         data = _facade(index * 10) if index < 3 else b"not a jpeg at all"
-        (root / name).write_bytes(data)
-        sidecar = {"phase": "initial", "stamp": index, "inspection_context": {
-            "mission_id": f"appdrone_{MISSION}", "mission_target_references": {
-                "apartment_candidates": [f"SAADA-PREVIEW-42-B01-E0{index}-A01"], "apartment_association": "to_confirm"}}}
-        (root / "metadata" / name.replace(".jpg", ".json")).write_text(json.dumps(sidecar))
-        rows.append({"photo": name, "sidecar": f"metadata/{name.replace('.jpg', '.json')}", "coverage_key": f"k{index}",
-                     "building": "SAADA-PREVIEW-42-B01", "facade": "SAADA-PREVIEW-42-B01-FAC1",
-                     "floor": f"SAADA-PREVIEW-42-B01-E0{index}", "point_sample": "0.0625",
-                     "apartment_association": "to_confirm", "source_run": "full_inspection_20261201_000000_1",
-                     "request_id": f"r{index}", "image_sha256": hashlib.sha256(data).hexdigest(),
-                     "pose_error_m": "0.02", "validation": "ok", "checkpoint_history": ""})
-    with (root / "index.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    archive_gallery._index_cache.clear()
-    return [f"archive/{MISSION}/{r['photo']}" for r in rows]
+        (frames / name).write_bytes(data)
+        (frames / name.replace(".jpg", ".json")).write_text(json.dumps({
+            "accepted": True, "phase": "initial", "image_sha256": hashlib.sha256(data).hexdigest(),
+            "inspection_context": {"mission_id": f"appdrone_{MISSION}", "mission_target_references": {
+                "building_ref": "SAADA-PREVIEW-42-B01", "facade_ref": "SAADA-PREVIEW-42-B01-FAC1",
+                "floor_ref": f"SAADA-PREVIEW-42-B01-E0{index}", "coverage_key": f"k{index}",
+                "apartment_candidates": [f"SAADA-PREVIEW-42-B01-E0{index}-A01"],
+                "apartment_association": "to_confirm"}}}))
+        keys.append(f"run/{MISSION}/{CAMPAIGN_RUN}/{name}")
+    return keys
 
 
 @pytest.fixture()
-def ai(client, datasum, monkeypatch):
+def ai(client, run_keys, monkeypatch):
     monkeypatch.setattr(settings, "ai_analysis_enabled", True)
     monkeypatch.setattr(settings, "groq_api_key", type(settings.groq_api_key)(SECRET))
     monkeypatch.setattr(settings, "ai_mass_analysis_threshold", 2)
@@ -322,18 +324,18 @@ def test_key_never_exposed_and_admin_only(client, auth, ai):
     assert client.get("/api/ai/status").status_code == 401
 
 
-def test_job_standard_analysis_review_and_anomaly(client, auth, ai, datasum):
+def test_job_standard_analysis_review_and_anomaly(client, auth, ai, run_keys):
     ai.provider.script = [answer("defects_found", [crack(), crack(.6, .6, .1, .1, cls="corrosion")])]
-    job = client.post("/api/ai/jobs", json={"photo_keys": [datasum[0]], "mode": "standard",
+    job = client.post("/api/ai/jobs", json={"photo_keys": [run_keys[0]], "mode": "standard",
                                             "idempotency_key": "job-1"}, headers=auth["admin"])
     assert job.status_code == 201, job.text
-    replay = client.post("/api/ai/jobs", json={"photo_keys": [datasum[0]], "idempotency_key": "job-1"},
+    replay = client.post("/api/ai/jobs", json={"photo_keys": [run_keys[0]], "idempotency_key": "job-1"},
                          headers=auth["admin"])
     assert replay.json()["id"] == job.json()["id"] and replay.json()["idempotent_replay"]
     assert drain(ai) == 1
     detail = client.get(f"/api/ai/jobs/{job.json()['id']}", headers=auth["admin"]).json()
     assert detail["status"] == "completed" and detail["counts"] == {"completed": 1} and detail["requests_sent"] == 1
-    result = client.get("/api/ai/results", params={"key": datasum[0]}, headers=auth["admin"]).json()["current"]
+    result = client.get("/api/ai/results", params={"key": run_keys[0]}, headers=auth["admin"]).json()["current"]
     assert result["status"] == "defects_found" and result["model"] == "fake-vision" and len(result["findings"]) == 2
     assert "probabilité calibrée" in result["disclaimer"]
     first, second = result["findings"]
@@ -367,42 +369,42 @@ def test_job_standard_analysis_review_and_anomaly(client, auth, ai, datasum):
     assert status["counts"]["with_defects"] == 1 and status["quota"]["requests_today"] == 1
 
 
-def test_cache_prevents_a_second_request_and_force_bypasses_it(client, auth, ai, datasum):
+def test_cache_prevents_a_second_request_and_force_bypasses_it(client, auth, ai, run_keys):
     for _ in range(2):
-        assert client.post("/api/ai/jobs", json={"photo_keys": [datasum[1]]}, headers=auth["admin"]).status_code == 201
+        assert client.post("/api/ai/jobs", json={"photo_keys": [run_keys[1]]}, headers=auth["admin"]).status_code == 201
         drain(ai)
     assert len(ai.provider.calls) == 1
     with SessionLocal() as db:
         assert db.scalars(select(AiAnalysisTask).order_by(AiAnalysisTask.id.desc())).first().from_cache
-    client.post("/api/ai/jobs", json={"photo_keys": [datasum[1]], "force": True}, headers=auth["admin"])
+    client.post("/api/ai/jobs", json={"photo_keys": [run_keys[1]], "force": True}, headers=auth["admin"])
     drain(ai)
     assert len(ai.provider.calls) == 2
     assert cache_key("a" * 64, "groq", "m", "standard") != cache_key("a" * 64, "groq", "m", "detailed")
 
 
-def test_detailed_and_adaptive_modes_use_tiles(client, auth, ai, datasum):
-    client.post("/api/ai/jobs", json={"photo_keys": [datasum[0]], "mode": "detailed"}, headers=auth["admin"])
+def test_detailed_and_adaptive_modes_use_tiles(client, auth, ai, run_keys):
+    client.post("/api/ai/jobs", json={"photo_keys": [run_keys[0]], "mode": "detailed"}, headers=auth["admin"])
     drain(ai)
     assert [tile for _, tile in ai.provider.calls] == [True] * 4
     ai.provider.calls.clear()
     ai.provider.script = [answer("needs_review", regions=[{"x": .05, "y": .05, "w": .1, "h": .1}]),
                           answer("defects_found", [crack()])]
-    client.post("/api/ai/jobs", json={"photo_keys": [datasum[1]], "mode": "adaptive"}, headers=auth["admin"])
+    client.post("/api/ai/jobs", json={"photo_keys": [run_keys[1]], "mode": "adaptive"}, headers=auth["admin"])
     drain(ai)
     assert [tile for _, tile in ai.provider.calls] == [False, True]
-    current = client.get("/api/ai/results", params={"key": datasum[1]}, headers=auth["admin"]).json()["current"]
+    current = client.get("/api/ai/results", params={"key": run_keys[1]}, headers=auth["admin"]).json()["current"]
     assert current["status"] == "defects_found" and current["requests_count"] == 2
     assert current["findings"][0]["bbox"]["x"] < .6  # re-projected into the original image
 
 
-def test_mass_analysis_requires_confirmation_and_dedup(client, auth, ai, datasum):
+def test_mass_analysis_requires_confirmation_and_dedup(client, auth, ai, run_keys):
     scope = {"scope": "mission", "mission_id": MISSION}
     refused = client.post("/api/ai/jobs", json=scope, headers=auth["admin"])
     assert refused.status_code == 409 and refused.json()["detail"]["code"] == "confirmation_required"
     assert not ai.provider.calls
     accepted = client.post("/api/ai/jobs", json=scope | {"confirm_mass": True}, headers=auth["admin"])
     assert accepted.status_code == 201 and accepted.json()["total"] == 4
-    duplicate = client.post("/api/ai/jobs", json={"photo_keys": datasum[:2]}, headers=auth["admin"])
+    duplicate = client.post("/api/ai/jobs", json={"photo_keys": run_keys[:2]}, headers=auth["admin"])
     assert duplicate.status_code == 409  # already queued: no double analysis
     cancel = client.post(f"/api/ai/jobs/{accepted.json()['id']}/cancel", headers=auth["admin"])
     assert cancel.json()["status"] == "cancelled" and cancel.json()["counts"] == {"cancelled": 4}
@@ -410,16 +412,16 @@ def test_mass_analysis_requires_confirmation_and_dedup(client, auth, ai, datasum
     assert client.post(f"/api/ai/jobs/{accepted.json()['id']}/cancel", headers=auth["admin"]).status_code == 409
 
 
-def test_failures_rate_limits_auth_and_recovery(client, auth, ai, datasum):
+def test_failures_rate_limits_auth_and_recovery(client, auth, ai, run_keys):
     # Corrupted photo: failed, explicit, no request sent.
-    job = client.post("/api/ai/jobs", json={"photo_keys": [datasum[3]]}, headers=auth["admin"]).json()
+    job = client.post("/api/ai/jobs", json={"photo_keys": [run_keys[3]]}, headers=auth["admin"]).json()
     drain(ai)
     detail = client.get(f"/api/ai/jobs/{job['id']}", headers=auth["admin"]).json()
     assert detail["status"] == "failed" and detail["errors"][0]["error_code"] == "unreadable_image"
     assert not ai.provider.calls
     # 429: waits, the attempt is not counted, the gate is blocked.
     ai.provider.script = [RateLimited("429", retry_after_s=30)]
-    job = client.post("/api/ai/jobs", json={"photo_keys": [datasum[0]]}, headers=auth["admin"]).json()
+    job = client.post("/api/ai/jobs", json={"photo_keys": [run_keys[0]]}, headers=auth["admin"]).json()
     drain(ai, limit=1)
     with SessionLocal() as db:
         task = db.scalar(select(AiAnalysisTask).where(AiAnalysisTask.job_id == job["id"]))
@@ -460,28 +462,28 @@ def test_failures_rate_limits_auth_and_recovery(client, auth, ai, datasum):
         assert db.scalar(select(AiFinding)) is None
 
 
-def test_daily_ceiling_and_disabled_service(client, auth, ai, datasum, monkeypatch):
+def test_daily_ceiling_and_disabled_service(client, auth, ai, run_keys, monkeypatch):
     monkeypatch.setattr(settings, "groq_max_daily_requests", 1)
-    client.post("/api/ai/jobs", json={"photo_keys": datasum[:2]}, headers=auth["admin"])
+    client.post("/api/ai/jobs", json={"photo_keys": run_keys[:2]}, headers=auth["admin"])
     drain(ai)
     with SessionLocal() as db:
         statuses = sorted(t.status for t in db.scalars(select(AiAnalysisTask)))
     assert statuses == ["completed", "rate_limited"] and len(ai.provider.calls) == 1
     monkeypatch.setattr(settings, "ai_analysis_enabled", False)
-    assert client.post("/api/ai/jobs", json={"photo_keys": [datasum[2]]}, headers=auth["admin"]).status_code == 409
+    assert client.post("/api/ai/jobs", json={"photo_keys": [run_keys[2]]}, headers=auth["admin"]).status_code == 409
 
 
-def test_photo_listing_filters_and_image(client, auth, ai, datasum):
+def test_photo_listing_filters_and_image(client, auth, ai, run_keys):
     listing = client.get("/api/ai/photos", params={"mission_id": MISSION, "status": "not_analyzed"},
                          headers=auth["admin"]).json()
     assert listing["total"] == 4 and listing["facades"] == ["SAADA-PREVIEW-42-B01-FAC1"]
-    assert "archive" not in listing["items"][0] and "path" not in listing["items"][0]
-    image = client.get("/api/ai/photos/image", params={"key": datasum[0], "thumbnail": True}, headers=auth["admin"])
+    assert "path" not in listing["items"][0]
+    image = client.get("/api/ai/photos/image", params={"key": run_keys[0], "thumbnail": True}, headers=auth["admin"])
     assert image.status_code == 200 and image.headers["content-type"] == "image/jpeg"
     assert client.get("/api/ai/photos/image", params={"key": "../../etc/passwd"},
                       headers=auth["admin"]).status_code == 422
     assert client.get("/api/ai/photos/image", params={"key": f"archive/{MISSION}/B09_FAC1_E00_p0.5.jpg"},
-                      headers=auth["admin"]).status_code == 404
+                      headers=auth["admin"]).status_code == 422  # the DataSum archive source no longer exists
 
 
 def _run(tmp_path, name="full_inspection_20261204_101500_1", mission=MISSION, frames=None):
@@ -497,7 +499,7 @@ def _run(tmp_path, name="full_inspection_20261204_101500_1", mission=MISSION, fr
     return run
 
 
-def test_run_frames_only_accepted_and_fingerprinted(tmp_path, datasum):
+def test_run_frames_only_accepted_and_fingerprinted(tmp_path, runs_root):
     from app.ai import photos
     photos._run_cache.clear()
     good = _facade(5)
@@ -525,7 +527,7 @@ def test_run_frames_only_accepted_and_fingerprinted(tmp_path, datasum):
     assert info.value.status_code == 422
 
 
-def test_run_frame_outside_the_runs_root_is_refused(tmp_path, datasum):
+def test_run_frame_outside_the_runs_root_is_refused(tmp_path, runs_root):
     from app.ai import photos
     outside = tmp_path / "elsewhere.jpg"
     outside.write_bytes(_facade(1))
@@ -534,7 +536,7 @@ def test_run_frame_outside_the_runs_root_is_refused(tmp_path, datasum):
     assert info.value.status_code == 404
 
 
-def test_missing_runs_root_lists_nothing(tmp_path, datasum, monkeypatch):
+def test_missing_runs_root_lists_nothing(tmp_path, runs_root, monkeypatch):
     from app.ai import photos
     monkeypatch.setattr(settings, "simulator_runs_path", tmp_path / "absent")
     assert photos.run_photos() == []
@@ -551,10 +553,10 @@ def test_reasoning_is_opt_in_hidden_and_part_of_the_cache_identity():
     assert cache_key("a" * 64, "groq", plain.variant, "standard") != cache_key("a" * 64, "groq", reasoning.variant, "standard")
 
 
-def test_daily_token_ceiling_holds_tasks_until_the_next_day(client, auth, ai, datasum, monkeypatch):
+def test_daily_token_ceiling_holds_tasks_until_the_next_day(client, auth, ai, run_keys, monkeypatch):
     # Groq's free tier caps tokens per day (200 000): the local cap stops before it.
     monkeypatch.setattr(settings, "groq_max_daily_tokens", ai.request_cost)   # room for one request only
-    client.post("/api/ai/jobs", json={"photo_keys": datasum[:2]}, headers=auth["admin"])
+    client.post("/api/ai/jobs", json={"photo_keys": run_keys[:2]}, headers=auth["admin"])
     drain(ai)
     with SessionLocal() as db:
         tasks = sorted(db.scalars(select(AiAnalysisTask)), key=lambda t: t.status)

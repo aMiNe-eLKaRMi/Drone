@@ -10,13 +10,14 @@ Dépôt unique : `git@github.com:aMiNe-eLKaRMi/Drone.git`.
 | `ai_evaluation/` | Scripts d'évaluation IA (les jeux de données restent en local) |
 
 Restent **en local, hors dépôt** :
-- `DataSum/` (les 1 628 photographies) ;
-- `ai_evaluation/datasets/` ;
-- les rosbags ;
+- les secrets (`.env`) ;
+- les données de `rosbags/` ;
+- les jeux de données ;
 - les poids des modèles ;
-- `PROJECT_FINALIZATION/backups/` (secrets et sauvegardes de base) ;
-- tous les fichiers `.env` ;
+- `PROJECT_FINALIZATION/backups/` ;
 - les traces Playwright.
+
+Les fichiers importants exclus du dépôt (secrets, cartes `.glb`, archives, sauvegardes, runs cités comme preuves) ont une **copie** dans `/home/amine/Drone_fichiers_locaux/` (voir son `LISEZMOI.md`).
 
 La carte `residence_saada.glb` (289 Mo) est stockée via Git LFS.
 
@@ -42,15 +43,25 @@ La carte `residence_saada.glb` (289 Mo) est stockée via Git LFS.
 - La pile isolée 8001/8081 fonctionne avec Groq. **La production 8080/8000 n'a pas encore été migrée.**
 
 ### Qualité
-- **AppDrone backend** : 122 tests réussis, 1 ignoré ; couverture de 87 % (92 % sur `app/ai`) ; ruff et Bandit sans alerte.
+- **AppDrone backend** : 115 tests réussis, 1 ignoré (les 7 tests de la galerie DataSum ont été retirés avec elle) ; ruff sans alerte.
 - **Frontend** : tsc OK, 33 tests Vitest ; `npm audit` sans vulnérabilité.
-- **Simulateur** : 588 tests réussis, 1 ignoré, après nettoyage ; ruff sans erreur F/E9.
+- **Simulateur** : 588 tests réussis, 1 ignoré, avant la suppression des runs. Depuis : compilation et ruff OK ; 424 tests hors ROS réussis sur l'hôte. La suite complète, qui tourne dans le conteneur `uas_sim`, est à relancer au redémarrage de Docker Desktop.
 - **Nettoyage du code** :
   - importations et variables inutilisées supprimées (≈ 80) ;
   - `shell=True` retiré ;
   - chemins `/tmp` codés en dur remplacés ;
   - schéma de l'URL de l'exécuteur validé.
   - Voir `PROJECT_FINALIZATION/CLEANUP_INVENTORY.md`.
+
+### Nettoyage du 4 décembre 2026 (à la demande de l'utilisateur)
+
+- **DataSum supprimé**, avec la galerie « photos archivées de la campagne » de l'application (backend, frontend, montage Docker). L'analyse Groq porte désormais uniquement sur les captures des runs du simulateur.
+- **107 runs de simulation supprimés** (42 Go). Les 18 runs cités comme preuves sont déplacés dans `Drone_fichiers_locaux/runs_preuves/`. Les photos déjà importées dans l'application ne sont pas touchées : ce sont des copies dans son propre stockage.
+- **Code inutilisé supprimé** :
+  - copie de développement `dev_iss45`, environnement `dev_venv`, worktree orphelin ;
+  - 5 scripts obsolètes ;
+  - importations et variables mortes dans les tests.
+- Dépendance `opentelemetry-api` épinglée en 1.45.3 : la version 1.46 casse FastAPI 0.162.
 
 ## 2. Résultats IA, à lire avec prudence
 
@@ -105,5 +116,5 @@ La carte `residence_saada.glb` (289 Mo) est stockée via Git LFS.
 
 - Ne jamais versionner de `.env`, de clé Groq ni de jeton Sonar.
 - Ne pas relancer la campagne globale de 1 628 points.
-- Ne pas supprimer les photos, les rosbags, les poids ni les sauvegardes.
+- Ne pas supprimer les rosbags restants, les poids ni les sauvegardes sans décision explicite.
 - Pour Docker Desktop, passer les secrets par un fichier d'environnement temporaire en mode 600 (`PROJECT_FINALIZATION/compose_with_groq.sh`).

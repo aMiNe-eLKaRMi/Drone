@@ -1,11 +1,9 @@
-"""Photos that can be analysed, from the two existing read-only sources.
+"""Photos that can be analysed: accepted captures of simulator runs.
 
-* ``archive/<mission>/<name>``: campaign photos exported to DataSum, listed
-  and SHA-256-checked by ``archive_gallery`` (unchanged rules);
-* ``run/<mission>/<run_id>/<name>``: accepted captures of a simulator run
-  (``inspection_frames``), whose ``app_mission.json`` names the mission.
+``run/<mission>/<run_id>/<name>`` designates a capture kept in a run's
+``inspection_frames``, whose ``app_mission.json`` names the mission.
 
-Neither source is ever written. Associations come from stored metadata only;
+The source is never written. Associations come from stored metadata only;
 the apartment always stays "to confirm" unless the metadata proves it.
 """
 from __future__ import annotations
@@ -18,7 +16,6 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-from .. import archive_gallery
 from ..config import settings
 
 RUN_RE = re.compile(r"full_inspection_[0-9]{8}_[0-9]{6}_[0-9]+")
@@ -29,25 +26,7 @@ _run_cache: dict = {}
 
 
 def _public(photo: dict) -> dict:
-    return {k: v for k, v in photo.items() if k not in ("archive", "path")}
-
-
-def archive_photos() -> list[dict]:
-    index = archive_gallery.load_index()
-    out = []
-    for key in index["order"]:
-        p = index["photos"][key]
-        if not p["mission_id"]:
-            continue
-        out.append({
-            "key": f"archive/{p['mission_id']}/{p['name']}", "source": "archive", "mission_id": p["mission_id"],
-            "run_id": p.get("source_run"), "name": p["name"], "building_ref": p["building_ref"],
-            "facade_ref": p["facade_ref"], "floor_ref": p["floor_ref"], "point_sample": p["point_sample"],
-            "coverage_key": p["coverage_key"], "apartment_association": p["apartment_association"],
-            "apartment_candidates": p["apartment_candidates"], "image_sha256": p["image_sha256"],
-            "archive": p["archive"],
-        })
-    return out
+    return {k: v for k, v in photo.items() if k != "path"}
 
 
 def _scan_run(run: Path) -> list[dict]:
@@ -106,7 +85,7 @@ def run_photos() -> list[dict]:
 
 
 def all_photos() -> list[dict]:
-    return archive_photos() + run_photos()
+    return run_photos()
 
 
 def by_key() -> dict[str, dict]:
@@ -115,9 +94,7 @@ def by_key() -> dict[str, dict]:
 
 def resolve(key: str) -> dict:
     parts = key.split("/")
-    if parts[0] == "archive" and len(parts) == 3 and MISSION_RE.fullmatch(parts[1]):
-        photo = next((p for p in archive_photos() if p["key"] == key), None)
-    elif (parts[0] == "run" and len(parts) == 4 and MISSION_RE.fullmatch(parts[1])
+    if (parts[0] == "run" and len(parts) == 4 and MISSION_RE.fullmatch(parts[1])
           and RUN_RE.fullmatch(parts[2]) and FRAME_RE.fullmatch(parts[3])):
         photo = next((p for p in run_photos() if p["key"] == key), None)
     else:
@@ -129,10 +106,6 @@ def resolve(key: str) -> dict:
 
 def read_bytes(photo: dict) -> tuple[bytes, str]:
     """Bytes and SHA-256 of the original photo; a fingerprint mismatch is refused."""
-    if photo["source"] == "archive":
-        data = archive_gallery._verified_bytes({"archive": photo["archive"], "name": photo["name"],
-                                                "image_sha256": photo["image_sha256"]})
-        return data, photo["image_sha256"]
     path: Path = photo["path"]
     root = settings.simulator_runs_path.resolve()
     try:

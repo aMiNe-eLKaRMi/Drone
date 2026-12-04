@@ -115,7 +115,7 @@ export function AiAnalysisPage() {
     <Panel title="Lancer une analyse" subtitle={`Au-delà de ${status.mass_threshold} photos, une confirmation est demandée.`}>
       <div className="ai-filters">
         <label>Mission<select value={mission} onChange={(e) => { setMission(e.target.value); setBuilding(""); setFacade(""); setOffset(0); }}>
-          {listing.missions.map((m) => <option key={m.mission_id} value={m.mission_id}>{m.mission_id.slice(0, 8)} · {m.photos} photos · {m.source === "archive" ? "campagne archivée" : "vol"}</option>)}</select></label>
+          {listing.missions.map((m) => <option key={m.mission_id} value={m.mission_id}>{m.mission_id.slice(0, 8)} · {m.photos} photos · vol</option>)}</select></label>
         <label>Bâtiment<select value={building} onChange={(e) => { setBuilding(e.target.value); setFacade(""); setOffset(0); }}><option value="">Tous</option>{listing.buildings.map((b) => <option key={b} value={b}>{b.split("-").pop()}</option>)}</select></label>
         <label>Façade<select value={facade} onChange={(e) => { setFacade(e.target.value); setOffset(0); }} disabled={!building}><option value="">Toutes</option>{listing.facades.map((f) => <option key={f} value={f}>{f.split("-").pop()}</option>)}</select></label>
         <label>Mode<select value={mode} onChange={(e) => setMode(e.target.value as AnalysisMode)}>{(Object.keys(MODE_LABEL) as AnalysisMode[]).map((m) => <option key={m} value={m}>{MODE_LABEL[m]}</option>)}</select></label>

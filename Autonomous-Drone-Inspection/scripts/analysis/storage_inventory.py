@@ -6,7 +6,6 @@ size, date, and every reference found to it:
   * PostgreSQL (production and isolated): inspections/anomalies/attachments
     whose metadata or external reference names the run;
   * executor database and mission folders (checkpoints, lifecycle, manifests);
-  * DataSum index (source_run);
   * documentation and evidence (PROJECT_FINALIZATION/*.md, evidence/);
   * tests (tests/, frontend e2e).
 Regenerable: a flight run is never regenerable (simulation is not
@@ -77,7 +76,6 @@ def main():
     e2e, e2e_err = db_references('residia-e2e-db-1')
     mission_text = text_references([PROJECT / 'Autonomous-Drone-Inspection/rosbags/app_missions'],
                                    ('*.json', '*.jsonl', '*.log'))
-    datasum = (PROJECT / 'DataSum/index.csv').read_text(errors='replace')
     docs = text_references([PROJECT / 'PROJECT_FINALIZATION'], ('*.md', '*.json', '*.jsonl', '*.txt'))
     tests = text_references([PROJECT / 'Autonomous-Drone-Inspection/tests', PROJECT / 'AppDrone/frontend/e2e',
                              PROJECT / 'AppDrone/backend/tests'], ('*.py', '*.ts'))
@@ -96,8 +94,6 @@ def main():
             if missions:
                 refs.append('missions/checkpoints : ' + ', '.join(m[:8] for m in missions[:6]) +
                             (f' (+{len(missions)-6})' if len(missions) > 6 else ''))
-            if name in datasum:
-                refs.append(f'DataSum ({datasum.count(name)} photos)')
             doc_hits = sorted({Path(p).name for p, t in docs.items() if name in t})
             if doc_hits:
                 refs.append('docs : ' + ', '.join(doc_hits[:5]) + (f' (+{len(doc_hits)-5})' if len(doc_hits) > 5 else ''))
