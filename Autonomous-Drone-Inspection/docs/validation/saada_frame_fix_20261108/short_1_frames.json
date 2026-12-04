@@ -1,0 +1,146 @@
+{
+  "run": "/home/uas/rosbags/full_inspection_20261108_171644_38465",
+  "armed_conversion_samples": 422,
+  "max_pair_skew_s": 0.016000000000005343,
+  "max_acquisition_age_s": 0.04000000000000625,
+  "max_translation_residual_m": 0.46038538207725604,
+  "target_groups": [
+    {
+      "epoch": 0,
+      "target": [
+        0.14550898217876096,
+        -0.2918892800822164,
+        4.0820405652921385
+      ],
+      "samples": 422,
+      "px4_span_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start_sim_s": 61.5,
+      "end_sim_s": 82.908
+    }
+  ],
+  "maximum_fixed_target_span_m": 0.0,
+  "first_armed": {
+    "source_clock": "gazebo_sim_px4_lockstep",
+    "epoch": 0,
+    "transform": [
+      0.0660891462791479,
+      0.042669568805618174,
+      0.8433424681425095,
+      -0.005709181674620645
+    ],
+    "observed_transform": [
+      0.06539292000285592,
+      0.04210419362872228,
+      0.8443998247385025,
+      -0.005692639253938037
+    ],
+    "physical_acquisition_s": 61.472,
+    "px4_acquisition_s": 61.472,
+    "physical_receipt_monotonic_s": 8787.712427649,
+    "px4_receipt_monotonic_s": 8787.717137359,
+    "physical_age_s": 0.027999999999998693,
+    "px4_age_s": 0.027999999999998693,
+    "pair_skew_s": 0.0,
+    "physical_position": [
+      0.14550898224115372,
+      -0.2918892800807953,
+      -0.3979595750570297
+    ],
+    "px4_position": [
+      0.2092379331588745,
+      -0.2506086826324463,
+      0.4464402496814728
+    ],
+    "physical_yaw": 3.141592653578486,
+    "px4_yaw": 3.1358834719151725,
+    "rejections": {
+      "physical:acquisition_age_out_of_bounds": 22,
+      "px4:acquisition_age_out_of_bounds": 18
+    },
+    "event": "setpoint_conversion",
+    "publication_sim_s": 61.5,
+    "publication_monotonic_s": 8787.775447637,
+    "target": [
+      0.14550898217876096,
+      -0.2918892800822164,
+      4.0820405652921385
+    ],
+    "target_yaw": 3.141592653589793,
+    "target_frame": "odom",
+    "px4_target": [
+      0.2099293171735468,
+      -0.25004568696128515,
+      4.925383033434648
+    ],
+    "px4_frame": "map",
+    "mode": "AUTO.LOITER",
+    "armed": true,
+    "frame_mode": "synchronized_fixed_epoch",
+    "recovery_frame": null,
+    "home_feedback": null
+  },
+  "last_armed": {
+    "source_clock": "gazebo_sim_px4_lockstep",
+    "epoch": 0,
+    "transform": [
+      0.0660891462791479,
+      0.042669568805618174,
+      0.8433424681425095,
+      -0.005709181674620645
+    ],
+    "observed_transform": [
+      0.007825993479666912,
+      0.13085422182911433,
+      0.4014141718679678,
+      -0.0012350819402726643
+    ],
+    "physical_acquisition_s": 82.876,
+    "px4_acquisition_s": 82.876,
+    "physical_receipt_monotonic_s": 8809.347068446,
+    "px4_receipt_monotonic_s": 8809.349947877,
+    "physical_age_s": 0.031999999999996476,
+    "px4_age_s": 0.031999999999996476,
+    "pair_skew_s": 0.0,
+    "physical_position": [
+      0.21014398099160303,
+      -0.42497012258328937,
+      4.724100335425733
+    ],
+    "px4_position": [
+      0.21744494140148163,
+      -0.29437512159347534,
+      5.125514507293701
+    ],
+    "physical_yaw": 3.1366850596539018,
+    "px4_yaw": 3.1358834719151725,
+    "rejections": {
+      "physical:acquisition_age_out_of_bounds": 22,
+      "px4:acquisition_age_out_of_bounds": 18
+    },
+    "event": "setpoint_conversion",
+    "publication_sim_s": 82.908,
+    "publication_monotonic_s": 8809.38304341,
+    "target": [
+      0.14550898217876096,
+      -0.2918892800822164,
+      4.0820405652921385
+    ],
+    "target_yaw": 3.141592653589793,
+    "target_frame": "odom",
+    "px4_target": [
+      0.2099293171735468,
+      -0.25004568696128515,
+      4.925383033434648
+    ],
+    "px4_frame": "map",
+    "mode": "OFFBOARD",
+    "armed": true,
+    "frame_mode": "synchronized_fixed_epoch",
+    "recovery_frame": null,
+    "home_feedback": null
+  }
+}

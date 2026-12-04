@@ -1,0 +1,409 @@
+diff --git a/scripts/navigation/navigation_frames.py b/scripts/navigation/navigation_frames.py
+index 96679e6..3b25af8 100644
+--- a/scripts/navigation/navigation_frames.py
++++ b/scripts/navigation/navigation_frames.py
+@@ -55,11 +55,12 @@ class SetpointKeepalive:
+             self.publisher.publish(command)
+ 
+ 
+-def local_setpoint(desired, physical, estimated, trim=(0.,0.,0.)):
++def local_setpoint(desired, physical, estimated, trim=(0.,0.,0.), angle_delta=None):
+     """Both position frames are ENU; align translation and physical heading."""
+     result = deepcopy(desired)
+     result.header.frame_id = 'map'
+-    angle = math.remainder(yaw(estimated.pose.orientation)-yaw(physical.pose.orientation),2*math.pi)
++    angle = (math.remainder(yaw(estimated.pose.orientation)-yaw(physical.pose.orientation),2*math.pi)
++             if angle_delta is None else math.remainder(angle_delta,2*math.pi))
+     c, s = math.cos(angle), math.sin(angle)
+     dx, dy, dz = (d-p+b for d,p,b in zip(position(desired),position(physical),trim))
+     # The TF bridge already rotates odom into map. Apply that same rigid
+@@ -108,8 +109,11 @@ class NavigationSetpointPublisher:
+         # frame discrepancy with a bounded slew, not a bounded error integral.
+         # Never adapt while on the launch pad: the original fast target chase
+         # occurred there. A step/reset cannot instantly move the command.
+-        airborne = (position(node.pose)[2]-position(physical_reference)[2] > .5
+-                    or not getattr(node,'taking_off',True))
++        # Do not adapt the frame transform while takeoff is still trying to
++        # settle. The previous altitude-based gate started slewing the target
++        # during ascent, so PX4's target moved as the vehicle approached it.
++        # Rebase only after the takeoff gate has confirmed a stable pose.
++        airborne = not getattr(node,'taking_off',True)
+         if node.state.armed and airborne:
+             current_reference = local_setpoint(physical_reference,node.pose,node._local_pose)
+             observed = [a-b for a,b in zip(position(current_reference),position(estimated_reference))]
+@@ -117,9 +121,24 @@ class NavigationSetpointPublisher:
+                 self.frame_drift[i] += max(-.1*dt,min(.1*dt,value-self.frame_drift[i]))
+         elif not node.state.armed:
+             self.frame_drift = [0.,0.,0.]
+-        command = local_setpoint(desired,physical_reference,estimated_reference)
+-        for axis,drift in zip('xyz',self.frame_drift):
+-            setattr(command.pose.position,axis,getattr(command.pose.position,axis)+drift)
++        recovery_active = bool(node.guard and
++                               getattr(getattr(node.guard,'recovery',None),'active',False))
++        live_transform = recovery_active or not getattr(node,'taking_off',True)
++        frame_yaw = math.remainder(yaw(estimated_reference.pose.orientation)-
++                                   yaw(physical_reference.pose.orientation),2*math.pi)
++        if live_transform:
++            # Mission and geofence positions are physical odom coordinates.
++            # A lagging bounded correction made PX4 settle near its local
++            # setpoint while the vehicle remained far from its physical goal
++            # (Saada 2026-11-08: 0.09 m local error vs 0.68 m odom error).
++            # Rebase airborne targets on the paired current odom/PX4 poses so
++            # the command preserves the physical target displacement. Keep
++            # bounded slew during takeoff to avoid following estimator resets.
++            command = local_setpoint(desired,node.pose,node._local_pose,angle_delta=frame_yaw)
++        else:
++            command = local_setpoint(desired,physical_reference,estimated_reference)
++            for axis,drift in zip('xyz',self.frame_drift):
++                setattr(command.pose.position,axis,getattr(command.pose.position,axis)+drift)
+         approach=getattr(node,'_home_approach',None)
+         if approach is not None and approach.phase in ('centering','descending'):
+             # Keep the physical H fixed throughout descent. A slowly slewed
+@@ -131,11 +150,13 @@ class NavigationSetpointPublisher:
+                 node.guard.fail('home_approach_velocity_stale_or_invalid')
+                 return
+             brake=tuple(max(-.05,min(.05,-.5*v)) for v in velocity)
+-            command=local_setpoint(desired,node.pose,node._local_pose,brake)
++            command=local_setpoint(desired,node.pose,node._local_pose,brake,angle_delta=frame_yaw)
+         # Expose both sides of the conversion in recovery diagnostics.
+         node._last_navigation_command = dict(target=position(desired),target_frame=desired.header.frame_id,
+             px4_target=position(command),px4_frame=command.header.frame_id,
+-            frame_drift=tuple(self.frame_drift),home_feedback=approach.phase if approach else None)
++            frame_drift=tuple(self.frame_drift),home_feedback=approach.phase if approach else None,
++            frame_mode='live_physical_to_px4' if live_transform else 'takeoff_bounded_slew',
++            recovery_frame='live_physical_to_px4' if recovery_active else None)
+         self.publisher.publish(command)
+         node.get_logger().info(f'[COMMAND] odom_target={tuple(round(v,3) for v in position(desired))} '
+             f'odom_yaw={yaw(desired.pose.orientation):.4f} '
+diff --git a/scripts/navigation/path_follower.py b/scripts/navigation/path_follower.py
+index 2d90a90..9097739 100755
+--- a/scripts/navigation/path_follower.py
++++ b/scripts/navigation/path_follower.py
+@@ -1332,7 +1332,14 @@ class PathFollower(Node):
+             if not 0 < speed <= 5:
+                 self.get_logger().error('inspection_speed_mps must be in (0, 5]')
+                 return False
+-            float_params.update({'MPC_XY_VEL_MAX': speed, 'MPC_XY_CRUISE': speed, 'MPC_TILTMAX_AIR': 15.0})
++            # Keep the PX4 position controller's vertical response inside the
++            # same physical speed envelope used by route timing. Leaving the
++            # Z limits at PX4 defaults allowed a short low-altitude segment to
++            # overshoot the planned waypoint and cross the configured flight
++            # floor before the map guard could switch to a safe return.
++            float_params.update({'MPC_XY_VEL_MAX': speed, 'MPC_XY_CRUISE': speed,
++                                 'MPC_Z_VEL_MAX_UP': speed, 'MPC_Z_VEL_MAX_DN': speed,
++                                 'MPC_TILTMAX_AIR': 15.0})
+         failures = []
+         for name, value in integer_params.items():
+             if self._set_param(name, value, use_float=False):
+diff --git a/scripts/navigation/safety/obstacles.py b/scripts/navigation/safety/obstacles.py
+index 4149ae2..517382d 100644
+--- a/scripts/navigation/safety/obstacles.py
++++ b/scripts/navigation/safety/obstacles.py
+@@ -204,6 +204,73 @@ class ObstacleMap:
+         self._cache[key] = valid
+         return valid
+ 
++    def clearance_diagnostics(self, point, max_obstacles=5):
++        """Explain a rejected pose in the same map frame, without changing it."""
++        floor = self.ground + self.ground_clearance
++        report = {
++            'point': tuple(float(v) for v in point),
++            'ground_floor_z': float(floor),
++            'ground_margin_m': float(point[2] - floor),
++            'ground_conflict': bool(point[2] < floor),
++            'map_frame': 'odom',
++            'clearance_m': float(self.clearance),
++            'static_conflicts': [],
++            'nearest_static': [],
++            'dynamic_conflicts': [],
++            'nearest_dynamic': [],
++        }
++
++        def box_gap(box):
++            gap = tuple(max(lo-v, 0., v-hi) for v, lo, hi in zip(point, box.low, box.high))
++            return math.sqrt(sum(v*v for v in gap))
++
++        static = sorted(((box_gap(box), box) for box in self._static_near(point, point)),
++                        key=lambda item: item[0])
++        for distance, box in static[:max_obstacles]:
++            item = {'name': box.name, 'expanded_low': box.low, 'expanded_high': box.high,
++                    'distance_m': distance, 'margin_m': distance}
++            report['nearest_static'].append(item)
++            if distance <= 1e-9:
++                report['static_conflicts'].append(item)
++
++        if self.dynamic:
++            size = self.voxel_size
++            query_radius = self.clearance + math.sqrt(3)*size/2 + 1e-9
++            if self._dynamic_tree is not None:
++                indices = self._dynamic_tree.query_ball_point(point, query_radius)
++                cells = (self._dynamic_cells[i] for i in indices)
++            else:
++                ranges = [range(math.floor((v-query_radius)/size),
++                                math.floor((v+query_radius)/size)+1) for v in point]
++                cells = itertools.product(*ranges)
++            nearest = []
++            for cell in cells:
++                if cell not in self.dynamic:
++                    continue
++                low = tuple(v*size for v in cell)
++                high = tuple(v+size for v in low)
++                gap = tuple(max(lo-v, 0., v-hi) for v, lo, hi in zip(point, low, high))
++                distance = math.sqrt(sum(v*v for v in gap))
++                item = {'voxel': tuple(cell), 'low': low, 'high': high,
++                        'distance_m': distance,
++                        'clearance_margin_m': distance-self.clearance}
++                nearest.append(item)
++                if distance <= self.clearance:
++                    report['dynamic_conflicts'].append(item)
++            nearest.sort(key=lambda item: item['distance_m'])
++            report['nearest_dynamic'] = nearest[:max_obstacles]
++            report['dynamic_conflicts'] = report['dynamic_conflicts'][:max_obstacles]
++
++        if report['ground_conflict']:
++            report['blocking_reason'] = 'configured_ground_clearance'
++        elif report['static_conflicts']:
++            report['blocking_reason'] = 'static_collision_volume'
++        elif report['dynamic_conflicts']:
++            report['blocking_reason'] = 'live_occupied_voxel_clearance'
++        else:
++            report['blocking_reason'] = 'none_detected'
++        return report
++
+     def segment_free(self, start, end, ground_exempt=False):
+         if any(b.intersects(start, end) for b in self._static_near(start, end)):
+             return False
+diff --git a/scripts/navigation/safety/ros_guard.py b/scripts/navigation/safety/ros_guard.py
+index c3f5ab8..ced8a40 100644
+--- a/scripts/navigation/safety/ros_guard.py
++++ b/scripts/navigation/safety/ros_guard.py
+@@ -43,6 +43,8 @@ class NavigationGuard:
+         self.target_wait_started = None
+         self.hold = None
+         self.map_time, self.pose_time = time.monotonic(), None
++        self.map_stamp = None
++        self.map_frame = None
+         self.recovery_route = []
+         self.last_recovery = 'normal'
+         self.generation = 0
+@@ -116,19 +118,75 @@ class NavigationGuard:
+             self.node.get_logger().warning('[NAV] Ignoring obstacle map outside odom frame')
+             return
+         points = []
++        below_flight_floor = 0
++        flight_floor = self.map.ground + self.map.ground_clearance
+         for p in pc2.read_points(msg, field_names=('x', 'y', 'z'), skip_nans=True):
+             point = tuple(float(v) for v in p)
+             if len(points) >= 200000:
+                 self.node.get_logger().error('[NAV] Obstacle map exceeds budget; requesting safe landing')
+                 self.fail('Obstacle map overflow')
+                 return
+-            # Terrain envelope is supplied by the complete static map.
+-            if point[2] > self.map.ground + .15:
++            # The static map owns terrain and the configured ground-clearance
++            # envelope. Feeding points from below that flight floor back as
++            # dynamic obstacles inflated the ground into the flight corridor
++            # and could declare the vehicle itself blocked during recovery.
++            # Keep live obstacle voxels above the same floor used by planning.
++            if point[2] > flight_floor:
+                 points.append(point)
++            else:
++                below_flight_floor += 1
+         updated = ObstacleMap(self.config, self.map.boxes)
+         updated.update(points)
+         self.map = updated
+         self.map_time = time.monotonic()
++        self.map_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec/1e9
++        self.map_frame = msg.header.frame_id
++        self.node.get_logger().info(
++            f'[NAV] live obstacle voxels={len(points)} below_flight_floor_excluded={below_flight_floor} '
++            f'floor_z={flight_floor:.3f} frame=odom', throttle_duration_sec=10.)
++
++    def _log_clearance_conflict(self, context):
++        """Record synchronized pose/frame/map evidence before failing closed."""
++        import json
++        pose = self.node.pose
++        local = getattr(self.node, '_local_pose', None)
++        if pose is None:
++            return
++        p = xyz(pose)
++        diagnostics = self.map.clearance_diagnostics(p)
++        pose_stamp = pose.header.stamp.sec + pose.header.stamp.nanosec/1e9
++        local_stamp = (local.header.stamp.sec + local.header.stamp.nanosec/1e9) if local else None
++        map_stamp = self.map_stamp
++        if local:
++            from navigation_frames import yaw
++            angle = math.remainder(yaw(local.pose.orientation)-yaw(pose.pose.orientation), 2*math.pi)
++            c, s = math.cos(angle), math.sin(angle)
++            lp = local.pose.position
++            op = pose.pose.position
++            frame_translation = (lp.x-(c*op.x-s*op.y), lp.y-(s*op.x+c*op.y), lp.z-op.z)
++            frame_yaw_deg = math.degrees(angle)
++            local_position = xyz(local)
++        else:
++            frame_translation, frame_yaw_deg, local_position = None, None, None
++        offset = tuple(float(v) for v in self.config.get('world_to_odom', (0.,0.,0.)))
++        report = {
++            'event': 'CLEARANCE_CONFLICT', 'context': context,
++            'pose': {'position': p, 'frame': pose.header.frame_id, 'stamp_sim_s': pose_stamp,
++                     'gazebo_world_position': tuple(a-b for a,b in zip(p,offset)),
++                     'source': 'Gazebo truth via /navigation/vehicle_pose' if self.config['navigation'].get('ground_truth_navigation') else 'MAVROS local pose'},
++            'px4': {'position': local_position, 'frame': local.header.frame_id if local else None,
++                    'stamp_sim_s': local_stamp,
++                    'odom_to_px4_translation_m': frame_translation,
++                    'odom_to_px4_yaw_deg': frame_yaw_deg,
++                    'pose_stamp_skew_s': abs(pose_stamp-local_stamp) if local_stamp is not None else None},
++            'obstacle_map': {'frame': self.map_frame, 'stamp_sim_s': map_stamp,
++                             'pose_map_skew_s': abs(pose_stamp-map_stamp) if map_stamp is not None else None,
++                             'transform': 'OctoMap TF2 cloud -> odom; no second transform in NavigationGuard',
++                             'revision': self.map.revision},
++            'applied_setpoint_conversion': getattr(self.node, '_last_navigation_command', None),
++            'clearance': diagnostics,
++        }
++        self.node.get_logger().error('[CLEARANCE_CONFLICT] '+json.dumps(report, separators=(',',':')))
+ 
+     def pose_command(self, point, reference=None):
+         msg = deepcopy(reference) if reference is not None else PoseStamped()
+@@ -337,6 +395,7 @@ class NavigationGuard:
+             return True
+         if not self.map.segment_free(p, target):
+             if not self.map.point_free(p):
++                self._log_clearance_conflict('recovery_start_vertical_escape')
+                 self.fail('Recovery start conflicts with obstacle/ground clearance; no safe vertical escape')
+                 return True
+             if self.future is None and not self.route:
+@@ -482,6 +541,7 @@ class NavigationGuard:
+             self.node.get_logger().warning('[NAV] Route changed by obstacle update; replanning same target')
+             self.key = None
+             if not self.map.point_free(p):
++                self._log_clearance_conflict('route_changed_current_position')
+                 self.fail('Current position conflicts with updated obstacle clearance')
+                 return None, False, False
+             return self.pose_command(p, requested), False, False
+diff --git a/tests/navigation/test_navigation_frames.py b/tests/navigation/test_navigation_frames.py
+index 28d1c64..41db974 100644
+--- a/tests/navigation/test_navigation_frames.py
++++ b/tests/navigation/test_navigation_frames.py
+@@ -36,7 +36,7 @@ def test_measured_frame_drift_compensation_has_bounded_slew(monkeypatch):
+     elapsed = [0.]
+     monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:elapsed[0])
+     node = SimpleNamespace(pose=pose(z=5.),_local_pose=pose(z=105.),
+-        _local_pose_received=0.,taking_off=False,state=SimpleNamespace(armed=False),
++        _local_pose_received=0.,taking_off=True,state=SimpleNamespace(armed=False),
+         guard=SimpleNamespace(fail=Mock()),get_logger=Mock())
+     sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
+     publisher.publish(pose(z=5.))
+@@ -53,6 +53,62 @@ def test_measured_frame_drift_compensation_has_bounded_slew(monkeypatch):
+     node.guard.fail.assert_not_called()
+ 
+ 
++def test_boundary_recovery_uses_live_physical_to_px4_transform(monkeypatch):
++    import navigation_frames
++    monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:10.)
++    physical=pose(-4.438675,-2.135310,2.654425)
++    physical.header.frame_id='odom'
++    estimated=pose(-5.056,-2.694,4.645)
++    estimated.header.frame_id='map'
++    node=SimpleNamespace(pose=physical,_local_pose=estimated,_local_pose_received=10.,
++        taking_off=False,state=SimpleNamespace(armed=True),
++        guard=SimpleNamespace(recovery=SimpleNamespace(active=True),fail=Mock()),
++        get_logger=Mock())
++    sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
++    # Deliberately seed a stale bounded-slew correction. It must not displace
++    # the physical recovery displacement in the setpoint sent to PX4.
++    publisher.frame_reference=(copy.deepcopy(physical),copy.deepcopy(estimated))
++    publisher.frame_drift=[.5,.31,-.18]
++    estimated.pose.orientation.z=math.sin(1.29/2)
++    estimated.pose.orientation.w=math.cos(1.29/2)
++    desired=pose(-5.003981,-2.509885,3.043331)
++    desired.header.frame_id='odom'
++    publisher.publish(desired)
++    command=sink.publish.call_args.args[0]
++    delta_physical=tuple(a-b for a,b in zip(
++        (desired.pose.position.x,desired.pose.position.y,desired.pose.position.z),
++        (physical.pose.position.x,physical.pose.position.y,physical.pose.position.z)))
++    delta_px4=tuple(a-b for a,b in zip(
++        (command.pose.position.x,command.pose.position.y,command.pose.position.z),
++        (estimated.pose.position.x,estimated.pose.position.y,estimated.pose.position.z)))
++    assert delta_px4 == pytest.approx(delta_physical)
++    assert yaw(command.pose.orientation) == pytest.approx(yaw(desired.pose.orientation))
++    assert node._last_navigation_command['recovery_frame']=='live_physical_to_px4'
++    node.guard.fail.assert_not_called()
++
++
++def test_airborne_waypoint_preserves_physical_displacement_despite_stale_frame_drift(monkeypatch):
++    import navigation_frames
++    monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:10.)
++    physical=pose(-.13,-.302,4.048)
++    local=pose(-.993,-1.238,1.708)
++    node=SimpleNamespace(pose=physical,_local_pose=local,_local_pose_received=10.,
++        taking_off=False,state=SimpleNamespace(armed=True),guard=SimpleNamespace(fail=Mock()),
++        get_logger=Mock())
++    sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
++    publisher.frame_reference=(copy.deepcopy(physical),copy.deepcopy(local))
++    publisher.frame_drift=[3.,2.,-1.]
++    goal=pose(-5.235,-3.470,1.836)
++    publisher.publish(goal)
++    actual=sink.publish.call_args.args[0].pose.position
++    for axis in 'xyz':
++        commanded_delta=getattr(actual,axis)-getattr(local.pose.position,axis)
++        physical_delta=getattr(goal.pose.position,axis)-getattr(physical.pose.position,axis)
++        assert commanded_delta == pytest.approx(physical_delta)
++    assert node._last_navigation_command['frame_mode']=='live_physical_to_px4'
++    node.guard.fail.assert_not_called()
++
++
+ def test_stale_estimator_pose_cannot_silently_publish_wrong_frame(monkeypatch):
+     import navigation_frames
+     monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:10.)
+diff --git a/tests/navigation/test_safety.py b/tests/navigation/test_safety.py
+index 92cf513..caf15b4 100644
+--- a/tests/navigation/test_safety.py
++++ b/tests/navigation/test_safety.py
+@@ -111,6 +111,21 @@ class CollisionTests(unittest.TestCase):
+         self.assertFalse(self.map.point_free(p))
+         self.assertFalse(self.map.segment_free((7., 0., 6.), (13., 0., 6.)))
+ 
++    def test_clearance_diagnostics_identify_ground_static_and_dynamic_causes(self):
++        ground = self.map.clearance_diagnostics((10., 10., .5))
++        self.assertEqual(ground['blocking_reason'], 'configured_ground_clearance')
++        self.assertLess(ground['ground_margin_m'], 0.)
++        self.assertEqual(ground['static_conflicts'], [])
++
++        static = self.map.clearance_diagnostics((0., 0., 5.))
++        self.assertEqual(static['blocking_reason'], 'static_collision_volume')
++        self.assertEqual(static['static_conflicts'][0]['name'], 'building')
++
++        self.map.update([(10., 0., 6.)])
++        dynamic = self.map.clearance_diagnostics((10., 0., 6.))
++        self.assertEqual(dynamic['blocking_reason'], 'live_occupied_voxel_clearance')
++        self.assertLessEqual(dynamic['dynamic_conflicts'][0]['clearance_margin_m'], 0.)
++
+     def test_spatial_index_preserves_exact_static_and_voxel_collision_decisions(self):
+         import random
+         rng = random.Random(19)
+diff --git a/tests/navigation/test_takeoff_frame_lock.py b/tests/navigation/test_takeoff_frame_lock.py
+index 65c449b..4d93452 100644
+--- a/tests/navigation/test_takeoff_frame_lock.py
++++ b/tests/navigation/test_takeoff_frame_lock.py
+@@ -53,7 +53,7 @@ class FrameLockTests(unittest.TestCase):
+         check_armed_estimator_motion_does_not_raise_takeoff_setpoint()
+ 
+     @patch('navigation_frames.time.monotonic')
+-    def test_airborne_frame_correction_is_measured_slewed_and_has_no_carried_trim(self,clock):
++    def test_airborne_target_uses_current_paired_frame_without_carried_trim(self,clock):
+         node=NS(pose=pose(0.),_local_pose=pose(0.),_local_pose_received=0.,
+                 state=NS(armed=False),taking_off=True,_speed=0.,guard=NS(fail=Mock()),get_logger=Mock())
+         sink=Mock();adapter=NavigationSetpointPublisher(sink,node)
+@@ -64,10 +64,7 @@ class FrameLockTests(unittest.TestCase):
+             clock.return_value=i*.05;node._local_pose_received=i*.05
+             adapter.publish(pose(2.5))
+             command=sink.publish.call_args.args[0].pose.position.z
+-            self.assertLessEqual(command,3.25+1e-6)
+-            if i==1:
+-                self.assertLessEqual(command,2.505+1e-6)
+-        self.assertAlmostEqual(command,3.25)
++            self.assertAlmostEqual(command,3.25)
+         # At a target transition no integrated error from the old view is added.
+         node._local_pose_received=10.;adapter.publish(pose(4.5))
+         self.assertAlmostEqual(sink.publish.call_args.args[0].pose.position.z,5.25)

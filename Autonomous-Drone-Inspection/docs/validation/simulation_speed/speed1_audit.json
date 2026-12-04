@@ -1,0 +1,207 @@
+[
+  {
+    "run": "full_inspection_20261107_170523_11048",
+    "status": {
+      "mission": "succeeded",
+      "stop_reason": "all_inspection_waypoints_and_revisits_completed",
+      "inspection_result": {
+        "status": "completed",
+        "completed_points": 2,
+        "planned_points": 2
+      },
+      "return_result": {
+        "status": "returned",
+        "reason": null,
+        "horizontal_error_m": 0.015749852816669824,
+        "horizontal_limit_m": 0.5
+      },
+      "buildings_visited": 0,
+      "buildings_inspected": 0,
+      "buildings_completely_covered": 0,
+      "exit_code": 0,
+      "run": "/home/amine/Project/Autonomous-Drone-Inspection/rosbags/full_inspection_20261107_170523_11048",
+      "initial_return_reason": "all_inspection_waypoints_and_revisits_completed",
+      "landing_result": {
+        "status": "landed_on_H",
+        "horizontal_error_m": 0.015749852816669824,
+        "vertical_error_m": 2.3229961478320182e-05,
+        "position_world": [
+          53.997603072140485,
+          -44.015566393306834,
+          0.01997677073888604
+        ],
+        "pad_center_world_m": [
+          54.0,
+          -44.0,
+          0.02500000000000977
+        ]
+      },
+      "coverage_keys_photographed": [],
+      "sortie": {
+        "failed_keys": [],
+        "total_keys": []
+      },
+      "asset_sha256": "c7aaf2cc245ae1badfede8e2df5a8a2178e384de613ee2cdaf2b360ac975ae4a",
+      "source_configuration_sha256": "b246f567fce9506c36be7c1f368f41a07f97023405eaeb2a3a6144ca7757dd14",
+      "export": "succeeded",
+      "video_quality": {
+        "topic": "/camera/color/image_raw",
+        "frames": 2172,
+        "readable_frames": 2172,
+        "encoded_video_valid": true,
+        "changed_frames": 1760,
+        "camera_stream_stationary": false,
+        "physical_motion_available": true,
+        "motion_distance_m": 29.30826434612727,
+        "warning": null
+      },
+      "video_path": "analysis/camera_color_image_raw.mp4"
+    },
+    "simulation_time": {
+      "requested_factor": 1.0,
+      "achieved_factor": 0.9756168555533739,
+      "average_factor": 0.9972052746465861,
+      "sim_elapsed_s": 269.432,
+      "wall_elapsed_s": 270.18709873500006,
+      "topics": {
+        "imu": {
+          "count": 13539,
+          "stamp": 277.968,
+          "max_gap_sim_s": 0.13599999999999568,
+          "backwards": 0,
+          "stamp_age_sim_s": 0.0
+        },
+        "px4_pose": {
+          "count": 8124,
+          "stamp": 277.968,
+          "max_gap_sim_s": 0.1559999999999917,
+          "backwards": 0,
+          "stamp_age_sim_s": 0.0
+        },
+        "camera": {
+          "count": 2163,
+          "stamp": 277.876,
+          "max_gap_sim_s": 0.1280000000000001,
+          "backwards": 0,
+          "stamp_age_sim_s": 0.09200000000004138
+        },
+        "truth_pose": {
+          "count": 12412,
+          "stamp": 277.96,
+          "max_gap_sim_s": 0.0800000000000125,
+          "backwards": 0,
+          "stamp_age_sim_s": 0.008000000000038199
+        },
+        "setpoint": {
+          "count": 3782,
+          "stamp": 276.568,
+          "max_gap_sim_s": 0.2920000000000016,
+          "backwards": 0,
+          "stamp_age_sim_s": 1.400000000000034
+        },
+        "capture_results": {
+          "count": 2,
+          "stamp": null,
+          "max_gap_sim_s": 0.0,
+          "backwards": 0,
+          "stamp_age_sim_s": null
+        },
+        "inference_results": {
+          "count": 2,
+          "stamp": null,
+          "max_gap_sim_s": 0.0,
+          "backwards": 0,
+          "stamp_age_sim_s": null
+        }
+      },
+      "below_requested": false
+    },
+    "topics": {
+      "/clock": {
+        "count": 67232,
+        "hz_sim": 249.35834668565664,
+        "max_gap_sim_s": 0.044,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/camera/color/camera_info": {
+        "count": 2157,
+        "hz_sim": 8.0,
+        "max_gap_sim_s": 0.128,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/state": {
+        "count": 279,
+        "hz_sim": 0.9825126878437028,
+        "max_gap_sim_s": 7.556,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/local_position/pose": {
+        "count": 8081,
+        "hz_sim": 30.07026318923425,
+        "max_gap_sim_s": 0.156,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/uas1/imu/data": {
+        "count": 13467,
+        "hz_sim": 50.115370301451435,
+        "max_gap_sim_s": 0.136,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.0
+      },
+      "/navigation/vehicle_pose": {
+        "count": 12672,
+        "hz_sim": 50.95221244631742,
+        "max_gap_sim_s": 0.092,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.02
+      },
+      "/uas1/setpoint_position/local": {
+        "count": 3782,
+        "hz_sim": 15.713834491471887,
+        "max_gap_sim_s": 0.292,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.028
+      },
+      "/inspection/captured_depth": {
+        "count": 2,
+        "hz_sim": 0.008565163765931205,
+        "max_gap_sim_s": 116.752,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.198
+      },
+      "/inspection/captured_frame": {
+        "count": 2,
+        "hz_sim": 0.008565163765931205,
+        "max_gap_sim_s": 116.752,
+        "backwards": 0,
+        "median_bag_stamp_delta_s": 0.198
+      }
+    },
+    "max_armed_offboard_setpoint_gap_sim_s": 0.16,
+    "captures": [
+      {
+        "accepted": true,
+        "stamp": 85500000000,
+        "camera_pose_stamp": 85500000000,
+        "camera_pose_status": "exposure_tf"
+      },
+      {
+        "accepted": true,
+        "stamp": 202252000000,
+        "camera_pose_stamp": 202252000000,
+        "camera_pose_status": "exposure_tf"
+      }
+    ],
+    "captured_rgb_depth_stamps_match": true,
+    "video": {
+      "fps": 8.0,
+      "frames": 2172.0,
+      "duration_s": 271.5
+    },
+    "bag_sim_duration_s": 269.616
+  }
+]

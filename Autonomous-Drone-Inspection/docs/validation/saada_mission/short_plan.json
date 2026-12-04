@@ -1,0 +1,1191 @@
+{
+  "waypoints": [
+    {
+      "x": 49.053789623966594,
+      "y": -43.62790635973215,
+      "z": 4.5,
+      "yaw": 3.141592653589793,
+      "target_x": 44.67145962396659,
+      "target_y": -43.62790635973215,
+      "target_z": 5.00078,
+      "building_id": "SAADA-PREVIEW-42-B13",
+      "building_name": "preview_B012",
+      "facade_id": "SAADA-PREVIEW-42-B13-FAC4",
+      "camera_distance": 4.2500000000000036,
+      "sample": 0.5,
+      "view_type": "normal",
+      "waypoint_id": "WP_0001",
+      "validated_route": [
+        [
+          49.053789623966594,
+          -43.62790635973215,
+          4.5
+        ]
+      ]
+    },
+    {
+      "x": 49.053789623966594,
+      "y": -43.62790635973215,
+      "z": 6.5,
+      "yaw": 3.141592653589793,
+      "target_x": 44.67145962396659,
+      "target_y": -43.62790635973215,
+      "target_z": 7.00078,
+      "building_id": "SAADA-PREVIEW-42-B13",
+      "building_name": "preview_B012",
+      "facade_id": "SAADA-PREVIEW-42-B13-FAC4",
+      "camera_distance": 4.2500000000000036,
+      "sample": 0.5,
+      "view_type": "normal",
+      "waypoint_id": "WP_0002",
+      "validated_route": [
+        [
+          49.053789623966594,
+          -43.62790635973215,
+          6.5
+        ]
+      ]
+    }
+  ],
+  "buildings_planned": 1,
+  "facades_planned": 1,
+  "unavailable_views": [],
+  "inventory_counts": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "apartment_inventory": [
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "floor_reference": "SAADA-PREVIEW-42-B01-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "floor_reference": "SAADA-PREVIEW-42-B02-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "floor_reference": "SAADA-PREVIEW-42-B03-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "floor_reference": "SAADA-PREVIEW-42-B04-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "floor_reference": "SAADA-PREVIEW-42-B05-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "floor_reference": "SAADA-PREVIEW-42-B06-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "floor_reference": "SAADA-PREVIEW-42-B07-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "floor_reference": "SAADA-PREVIEW-42-B08-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "floor_reference": "SAADA-PREVIEW-42-B09-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "floor_reference": "SAADA-PREVIEW-42-B10-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "floor_reference": "SAADA-PREVIEW-42-B11-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "floor_reference": "SAADA-PREVIEW-42-B12-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "floor_reference": "SAADA-PREVIEW-42-B13-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "floor_reference": "SAADA-PREVIEW-42-B14-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A01",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A02",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A03",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-E03-A04",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "floor_reference": "SAADA-PREVIEW-42-B15-E03"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A01",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A02",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A03",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E00-A04",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E00"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A01",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A02",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A03",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E01-A04",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E01"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A01",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A02",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A03",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E02"
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-E02-A04",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "floor_reference": "SAADA-PREVIEW-42-B16-E02"
+    }
+  ],
+  "coverage_scope": "short",
+  "return_route": [
+    [
+      54.0,
+      -44.0,
+      4.5
+    ]
+  ],
+  "configuration_sha256": "9d9e5d82c1bf3b7c518921079dec29b83113cb6cea87194aca95caac71eca7c6",
+  "plan_sha256": "7b6ac78a2678c7461ebf29175194a2da26415e26ad10c9a41e37b67613216664"
+}

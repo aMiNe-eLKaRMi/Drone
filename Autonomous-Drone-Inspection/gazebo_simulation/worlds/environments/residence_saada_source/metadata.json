@@ -1,0 +1,2470 @@
+{
+  "classes": [
+    "crack",
+    "leakage",
+    "abscission",
+    "corrosion",
+    "bulge"
+  ],
+  "config": {
+    "output": "C:\\Users\\elkarmi\\ResidenceSaadaSynthetic",
+    "inspect": false,
+    "max_build_seconds": 300,
+    "mode": "preview",
+    "anomaly_percent": 100,
+    "buildings": 16,
+    "floor_height": 3.0,
+    "clearance": 0.65,
+    "views": 48,
+    "size": 640,
+    "seed": 42,
+    "samples": 32,
+    "min_pixels": 6,
+    "build_only": false
+  },
+  "blender": "5.2.2 LTS",
+  "cities": {
+    "preview": {
+      "anomaly_stats": {
+        "target_percent": 100,
+        "actual_percent": 100.0,
+        "affected_buildings": 16,
+        "total_buildings": 16
+      },
+      "inspection_computed": false,
+      "buildings": [
+        {
+          "id": "preview_B000",
+          "center": [
+            -36.0,
+            -44,
+            0
+          ],
+          "width": 16.683735188815838,
+          "depth": 11.432039225844807,
+          "height": 12.227403341449694,
+          "floor_height": 3.0568508353624235,
+          "floors": 4,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            3,
+            2,
+            1,
+            4
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.683735188815838,
+              "height": 12.227403341449694
+            },
+            {
+              "side": 1,
+              "width": 11.432039225844807,
+              "height": 12.227403341449694
+            },
+            {
+              "side": 2,
+              "width": 16.683735188815838,
+              "height": 12.227403341449694
+            },
+            {
+              "side": 3,
+              "width": 11.432039225844807,
+              "height": 12.227403341449694
+            }
+          ]
+        },
+        {
+          "id": "preview_B001",
+          "center": [
+            -36.0,
+            -15,
+            0
+          ],
+          "width": 17.103974920770707,
+          "depth": 10.839039641923318,
+          "height": 9.152209984855421,
+          "floor_height": 3.050736661618474,
+          "floors": 3,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "claustras",
+          "patio": false,
+          "defect_classes": [
+            0,
+            1,
+            3,
+            4,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 17.103974920770707,
+              "height": 9.152209984855421
+            },
+            {
+              "side": 1,
+              "width": 10.839039641923318,
+              "height": 9.152209984855421
+            },
+            {
+              "side": 2,
+              "width": 17.103974920770707,
+              "height": 9.152209984855421
+            },
+            {
+              "side": 3,
+              "width": 10.839039641923318,
+              "height": 9.152209984855421
+            }
+          ]
+        },
+        {
+          "id": "preview_B002",
+          "center": [
+            -36.0,
+            15,
+            0
+          ],
+          "width": 16.34762713885156,
+          "depth": 10.556381416461326,
+          "height": 9.171231375505888,
+          "floor_height": 3.0570771251686293,
+          "floors": 3,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "cadres",
+          "patio": false,
+          "defect_classes": [
+            3,
+            0,
+            1,
+            2,
+            4
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.34762713885156,
+              "height": 9.171231375505888
+            },
+            {
+              "side": 1,
+              "width": 10.556381416461326,
+              "height": 9.171231375505888
+            },
+            {
+              "side": 2,
+              "width": 16.34762713885156,
+              "height": 9.171231375505888
+            },
+            {
+              "side": 3,
+              "width": 10.556381416461326,
+              "height": 9.171231375505888
+            }
+          ]
+        },
+        {
+          "id": "preview_B003",
+          "center": [
+            -36.0,
+            44,
+            0
+          ],
+          "width": 17.607900962378803,
+          "depth": 11.517614734259535,
+          "height": 11.718547394798426,
+          "floor_height": 2.9296368486996065,
+          "floors": 4,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            1,
+            4,
+            3,
+            0
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 17.607900962378803,
+              "height": 11.718547394798426
+            },
+            {
+              "side": 1,
+              "width": 11.517614734259535,
+              "height": 11.718547394798426
+            },
+            {
+              "side": 2,
+              "width": 17.607900962378803,
+              "height": 11.718547394798426
+            },
+            {
+              "side": 3,
+              "width": 11.517614734259535,
+              "height": 11.718547394798426
+            }
+          ]
+        },
+        {
+          "id": "preview_B004",
+          "center": [
+            -12.0,
+            -44,
+            0
+          ],
+          "width": 15.47897794913067,
+          "depth": 10.845228796307005,
+          "height": 11.694041342630122,
+          "floor_height": 2.9235103356575305,
+          "floors": 4,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "claustras",
+          "patio": false,
+          "defect_classes": [
+            2,
+            0,
+            4,
+            3,
+            1
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.47897794913067,
+              "height": 11.694041342630122
+            },
+            {
+              "side": 1,
+              "width": 10.845228796307005,
+              "height": 11.694041342630122
+            },
+            {
+              "side": 2,
+              "width": 15.47897794913067,
+              "height": 11.694041342630122
+            },
+            {
+              "side": 3,
+              "width": 10.845228796307005,
+              "height": 11.694041342630122
+            }
+          ]
+        },
+        {
+          "id": "preview_B005",
+          "center": [
+            -12.0,
+            -15,
+            0
+          ],
+          "width": 15.833614025014926,
+          "depth": 10.430627524215177,
+          "height": 11.724534669598935,
+          "floor_height": 2.9311336673997337,
+          "floors": 4,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "cadres",
+          "patio": false,
+          "defect_classes": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.833614025014926,
+              "height": 11.724534669598935
+            },
+            {
+              "side": 1,
+              "width": 10.430627524215177,
+              "height": 11.724534669598935
+            },
+            {
+              "side": 2,
+              "width": 15.833614025014926,
+              "height": 11.724534669598935
+            },
+            {
+              "side": 3,
+              "width": 10.430627524215177,
+              "height": 11.724534669598935
+            }
+          ]
+        },
+        {
+          "id": "preview_B006",
+          "center": [
+            -12.0,
+            15,
+            0
+          ],
+          "width": 17.290482387019573,
+          "depth": 10.204420553039697,
+          "height": 8.839458799557148,
+          "floor_height": 2.946486266519049,
+          "floors": 3,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            0,
+            3,
+            1,
+            4,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 17.290482387019573,
+              "height": 8.839458799557148
+            },
+            {
+              "side": 1,
+              "width": 10.204420553039697,
+              "height": 8.839458799557148
+            },
+            {
+              "side": 2,
+              "width": 17.290482387019573,
+              "height": 8.839458799557148
+            },
+            {
+              "side": 3,
+              "width": 10.204420553039697,
+              "height": 8.839458799557148
+            }
+          ]
+        },
+        {
+          "id": "preview_B007",
+          "center": [
+            -12.0,
+            44,
+            0
+          ],
+          "width": 16.139781901912013,
+          "depth": 10.717958760969257,
+          "height": 8.816525277835524,
+          "floor_height": 2.938841759278508,
+          "floors": 3,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "claustras",
+          "patio": false,
+          "defect_classes": [
+            3,
+            1,
+            2,
+            4,
+            0
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.139781901912013,
+              "height": 8.816525277835524
+            },
+            {
+              "side": 1,
+              "width": 10.717958760969257,
+              "height": 8.816525277835524
+            },
+            {
+              "side": 2,
+              "width": 16.139781901912013,
+              "height": 8.816525277835524
+            },
+            {
+              "side": 3,
+              "width": 10.717958760969257,
+              "height": 8.816525277835524
+            }
+          ]
+        },
+        {
+          "id": "preview_B008",
+          "center": [
+            12.0,
+            -44,
+            0
+          ],
+          "width": 16.031867167436914,
+          "depth": 10.529041734444027,
+          "height": 8.77279063438264,
+          "floor_height": 2.924263544794213,
+          "floors": 3,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "cadres",
+          "patio": false,
+          "defect_classes": [
+            2,
+            1,
+            4,
+            0,
+            3
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.031867167436914,
+              "height": 8.77279063438264
+            },
+            {
+              "side": 1,
+              "width": 10.529041734444027,
+              "height": 8.77279063438264
+            },
+            {
+              "side": 2,
+              "width": 16.031867167436914,
+              "height": 8.77279063438264
+            },
+            {
+              "side": 3,
+              "width": 10.529041734444027,
+              "height": 8.77279063438264
+            }
+          ]
+        },
+        {
+          "id": "preview_B009",
+          "center": [
+            12.0,
+            -15,
+            0
+          ],
+          "width": 15.130351328769292,
+          "depth": 10.918849759343685,
+          "height": 11.992849898771961,
+          "floor_height": 2.9982124746929903,
+          "floors": 4,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            0,
+            3,
+            4,
+            1,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.130351328769292,
+              "height": 11.992849898771961
+            },
+            {
+              "side": 1,
+              "width": 10.918849759343685,
+              "height": 11.992849898771961
+            },
+            {
+              "side": 2,
+              "width": 15.130351328769292,
+              "height": 11.992849898771961
+            },
+            {
+              "side": 3,
+              "width": 10.918849759343685,
+              "height": 11.992849898771961
+            }
+          ]
+        },
+        {
+          "id": "preview_B010",
+          "center": [
+            12.0,
+            15,
+            0
+          ],
+          "width": 15.374478488559628,
+          "depth": 11.844590744056319,
+          "height": 11.700278082339766,
+          "floor_height": 2.9250695205849415,
+          "floors": 4,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "claustras",
+          "patio": false,
+          "defect_classes": [
+            3,
+            4,
+            2,
+            1,
+            0
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.374478488559628,
+              "height": 11.700278082339766
+            },
+            {
+              "side": 1,
+              "width": 11.844590744056319,
+              "height": 11.700278082339766
+            },
+            {
+              "side": 2,
+              "width": 15.374478488559628,
+              "height": 11.700278082339766
+            },
+            {
+              "side": 3,
+              "width": 11.844590744056319,
+              "height": 11.700278082339766
+            }
+          ]
+        },
+        {
+          "id": "preview_B011",
+          "center": [
+            12.0,
+            44,
+            0
+          ],
+          "width": 15.236400594235375,
+          "depth": 10.586356562814185,
+          "height": 11.967728007279412,
+          "floor_height": 2.991932001819853,
+          "floors": 4,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "cadres",
+          "patio": false,
+          "defect_classes": [
+            3,
+            0,
+            2,
+            4,
+            1
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.236400594235375,
+              "height": 11.967728007279412
+            },
+            {
+              "side": 1,
+              "width": 10.586356562814185,
+              "height": 11.967728007279412
+            },
+            {
+              "side": 2,
+              "width": 15.236400594235375,
+              "height": 11.967728007279412
+            },
+            {
+              "side": 3,
+              "width": 10.586356562814185,
+              "height": 11.967728007279412
+            }
+          ]
+        },
+        {
+          "id": "preview_B012",
+          "center": [
+            36.0,
+            -44,
+            0
+          ],
+          "width": 16.88591939848333,
+          "depth": 11.770903495873613,
+          "height": 9.02563038325667,
+          "floor_height": 3.008543461085557,
+          "floors": 3,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            0,
+            2,
+            4,
+            3,
+            1
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.88591939848333,
+              "height": 9.02563038325667
+            },
+            {
+              "side": 1,
+              "width": 11.770903495873613,
+              "height": 9.02563038325667
+            },
+            {
+              "side": 2,
+              "width": 16.88591939848333,
+              "height": 9.02563038325667
+            },
+            {
+              "side": 3,
+              "width": 11.770903495873613,
+              "height": 9.02563038325667
+            }
+          ]
+        },
+        {
+          "id": "preview_B013",
+          "center": [
+            36.0,
+            -15,
+            0
+          ],
+          "width": 16.08490507850093,
+          "depth": 10.38457718051332,
+          "height": 9.217006371275396,
+          "floor_height": 3.072335457091799,
+          "floors": 3,
+          "theta": 3.141592653589793,
+          "style": "urbain_modernise",
+          "variant": "claustras",
+          "patio": false,
+          "defect_classes": [
+            4,
+            1,
+            0,
+            3,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 16.08490507850093,
+              "height": 9.217006371275396
+            },
+            {
+              "side": 1,
+              "width": 10.38457718051332,
+              "height": 9.217006371275396
+            },
+            {
+              "side": 2,
+              "width": 16.08490507850093,
+              "height": 9.217006371275396
+            },
+            {
+              "side": 3,
+              "width": 10.38457718051332,
+              "height": 9.217006371275396
+            }
+          ]
+        },
+        {
+          "id": "preview_B014",
+          "center": [
+            36.0,
+            15,
+            0
+          ],
+          "width": 15.208665446471223,
+          "depth": 11.32252663713542,
+          "height": 12.049955514197205,
+          "floor_height": 3.012488878549301,
+          "floors": 4,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "cadres",
+          "patio": false,
+          "defect_classes": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 15.208665446471223,
+              "height": 12.049955514197205
+            },
+            {
+              "side": 1,
+              "width": 11.32252663713542,
+              "height": 12.049955514197205
+            },
+            {
+              "side": 2,
+              "width": 15.208665446471223,
+              "height": 12.049955514197205
+            },
+            {
+              "side": 3,
+              "width": 11.32252663713542,
+              "height": 12.049955514197205
+            }
+          ]
+        },
+        {
+          "id": "preview_B015",
+          "center": [
+            36.0,
+            44,
+            0
+          ],
+          "width": 17.319205022366077,
+          "depth": 11.970443041321516,
+          "height": 9.144415107995739,
+          "floor_height": 3.048138369331913,
+          "floors": 3,
+          "theta": 0,
+          "style": "urbain_modernise",
+          "variant": "loggias",
+          "patio": false,
+          "defect_classes": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "facades": [
+            {
+              "side": 0,
+              "width": 17.319205022366077,
+              "height": 9.144415107995739
+            },
+            {
+              "side": 1,
+              "width": 11.970443041321516,
+              "height": 9.144415107995739
+            },
+            {
+              "side": 2,
+              "width": 17.319205022366077,
+              "height": 9.144415107995739
+            },
+            {
+              "side": 3,
+              "width": 11.970443041321516,
+              "height": 9.144415107995739
+            }
+          ]
+        }
+      ],
+      "roads": [
+        {
+          "points": [
+            [
+              -48,
+              -29.5,
+              0
+            ],
+            [
+              48,
+              -29.5,
+              0
+            ]
+          ],
+          "width": 7.5
+        },
+        {
+          "points": [
+            [
+              -48,
+              0,
+              0
+            ],
+            [
+              48,
+              0,
+              0
+            ]
+          ],
+          "width": 7.5
+        },
+        {
+          "points": [
+            [
+              -48,
+              29.5,
+              0
+            ],
+            [
+              48,
+              29.5,
+              0
+            ]
+          ],
+          "width": 7.5
+        }
+      ],
+      "inspection_poses": [],
+      "street_routes": [],
+      "inspectable_sides": {
+        "preview_B000": [],
+        "preview_B001": [],
+        "preview_B002": [],
+        "preview_B003": [],
+        "preview_B004": [],
+        "preview_B005": [],
+        "preview_B006": [],
+        "preview_B007": [],
+        "preview_B008": [],
+        "preview_B009": [],
+        "preview_B010": [],
+        "preview_B011": [],
+        "preview_B012": [],
+        "preview_B013": [],
+        "preview_B014": [],
+        "preview_B015": []
+      },
+      "floor_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 8,
+        "4": 8
+      }
+    }
+  },
+  "images": [],
+  "limitations": [
+    "Procedural visual approximation; photorealism and real-world detector accuracy require visual and real-photo validation.",
+    "Labels follow pixel-center triangle hits, not antialiased RGB edge coverage.",
+    "Inspection poses are static line-of-sight checks with conservative building bounds; not a certified autonomous trajectory.",
+    "Layouts are independent per split but share the same generation rules."
+  ],
+  "instance_catalog": {
+    "1": {
+      "class_id": 2,
+      "building": "preview_B000",
+      "side": 0,
+      "local_center": [
+        -7.871867594407919,
+        0,
+        10.851820465536603
+      ],
+      "severity": 0.06225089128373197
+    },
+    "2": {
+      "class_id": 4,
+      "building": "preview_B000",
+      "side": 0,
+      "local_center": [
+        7.871867594407919,
+        0,
+        10.851820465536603
+      ],
+      "severity": 0.16775116663178127
+    },
+    "3": {
+      "class_id": 1,
+      "building": "preview_B000",
+      "side": 1,
+      "local_center": [
+        5.246019612922404,
+        0,
+        11.524327649316337
+      ],
+      "severity": 0.0699574576187775
+    },
+    "4": {
+      "class_id": 3,
+      "building": "preview_B000",
+      "side": 1,
+      "local_center": [
+        -5.496019612922404,
+        -0.08,
+        11.004663007304725
+      ]
+    },
+    "5": {
+      "class_id": 1,
+      "building": "preview_B000",
+      "side": 2,
+      "local_center": [
+        7.871867594407919,
+        0,
+        11.524327649316337
+      ],
+      "severity": 0.09112494102136519
+    },
+    "6": {
+      "class_id": 3,
+      "building": "preview_B000",
+      "side": 2,
+      "local_center": [
+        -8.121867594407918,
+        -0.08,
+        11.004663007304725
+      ]
+    },
+    "7": {
+      "class_id": 2,
+      "building": "preview_B000",
+      "side": 3,
+      "local_center": [
+        -5.246019612922404,
+        0,
+        10.851820465536603
+      ],
+      "severity": 0.0722380269587761
+    },
+    "8": {
+      "class_id": 4,
+      "building": "preview_B000",
+      "side": 3,
+      "local_center": [
+        5.246019612922404,
+        0,
+        10.851820465536603
+      ],
+      "severity": 0.22463621083371724
+    },
+    "9": {
+      "class_id": 1,
+      "building": "preview_B001",
+      "side": 0,
+      "local_center": [
+        -8.081987460385353,
+        0,
+        8.450540552683172
+      ],
+      "severity": 0.10770016179612579
+    },
+    "10": {
+      "class_id": 4,
+      "building": "preview_B001",
+      "side": 0,
+      "local_center": [
+        8.081987460385353,
+        0,
+        7.779378487127108
+      ],
+      "severity": 0.2459799214616754
+    },
+    "11": {
+      "class_id": 0,
+      "building": "preview_B001",
+      "side": 1,
+      "local_center": [
+        -4.949519820961659,
+        0,
+        7.779378487127108
+      ],
+      "severity": 0.07155696289900783
+    },
+    "12": {
+      "class_id": 2,
+      "building": "preview_B001",
+      "side": 1,
+      "local_center": [
+        -4.949519820961659,
+        0,
+        4.728641825508634
+      ],
+      "severity": 0.09817544951923271
+    },
+    "13": {
+      "class_id": 3,
+      "building": "preview_B001",
+      "side": 1,
+      "local_center": [
+        5.199519820961659,
+        -0.08,
+        7.931915320208033
+      ]
+    },
+    "14": {
+      "class_id": 0,
+      "building": "preview_B001",
+      "side": 2,
+      "local_center": [
+        -8.081987460385353,
+        0,
+        7.779378487127108
+      ],
+      "severity": 0.06763829038808111
+    },
+    "15": {
+      "class_id": 2,
+      "building": "preview_B001",
+      "side": 2,
+      "local_center": [
+        -8.081987460385353,
+        0,
+        4.728641825508634
+      ],
+      "severity": 0.06643263431092455
+    },
+    "16": {
+      "class_id": 3,
+      "building": "preview_B001",
+      "side": 2,
+      "local_center": [
+        8.331987460385353,
+        -0.08,
+        7.931915320208033
+      ]
+    },
+    "17": {
+      "class_id": 1,
+      "building": "preview_B001",
+      "side": 3,
+      "local_center": [
+        -4.949519820961659,
+        0,
+        8.450540552683172
+      ],
+      "severity": 0.07003199618233213
+    },
+    "18": {
+      "class_id": 4,
+      "building": "preview_B001",
+      "side": 3,
+      "local_center": [
+        4.949519820961659,
+        0,
+        7.779378487127108
+      ],
+      "severity": 0.21345270627267604
+    },
+    "19": {
+      "class_id": 1,
+      "building": "preview_B002",
+      "side": 0,
+      "local_center": [
+        7.7038135694257805,
+        0,
+        8.468103636717103
+      ],
+      "severity": 0.057616778940149826
+    },
+    "20": {
+      "class_id": 4,
+      "building": "preview_B002",
+      "side": 0,
+      "local_center": [
+        -7.7038135694257805,
+        0,
+        4.738469544011376
+      ],
+      "severity": 0.16099899144994986
+    },
+    "21": {
+      "class_id": 3,
+      "building": "preview_B002",
+      "side": 0,
+      "local_center": [
+        -7.9538135694257805,
+        -0.08,
+        7.948400525438436
+      ]
+    },
+    "22": {
+      "class_id": 0,
+      "building": "preview_B002",
+      "side": 1,
+      "local_center": [
+        -4.808190708230663,
+        0,
+        7.795546669180004
+      ],
+      "severity": 0.11295237596233171
+    },
+    "23": {
+      "class_id": 2,
+      "building": "preview_B002",
+      "side": 1,
+      "local_center": [
+        4.808190708230663,
+        0,
+        7.795546669180004
+      ],
+      "severity": 0.10867274889734913
+    },
+    "24": {
+      "class_id": 0,
+      "building": "preview_B002",
+      "side": 2,
+      "local_center": [
+        -7.7038135694257805,
+        0,
+        7.795546669180004
+      ],
+      "severity": 0.0844934420854566
+    },
+    "25": {
+      "class_id": 2,
+      "building": "preview_B002",
+      "side": 2,
+      "local_center": [
+        7.7038135694257805,
+        0,
+        7.795546669180004
+      ],
+      "severity": 0.0729724757529648
+    },
+    "26": {
+      "class_id": 1,
+      "building": "preview_B002",
+      "side": 3,
+      "local_center": [
+        4.808190708230663,
+        0,
+        8.468103636717103
+      ],
+      "severity": 0.07113241208865755
+    },
+    "27": {
+      "class_id": 4,
+      "building": "preview_B002",
+      "side": 3,
+      "local_center": [
+        -4.808190708230663,
+        0,
+        4.738469544011376
+      ],
+      "severity": 0.18861277378246816
+    },
+    "28": {
+      "class_id": 3,
+      "building": "preview_B002",
+      "side": 3,
+      "local_center": [
+        -5.058190708230663,
+        -0.08,
+        7.948400525438436
+      ]
+    },
+    "29": {
+      "class_id": 4,
+      "building": "preview_B003",
+      "side": 0,
+      "local_center": [
+        -8.333950481189401,
+        0,
+        10.400210812883602
+      ],
+      "severity": 0.19520166319365628
+    },
+    "30": {
+      "class_id": 0,
+      "building": "preview_B003",
+      "side": 0,
+      "local_center": [
+        8.333950481189401,
+        0,
+        10.400210812883602
+      ],
+      "severity": 0.05738531347039107
+    },
+    "31": {
+      "class_id": 1,
+      "building": "preview_B003",
+      "side": 1,
+      "local_center": [
+        -5.288807367129768,
+        0,
+        11.044730919597516
+      ],
+      "severity": 0.06738967411161534
+    },
+    "32": {
+      "class_id": 3,
+      "building": "preview_B003",
+      "side": 1,
+      "local_center": [
+        5.538807367129768,
+        -0.08,
+        10.546692655318584
+      ]
+    },
+    "33": {
+      "class_id": 1,
+      "building": "preview_B003",
+      "side": 2,
+      "local_center": [
+        -8.333950481189401,
+        0,
+        11.044730919597516
+      ],
+      "severity": 0.09574194663551922
+    },
+    "34": {
+      "class_id": 3,
+      "building": "preview_B003",
+      "side": 2,
+      "local_center": [
+        8.583950481189401,
+        -0.08,
+        10.546692655318584
+      ]
+    },
+    "35": {
+      "class_id": 4,
+      "building": "preview_B003",
+      "side": 3,
+      "local_center": [
+        -5.288807367129768,
+        0,
+        10.400210812883602
+      ],
+      "severity": 0.16786467985980355
+    },
+    "36": {
+      "class_id": 0,
+      "building": "preview_B003",
+      "side": 3,
+      "local_center": [
+        5.288807367129768,
+        0,
+        10.400210812883602
+      ],
+      "severity": 0.074231705364026
+    },
+    "37": {
+      "class_id": 0,
+      "building": "preview_B004",
+      "side": 0,
+      "local_center": [
+        -7.269488974565335,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.07204049153623288
+    },
+    "38": {
+      "class_id": 3,
+      "building": "preview_B004",
+      "side": 0,
+      "local_center": [
+        7.519488974565335,
+        -0.08,
+        10.52463720836711
+      ]
+    },
+    "39": {
+      "class_id": 0,
+      "building": "preview_B004",
+      "side": 1,
+      "local_center": [
+        -4.952614398153503,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.11361025380760256
+    },
+    "40": {
+      "class_id": 3,
+      "building": "preview_B004",
+      "side": 1,
+      "local_center": [
+        5.202614398153503,
+        -0.08,
+        10.52463720836711
+      ]
+    },
+    "41": {
+      "class_id": 2,
+      "building": "preview_B004",
+      "side": 2,
+      "local_center": [
+        -7.269488974565335,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.07460597138682577
+    },
+    "42": {
+      "class_id": 4,
+      "building": "preview_B004",
+      "side": 2,
+      "local_center": [
+        7.269488974565335,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.17153789115941218
+    },
+    "43": {
+      "class_id": 1,
+      "building": "preview_B004",
+      "side": 2,
+      "local_center": [
+        -7.269488974565335,
+        0,
+        8.09812362977136
+      ],
+      "severity": 0.08296295617853552
+    },
+    "44": {
+      "class_id": 2,
+      "building": "preview_B004",
+      "side": 3,
+      "local_center": [
+        -4.952614398153503,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.07775740962437742
+    },
+    "45": {
+      "class_id": 4,
+      "building": "preview_B004",
+      "side": 3,
+      "local_center": [
+        4.952614398153503,
+        0,
+        10.378461691584233
+      ],
+      "severity": 0.20907836082727174
+    },
+    "46": {
+      "class_id": 1,
+      "building": "preview_B004",
+      "side": 3,
+      "local_center": [
+        -4.952614398153503,
+        0,
+        8.09812362977136
+      ],
+      "severity": 0.06431134687223189
+    },
+    "47": {
+      "class_id": 0,
+      "building": "preview_B005",
+      "side": 0,
+      "local_center": [
+        -7.446807012507463,
+        0,
+        10.405524519269054
+      ],
+      "severity": 0.08215010738982624
+    },
+    "48": {
+      "class_id": 3,
+      "building": "preview_B005",
+      "side": 0,
+      "local_center": [
+        7.696807012507463,
+        -0.08,
+        10.552081202639041
+      ]
+    },
+    "49": {
+      "class_id": 1,
+      "building": "preview_B005",
+      "side": 1,
+      "local_center": [
+        -4.745313762107589,
+        0,
+        11.050373926096997
+      ],
+      "severity": 0.08711760662613027
+    },
+    "50": {
+      "class_id": 2,
+      "building": "preview_B005",
+      "side": 1,
+      "local_center": [
+        4.745313762107589,
+        0,
+        10.405524519269054
+      ],
+      "severity": 0.06481223109055
+    },
+    "51": {
+      "class_id": 1,
+      "building": "preview_B005",
+      "side": 2,
+      "local_center": [
+        -7.446807012507463,
+        0,
+        11.050373926096997
+      ],
+      "severity": 0.09767666561668106
+    },
+    "52": {
+      "class_id": 2,
+      "building": "preview_B005",
+      "side": 2,
+      "local_center": [
+        7.446807012507463,
+        0,
+        10.405524519269054
+      ],
+      "severity": 0.09367767982985237
+    },
+    "53": {
+      "class_id": 0,
+      "building": "preview_B005",
+      "side": 3,
+      "local_center": [
+        -4.745313762107589,
+        0,
+        10.405524519269054
+      ],
+      "severity": 0.10512135789251426
+    },
+    "54": {
+      "class_id": 3,
+      "building": "preview_B005",
+      "side": 3,
+      "local_center": [
+        4.995313762107589,
+        -0.08,
+        10.552081202639041
+      ]
+    },
+    "55": {
+      "class_id": 4,
+      "building": "preview_B006",
+      "side": 0,
+      "local_center": [
+        8.175241193509786,
+        0,
+        7.513539979623575
+      ],
+      "severity": 0.23435268360371672
+    },
+    "56": {
+      "class_id": 3,
+      "building": "preview_B006",
+      "side": 0,
+      "local_center": [
+        -8.425241193509786,
+        -0.08,
+        7.660864292949528
+      ]
+    },
+    "57": {
+      "class_id": 4,
+      "building": "preview_B006",
+      "side": 1,
+      "local_center": [
+        4.6322102765198485,
+        0,
+        7.513539979623575
+      ],
+      "severity": 0.21200759320490137
+    },
+    "58": {
+      "class_id": 3,
+      "building": "preview_B006",
+      "side": 1,
+      "local_center": [
+        -4.8822102765198485,
+        -0.08,
+        7.660864292949528
+      ]
+    },
+    "59": {
+      "class_id": 0,
+      "building": "preview_B006",
+      "side": 2,
+      "local_center": [
+        -8.175241193509786,
+        0,
+        7.513539979623575
+      ],
+      "severity": 0.10800139524263885
+    },
+    "60": {
+      "class_id": 1,
+      "building": "preview_B006",
+      "side": 2,
+      "local_center": [
+        8.175241193509786,
+        0,
+        8.161766958257767
+      ],
+      "severity": 0.08340183990312086
+    },
+    "61": {
+      "class_id": 2,
+      "building": "preview_B006",
+      "side": 2,
+      "local_center": [
+        -8.175241193509786,
+        0,
+        4.567053713104526
+      ],
+      "severity": 0.060369747931214315
+    },
+    "62": {
+      "class_id": 0,
+      "building": "preview_B006",
+      "side": 3,
+      "local_center": [
+        -4.6322102765198485,
+        0,
+        7.513539979623575
+      ],
+      "severity": 0.09907577667970417
+    },
+    "63": {
+      "class_id": 1,
+      "building": "preview_B006",
+      "side": 3,
+      "local_center": [
+        4.6322102765198485,
+        0,
+        8.161766958257767
+      ],
+      "severity": 0.07911269299075654
+    },
+    "64": {
+      "class_id": 2,
+      "building": "preview_B006",
+      "side": 3,
+      "local_center": [
+        -4.6322102765198485,
+        0,
+        4.567053713104526
+      ],
+      "severity": 0.08865344282354548
+    },
+    "65": {
+      "class_id": 1,
+      "building": "preview_B007",
+      "side": 0,
+      "local_center": [
+        -7.599890950956007,
+        0,
+        8.140591673201467
+      ],
+      "severity": 0.0967520083101148
+    },
+    "66": {
+      "class_id": 4,
+      "building": "preview_B007",
+      "side": 0,
+      "local_center": [
+        7.599890950956007,
+        0,
+        7.494046486160195
+      ],
+      "severity": 0.265713963351502
+    },
+    "67": {
+      "class_id": 2,
+      "building": "preview_B007",
+      "side": 1,
+      "local_center": [
+        4.888979380484629,
+        0,
+        7.494046486160195
+      ],
+      "severity": 0.09653442749357657
+    },
+    "68": {
+      "class_id": 0,
+      "building": "preview_B007",
+      "side": 1,
+      "local_center": [
+        -4.888979380484629,
+        0,
+        4.555204726881688
+      ],
+      "severity": 0.058894347140753485
+    },
+    "69": {
+      "class_id": 3,
+      "building": "preview_B007",
+      "side": 1,
+      "local_center": [
+        -5.138979380484629,
+        -0.08,
+        7.640988574124122
+      ]
+    },
+    "70": {
+      "class_id": 2,
+      "building": "preview_B007",
+      "side": 2,
+      "local_center": [
+        7.599890950956007,
+        0,
+        7.494046486160195
+      ],
+      "severity": 0.11235206596393307
+    },
+    "71": {
+      "class_id": 0,
+      "building": "preview_B007",
+      "side": 2,
+      "local_center": [
+        -7.599890950956007,
+        0,
+        4.555204726881688
+      ],
+      "severity": 0.08103780536595918
+    },
+    "72": {
+      "class_id": 3,
+      "building": "preview_B007",
+      "side": 2,
+      "local_center": [
+        -7.849890950956007,
+        -0.08,
+        7.640988574124122
+      ]
+    },
+    "73": {
+      "class_id": 1,
+      "building": "preview_B007",
+      "side": 3,
+      "local_center": [
+        -4.888979380484629,
+        0,
+        8.140591673201467
+      ],
+      "severity": 0.10883881008722943
+    },
+    "74": {
+      "class_id": 4,
+      "building": "preview_B007",
+      "side": 3,
+      "local_center": [
+        4.888979380484629,
+        0,
+        7.494046486160195
+      ],
+      "severity": 0.23605187400829686
+    },
+    "75": {
+      "class_id": 1,
+      "building": "preview_B008",
+      "side": 0,
+      "local_center": [
+        -7.545933583718457,
+        0,
+        8.10021001907997
+      ],
+      "severity": 0.11884691927093974
+    },
+    "76": {
+      "class_id": 0,
+      "building": "preview_B008",
+      "side": 0,
+      "local_center": [
+        7.545933583718457,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.09227599225178693
+    },
+    "77": {
+      "class_id": 2,
+      "building": "preview_B008",
+      "side": 1,
+      "local_center": [
+        -4.794520867222014,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.11224208471995573
+    },
+    "78": {
+      "class_id": 4,
+      "building": "preview_B008",
+      "side": 1,
+      "local_center": [
+        4.794520867222014,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.2381898435629817
+    },
+    "79": {
+      "class_id": 3,
+      "building": "preview_B008",
+      "side": 1,
+      "local_center": [
+        -5.044520867222014,
+        -0.08,
+        4.678821671670741
+      ]
+    },
+    "80": {
+      "class_id": 2,
+      "building": "preview_B008",
+      "side": 2,
+      "local_center": [
+        -7.545933583718457,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.07631523281811145
+    },
+    "81": {
+      "class_id": 4,
+      "building": "preview_B008",
+      "side": 2,
+      "local_center": [
+        7.545933583718457,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.17274004853003722
+    },
+    "82": {
+      "class_id": 3,
+      "building": "preview_B008",
+      "side": 2,
+      "local_center": [
+        -7.795933583718457,
+        -0.08,
+        4.678821671670741
+      ]
+    },
+    "83": {
+      "class_id": 1,
+      "building": "preview_B008",
+      "side": 3,
+      "local_center": [
+        -4.794520867222014,
+        0,
+        8.10021001907997
+      ],
+      "severity": 0.07851601645407584
+    },
+    "84": {
+      "class_id": 0,
+      "building": "preview_B008",
+      "side": 3,
+      "local_center": [
+        4.794520867222014,
+        0,
+        7.456872039225243
+      ],
+      "severity": 0.09921919046603961
+    },
+    "85": {
+      "class_id": 0,
+      "building": "preview_B009",
+      "side": 0,
+      "local_center": [
+        -7.095175664384646,
+        0,
+        10.643654285160116
+      ],
+      "severity": 0.10475684540223257
+    },
+    "86": {
+      "class_id": 4,
+      "building": "preview_B009",
+      "side": 0,
+      "local_center": [
+        7.095175664384646,
+        0,
+        10.643654285160116
+      ],
+      "severity": 0.22752378189955505
+    },
+    "87": {
+      "class_id": 2,
+      "building": "preview_B009",
+      "side": 0,
+      "local_center": [
+        -7.095175664384646,
+        0,
+        7.6454418104671245
+      ],
+      "severity": 0.0702204986142077
+    },
+    "88": {
+      "class_id": 0,
+      "building": "preview_B009",
+      "side": 1,
+      "local_center": [
+        -4.989424879671843,
+        0,
+        10.643654285160116
+      ],
+      "severity": 0.07912003707893311
+    },
+    "89": {
+      "class_id": 4,
+      "building": "preview_B009",
+      "side": 1,
+      "local_center": [
+        4.989424879671843,
+        0,
+        10.643654285160116
+      ],
+      "severity": 0.22743208355766592
+    },
+    "90": {
+      "class_id": 2,
+      "building": "preview_B009",
+      "side": 1,
+      "local_center": [
+        -4.989424879671843,
+        0,
+        7.6454418104671245
+      ],
+      "severity": 0.1040314982915659
+    },
+    "91": {
+      "class_id": 1,
+      "building": "preview_B009",
+      "side": 2,
+      "local_center": [
+        7.095175664384646,
+        0,
+        11.303261029592573
+      ],
+      "severity": 0.05983147674379667
+    },
+    "92": {
+      "class_id": 3,
+      "building": "preview_B009",
+      "side": 2,
+      "local_center": [
+        -7.345175664384646,
+        -0.08,
+        10.793564908894766
+      ]
+    },
+    "93": {
+      "class_id": 1,
+      "building": "preview_B009",
+      "side": 3,
+      "local_center": [
+        4.989424879671843,
+        0,
+        11.303261029592573
+      ],
+      "severity": 0.11945885584342661
+    },
+    "94": {
+      "class_id": 3,
+      "building": "preview_B009",
+      "side": 3,
+      "local_center": [
+        -5.239424879671843,
+        -0.08,
+        10.793564908894766
+      ]
+    },
+    "95": {
+      "class_id": 2,
+      "building": "preview_B010",
+      "side": 0,
+      "local_center": [
+        7.217239244279814,
+        0,
+        10.383996798076542
+      ],
+      "severity": 0.09621799158130778
+    },
+    "96": {
+      "class_id": 0,
+      "building": "preview_B010",
+      "side": 0,
+      "local_center": [
+        -7.217239244279814,
+        0,
+        7.4589272774916004
+      ],
+      "severity": 0.07419966624582996
+    },
+    "97": {
+      "class_id": 3,
+      "building": "preview_B010",
+      "side": 0,
+      "local_center": [
+        -7.467239244279814,
+        -0.08,
+        10.53025027410579
+      ]
+    },
+    "98": {
+      "class_id": 2,
+      "building": "preview_B010",
+      "side": 1,
+      "local_center": [
+        5.45229537202816,
+        0,
+        10.383996798076542
+      ],
+      "severity": 0.11637444921604062
+    },
+    "99": {
+      "class_id": 0,
+      "building": "preview_B010",
+      "side": 1,
+      "local_center": [
+        -5.45229537202816,
+        0,
+        7.4589272774916004
+      ],
+      "severity": 0.11104289018675842
+    },
+    "100": {
+      "class_id": 3,
+      "building": "preview_B010",
+      "side": 1,
+      "local_center": [
+        -5.70229537202816,
+        -0.08,
+        10.53025027410579
+      ]
+    },
+    "101": {
+      "class_id": 4,
+      "building": "preview_B010",
+      "side": 2,
+      "local_center": [
+        -7.217239244279814,
+        0,
+        10.383996798076542
+      ],
+      "severity": 0.27494848651829895
+    },
+    "102": {
+      "class_id": 1,
+      "building": "preview_B010",
+      "side": 2,
+      "local_center": [
+        7.217239244279814,
+        0,
+        11.02751209260523
+      ],
+      "severity": 0.09160931899349789
+    },
+    "103": {
+      "class_id": 4,
+      "building": "preview_B010",
+      "side": 3,
+      "local_center": [
+        -5.45229537202816,
+        0,
+        10.383996798076542
+      ],
+      "severity": 0.20255902430349976
+    },
+    "104": {
+      "class_id": 1,
+      "building": "preview_B010",
+      "side": 3,
+      "local_center": [
+        5.45229537202816,
+        0,
+        11.02751209260523
+      ],
+      "severity": 0.10293024402049891
+    },
+    "105": {
+      "class_id": 0,
+      "building": "preview_B011",
+      "side": 0,
+      "local_center": [
+        -7.148200297117688,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.08785347128249357
+    },
+    "106": {
+      "class_id": 4,
+      "building": "preview_B011",
+      "side": 0,
+      "local_center": [
+        7.148200297117688,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.16397646692376544
+    },
+    "107": {
+      "class_id": 0,
+      "building": "preview_B011",
+      "side": 1,
+      "local_center": [
+        -4.823178281407093,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.07603748503055431
+    },
+    "108": {
+      "class_id": 4,
+      "building": "preview_B011",
+      "side": 1,
+      "local_center": [
+        4.823178281407093,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.26700299389277204
+    },
+    "109": {
+      "class_id": 2,
+      "building": "preview_B011",
+      "side": 2,
+      "local_center": [
+        7.148200297117688,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.08368358667696774
+    },
+    "110": {
+      "class_id": 1,
+      "building": "preview_B011",
+      "side": 2,
+      "local_center": [
+        -7.148200297117688,
+        0,
+        8.287651645040993
+      ],
+      "severity": 0.09754821768722162
+    },
+    "111": {
+      "class_id": 3,
+      "building": "preview_B011",
+      "side": 2,
+      "local_center": [
+        -7.398200297117688,
+        -0.08,
+        10.770955206551472
+      ]
+    },
+    "112": {
+      "class_id": 2,
+      "building": "preview_B011",
+      "side": 3,
+      "local_center": [
+        4.823178281407093,
+        0,
+        10.621358606460477
+      ],
+      "severity": 0.09962680104192309
+    },
+    "113": {
+      "class_id": 1,
+      "building": "preview_B011",
+      "side": 3,
+      "local_center": [
+        -4.823178281407093,
+        0,
+        8.287651645040993
+      ],
+      "severity": 0.07300289770141495
+    },
+    "114": {
+      "class_id": 3,
+      "building": "preview_B011",
+      "side": 3,
+      "local_center": [
+        -5.073178281407093,
+        -0.08,
+        10.770955206551472
+      ]
+    },
+    "115": {
+      "class_id": 2,
+      "building": "preview_B012",
+      "side": 0,
+      "local_center": [
+        -7.972959699241666,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.07516101707081446
+    },
+    "116": {
+      "class_id": 3,
+      "building": "preview_B012",
+      "side": 0,
+      "local_center": [
+        8.222959699241665,
+        -0.08,
+        7.822212998822448
+      ]
+    },
+    "117": {
+      "class_id": 2,
+      "building": "preview_B012",
+      "side": 1,
+      "local_center": [
+        -5.415451747936807,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.05860354220475741
+    },
+    "118": {
+      "class_id": 3,
+      "building": "preview_B012",
+      "side": 1,
+      "local_center": [
+        5.665451747936807,
+        -0.08,
+        7.822212998822448
+      ]
+    },
+    "119": {
+      "class_id": 0,
+      "building": "preview_B012",
+      "side": 2,
+      "local_center": [
+        -7.972959699241666,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.11817075343481037
+    },
+    "120": {
+      "class_id": 4,
+      "building": "preview_B012",
+      "side": 2,
+      "local_center": [
+        7.972959699241666,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.22175069432207822
+    },
+    "121": {
+      "class_id": 1,
+      "building": "preview_B012",
+      "side": 2,
+      "local_center": [
+        -7.972959699241666,
+        0,
+        5.325121926121436
+      ],
+      "severity": 0.08228802973018494
+    },
+    "122": {
+      "class_id": 0,
+      "building": "preview_B012",
+      "side": 3,
+      "local_center": [
+        -5.415451747936807,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.07541216370778767
+    },
+    "123": {
+      "class_id": 4,
+      "building": "preview_B012",
+      "side": 3,
+      "local_center": [
+        5.415451747936807,
+        0,
+        7.671785825768169
+      ],
+      "severity": 0.2327527686320281
+    },
+    "124": {
+      "class_id": 1,
+      "building": "preview_B012",
+      "side": 3,
+      "local_center": [
+        -5.415451747936807,
+        0,
+        5.325121926121436
+      ],
+      "severity": 0.1083058250277786
+    },
+    "125": {
+      "class_id": 1,
+      "building": "preview_B013",
+      "side": 0,
+      "local_center": [
+        -7.572452539250466,
+        0,
+        8.510369216144284
+      ],
+      "severity": 0.08613701044741004
+    },
+    "126": {
+      "class_id": 3,
+      "building": "preview_B013",
+      "side": 0,
+      "local_center": [
+        7.822452539250466,
+        -0.08,
+        7.988072188438678
+      ]
+    },
+    "127": {
+      "class_id": 4,
+      "building": "preview_B013",
+      "side": 1,
+      "local_center": [
+        -4.72228859025666,
+        0,
+        7.834455415584086
+      ],
+      "severity": 0.14553996932522575
+    },
+    "128": {
+      "class_id": 0,
+      "building": "preview_B013",
+      "side": 1,
+      "local_center": [
+        4.72228859025666,
+        0,
+        7.834455415584086
+      ],
+      "severity": 0.08024746390478538
+    },
+    "129": {
+      "class_id": 2,
+      "building": "preview_B013",
+      "side": 1,
+      "local_center": [
+        -4.72228859025666,
+        0,
+        4.762119958492288
+      ],
+      "severity": 0.07785933965140072
+    },
+    "130": {
+      "class_id": 4,
+      "building": "preview_B013",
+      "side": 2,
+      "local_center": [
+        -7.572452539250466,
+        0,
+        7.834455415584086
+      ],
+      "severity": 0.2331492673978125
+    },
+    "131": {
+      "class_id": 0,
+      "building": "preview_B013",
+      "side": 2,
+      "local_center": [
+        7.572452539250466,
+        0,
+        7.834455415584086
+      ],
+      "severity": 0.06655103875230262
+    },
+    "132": {
+      "class_id": 2,
+      "building": "preview_B013",
+      "side": 2,
+      "local_center": [
+        -7.572452539250466,
+        0,
+        4.762119958492288
+      ],
+      "severity": 0.0947397749078139
+    },
+    "133": {
+      "class_id": 1,
+      "building": "preview_B013",
+      "side": 3,
+      "local_center": [
+        -4.72228859025666,
+        0,
+        8.510369216144284
+      ],
+      "severity": 0.10887245354180634
+    },
+    "134": {
+      "class_id": 3,
+      "building": "preview_B013",
+      "side": 3,
+      "local_center": [
+        4.97228859025666,
+        -0.08,
+        7.988072188438678
+      ]
+    },
+    "135": {
+      "class_id": 2,
+      "building": "preview_B014",
+      "side": 0,
+      "local_center": [
+        7.1343327232356115,
+        0,
+        10.694335518850018
+      ],
+      "severity": 0.07911633411464858
+    },
+    "136": {
+      "class_id": 3,
+      "building": "preview_B014",
+      "side": 0,
+      "local_center": [
+        -7.3843327232356115,
+        -0.08,
+        10.844959962777484
+      ]
+    },
+    "137": {
+      "class_id": 2,
+      "building": "preview_B014",
+      "side": 1,
+      "local_center": [
+        5.19126331856771,
+        0,
+        10.694335518850018
+      ],
+      "severity": 0.06812475319819525
+    },
+    "138": {
+      "class_id": 3,
+      "building": "preview_B014",
+      "side": 1,
+      "local_center": [
+        -5.44126331856771,
+        -0.08,
+        10.844959962777484
+      ]
+    },
+    "139": {
+      "class_id": 1,
+      "building": "preview_B014",
+      "side": 2,
+      "local_center": [
+        -7.1343327232356115,
+        0,
+        11.357083072130866
+      ],
+      "severity": 0.09951538176375724
+    },
+    "140": {
+      "class_id": 0,
+      "building": "preview_B014",
+      "side": 2,
+      "local_center": [
+        7.1343327232356115,
+        0,
+        10.694335518850018
+      ],
+      "severity": 0.08371157887384581
+    },
+    "141": {
+      "class_id": 1,
+      "building": "preview_B014",
+      "side": 3,
+      "local_center": [
+        -5.19126331856771,
+        0,
+        11.357083072130866
+      ],
+      "severity": 0.06893070817524363
+    },
+    "142": {
+      "class_id": 0,
+      "building": "preview_B014",
+      "side": 3,
+      "local_center": [
+        5.19126331856771,
+        0,
+        10.694335518850018
+      ],
+      "severity": 0.06360041590093933
+    },
+    "143": {
+      "class_id": 2,
+      "building": "preview_B015",
+      "side": 0,
+      "local_center": [
+        -8.189602511183038,
+        0,
+        7.772752841796377
+      ],
+      "severity": 0.09961067721062364
+    },
+    "144": {
+      "class_id": 3,
+      "building": "preview_B015",
+      "side": 0,
+      "local_center": [
+        8.439602511183038,
+        -0.08,
+        7.925159760262973
+      ]
+    },
+    "145": {
+      "class_id": 4,
+      "building": "preview_B015",
+      "side": 1,
+      "local_center": [
+        -5.515221520660758,
+        0,
+        7.772752841796377
+      ],
+      "severity": 0.22891164229115155
+    },
+    "146": {
+      "class_id": 1,
+      "building": "preview_B015",
+      "side": 1,
+      "local_center": [
+        5.515221520660758,
+        0,
+        8.4433432830494
+      ],
+      "severity": 0.0643095698994765
+    },
+    "147": {
+      "class_id": 4,
+      "building": "preview_B015",
+      "side": 2,
+      "local_center": [
+        -8.189602511183038,
+        0,
+        7.772752841796377
+      ],
+      "severity": 0.1984285895338665
+    },
+    "148": {
+      "class_id": 1,
+      "building": "preview_B015",
+      "side": 2,
+      "local_center": [
+        8.189602511183038,
+        0,
+        8.4433432830494
+      ],
+      "severity": 0.08780118104803569
+    },
+    "149": {
+      "class_id": 2,
+      "building": "preview_B015",
+      "side": 3,
+      "local_center": [
+        -5.515221520660758,
+        0,
+        7.772752841796377
+      ],
+      "severity": 0.10556732957880649
+    },
+    "150": {
+      "class_id": 3,
+      "building": "preview_B015",
+      "side": 3,
+      "local_center": [
+        5.765221520660758,
+        -0.08,
+        7.925159760262973
+      ]
+    }
+  }
+}

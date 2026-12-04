@@ -1,0 +1,353 @@
+{
+  "run": "full_inspection_20261105_182245_22339",
+  "topics": {
+    "/uas1/local_position/velocity_local": {
+      "count": 2072,
+      "receive_duration_s": 69.283786677
+    },
+    "/uas1/imu/data": {
+      "count": 3453,
+      "receive_duration_s": 69.290137707
+    },
+    "/uas1/global_position/global": {
+      "count": 3453,
+      "receive_duration_s": 69.290279693
+    },
+    "/tf_static": {
+      "count": 11,
+      "receive_duration_s": 65.144768779
+    },
+    "/uas1/local_position/pose": {
+      "count": 2072,
+      "receive_duration_s": 69.283703315
+    },
+    "/tf": {
+      "count": 4223,
+      "receive_duration_s": 42.487043179
+    },
+    "/clock": {
+      "count": 17235,
+      "receive_duration_s": 69.285662877
+    },
+    "/camera/color/image_raw": {
+      "count": 690,
+      "receive_duration_s": 69.156382155
+    },
+    "/camera/color/camera_info": {
+      "count": 691,
+      "receive_duration_s": 69.251952166
+    },
+    "/uas1/extended_state": {
+      "count": 355,
+      "receive_duration_s": 69.231545661
+    },
+    "/uas1/battery": {
+      "count": 34,
+      "receive_duration_s": 66.251393884
+    },
+    "/uas1/state": {
+      "count": 74,
+      "receive_duration_s": 68.429451168
+    },
+    "/planner/revisit_inspection_pairs": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/revisit_context": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/processed_stamp": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/planner/revisit_waypoints": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/capture_complete": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/work_status": {
+      "count": 577,
+      "receive_duration_s": 44.113726529
+    },
+    "/inspection/inference_result": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/frame_context": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/inspection/captured_frame": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/inspection/detections": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/inspection/captured_depth": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/inspection/capture_result": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/navigation/vehicle_velocity": {
+      "count": 2111,
+      "receive_duration_s": 42.484011709
+    },
+    "/inspection/coverage_plan": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/navigation/vehicle_pose": {
+      "count": 2136,
+      "receive_duration_s": 42.486443465
+    },
+    "/planner/coverage_path": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/planner/revisit_failed": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/planned_path": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/navigation/inspection_target_pair": {
+      "count": 0,
+      "receive_duration_s": null
+    },
+    "/planner/revisit_status": {
+      "count": 85,
+      "receive_duration_s": 42.15126273
+    },
+    "/uas1/setpoint_position/local": {
+      "count": 787,
+      "receive_duration_s": 39.996370738
+    },
+    "/path_follower/status": {
+      "count": 135,
+      "receive_duration_s": 41.92764415
+    },
+    "/navigation/geofence": {
+      "count": 42,
+      "receive_duration_s": 41.838181845
+    },
+    "/navigation/actual_path": {
+      "count": 19,
+      "receive_duration_s": 38.928955886
+    },
+    "/navigation/validated_path": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/inspection/capture_request": {
+      "count": 1,
+      "receive_duration_s": null
+    },
+    "/inspection/navigation_work": {
+      "count": 45,
+      "receive_duration_s": 39.32683185
+    }
+  },
+  "poses": {
+    "/uas1/local_position/pose": {
+      "count": 2072,
+      "first": {
+        "stamp": 1793903035.2336948,
+        "position": [
+          0.015702860429883003,
+          0.10222360491752625,
+          1.4937338829040527
+        ],
+        "quaternion": [
+          6.815774108430185e-05,
+          -0.00019780486330327394,
+          -0.7044317952917266,
+          -0.7097717361314229
+        ]
+      },
+      "last": {
+        "stamp": 1793903104.517214,
+        "position": [
+          -4.4504547119140625,
+          0.15057557821273804,
+          5.771050930023193
+        ],
+        "quaternion": [
+          0.0043315501594761024,
+          0.0007548177881493076,
+          -0.7296259503472174,
+          -0.6838324247942593
+        ]
+      },
+      "ranges_m": [
+        [
+          -4.729973793029785,
+          0.22830896079540253
+        ],
+        [
+          -0.05516354367136955,
+          0.25197479128837585
+        ],
+        [
+          0.4006761908531189,
+          5.88616943359375
+        ]
+      ]
+    },
+    "/navigation/vehicle_pose": {
+      "count": 2136,
+      "first": {
+        "stamp": 36.832,
+        "position": [
+          0.1171039342880249,
+          0.08400430157780647,
+          0.9059483110904694
+        ],
+        "quaternion": [
+          -3.607903505133387e-09,
+          3.2271499735093915e-09,
+          0.7071067811867563,
+          0.7071067811863387
+        ]
+      },
+      "last": {
+        "stamp": 79.132,
+        "position": [
+          -4.3747155432101295,
+          0.12748492101007242,
+          5.457596852353431
+        ],
+        "quaternion": [
+          -0.0004305533458954535,
+          -0.0027848361412980468,
+          0.720231693289824,
+          0.6937278769750826
+        ]
+      },
+      "ranges_m": [
+        [
+          -4.721964485604715,
+          0.1793779357174893
+        ],
+        [
+          -0.14775152020731167,
+          0.13216563848071608
+        ],
+        [
+          0.9059483110904694,
+          5.479162913577538
+        ]
+      ]
+    },
+    "/uas1/setpoint_position/local": {
+      "count": 787,
+      "first": {
+        "stamp": 39.28,
+        "position": [
+          0.07558322697212835,
+          0.1460706592881585,
+          5.471278883828186
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.7074918799180802,
+          0.7067214726113682
+        ]
+      },
+      "last": {
+        "stamp": 79.064,
+        "position": [
+          -4.62312091847771,
+          0.036355712901151,
+          5.65193823088824
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.7298006707340152,
+          0.6836599893193849
+        ]
+      },
+      "ranges_m": [
+        [
+          -4.743130791265143,
+          0.14966955780317925
+        ],
+        [
+          0.034762831526953496,
+          0.21343715501665123
+        ],
+        [
+          5.471278883828186,
+          6.064678550973957
+        ]
+      ]
+    }
+  },
+  "unavailable_metrics": [
+    "gui_fps",
+    "depth_rate_when_not_recorded"
+  ],
+  "simulation_duration_s": 69.03200000000001,
+  "record_duration_wall_s": 69.28566288948059,
+  "average_rtf_recorded": 0.996338883415387,
+  "rgb_per_sim_second": 9.995364468652218,
+  "resources": {
+    "docker_cpu_percent": {
+      "min": 1.17,
+      "median": 413.98,
+      "max": 1100.62
+    },
+    "gpu_percent": {
+      "min": 0.0,
+      "median": 0.5,
+      "max": 13.0
+    },
+    "gpu_memory_mib": {
+      "min": 1353.0,
+      "median": 1504.5,
+      "max": 1761.0
+    },
+    "docker_memory_samples": [
+      "67.02MiB / 15.23GiB",
+      "68.73MiB / 15.23GiB",
+      "68.76MiB / 15.23GiB",
+      "89.46MiB / 15.23GiB",
+      "201.9MiB / 15.23GiB",
+      "1.049GiB / 15.23GiB",
+      "1.387GiB / 15.23GiB",
+      "1.497GiB / 15.23GiB",
+      "1.697GiB / 15.23GiB",
+      "3.343GiB / 15.23GiB",
+      "3.501GiB / 15.23GiB",
+      "3.625GiB / 15.23GiB",
+      "3.995GiB / 15.23GiB",
+      "4.777GiB / 15.23GiB",
+      "690.7MiB / 15.23GiB"
+    ]
+  },
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "2489/250",
+        "duration": "69.304942",
+        "nb_read_frames": "690"
+      }
+    ]
+  }
+}

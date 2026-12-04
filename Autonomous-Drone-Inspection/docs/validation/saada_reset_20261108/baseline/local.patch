@@ -1,0 +1,1103 @@
+diff --git a/docker/launch_obstacle_stack.sh b/docker/launch_obstacle_stack.sh
+index 536979f..6f0e3f8 100755
+--- a/docker/launch_obstacle_stack.sh
++++ b/docker/launch_obstacle_stack.sh
+@@ -54,6 +54,7 @@ docker exec "$CONTAINER" bash /home/uas/scripts/simulation/cleanup_runtime.sh
+ docker exec "$CONTAINER" bash -c 'rm -rf /tmp/gz* /tmp/ign* /tmp/px4* /tmp/uas_gz_server.pid'
+ 
+ # Preserve the explicit spawn pose across the tmux server environment.
++printf -v startup_env '%q' "${PX4_STARTUP_SCRIPT:-}"
+ printf -v spawn_pose_env '%q' "${PX4_GZ_MODEL_POSE:-}"
+ printf -v renderer_env '%q' "${UAS_GZ_RENDERER:-auto}"
+ printf -v gui_renderer_env '%q' "${UAS_GZ_GUI_RENDERER:-software}"
+@@ -63,7 +64,7 @@ printf -v performance_profile_env '%q' "${PERFORMANCE_PROFILE:-fluide}"
+ printf -v speed_env '%q' "${UAS_SIM_SPEED:-1}"
+ 
+ # Window 0: SITL + Gazebo (must be first)
+-tmux new-session -d -s "$SESSION" -n px4_gz "cd \"$ROOT\" && UAS_SIM_SPEED=$speed_env CAMERA_PROFILE=$camera_profile_env PERFORMANCE_PROFILE=$performance_profile_env UAS_GZ_RENDERER=$renderer_env UAS_GZ_GUI_RENDERER=$gui_renderer_env UAS_RUN_LOG_DIR=\"${UAS_RUN_LOG_DIR:-}\" PX4_GZ_MODEL_TARGET=\"$PX4_GZ_MODEL_TARGET\" PX4_GZ_WORLD=\"$PX4_GZ_WORLD\" PX4_GZ_MODEL_POSE=$spawn_pose_env HEADLESS=$HEADLESS ./scripts/simulation/run_obstacle_flight.sh"
++tmux new-session -d -s "$SESSION" -n px4_gz "cd \"$ROOT\" && PX4_STARTUP_SCRIPT=$startup_env UAS_SIM_SPEED=$speed_env CAMERA_PROFILE=$camera_profile_env PERFORMANCE_PROFILE=$performance_profile_env UAS_GZ_RENDERER=$renderer_env UAS_GZ_GUI_RENDERER=$gui_renderer_env UAS_RUN_LOG_DIR=\"${UAS_RUN_LOG_DIR:-}\" PX4_GZ_MODEL_TARGET=\"$PX4_GZ_MODEL_TARGET\" PX4_GZ_WORLD=\"$PX4_GZ_WORLD\" PX4_GZ_MODEL_POSE=$spawn_pose_env HEADLESS=$HEADLESS ./scripts/simulation/run_obstacle_flight.sh"
+ 
+ # Window 1: MAVROS
+ tmux new-window -t "$SESSION" -n mavros "docker exec -i \"$CONTAINER\" bash /home/uas/scripts/simulation/run_mavros.sh"
+diff --git a/scripts/navigation/navigation_frames.py b/scripts/navigation/navigation_frames.py
+index 96679e6..bf14882 100644
+--- a/scripts/navigation/navigation_frames.py
++++ b/scripts/navigation/navigation_frames.py
+@@ -55,11 +55,12 @@ class SetpointKeepalive:
+             self.publisher.publish(command)
+ 
+ 
+-def local_setpoint(desired, physical, estimated, trim=(0.,0.,0.)):
++def local_setpoint(desired, physical, estimated, trim=(0.,0.,0.), angle_delta=None):
+     """Both position frames are ENU; align translation and physical heading."""
+     result = deepcopy(desired)
+     result.header.frame_id = 'map'
+-    angle = math.remainder(yaw(estimated.pose.orientation)-yaw(physical.pose.orientation),2*math.pi)
++    angle = (math.remainder(yaw(estimated.pose.orientation)-yaw(physical.pose.orientation),2*math.pi)
++             if angle_delta is None else math.remainder(angle_delta,2*math.pi))
+     c, s = math.cos(angle), math.sin(angle)
+     dx, dy, dz = (d-p+b for d,p,b in zip(position(desired),position(physical),trim))
+     # The TF bridge already rotates odom into map. Apply that same rigid
+@@ -75,73 +76,63 @@ def local_setpoint(desired, physical, estimated, trim=(0.,0.,0.)):
+ 
+ 
+ class NavigationSetpointPublisher:
++    """One rigid transform for all mission/recovery/return commands per arm.
++
++    Motion never updates this transform. A missing acquisition pair or an
++    unannounced reset invokes the existing fallback, without attempting return
++    through an invalid position frame.
++    """
+     def __init__(self,publisher,node):
++        from frame_sync import FrameSynchronizer
+         self.publisher,self.node = publisher,node
+-        self.previous_time = None
+-        self.frame_reference = None
+-        self.frame_drift = [0.,0.,0.]
++        self.sync = FrameSynchronizer(receipt_timeout=(node.environment_config or {})
++            .get('navigation',{}).get('pose_timeout',2.))
++
++    def observe(self, name, message):
++        from frame_sync import stamp
++        received=time.monotonic();sim_now=self.node._sim_seconds()
++        accepted = self.sync.add(name,message,sim_now,received)
++        if not accepted:
++            import json
++            info=dict(event='pose_rejected',source=name,acquisition_s=stamp(message),
++                receipt_monotonic_s=received,receipt_sim_s=sim_now,
++                acquisition_age_s=sim_now-stamp(message),rejections=dict(self.sync.rejections))
++            self.node._frame_diagnostics_pub.publish(self.node._frame_diagnostics_type(data=json.dumps(info)))
++            self.node.get_logger().warning('[FRAME_REJECT] '+str(self.sync.rejections),
++                                           throttle_duration_sec=2.)
++        return accepted
+ 
+     def publish(self,desired):
+-        node,now = self.node,time.monotonic()
+-        if node.pose is None or node._local_pose is None:
++        import json
++        from frame_sync import FrameUnavailable,apply_transform,finite_pose
++        node = self.node
++        now = time.monotonic()
++        sim_now = node._sim_seconds()
++        try:
++            if desired.header.frame_id != 'odom' or not finite_pose(desired):
++                raise FrameUnavailable('invalid_physical_setpoint')
++            transform, info = self.sync.current(sim_now,now)
++            command = apply_transform(desired,transform)
++        except FrameUnavailable as exc:
++            reason = 'frame_sync_invalid: '+str(exc)
++            node._frame_sync_invalid = reason
++            diagnostic=self.sync.diagnostics(sim_now,now)
++            diagnostic.update(event='frame_invalid',reason=reason,mode=node.state.mode,armed=node.state.armed)
++            node._frame_diagnostics_pub.publish(node._frame_diagnostics_type(data=json.dumps(diagnostic)))
++            node.get_logger().error('[FRAME_INVALID] '+reason,throttle_duration_sec=2.)
++            if node.state.armed and node.guard and not node.guard.fallback_mode:
++                node.guard.fail(reason,allow_return=False)
+             return
+-        if now-node._local_pose_received > 2.:
+-            if node.state.armed:
+-                node.guard.fail('PX4 estimator pose stale: cannot convert physical-world setpoint')
+-            return
+-        values = (*position(desired),*position(node.pose),*position(node._local_pose))
+-        if not all(math.isfinite(v) for v in values):
+-            node.guard.fail('Nonfinite pose during physical-to-PX4 frame conversion')
+-            return
+-        simulated = node._sim_seconds() if hasattr(node,'_sim_seconds') else now
+-        dt = min(.1,max(0.,simulated-self.previous_time)) if self.previous_time is not None else 0.
+-        self.previous_time = simulated
+-        # Acquire the rigid frame transform at rest, then retain it while armed.
+-        # Recomputing estimated-physical every cycle cancels PX4 position
+-        # feedback: estimator motion on the pad moves the target upwards too.
+-        # In flight, compensate only the measured discrepancy at bounded slew.
+-        if self.frame_reference is None or not node.state.armed:
+-            self.frame_reference = (deepcopy(node.pose),deepcopy(node._local_pose))
+-        physical_reference,estimated_reference = self.frame_reference
+-        # A frozen transform alone leaves physical altitude biased when the
+-        # EKF drifts (Saada logs: trim saturated at +0.5 m). Track the MEASURED
+-        # frame discrepancy with a bounded slew, not a bounded error integral.
+-        # Never adapt while on the launch pad: the original fast target chase
+-        # occurred there. A step/reset cannot instantly move the command.
+-        airborne = (position(node.pose)[2]-position(physical_reference)[2] > .5
+-                    or not getattr(node,'taking_off',True))
+-        if node.state.armed and airborne:
+-            current_reference = local_setpoint(physical_reference,node.pose,node._local_pose)
+-            observed = [a-b for a,b in zip(position(current_reference),position(estimated_reference))]
+-            for i,value in enumerate(observed):
+-                self.frame_drift[i] += max(-.1*dt,min(.1*dt,value-self.frame_drift[i]))
+-        elif not node.state.armed:
+-            self.frame_drift = [0.,0.,0.]
+-        command = local_setpoint(desired,physical_reference,estimated_reference)
+-        for axis,drift in zip('xyz',self.frame_drift):
+-            setattr(command.pose.position,axis,getattr(command.pose.position,axis)+drift)
+-        approach=getattr(node,'_home_approach',None)
+-        if approach is not None and approach.phase in ('centering','descending'):
+-            # Keep the physical H fixed throughout descent. A slowly slewed
+-            # translation lagged by >0.4 m during the recorded return. At H,
+-            # use the measured ENU transform and physical velocity braking;
+-            # the launch adapter and all en-route collision checks are retained.
+-            velocity=getattr(node,'_physical_velocity',(float('inf'),)*3)
+-            if now-node._local_pose_received>=.5 or now-node._velocity_received>=.5 or not all(math.isfinite(v) for v in velocity):
+-                node.guard.fail('home_approach_velocity_stale_or_invalid')
+-                return
+-            brake=tuple(max(-.05,min(.05,-.5*v)) for v in velocity)
+-            command=local_setpoint(desired,node.pose,node._local_pose,brake)
+-        # Expose both sides of the conversion in recovery diagnostics.
+-        node._last_navigation_command = dict(target=position(desired),target_frame=desired.header.frame_id,
+-            px4_target=position(command),px4_frame=command.header.frame_id,
+-            frame_drift=tuple(self.frame_drift),home_feedback=approach.phase if approach else None)
++        node._frame_sync_invalid = None
++        command.header.stamp = node.get_clock().now().to_msg()
++        recovery_active = bool(node.guard and getattr(node.guard.recovery,'active',False))
++        info.update(event='setpoint_conversion',publication_sim_s=sim_now,
++            publication_monotonic_s=now,target=position(desired),target_yaw=yaw(desired.pose.orientation),
++            target_frame='odom',px4_target=position(command),px4_yaw=yaw(command.pose.orientation),
++            px4_frame='map',mode=node.state.mode,armed=node.state.armed,
++            frame_mode='synchronized_fixed_epoch',recovery_frame='synchronized_fixed_epoch' if recovery_active else None,
++            home_feedback=getattr(getattr(node,'_home_approach',None),'phase',None))
++        node._last_navigation_command = info
++        node._frame_diagnostics_pub.publish(node._frame_diagnostics_type(data=json.dumps(info)))
+         self.publisher.publish(command)
+-        node.get_logger().info(f'[COMMAND] odom_target={tuple(round(v,3) for v in position(desired))} '
+-            f'odom_yaw={yaw(desired.pose.orientation):.4f} '
+-            f'px4_enu_target={tuple(round(v,3) for v in position(command))} '
+-            f'px4_enu_yaw={yaw(command.pose.orientation):.4f}',throttle_duration_sec=2.)
+-        delta = tuple(round(a-b,3) for a,b in zip(position(estimated_reference),position(physical_reference)))
+-        node.get_logger().info(f'[FRAME] locked inspection ENU -> PX4 local ENU offset={delta} '
+-                               f'yaw_delta_deg={math.degrees(math.remainder(yaw(estimated_reference.pose.orientation)-yaw(physical_reference.pose.orientation),2*math.pi)):.2f} '
+-                               f'measured_drift_correction={tuple(round(v,3) for v in self.frame_drift)}',throttle_duration_sec=10.)
++        node.get_logger().info('[COMMAND] '+json.dumps(info),throttle_duration_sec=2.)
+diff --git a/scripts/navigation/path_follower.py b/scripts/navigation/path_follower.py
+index 2d90a90..35daa1c 100755
+--- a/scripts/navigation/path_follower.py
++++ b/scripts/navigation/path_follower.py
+@@ -48,6 +48,8 @@ class PathFollower(Node):
+         super().__init__('path_follower')
+         # Telemetry must be serviced while the serialized control callback plans
+         # or publishes a capture. An overdue 20 Hz timer must not starve it.
++        from simulation_clock import isolate_simulation_clock
++        isolate_simulation_clock(self)
+         self.telemetry_group = MutuallyExclusiveCallbackGroup()
+         self.event_group = ReentrantCallbackGroup()
+         self._control_events = deque()
+@@ -189,7 +191,15 @@ class PathFollower(Node):
+                 clock=Clock(clock_type=ClockType.STEADY_TIME),callback_group=self._setpoint_stream_group)
+         if self._truth_navigation:
+             from navigation_frames import NavigationSetpointPublisher
++            self._frame_diagnostics_type = String
++            self._frame_diagnostics_pub = self.create_publisher(String,'/navigation/frame_diagnostics',10)
++            self._frame_sync_invalid = None
+             self.sp_pub = NavigationSetpointPublisher(self.sp_pub,self)
++            from mavros_msgs.msg import Mavlink
++            from frame_sync import OdometryResetMonitor
++            self._odometry_resets=OdometryResetMonitor()
++            self.create_subscription(Mavlink,'/uas1/mavlink_source',self._estimator_reset_cb,
++                                     qos_be,callback_group=self.telemetry_group)
+             self.create_subscription(PoseStamped,'/navigation/vehicle_pose',self._navigation_pose_cb,qos_be,callback_group=self.telemetry_group)
+ 
+         self.declare_parameter('explicit_capture_control', False)
+@@ -276,11 +286,15 @@ class PathFollower(Node):
+             self.get_logger().info(f'FCU mode: {msg.mode}')
+         if msg.armed != self.state.armed:
+             self.get_logger().info(f'Armed: {msg.armed}')
++        if self._truth_navigation and hasattr(self.sp_pub,'sync'):
++            self.sp_pub.sync.set_armed(msg.armed)
+         self.state = msg
+         if mode_changed and msg.mode=='AUTO.LAND':
+             self._log_home_state('AUTO_LAND_CONFIRMED')
+ 
+     def _pose_cb(self, msg: PoseStamped):
++        if self._truth_navigation and not self.sp_pub.observe('px4',msg):
++            return
+         self._local_pose = msg
+         self._local_pose_received = time.monotonic()
+         if self._truth_navigation:
+@@ -289,7 +303,20 @@ class PathFollower(Node):
+             return
+         self.pose = msg
+ 
++    def _estimator_reset_cb(self,msg):
++        update=self._odometry_resets.observe(msg)
++        if update is not None:
++            counter,retain_fixed,info=update
++            # A counter without a nearby acquisition is not usable evidence.
++            acquired=info['acquisition_s']
++            if not -.1<=self._sim_seconds()-acquired<=self.sp_pub.sync.max_age:
++                retain_fixed=False
++            self.sp_pub.sync.estimator_reset(counter,retain_fixed_reference=retain_fixed)
++            self._frame_diagnostics_pub.publish(String(data=json.dumps(info)))
++
+     def _navigation_pose_cb(self,msg):
++        if self._truth_navigation and not self.sp_pub.observe('physical',msg):
++            return
+         if self.guard and self.guard.observe(msg):
+             self.pose = msg
+ 
+@@ -1332,7 +1359,14 @@ class PathFollower(Node):
+             if not 0 < speed <= 5:
+                 self.get_logger().error('inspection_speed_mps must be in (0, 5]')
+                 return False
+-            float_params.update({'MPC_XY_VEL_MAX': speed, 'MPC_XY_CRUISE': speed, 'MPC_TILTMAX_AIR': 15.0})
++            # Keep the PX4 position controller's vertical response inside the
++            # same physical speed envelope used by route timing. Leaving the
++            # Z limits at PX4 defaults allowed a short low-altitude segment to
++            # overshoot the planned waypoint and cross the configured flight
++            # floor before the map guard could switch to a safe return.
++            float_params.update({'MPC_XY_VEL_MAX': speed, 'MPC_XY_CRUISE': speed,
++                                 'MPC_Z_VEL_MAX_UP': speed, 'MPC_Z_VEL_MAX_DN': speed,
++                                 'MPC_TILTMAX_AIR': 15.0})
+         failures = []
+         for name, value in integer_params.items():
+             if self._set_param(name, value, use_float=False):
+diff --git a/scripts/navigation/safety/obstacles.py b/scripts/navigation/safety/obstacles.py
+index 4149ae2..517382d 100644
+--- a/scripts/navigation/safety/obstacles.py
++++ b/scripts/navigation/safety/obstacles.py
+@@ -204,6 +204,73 @@ class ObstacleMap:
+         self._cache[key] = valid
+         return valid
+ 
++    def clearance_diagnostics(self, point, max_obstacles=5):
++        """Explain a rejected pose in the same map frame, without changing it."""
++        floor = self.ground + self.ground_clearance
++        report = {
++            'point': tuple(float(v) for v in point),
++            'ground_floor_z': float(floor),
++            'ground_margin_m': float(point[2] - floor),
++            'ground_conflict': bool(point[2] < floor),
++            'map_frame': 'odom',
++            'clearance_m': float(self.clearance),
++            'static_conflicts': [],
++            'nearest_static': [],
++            'dynamic_conflicts': [],
++            'nearest_dynamic': [],
++        }
++
++        def box_gap(box):
++            gap = tuple(max(lo-v, 0., v-hi) for v, lo, hi in zip(point, box.low, box.high))
++            return math.sqrt(sum(v*v for v in gap))
++
++        static = sorted(((box_gap(box), box) for box in self._static_near(point, point)),
++                        key=lambda item: item[0])
++        for distance, box in static[:max_obstacles]:
++            item = {'name': box.name, 'expanded_low': box.low, 'expanded_high': box.high,
++                    'distance_m': distance, 'margin_m': distance}
++            report['nearest_static'].append(item)
++            if distance <= 1e-9:
++                report['static_conflicts'].append(item)
++
++        if self.dynamic:
++            size = self.voxel_size
++            query_radius = self.clearance + math.sqrt(3)*size/2 + 1e-9
++            if self._dynamic_tree is not None:
++                indices = self._dynamic_tree.query_ball_point(point, query_radius)
++                cells = (self._dynamic_cells[i] for i in indices)
++            else:
++                ranges = [range(math.floor((v-query_radius)/size),
++                                math.floor((v+query_radius)/size)+1) for v in point]
++                cells = itertools.product(*ranges)
++            nearest = []
++            for cell in cells:
++                if cell not in self.dynamic:
++                    continue
++                low = tuple(v*size for v in cell)
++                high = tuple(v+size for v in low)
++                gap = tuple(max(lo-v, 0., v-hi) for v, lo, hi in zip(point, low, high))
++                distance = math.sqrt(sum(v*v for v in gap))
++                item = {'voxel': tuple(cell), 'low': low, 'high': high,
++                        'distance_m': distance,
++                        'clearance_margin_m': distance-self.clearance}
++                nearest.append(item)
++                if distance <= self.clearance:
++                    report['dynamic_conflicts'].append(item)
++            nearest.sort(key=lambda item: item['distance_m'])
++            report['nearest_dynamic'] = nearest[:max_obstacles]
++            report['dynamic_conflicts'] = report['dynamic_conflicts'][:max_obstacles]
++
++        if report['ground_conflict']:
++            report['blocking_reason'] = 'configured_ground_clearance'
++        elif report['static_conflicts']:
++            report['blocking_reason'] = 'static_collision_volume'
++        elif report['dynamic_conflicts']:
++            report['blocking_reason'] = 'live_occupied_voxel_clearance'
++        else:
++            report['blocking_reason'] = 'none_detected'
++        return report
++
+     def segment_free(self, start, end, ground_exempt=False):
+         if any(b.intersects(start, end) for b in self._static_near(start, end)):
+             return False
+diff --git a/scripts/navigation/safety/ros_guard.py b/scripts/navigation/safety/ros_guard.py
+index c3f5ab8..47bcca6 100644
+--- a/scripts/navigation/safety/ros_guard.py
++++ b/scripts/navigation/safety/ros_guard.py
+@@ -43,6 +43,8 @@ class NavigationGuard:
+         self.target_wait_started = None
+         self.hold = None
+         self.map_time, self.pose_time = time.monotonic(), None
++        self.map_stamp = None
++        self.map_frame = None
+         self.recovery_route = []
+         self.last_recovery = 'normal'
+         self.generation = 0
+@@ -63,7 +65,12 @@ class NavigationGuard:
+                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+         node.create_subscription(PoseArray, '/navigation/coverage_inspection_pairs', self.coverage_pairs_cb,
+                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+-        node.create_subscription(PointCloud2, '/octomap_point_cloud_centers', self.map_cb, 1)
++        # Building the immutable obstacle snapshot must not block /clock or
++        # the flight timer. Install it atomically after processing completes.
++        from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
++        self.map_group = MutuallyExclusiveCallbackGroup()
++        node.create_subscription(PointCloud2, '/octomap_point_cloud_centers', self.map_cb, 1,
++                                 callback_group=self.map_group)
+         node.get_logger().info(f"[NAV] Environment: {config['environment']['name']}")
+         node.get_logger().info(f'[COLLISIONS] loaded={len(self.map.boxes)} source=runtime_SDF_or_shared_generator offset={config["world_to_odom"]}')
+         node.get_logger().info(f'[GEOFENCE] X={self.fence.low[0], self.fence.high[0]}, Y={self.fence.low[1], self.fence.high[1]}, Z={self.fence.low[2], self.fence.high[2]}; margin={self.fence.margin}')
+@@ -98,6 +105,15 @@ class NavigationGuard:
+         if pose.header.frame_id not in (self.config['frame_id'], 'map'):
+             self.node.get_logger().error('[NAV] Invalid pose frame; refusing position update')
+             return False
++        if self.config['navigation'].get('ground_truth_navigation'):
++            from frame_sync import finite_pose,stamp
++            acquired = stamp(pose)
++            age = self.node._sim_seconds()-acquired
++            previous = getattr(self,'_last_pose_acquisition',0.)
++            if not finite_pose(pose) or acquired<=previous or not -.1<=age<=self.config['navigation']['pose_timeout']:
++                self.node.get_logger().error('[NAV] Invalid physical acquisition: stamp=%s age=%s previous=%s' % (acquired,age,previous),throttle_duration_sec=2.)
++                return False
++            self._last_pose_acquisition = acquired
+         self.pose_time = time.monotonic()
+         point = xyz(pose)
+         self.visuals.observe(point)
+@@ -112,23 +128,97 @@ class NavigationGuard:
+         return True
+ 
+     def map_cb(self, msg):
++        started=time.monotonic()
++        started_sim=self.node._sim_seconds()
+         if msg.header.frame_id != 'odom':
+             self.node.get_logger().warning('[NAV] Ignoring obstacle map outside odom frame')
+             return
+         points = []
++        below_flight_floor = 0
++        flight_floor = self.map.ground + self.map.ground_clearance
+         for p in pc2.read_points(msg, field_names=('x', 'y', 'z'), skip_nans=True):
+             point = tuple(float(v) for v in p)
+             if len(points) >= 200000:
+                 self.node.get_logger().error('[NAV] Obstacle map exceeds budget; requesting safe landing')
+-                self.fail('Obstacle map overflow')
++                self.node._control_events.append((self.fail,'Obstacle map overflow'))
+                 return
+-            # Terrain envelope is supplied by the complete static map.
+-            if point[2] > self.map.ground + .15:
++            # The static map owns terrain and the configured ground-clearance
++            # envelope. Feeding points from below that flight floor back as
++            # dynamic obstacles inflated the ground into the flight corridor
++            # and could declare the vehicle itself blocked during recovery.
++            # Keep live obstacle voxels above the same floor used by planning.
++            if point[2] > flight_floor:
+                 points.append(point)
++            else:
++                below_flight_floor += 1
+         updated = ObstacleMap(self.config, self.map.boxes)
+         updated.update(points)
++        result=(updated,msg.header.stamp.sec + msg.header.stamp.nanosec/1e9,
++                msg.header.frame_id,len(points),below_flight_floor,flight_floor)
++        self.node._control_events.append((self._install_live_map,result))
++        if hasattr(self.node,'_frame_diagnostics_pub'):
++            import json
++            info=dict(event='map_build',acquisition_s=result[1],started_sim_s=started_sim,
++                finished_sim_s=self.node._sim_seconds(),elapsed_wall_s=time.monotonic()-started,
++                accepted_voxels=len(points),excluded_voxels=below_flight_floor)
++            self.node._frame_diagnostics_pub.publish(self.node._frame_diagnostics_type(data=json.dumps(info)))
++
++    def _install_live_map(self, result):
++        updated,acquired,frame,count,excluded,floor = result
++        age=self.node._sim_seconds()-acquired
++        if not -.1<=age<=self.config['navigation']['map_timeout']:
++            self.node.get_logger().warning('[NAV] Discarded stale obstacle acquisition age=%.3f' % age)
++            return
+         self.map = updated
+         self.map_time = time.monotonic()
++        self.map_stamp = acquired
++        self.map_frame = frame
++        self.node.get_logger().info(
++            f'[NAV] live obstacle voxels={count} below_flight_floor_excluded={excluded} '
++            f'floor_z={floor:.3f} frame=odom', throttle_duration_sec=10.)
++
++    def _log_clearance_conflict(self, context):
++        """Record synchronized pose/frame/map evidence before failing closed."""
++        import json
++        pose = self.node.pose
++        local = getattr(self.node, '_local_pose', None)
++        if pose is None:
++            return
++        p = xyz(pose)
++        diagnostics = self.map.clearance_diagnostics(p)
++        pose_stamp = pose.header.stamp.sec + pose.header.stamp.nanosec/1e9
++        local_stamp = (local.header.stamp.sec + local.header.stamp.nanosec/1e9) if local else None
++        map_stamp = self.map_stamp
++        if local:
++            from navigation_frames import yaw
++            angle = math.remainder(yaw(local.pose.orientation)-yaw(pose.pose.orientation), 2*math.pi)
++            c, s = math.cos(angle), math.sin(angle)
++            lp = local.pose.position
++            op = pose.pose.position
++            frame_translation = (lp.x-(c*op.x-s*op.y), lp.y-(s*op.x+c*op.y), lp.z-op.z)
++            frame_yaw_deg = math.degrees(angle)
++            local_position = xyz(local)
++        else:
++            frame_translation, frame_yaw_deg, local_position = None, None, None
++        offset = tuple(float(v) for v in self.config.get('world_to_odom', (0.,0.,0.)))
++        report = {
++            'event': 'CLEARANCE_CONFLICT', 'context': context,
++            'pose': {'position': p, 'frame': pose.header.frame_id, 'stamp_sim_s': pose_stamp,
++                     'gazebo_world_position': tuple(a-b for a,b in zip(p,offset)),
++                     'source': 'Gazebo truth via /navigation/vehicle_pose' if self.config['navigation'].get('ground_truth_navigation') else 'MAVROS local pose'},
++            'px4': {'position': local_position, 'frame': local.header.frame_id if local else None,
++                    'stamp_sim_s': local_stamp,
++                    'odom_to_px4_translation_m': frame_translation,
++                    'odom_to_px4_yaw_deg': frame_yaw_deg,
++                    'pose_stamp_skew_s': abs(pose_stamp-local_stamp) if local_stamp is not None else None},
++            'obstacle_map': {'frame': self.map_frame, 'stamp_sim_s': map_stamp,
++                             'pose_map_skew_s': abs(pose_stamp-map_stamp) if map_stamp is not None else None,
++                             'transform': 'OctoMap TF2 cloud -> odom; no second transform in NavigationGuard',
++                             'revision': self.map.revision},
++            'applied_setpoint_conversion': getattr(self.node, '_last_navigation_command', None),
++            'clearance': diagnostics,
++        }
++        self.node.get_logger().error('[CLEARANCE_CONFLICT] '+json.dumps(report, separators=(',',':')))
+ 
+     def pose_command(self, point, reference=None):
+         msg = deepcopy(reference) if reference is not None else PoseStamped()
+@@ -155,14 +245,14 @@ class NavigationGuard:
+         self.key, self.route, self.hold, self.target = None, [], None, None
+         self.request_started = None
+ 
+-    def fail(self, reason):
++    def fail(self, reason, allow_return=True):
+         if self.fallback_mode:
+             return
+         self.node.get_logger().error(f'[GEOFENCE] Emergency fallback: {reason}')
+         self.node._stop_reason = self.node._stop_reason or reason
+         self.node.get_logger().error(f'[MISSION] Stopping because: {reason}')
+         self.reset()
+-        if (self.config['navigation'].get('ground_truth_navigation') and
++        if (allow_return and self.config['navigation'].get('ground_truth_navigation') and
+                 self.config['emergency']['return_home_on_failure'] and not self.node._returning_home and
+                 self.node.pose is not None and self.map.point_free(xyz(self.node.pose)) and
+                 self.fence.contains(xyz(self.node.pose),safe=True) and
+@@ -337,6 +427,7 @@ class NavigationGuard:
+             return True
+         if not self.map.segment_free(p, target):
+             if not self.map.point_free(p):
++                self._log_clearance_conflict('recovery_start_vertical_escape')
+                 self.fail('Recovery start conflicts with obstacle/ground clearance; no safe vertical escape')
+                 return True
+             if self.future is None and not self.route:
+@@ -482,6 +573,7 @@ class NavigationGuard:
+             self.node.get_logger().warning('[NAV] Route changed by obstacle update; replanning same target')
+             self.key = None
+             if not self.map.point_free(p):
++                self._log_clearance_conflict('route_changed_current_position')
+                 self.fail('Current position conflicts with updated obstacle clearance')
+                 return None, False, False
+             return self.pose_command(p, requested), False, False
+diff --git a/scripts/navigation/tf_bridge_node.py b/scripts/navigation/tf_bridge_node.py
+index ff20d85..78aa8c6 100755
+--- a/scripts/navigation/tf_bridge_node.py
++++ b/scripts/navigation/tf_bridge_node.py
+@@ -33,6 +33,9 @@ from sensor_msgs.msg import PointCloud2
+ from tf2_msgs.msg import TFMessage
+ from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
+ from safety.config import node_config
++from frame_sync import FrameSynchronizer,FrameUnavailable,stamp,finite_pose
++from mavros_msgs.msg import State
++import time
+ 
+ 
+ class TfBridge(Node):
+@@ -45,6 +48,8 @@ class TfBridge(Node):
+         self._previous_truth = None
+         self._truth_velocity = [0.]*6
+         self._estimated_pose = None
++        self.frame_sync = FrameSynchronizer()
++        self.create_subscription(State,'/uas1/state',lambda msg:self.frame_sync.set_armed(msg.armed),10)
+         self.navigation_pose_pub = self.create_publisher(PoseStamped,'/navigation/vehicle_pose',10)
+         self.navigation_velocity_pub = self.create_publisher(TwistStamped,'/navigation/vehicle_velocity',10)
+         self.declare_parameter('model_name', 'x500_depth_0')
+@@ -120,11 +125,14 @@ class TfBridge(Node):
+         return t
+ 
+     def _pose_cb(self, msg: PoseStamped):
++        if self.truth_navigation:
++            if not self.frame_sync.add('px4',msg,self.get_clock().now().nanoseconds/1e9,time.monotonic()):
++                return
+         self._estimated_pose = msg
+         if self.world_offset is not None:
+             return
+         t = TransformStamped()
+-        t.header.stamp = self.get_clock().now().to_msg()
++        t.header.stamp = msg.header.stamp
+         t.header.frame_id = self.get_parameter('odom_frame').value
+         t.child_frame_id = self.get_parameter('base_frame').value
+         t.transform.translation.x = msg.pose.position.x
+@@ -140,10 +148,11 @@ class TfBridge(Node):
+                 continue
+             t = TransformStamped()
+             t.header.stamp = source.header.stamp
+-            # Harmonic's Pose_V -> TFMessage conversion drops the enclosing
+-            # stamp for SceneBroadcaster messages. Use the bridged sim clock.
++            # Acquisition must survive the native Pose_V bridge. Never stamp
++            # a delayed measurement with the current receipt/publication time.
+             if t.header.stamp.sec == 0 and t.header.stamp.nanosec == 0:
+-                t.header.stamp = self.get_clock().now().to_msg()
++                self.get_logger().error('[FRAME_REJECT] Gazebo acquisition stamp absent',throttle_duration_sec=2.)
++                return
+             t.header.frame_id = self.get_parameter('odom_frame').value
+             t.child_frame_id = self.get_parameter('base_frame').value
+             q = source.transform.rotation
+@@ -162,6 +171,8 @@ class TfBridge(Node):
+                 physical.pose.position.x,physical.pose.position.y,physical.pose.position.z = (
+                     p.x+self.world_offset[0],p.y+self.world_offset[1],p.z+self.world_offset[2])
+                 physical.pose.orientation = deepcopy(q)
++                if not self.frame_sync.add('physical',physical,self.get_clock().now().nanoseconds/1e9,time.monotonic()):
++                    return
+                 self.navigation_pose_pub.publish(physical)
+                 ns = t.header.stamp.sec*10**9+t.header.stamp.nanosec
+                 if self._previous_truth:
+@@ -188,17 +199,16 @@ class TfBridge(Node):
+                             vector.x,vector.y,vector.z = values
+                         self.navigation_velocity_pub.publish(velocity)
+                 self._previous_truth = (ns,physical)
+-                if self._estimated_pose is not None:
+-                    from navigation_frames import yaw
+-                    estimated = self._estimated_pose.pose
+-                    angle = math.remainder(yaw(estimated.orientation)-yaw(q),2*math.pi)
+-                    c,s = math.cos(angle),math.sin(angle)
++                try:
++                    transform, info = self.frame_sync.current(self.get_clock().now().nanoseconds/1e9,time.monotonic())
++                except FrameUnavailable as exc:
++                    self.get_logger().warning('[FRAME_TF_INVALID] '+str(exc),throttle_duration_sec=2.)
++                else:
++                    tx,ty,tz,angle = transform
+                     edge = TransformStamped()
+                     edge.header = deepcopy(t.header)
+                     edge.header.frame_id,edge.child_frame_id = 'map','odom'
+-                    edge.transform.translation.x = estimated.position.x-(c*t.transform.translation.x-s*t.transform.translation.y)
+-                    edge.transform.translation.y = estimated.position.y-(s*t.transform.translation.x+c*t.transform.translation.y)
+-                    edge.transform.translation.z = estimated.position.z-t.transform.translation.z
++                    edge.transform.translation.x,edge.transform.translation.y,edge.transform.translation.z = tx,ty,tz
+                     edge.transform.rotation.z,edge.transform.rotation.w = math.sin(angle/2),math.cos(angle/2)
+                     self.tf_broadcaster.sendTransform(edge)
+             break
+diff --git a/scripts/run_full_inspection.sh b/scripts/run_full_inspection.sh
+index b6e04ba..e2001c4 100644
+--- a/scripts/run_full_inspection.sh
++++ b/scripts/run_full_inspection.sh
+@@ -16,6 +16,7 @@ Environment: HEADLESS=0 MISSION_TIMEOUT=0 STARTUP_TIMEOUT=600 TEXTURE_SIZE=4096
+   SAADA_TEST_MODE=1 SORTIE_MAX_POINTS=2 CAMPAIGN_MAX_SORTIES=1 (explicit test only)
+   Normal Saada campaign: route/time budget per sortie, all remaining points after H landing.
+   Simulation resets PX4/Gazebo and battery between confirmed sorties.
++  SAADA_HEIGHT_REFERENCE=firmware_default|barometric|gps (explicit estimator comparison only).
+   UAS_GZ_GUI_RENDERER=software (WSL default); gpu enables GPU GUI rendering too.
+   resources.jsonl records WSL memory/load, Docker usage and NVIDIA utilization every 10 seconds.
+   UAS_GZ_RENDERER loads from the map profile (shipped maps=gpu).
+@@ -32,6 +33,10 @@ fi
+ # Select before checking simulation dependencies so the menu is always available.
+ source "$ROOT/scripts/simulation/simulation_speed.sh"
+ parse_simulation_arguments "$@"
++case ${SAADA_HEIGHT_REFERENCE:-firmware_default} in
++  firmware_default|barometric|gps) ;;
++  *) echo 'Invalid SAADA_HEIGHT_REFERENCE' >&2; exit 1 ;;
++esac
+ source "$ROOT/scripts/simulation/select_environment.sh"
+ select_inspection_environment "${ENVIRONMENT_ARGS[@]}"
+ # Validate configuration before Docker/GPU startup. No eval of YAML/shell text.
+@@ -115,6 +120,19 @@ export CAMERA_PROFILE=${CAMERA_PROFILE:-inspection}
+ export PERFORMANCE_PROFILE=${PERFORMANCE_PROFILE:-fluide}
+ python3 scripts/simulation/camera_profiles.py --camera "$CAMERA_PROFILE" --quality "$PERFORMANCE_PROFILE" > "$OUT/camera_profile.json"
+ record_stage selected
++# Preserve the executable policy for each flight (including uncommitted work).
++python3 - "$OUT" <<'PYSOURCE'
++import hashlib,json,shutil,sys
++from pathlib import Path
++out=Path(sys.argv[1])/'source_snapshot'
++files=['scripts/navigation/'+name+'.py' for name in ('frame_sync','simulation_clock','navigation_frames','tf_bridge_node','path_follower','safety/ros_guard')]
++files+=['scripts/simulation/gazebo_pose_bridge.py','scripts/simulation/run_mavros.sh','docker/mavros_sim_time.yaml','scripts/simulation/prepare_px4_startup.py','scripts/simulation/run_obstacle_flight.sh','docker/launch_obstacle_stack.sh','scripts/run_full_inspection.sh']
++manifest={}
++for name in files:
++    target=out/name;target.parent.mkdir(parents=True,exist_ok=True)
++    shutil.copyfile(name,target);manifest[name]=hashlib.sha256(target.read_bytes()).hexdigest()
++(out/'sha256.json').write_text(json.dumps(manifest,indent=2)+'\n')
++PYSOURCE
+ if [[ $DETECTOR_OUTPUT_TOPIC != /inspection/detections ]]; then
+   printf 'DIAGNOSTIC: detector output redirected to %s; requires an explicit relay.\n' "$DETECTOR_OUTPUT_TOPIC" | tee "$OUT/detector_topic_override.txt"
+ fi
+@@ -129,6 +147,8 @@ sys.path.insert(0, 'scripts/navigation')
+ from safety.config import load_config
+ cfg = load_config(sys.argv[1])
+ cfg['simulation'] = dict(speed_factor=float(os.environ['UAS_SIM_SPEED']))
++if cfg['environment'].get('id') == 'residence_saada':
++    cfg['simulation']['px4_height_reference'] = os.environ.get('SAADA_HEIGHT_REFERENCE','firmware_default')
+ from pathlib import Path
+ cfg.setdefault('rendering', {})['camera'] = json.loads(Path(sys.argv[2]).with_name('camera_profile.json').read_text())
+ cfg['map_pose'] = list(map(float, sys.argv[3].split()))
+@@ -222,6 +242,7 @@ finish() {
+     echo 'Arrêt de l’enregistrement et export vidéo…'
+     if docker exec uas_sim bash /home/uas/scripts/simulation/cleanup_runtime.sh --recorders-only; then
+       if (( safe_stop )); then bash scripts/simulation/stop_simulation.sh || true; fi
++      docker exec uas_sim python3 /home/uas/scripts/analysis/archive_px4_log.py "$COUT" > "$OUT/px4_archive.log" 2>&1 || result=1
+       if [[ -f $OUT/bag/metadata.yaml ]]; then
+         if docker exec uas_sim bash -lc "source /opt/ros/humble/setup.bash && python3 /home/uas/scripts/analysis/analyze_rosbags.py --bag '$COUT/bag' --export-dir '$COUT/analysis' --export-csv --export-video --video-topic /camera/color/image_raw" > "$OUT/export.log" 2>&1; then
+           local video="$OUT/analysis/camera_color_image_raw.mp4"
+@@ -300,6 +321,8 @@ if docker exec uas_sim test -x /home/uas/PX4-Autopilot/build/px4_sitl_default/bi
+ else
+   docker exec uas_sim bash /home/uas/docker/bootstrap_px4.sh
+ fi
++# PASSTHROUGH is valid only when PX4 HRT is the Gazebo lockstep clock.
++docker exec uas_sim python3 -c 'import json; p="/home/uas/PX4-Autopilot/build/px4_sitl_default/compile_commands.json"; entries=[e for e in json.load(open(p)) if e["file"].endswith("GZBridge.cpp")]; assert entries and all("-DENABLE_LOCKSTEP_SCHEDULER" in e["command"] for e in entries), "PX4 lockstep required for simulation clock identity"; print("PX4 HRT = Gazebo simulation time; MAVROS PASSTHROUGH required")' > "$OUT/clock_contract.log"
+ docker exec uas_sim bash /home/uas/scripts/build_workspace.sh
+ docker exec uas_sim bash -lc 'gz sim --versions; git -C /home/uas/PX4-Autopilot describe --tags --always' > "$OUT/simulation_versions.log"
+ docker inspect uas_sim --format '{{json .HostConfig.DeviceRequests}}' > "$OUT/gpu_docker.json"
+@@ -362,6 +385,15 @@ cfg['environment']['collision_sdf_sha256']=hashlib.sha256(Path(sys.argv[2]).read
+ profile.write_text(json.dumps(cfg,indent=2)+'\n')
+ PYSDFHASH
+ record_stage assets_ready
++# Preserve the firmware default. A reference change is an explicit experiment:
++# it did NOT pass acceptance, and must not become a campaign default.
++export PX4_STARTUP_SCRIPT=""
++if [[ $(basename "$MAP") == residence_saada.glb && ${SAADA_HEIGHT_REFERENCE:-firmware_default} != firmware_default ]]; then
++  height_reference=0
++  [[ $SAADA_HEIGHT_REFERENCE != gps ]] || height_reference=1
++  docker exec uas_sim python3 /home/uas/scripts/simulation/prepare_px4_startup.py "$COUT/px4_startup.sh" --height-reference "$height_reference"
++  export PX4_STARTUP_SCRIPT="$COUT/px4_startup.sh"
++fi
+ STARTED=1
+ GZ_DISPLAY_MODE=--gui
+ [[ ${HEADLESS:-0} != 1 ]] || GZ_DISPLAY_MODE=--headless
+@@ -395,14 +427,16 @@ docker exec uas_sim bash -lc "source /opt/ros/humble/setup.bash; python3 /home/u
+   cat "$OUT/calibration_check.log" >&2
+   exit 1
+ }
+-docker exec -d uas_sim bash -lc "source /opt/ros/humble/setup.bash; exec ros2 bag record --use-sim-time --storage sqlite3 -o '$COUT/bag' /clock /gazebo/dynamic_pose /navigation/vehicle_pose /navigation/vehicle_velocity /inspection/coverage_plan /camera/color/image_raw /camera/color/camera_info /uas1/state /uas1/extended_state /uas1/imu/data /uas1/global_position/global /uas1/battery /path_follower/status /planner/revisit_status /planner/revisit_waypoints /planner/revisit_inspection_pairs /navigation/inspection_target_pair /inspection/processed_stamp /inspection/captured_frame /inspection/captured_depth /uas1/local_position/pose /uas1/local_position/velocity_local /uas1/setpoint_position/local /planned_path /planner/coverage_path /navigation/geofence /navigation/validated_path /navigation/actual_path /inspection/detections /inspection/capture_request /inspection/capture_result /inspection/capture_complete /inspection/frame_context /inspection/inference_result /inspection/work_status /inspection/navigation_work /inspection/revisit_context /planner/revisit_failed /tf /tf_static > '$COUT/recorder.log' 2>&1"
++docker exec -d uas_sim bash -lc "source /opt/ros/humble/setup.bash; exec ros2 bag record --use-sim-time --storage sqlite3 -o '$COUT/bag' /clock /navigation/gazebo_pose_timing /navigation/frame_diagnostics /uas1/timesync_status /uas1/estimator_status /uas1/mavlink_source /gazebo/dynamic_pose /navigation/vehicle_pose /navigation/vehicle_velocity /inspection/coverage_plan /camera/color/image_raw /camera/color/camera_info /uas1/state /uas1/extended_state /uas1/imu/data /uas1/global_position/global /uas1/battery /path_follower/status /planner/revisit_status /planner/revisit_waypoints /planner/revisit_inspection_pairs /navigation/inspection_target_pair /inspection/processed_stamp /inspection/captured_frame /inspection/captured_depth /uas1/local_position/pose /uas1/local_position/velocity_local /uas1/setpoint_position/local /planned_path /planner/coverage_path /navigation/geofence /navigation/validated_path /navigation/actual_path /inspection/detections /inspection/capture_request /inspection/capture_result /inspection/capture_complete /inspection/frame_context /inspection/inference_result /inspection/work_status /inspection/navigation_work /inspection/revisit_context /planner/revisit_failed /tf /tf_static > '$COUT/recorder.log' 2>&1"
+ if ! docker exec uas_sim pgrep -x px4 >/dev/null; then
+   echo 'Relance de PX4 sur le drone chargé après expiration du premier démarrage…'
+   docker exec -d uas_sim bash -lc '
+ cd /home/uas/PX4-Autopilot/build/px4_sitl_default
+ export PX4_GZ_WORLD=custom_inspection_runtime PX4_SIM_MODEL=gz_x500_depth PX4_GZ_MODEL_NAME=x500_depth_0
+-exec bin/px4 -d > "$1" 2>&1
+-' bash "$COUT/px4_restart.log"
++extra=()
++if [[ -r "$2" ]]; then extra=(-s "$2"); fi
++exec bin/px4 -d "${extra[@]}" > "$1" 2>&1
++' bash "$COUT/px4_restart.log" "$COUT/px4_startup.sh"
+ fi
+ until docker exec uas_sim bash -lc 'source /opt/ros/humble/setup.bash; timeout 10 ros2 topic echo /uas1/local_position/pose geometry_msgs/msg/PoseStamped --once --no-daemon --qos-reliability best_effort --field pose.position' > "$OUT/pose_ready.log" 2>&1; do
+   if (( SECONDS >= deadline )); then
+diff --git a/scripts/simulation/align_navigation_frame.py b/scripts/simulation/align_navigation_frame.py
+index b62dfe8..bf691f3 100644
+--- a/scripts/simulation/align_navigation_frame.py
++++ b/scripts/simulation/align_navigation_frame.py
+@@ -31,10 +31,10 @@ def validate_translation(config, offset, world_position):
+ 
+ 
+ def synchronized_pairs(local_samples, world_samples, max_skew=.1):
+-    """Pair callbacks by monotonic RECEIPT time; MAVROS may use wall stamps.
++    """Pair acquisition stamps already in Gazebo/PX4 lockstep time.
+ 
+-    Each record is (receipt_time, position_xyz, quaternion_xyzw). Reject samples
+-    with no nearby peer instead of comparing an old median to a later snapshot.
++    Each record is (acquisition_time, position_xyz, quaternion_xyzw).
++    Receipt clocks must never be substituted for an acquisition stamp.
+     """
+     result = []
+     for sample in local_samples:
+@@ -81,19 +81,27 @@ def main():
+     from mavros_msgs.msg import State, ExtendedState
+     from tf2_msgs.msg import TFMessage
+     rclpy.init()
+-    node = Node('align_navigation_frame')
++    node = Node('align_navigation_frame',parameter_overrides=[rclpy.parameter.Parameter('use_sim_time',value=True)])
+     poses, states, landed = [], [], []
+     local_samples, world_samples = [], []
+     def local_callback(message):
++        acquired = message.header.stamp.sec+message.header.stamp.nanosec/1e9
++        now = node.get_clock().now().nanoseconds/1e9
++        if acquired<=0 or not -.1<=now-acquired<=.5 or (local_samples and acquired<=local_samples[-1][0]):
++            return
+         poses.append(message)
+         p,q = message.pose.position,message.pose.orientation
+-        local_samples.append((time.monotonic(),(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
++        local_samples.append((acquired,(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
+     def world_callback(message):
+         now = time.monotonic()
+         for item in message.transforms:
+             if item.child_frame_id == args.model:
++                acquired=item.header.stamp.sec+item.header.stamp.nanosec/1e9
++                sim_now=node.get_clock().now().nanoseconds/1e9
++                if acquired<=0 or not -.1<=sim_now-acquired<=.5 or (world_samples and acquired<=world_samples[-1][0]):
++                    return
+                 p,q=item.transform.translation,item.transform.rotation
+-                world_samples.append((now,(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
++                world_samples.append((acquired,(p.x,p.y,p.z),(q.x,q.y,q.z,q.w)))
+ 
+     subscriptions = [
+         node.create_subscription(PoseStamped, '/uas1/local_position/pose', local_callback, qos_profile_sensor_data),
+@@ -111,7 +119,7 @@ def main():
+             raise RuntimeError('Frame alignment requires a landed, disarmed drone and live telemetry')
+         pairs = synchronized_pairs(local_samples,world_samples)[-30:]
+         if len(pairs) < 10:
+-            raise RuntimeError('No synchronized Gazebo/PX4 pose pairs within 100 ms receipt skew; check /gazebo/dynamic_pose bridge')
++            raise RuntimeError('No synchronized Gazebo/PX4 pose pairs within 100 ms acquisition skew; check /gazebo/dynamic_pose bridge')
+         def yaw(q):
+             return math.atan2(2*(q['w']*q['z']+q['x']*q['y']),
+                               1-2*(q['y']**2+q['z']**2))
+@@ -125,9 +133,9 @@ def main():
+         offset = tuple(statistics.median(p[0][1][i]-p[1][1][i] for p in pairs) for i in range(3))
+         validate_translation(original, offset, world_position)
+         config = align(original, offset)
+-        config['frame_alignment'] = dict(method='bounded_monotonic_receipt_pairs', samples=len(pairs),
+-            max_receipt_skew_s=max(abs(a[0]-b[0]) for a,b in pairs),
+-            note='MAVROS wall stamps and Gazebo simulation stamps are not treated as one clock')
++        config['frame_alignment'] = dict(method='gazebo_px4_lockstep_acquisition_pairs', samples=len(pairs),
++            max_acquisition_skew_s=max(abs(a[0]-b[0]) for a,b in pairs),
++            note='Gazebo acquisition preserved; PX4 lockstep HRT passes through MAVROS without timesync offset')
+         metadata_path = args.profile.parent/'environment.metadata.json'
+         asset_path = args.profile.parent/'environment.glb'
+         if config['environment'].get('id') == 'residence_saada' and metadata_path.exists() and asset_path.exists():
+diff --git a/scripts/simulation/camera_bridge_native.sh b/scripts/simulation/camera_bridge_native.sh
+index 51f72e2..362ac7b 100755
+--- a/scripts/simulation/camera_bridge_native.sh
++++ b/scripts/simulation/camera_bridge_native.sh
+@@ -177,7 +177,11 @@ while true; do
+   # mapping uses these poses so estimator drift cannot move static terrain.
+   while IFS= read -r candidate; do
+     if [[ "$candidate" == /world/*/pose/info ]]; then
+-      bridge_topic "$candidate" /gazebo/dynamic_pose tf2_msgs/msg/TFMessage "${TYPE_PREFIX}.msgs.Pose_V"
++      if [[ -z ${POSE_BRIDGE_PID:-} ]] || ! kill -0 "$POSE_BRIDGE_PID" 2>/dev/null; then
++        python3 /home/uas/scripts/simulation/gazebo_pose_bridge.py --topic "$candidate" &
++        POSE_BRIDGE_PID=$!
++        trap 'kill "$POSE_BRIDGE_PID" 2>/dev/null || true' EXIT
++      fi
+       break
+     fi
+   done <<< "$gz_topics"
+diff --git a/scripts/simulation/cleanup_runtime.sh b/scripts/simulation/cleanup_runtime.sh
+index 8cb792e..a009881 100755
+--- a/scripts/simulation/cleanup_runtime.sh
++++ b/scripts/simulation/cleanup_runtime.sh
+@@ -13,6 +13,7 @@ matches_runtime() {
+     *"/home/uas/scripts/simulation/run_obstacle_flight.sh"*|\
+     *"/home/uas/scripts/simulation/run_mavros.sh"*|\
+     *"/home/uas/scripts/simulation/camera_bridge_native.sh"*|\
++    *"/home/uas/scripts/simulation/gazebo_pose_bridge.py"*|\
+     *"/home/uas/scripts/simulation/run_fly_pattern.sh"*|\
+     *"/home/uas/scripts/simulation/fly_pattern.py"*|\
+     *"/home/uas/scripts/navigation/navigation_launch.py"*|\
+diff --git a/scripts/simulation/run_mavros.sh b/scripts/simulation/run_mavros.sh
+index 69b5891..7ae8461 100755
+--- a/scripts/simulation/run_mavros.sh
++++ b/scripts/simulation/run_mavros.sh
+@@ -5,7 +5,7 @@ sleep 5
+ # MAVROS plugin topics are private to the node name. Naming the root node
+ # uas1 gives /uas1/local_position/pose, /uas1/state and /uas1/cmd/arming.
+ # Namespace /uas1 with the default node name mavros adds an unwanted /mavros.
+-until ros2 run mavros mavros_node --ros-args -r __ns:=/ -r __node:=uas1 -p use_sim_time:=true -p fcu_url:=udp://:14540@127.0.0.1:14580; do
++until ros2 run mavros mavros_node --ros-args -r __ns:=/ -r __node:=uas1 --params-file /home/uas/docker/mavros_sim_time.yaml -p use_sim_time:=true -p fcu_url:=udp://:14540@127.0.0.1:14580; do
+   echo '[mavros] MAVROS exited, restarting in 2s...'
+   sleep 2
+ done
+diff --git a/scripts/simulation/run_obstacle_flight.sh b/scripts/simulation/run_obstacle_flight.sh
+index 468509e..212f694 100755
+--- a/scripts/simulation/run_obstacle_flight.sh
++++ b/scripts/simulation/run_obstacle_flight.sh
+@@ -17,6 +17,7 @@ PX4_GZ_MODEL_POSE="${PX4_GZ_MODEL_POSE:-}"
+ HEADLESS="${HEADLESS:-1}"
+ 
+ docker exec -i \
++  -e PX4_STARTUP_SCRIPT="${PX4_STARTUP_SCRIPT:-}" \
+   -e UAS_SIM_SPEED="${UAS_SIM_SPEED:-1}" \
+   -e PX4_SIM_SPEED_FACTOR="${UAS_SIM_SPEED:-1}" \
+   -e PX4_GZ_WORLD="$PX4_GZ_WORLD" \
+@@ -150,7 +151,12 @@ fi
+ echo "[run_obstacle_flight] Starting PX4 SITL..."
+ cd /home/uas/PX4-Autopilot/build/px4_sitl_default
+ rm -rf parameters* rootfs/fs/microsd/parameters* rootfs/parameters*.bson dataman rootfs/dataman
+-env PX4_SIM_MODEL="$PX4_GZ_MODEL_TARGET" bin/px4 -d
++startup_args=()
++if [[ -n ${PX4_STARTUP_SCRIPT:-} ]]; then
++  [[ -r $PX4_STARTUP_SCRIPT ]] || { echo 'Run-local PX4 startup missing' >&2; exit 1; }
++  startup_args=(-s "$PX4_STARTUP_SCRIPT")
++fi
++env PX4_SIM_MODEL="$PX4_GZ_MODEL_TARGET" bin/px4 -d "${startup_args[@]}"
+ echo "[run_obstacle_flight] PX4 SITL daemon started. Monitoring PX4 process..."
+ while pgrep -f "bin/px4" >/dev/null 2>&1 || pgrep -f "gz sim" >/dev/null 2>&1; do
+   if ! kill -0 "$gz_server_pid" 2>/dev/null; then
+diff --git a/tests/navigation/test_launch_parameters.py b/tests/navigation/test_launch_parameters.py
+index 7bcedd1..3aaf080 100644
+--- a/tests/navigation/test_launch_parameters.py
++++ b/tests/navigation/test_launch_parameters.py
+@@ -74,7 +74,7 @@ class PoseFrameTests(unittest.TestCase):
+         from geometry_msgs.msg import PoseStamped
+         from safety.ros_guard import NavigationGuard
+         guard = NavigationGuard.__new__(NavigationGuard)
+-        guard.config = {'frame_id': 'odom'}
++        guard.config = {'frame_id': 'odom', 'navigation': {}}
+         guard.node = Mock()
+         guard.visuals = Mock()
+         guard.pose_time = None
+@@ -129,6 +129,7 @@ class GroundTruthMappingTests(unittest.TestCase):
+         from tf_bridge_node import TfBridge
+         node = Mock()
+         node.world_offset = (.1, -.2, 1.2)
++        node.truth_navigation = False
+         node.get_parameter.side_effect = lambda key: SimpleNamespace(value={
+             'model_name': 'x500_depth_0', 'odom_frame': 'odom', 'base_frame': 'base_link'}[key])
+         source = TransformStamped()
+@@ -149,10 +150,12 @@ class GroundTruthMappingTests(unittest.TestCase):
+             TfBridge._pose_cb(node, pose)
+         node.tf_broadcaster.sendTransform.assert_called_once()
+         from builtin_interfaces.msg import Time
+-        source.header.stamp.sec = 0
++        source.header.stamp = Time()
+         node.get_clock.return_value.now.return_value.to_msg.return_value = Time(sec=20)
+         TfBridge._ground_truth_cb(node, TFMessage(transforms=[source]))
+-        self.assertEqual(node.tf_broadcaster.sendTransform.call_args.args[0].header.stamp.sec, 20)
++        # Missing acquisition is rejected, never replaced by current clock.
++        node.tf_broadcaster.sendTransform.assert_called_once()
++        self.assertEqual(node.tf_broadcaster.sendTransform.call_args.args[0].header.stamp.sec, 15)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/tests/navigation/test_navigation_frames.py b/tests/navigation/test_navigation_frames.py
+index 28d1c64..14bbe70 100644
+--- a/tests/navigation/test_navigation_frames.py
++++ b/tests/navigation/test_navigation_frames.py
+@@ -31,35 +31,48 @@ def test_fixed_world_target_is_not_shifted_by_estimator_origin_or_heading():
+     assert local_setpoint(desired,truth,estimated).pose.position.z == 55.
+ 
+ 
+-def test_measured_frame_drift_compensation_has_bounded_slew(monkeypatch):
++def test_fixed_epoch_publisher_records_pair_and_rejects_reset(monkeypatch):
+     import navigation_frames
+-    elapsed = [0.]
++    from frame_sync import xyz
++    from test_frame_sync import pose as timed_pose
++    elapsed=[1.]
+     monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:elapsed[0])
+-    node = SimpleNamespace(pose=pose(z=5.),_local_pose=pose(z=105.),
+-        _local_pose_received=0.,taking_off=False,state=SimpleNamespace(armed=False),
+-        guard=SimpleNamespace(fail=Mock()),get_logger=Mock())
++    node=SimpleNamespace(environment_config={},_sim_seconds=lambda:elapsed[0],
++        state=SimpleNamespace(armed=False,mode='AUTO.LOITER'),
++        guard=SimpleNamespace(fail=Mock(),fallback_mode=None,recovery=SimpleNamespace(active=False)),
++        get_logger=Mock(),get_clock=Mock(),_frame_diagnostics_pub=Mock(),
++        _frame_diagnostics_type=lambda **kw:SimpleNamespace(**kw))
+     sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
+-    publisher.publish(pose(z=5.))
+-    node.state.armed=True
+-    node._local_pose.pose.position.z += .75
+-    previous=105.
+-    for i in range(1,201):
+-        elapsed[0]=i*.05;node._local_pose_received=elapsed[0]
+-        publisher.publish(pose(z=5.))
+-        command=sink.publish.call_args.args[0].pose.position.z
+-        assert 0 <= command-previous <= .005+1e-9
+-        previous=command
+-    assert command == pytest.approx(105.75)
+-    node.guard.fail.assert_not_called()
++    publisher.observe('physical',timed_pose(1.,z=2.))
++    publisher.observe('px4',timed_pose(1.,z=3.))
++    goal=timed_pose(1.,z=5.)
++    publisher.publish(goal)
++    assert xyz(sink.publish.call_args.args[0])[2]==6.
++    assert node._last_navigation_command['pair_skew_s']==0.
++    node.state.armed=True;node.state.mode='OFFBOARD';publisher.sync.set_armed(True)
++    elapsed[0]=1.1
++    publisher.observe('physical',timed_pose(1.1,z=2.1))
++    publisher.observe('px4',timed_pose(1.1,z=3.1))
++    publisher.publish(goal)
++    assert xyz(sink.publish.call_args.args[0])[2]==6.
++    sink.reset_mock()
++    elapsed[0]=1.2
++    publisher.observe('physical',timed_pose(1.2,z=2.2))
++    publisher.observe('px4',timed_pose(1.2,z=13.2))
++    publisher.publish(goal)
++    sink.publish.assert_not_called()
++    assert 'frame_discontinuity' in node.guard.fail.call_args.args[0]
++    assert node.guard.fail.call_args.kwargs=={'allow_return':False}
+ 
+ 
+-def test_stale_estimator_pose_cannot_silently_publish_wrong_frame(monkeypatch):
++def test_missing_acquisition_never_publishes(monkeypatch):
+     import navigation_frames
+     monkeypatch.setattr(navigation_frames.time,'monotonic',lambda:10.)
+-    node = SimpleNamespace(pose=pose(),_local_pose=pose(),_local_pose_received=0.,
+-        state=SimpleNamespace(armed=True),guard=SimpleNamespace(fail=Mock()))
+-    sink = Mock()
+-    NavigationSetpointPublisher(sink,node).publish(pose(1.,2.,3.))
++    node=SimpleNamespace(environment_config={},_sim_seconds=lambda:10.,
++        state=SimpleNamespace(armed=True,mode='OFFBOARD'),guard=SimpleNamespace(fail=Mock(),fallback_mode=None),get_logger=Mock(),_frame_diagnostics_pub=Mock(),_frame_diagnostics_type=lambda **kw:SimpleNamespace(**kw))
++    sink=Mock();publisher=NavigationSetpointPublisher(sink,node)
++    desired=pose(1.,2.,3.);desired.header.frame_id='odom'
++    publisher.publish(desired)
+     sink.publish.assert_not_called()
+     node.guard.fail.assert_called_once()
+ 
+@@ -76,6 +89,8 @@ def test_navigation_velocity_comes_from_physical_motion_not_estimator(tmp_path):
+     config_path.write_text(json.dumps(cfg))
+     rclpy.init(args=['--ros-args','-p',f'environment_config:={config_path}'])
+     bridge = TfBridge()
++    bridge.get_clock=lambda:SimpleNamespace(now=lambda:SimpleNamespace(nanoseconds=current[0]*10**9))
++    current=[1]
+     try:
+         velocities = []
+         bridge.navigation_velocity_pub = SimpleNamespace(publish=velocities.append)
+@@ -84,9 +99,11 @@ def test_navigation_velocity_comes_from_physical_motion_not_estimator(tmp_path):
+         t.transform.rotation.w = 1.
+         t.header.stamp.sec = 1
+         bridge._ground_truth_cb(TFMessage(transforms=[t]))
++        current[0]=2
+         t.header.stamp.sec = 2
+         bridge._ground_truth_cb(TFMessage(transforms=[t]))
+         assert velocities[-1].twist.linear.z == 0.
++        current[0]=3
+         t.header.stamp.sec = 3
+         t.transform.translation.x = 1.
+         bridge._ground_truth_cb(TFMessage(transforms=[t]))
+@@ -110,11 +127,14 @@ def test_capture_uses_consistent_physical_pose_despite_large_ekf_offset(tmp_path
+     rclpy.init(args=['--ros-args','-p',f'environment_config:={path}','-p','explicit_capture_control:=true'])
+     node = PathFollower()
+     try:
++        node._sim_seconds=lambda:3.
+         estimated = pose(z=100.)
++        estimated.header.stamp.sec=3
+         estimated.header.frame_id = 'map'
+         node._pose_cb(estimated)
+         assert node.pose is None
+         physical = pose(z=4.5)
++        physical.header.stamp.sec=3
+         physical.header.frame_id = 'odom'
+         node._navigation_pose_cb(physical)
+         node._velocity_cb(messages.TwistStamped())
+diff --git a/tests/navigation/test_safety.py b/tests/navigation/test_safety.py
+index 92cf513..caf15b4 100644
+--- a/tests/navigation/test_safety.py
++++ b/tests/navigation/test_safety.py
+@@ -111,6 +111,21 @@ class CollisionTests(unittest.TestCase):
+         self.assertFalse(self.map.point_free(p))
+         self.assertFalse(self.map.segment_free((7., 0., 6.), (13., 0., 6.)))
+ 
++    def test_clearance_diagnostics_identify_ground_static_and_dynamic_causes(self):
++        ground = self.map.clearance_diagnostics((10., 10., .5))
++        self.assertEqual(ground['blocking_reason'], 'configured_ground_clearance')
++        self.assertLess(ground['ground_margin_m'], 0.)
++        self.assertEqual(ground['static_conflicts'], [])
++
++        static = self.map.clearance_diagnostics((0., 0., 5.))
++        self.assertEqual(static['blocking_reason'], 'static_collision_volume')
++        self.assertEqual(static['static_conflicts'][0]['name'], 'building')
++
++        self.map.update([(10., 0., 6.)])
++        dynamic = self.map.clearance_diagnostics((10., 0., 6.))
++        self.assertEqual(dynamic['blocking_reason'], 'live_occupied_voxel_clearance')
++        self.assertLessEqual(dynamic['dynamic_conflicts'][0]['clearance_margin_m'], 0.)
++
+     def test_spatial_index_preserves_exact_static_and_voxel_collision_decisions(self):
+         import random
+         rng = random.Random(19)
+diff --git a/tests/navigation/test_takeoff_frame_lock.py b/tests/navigation/test_takeoff_frame_lock.py
+index 65c449b..20c6c28 100644
+--- a/tests/navigation/test_takeoff_frame_lock.py
++++ b/tests/navigation/test_takeoff_frame_lock.py
+@@ -1,73 +1,15 @@
+-"""Regression for a moving EKF altitude while Gazebo remains on the pad."""
+-from pathlib import Path
+-import sys
+-from types import SimpleNamespace as NS
+-from unittest.mock import Mock, patch
+-import unittest
+-
+-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts/navigation'))
+-from navigation_frames import NavigationSetpointPublisher
+-
+-
+-def pose(z):
+-    return NS(header=NS(frame_id='odom'),pose=NS(position=NS(x=0.,y=0.,z=z),
+-        orientation=NS(x=0.,y=0.,z=0.,w=1.)))
+-
+-
+-def check_armed_estimator_motion_does_not_raise_takeoff_setpoint():
+-    node=NS(pose=pose(-.191419),_local_pose=pose(-.191419),_local_pose_received=1.,
+-            state=NS(armed=False),_speed=0.,guard=NS(fail=Mock()),get_logger=Mock())
+-    sink=Mock()
+-    adapter=NavigationSetpointPublisher(sink,node)
+-    target=pose(4.288581)
+-    adapter.publish(target)
+-    node.state.armed=True
+-    node._local_pose.pose.position.z=11.441
+-    adapter.publish(target)
+-    assert sink.publish.call_args.args[0].pose.position.z == 4.288581
+-    # Physical ascent must also leave the position target fixed so PX4 brakes.
+-    node.pose.pose.position.z=4.1
+-    node._local_pose.pose.position.z=4.1
+-    adapter.publish(target)
+-    assert sink.publish.call_args.args[0].pose.position.z == 4.288581
+-    node.guard.fail.assert_not_called()
+-
+-
+-class FrameLockTests(unittest.TestCase):
+-    @patch('navigation_frames.time.monotonic',return_value=1.)
+-    def test_drift_slew_follows_simulation_even_when_wall_time_is_unchanged(self,clock):
+-        simulated=[0.]
+-        node=NS(pose=pose(0.),_local_pose=pose(0.),_local_pose_received=1.,
+-                _sim_seconds=lambda:simulated[0],state=NS(armed=False),taking_off=False,
+-                guard=NS(fail=Mock()),get_logger=Mock())
+-        sink=Mock();adapter=NavigationSetpointPublisher(sink,node)
+-        adapter.publish(pose(4.5))
+-        node.state.armed=True;node._local_pose=pose(1.)
+-        simulated[0]=.1;adapter.publish(pose(4.5))
+-        self.assertAlmostEqual(adapter.frame_drift[2],.01)
+-        adapter.publish(pose(4.5))  # Paused simulation cannot advance the slew.
+-        self.assertAlmostEqual(adapter.frame_drift[2],.01)
+-
+-    @patch('navigation_frames.time.monotonic',return_value=1.)
+-    def test_armed_estimator_motion_does_not_raise_takeoff_setpoint(self,clock):
+-        check_armed_estimator_motion_does_not_raise_takeoff_setpoint()
+-
+-    @patch('navigation_frames.time.monotonic')
+-    def test_airborne_frame_correction_is_measured_slewed_and_has_no_carried_trim(self,clock):
+-        node=NS(pose=pose(0.),_local_pose=pose(0.),_local_pose_received=0.,
+-                state=NS(armed=False),taking_off=True,_speed=0.,guard=NS(fail=Mock()),get_logger=Mock())
+-        sink=Mock();adapter=NavigationSetpointPublisher(sink,node)
+-        clock.return_value=0.;adapter.publish(pose(4.5))
+-        node.state.armed=True;node.taking_off=False
+-        node.pose=pose(2.5);node._local_pose=pose(3.25)
+-        for i in range(1,201):
+-            clock.return_value=i*.05;node._local_pose_received=i*.05
+-            adapter.publish(pose(2.5))
+-            command=sink.publish.call_args.args[0].pose.position.z
+-            self.assertLessEqual(command,3.25+1e-6)
+-            if i==1:
+-                self.assertLessEqual(command,2.505+1e-6)
+-        self.assertAlmostEqual(command,3.25)
+-        # At a target transition no integrated error from the old view is added.
+-        node._local_pose_received=10.;adapter.publish(pose(4.5))
+-        self.assertAlmostEqual(sink.publish.call_args.args[0].pose.position.z,5.25)
++"""A fixed epoch applies to takeoff, transit, recovery and return alike."""
++from test_frame_sync import FrameSynchronizer,paired,pose,xyz,apply_transform
++
++
++def test_stationary_launch_does_not_chase_estimator_motion():
++    sync=FrameSynchronizer()
++    tf,_=paired(sync,1.,{},dict(z=.3))
++    sync.set_armed(True)
++    target=pose(1.,z=4.5)
++    assert xyz(apply_transform(target,tf))[2]==4.8
++    # Small estimate motion does not move the target, even after takeoff.
++    tf,_=paired(sync,1.1,{},dict(z=.4))
++    assert xyz(apply_transform(target,tf))[2]==4.8
++    tf,_=paired(sync,1.2,dict(z=2.),dict(z=2.4))
++    assert xyz(apply_transform(target,tf))[2]==4.8

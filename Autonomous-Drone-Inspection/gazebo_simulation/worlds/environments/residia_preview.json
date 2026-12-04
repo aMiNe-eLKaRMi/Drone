@@ -1,0 +1,6315 @@
+{
+  "schema_version": 1,
+  "residence": {
+    "reference": "SAADA-PREVIEW-42",
+    "name": "Résidence Saada",
+    "country": "Maroc",
+    "city": null,
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "simulated": true
+  },
+  "buildings": [
+    {
+      "reference": "SAADA-PREVIEW-42-B01",
+      "source_building_id": "preview_B000",
+      "center": [
+        -36.0,
+        -44,
+        0
+      ],
+      "height_m": 12.227403341449694,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B01-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -31.829066202796042,
+                -41.141990193538795,
+                1.5284254176812118
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E00-A02",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -40.17093379720396,
+                -41.141990193538795,
+                1.5284254176812118
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -31.829066202796042,
+                -46.858009806461205,
+                1.5284254176812118
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -40.17093379720396,
+                -46.858009806461205,
+                1.5284254176812118
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -31.829066202796042,
+                -41.141990193538795,
+                4.585276253043635
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -40.17093379720396,
+                -41.141990193538795,
+                4.585276253043635
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -31.829066202796042,
+                -46.858009806461205,
+                4.585276253043635
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -40.17093379720396,
+                -46.858009806461205,
+                4.585276253043635
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -31.829066202796042,
+                -41.141990193538795,
+                7.642127088406059
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -40.17093379720396,
+                -41.141990193538795,
+                7.642127088406059
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -31.829066202796042,
+                -46.858009806461205,
+                7.642127088406059
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E02-A04",
+              "floor": 2,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -40.17093379720396,
+                -46.858009806461205,
+                7.642127088406059
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E03-A01",
+              "floor": 3,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -31.829066202796042,
+                -41.141990193538795,
+                10.698977923768481
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -40.17093379720396,
+                -41.141990193538795,
+                10.698977923768481
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -31.829066202796042,
+                -46.858009806461205,
+                10.698977923768481
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B01-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -40.17093379720396,
+                -46.858009806461205,
+                10.698977923768481
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B01-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B01-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02",
+      "source_building_id": "preview_B001",
+      "center": [
+        -36.0,
+        -15,
+        0
+      ],
+      "height_m": 9.152209984855421,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B02-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -31.724006269807322,
+                -12.29024008951917,
+                1.525368330809237
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -40.275993730192674,
+                -12.29024008951917,
+                1.525368330809237
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E00-A03",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -31.724006269807322,
+                -17.70975991048083,
+                1.525368330809237
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -40.275993730192674,
+                -17.70975991048083,
+                1.525368330809237
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -31.724006269807322,
+                -12.29024008951917,
+                4.576104992427711
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -40.275993730192674,
+                -12.29024008951917,
+                4.576104992427711
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -31.724006269807322,
+                -17.70975991048083,
+                4.576104992427711
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -40.275993730192674,
+                -17.70975991048083,
+                4.576104992427711
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -31.724006269807322,
+                -12.29024008951917,
+                7.626841654046185
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -40.275993730192674,
+                -12.29024008951917,
+                7.626841654046185
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -31.724006269807322,
+                -17.70975991048083,
+                7.626841654046185
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B02-E02-A04",
+              "floor": 2,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -40.275993730192674,
+                -17.70975991048083,
+                7.626841654046185
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B02-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B02-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03",
+      "source_building_id": "preview_B002",
+      "center": [
+        -36.0,
+        15,
+        0
+      ],
+      "height_m": 9.171231375505888,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B03-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -40.08690678471289,
+                12.360904645884668,
+                1.5285385625843146
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -31.91309321528711,
+                12.360904645884668,
+                1.5285385625843146
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -40.08690678471289,
+                17.63909535411533,
+                1.5285385625843146
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -31.91309321528711,
+                17.63909535411533,
+                1.5285385625843146
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -40.08690678471289,
+                12.360904645884668,
+                4.585615687752944
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -31.91309321528711,
+                12.360904645884668,
+                4.585615687752944
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -40.08690678471289,
+                17.63909535411533,
+                4.585615687752944
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -31.91309321528711,
+                17.63909535411533,
+                4.585615687752944
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -40.08690678471289,
+                12.360904645884668,
+                7.642692812921573
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -31.91309321528711,
+                12.360904645884668,
+                7.642692812921573
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -40.08690678471289,
+                17.63909535411533,
+                7.642692812921573
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B03-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -31.91309321528711,
+                17.63909535411533,
+                7.642692812921573
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B03-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B03-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04",
+      "source_building_id": "preview_B003",
+      "center": [
+        -36.0,
+        44,
+        0
+      ],
+      "height_m": 11.718547394798426,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B04-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -40.4019752405947,
+                41.12059631643512,
+                1.4648184243498032
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -31.5980247594053,
+                41.12059631643512,
+                1.4648184243498032
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -40.4019752405947,
+                46.87940368356488,
+                1.4648184243498032
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E00-A04",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -31.5980247594053,
+                46.87940368356488,
+                1.4648184243498032
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -40.4019752405947,
+                41.12059631643512,
+                4.3944552730494095
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -31.5980247594053,
+                41.12059631643512,
+                4.3944552730494095
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -40.4019752405947,
+                46.87940368356488,
+                4.3944552730494095
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -31.5980247594053,
+                46.87940368356488,
+                4.3944552730494095
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -40.4019752405947,
+                41.12059631643512,
+                7.3240921217490165
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -31.5980247594053,
+                41.12059631643512,
+                7.3240921217490165
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -40.4019752405947,
+                46.87940368356488,
+                7.3240921217490165
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -31.5980247594053,
+                46.87940368356488,
+                7.3240921217490165
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -40.4019752405947,
+                41.12059631643512,
+                10.253728970448623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -31.5980247594053,
+                41.12059631643512,
+                10.253728970448623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -40.4019752405947,
+                46.87940368356488,
+                10.253728970448623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B04-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -31.5980247594053,
+                46.87940368356488,
+                10.253728970448623
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B04-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B04-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05",
+      "source_building_id": "preview_B004",
+      "center": [
+        -12.0,
+        -44,
+        0
+      ],
+      "height_m": 11.694041342630122,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B05-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E00-A01",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -8.130255512717333,
+                -41.28869280092325,
+                1.4617551678287652
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -15.869744487282667,
+                -41.28869280092325,
+                1.4617551678287652
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -8.130255512717333,
+                -46.71130719907675,
+                1.4617551678287652
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -15.869744487282667,
+                -46.71130719907675,
+                1.4617551678287652
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -8.130255512717333,
+                -41.28869280092325,
+                4.385265503486296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -15.869744487282667,
+                -41.28869280092325,
+                4.385265503486296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -8.130255512717333,
+                -46.71130719907675,
+                4.385265503486296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -15.869744487282667,
+                -46.71130719907675,
+                4.385265503486296
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -8.130255512717333,
+                -41.28869280092325,
+                7.308775839143826
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -15.869744487282667,
+                -41.28869280092325,
+                7.308775839143826
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -8.130255512717333,
+                -46.71130719907675,
+                7.308775839143826
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -15.869744487282667,
+                -46.71130719907675,
+                7.308775839143826
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -8.130255512717333,
+                -41.28869280092325,
+                10.232286174801356
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -15.869744487282667,
+                -41.28869280092325,
+                10.232286174801356
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -8.130255512717333,
+                -46.71130719907675,
+                10.232286174801356
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B05-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -15.869744487282667,
+                -46.71130719907675,
+                10.232286174801356
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B05-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B05-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06",
+      "source_building_id": "preview_B005",
+      "center": [
+        -12.0,
+        -15,
+        0
+      ],
+      "height_m": 11.724534669598935,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B06-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -8.041596493746269,
+                -12.392343118946206,
+                1.4655668336998668
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -15.958403506253731,
+                -12.392343118946206,
+                1.4655668336998668
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -8.041596493746269,
+                -17.607656881053796,
+                1.4655668336998668
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -15.958403506253731,
+                -17.607656881053796,
+                1.4655668336998668
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -8.041596493746269,
+                -12.392343118946206,
+                4.3967005010996
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -15.958403506253731,
+                -12.392343118946206,
+                4.3967005010996
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -8.041596493746269,
+                -17.607656881053796,
+                4.3967005010996
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -15.958403506253731,
+                -17.607656881053796,
+                4.3967005010996
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -8.041596493746269,
+                -12.392343118946206,
+                7.327834168499335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -15.958403506253731,
+                -12.392343118946206,
+                7.327834168499335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -8.041596493746269,
+                -17.607656881053796,
+                7.327834168499335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E02-A04",
+              "floor": 2,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -15.958403506253731,
+                -17.607656881053796,
+                7.327834168499335
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -8.041596493746269,
+                -12.392343118946206,
+                10.258967835899067
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E03-A02",
+              "floor": 3,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                -15.958403506253731,
+                -12.392343118946206,
+                10.258967835899067
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -8.041596493746269,
+                -17.607656881053796,
+                10.258967835899067
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B06-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -15.958403506253731,
+                -17.607656881053796,
+                10.258967835899067
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B06-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B06-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07",
+      "source_building_id": "preview_B006",
+      "center": [
+        -12.0,
+        15,
+        0
+      ],
+      "height_m": 8.839458799557148,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B07-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -16.322620596754895,
+                12.448894861740076,
+                1.4732431332595246
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                -7.677379403245107,
+                12.448894861740076,
+                1.4732431332595246
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -16.322620596754895,
+                17.551105138259924,
+                1.4732431332595246
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -7.677379403245107,
+                17.551105138259924,
+                1.4732431332595246
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -16.322620596754895,
+                12.448894861740076,
+                4.419729399778574
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -7.677379403245107,
+                12.448894861740076,
+                4.419729399778574
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -16.322620596754895,
+                17.551105138259924,
+                4.419729399778574
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -7.677379403245107,
+                17.551105138259924,
+                4.419729399778574
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                -16.322620596754895,
+                12.448894861740076,
+                7.366215666297623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -7.677379403245107,
+                12.448894861740076,
+                7.366215666297623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -16.322620596754895,
+                17.551105138259924,
+                7.366215666297623
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B07-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -7.677379403245107,
+                17.551105138259924,
+                7.366215666297623
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B07-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B07-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08",
+      "source_building_id": "preview_B007",
+      "center": [
+        -12.0,
+        44,
+        0
+      ],
+      "height_m": 8.816525277835524,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B08-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -16.034945475478004,
+                41.32051030975769,
+                1.469420879639254
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -7.965054524521997,
+                41.32051030975769,
+                1.469420879639254
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -16.034945475478004,
+                46.67948969024231,
+                1.469420879639254
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                -7.965054524521997,
+                46.67948969024231,
+                1.469420879639254
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -16.034945475478004,
+                41.32051030975769,
+                4.408262638917762
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -7.965054524521997,
+                41.32051030975769,
+                4.408262638917762
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                -16.034945475478004,
+                46.67948969024231,
+                4.408262638917762
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                -7.965054524521997,
+                46.67948969024231,
+                4.408262638917762
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                -16.034945475478004,
+                41.32051030975769,
+                7.3471043981962705
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                -7.965054524521997,
+                41.32051030975769,
+                7.3471043981962705
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                -16.034945475478004,
+                46.67948969024231,
+                7.3471043981962705
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B08-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                -7.965054524521997,
+                46.67948969024231,
+                7.3471043981962705
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B08-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B08-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09",
+      "source_building_id": "preview_B008",
+      "center": [
+        12.0,
+        -44,
+        0
+      ],
+      "height_m": 8.77279063438264,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B09-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                16.00796679185923,
+                -41.36773956638899,
+                1.4621317723971066
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                7.9920332081407714,
+                -41.36773956638899,
+                1.4621317723971066
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E00-A03",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                16.00796679185923,
+                -46.63226043361101,
+                1.4621317723971066
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                7.9920332081407714,
+                -46.63226043361101,
+                1.4621317723971066
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                16.00796679185923,
+                -41.36773956638899,
+                4.38639531719132
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                7.9920332081407714,
+                -41.36773956638899,
+                4.38639531719132
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                16.00796679185923,
+                -46.63226043361101,
+                4.38639531719132
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                7.9920332081407714,
+                -46.63226043361101,
+                4.38639531719132
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                16.00796679185923,
+                -41.36773956638899,
+                7.310658861985533
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                7.9920332081407714,
+                -41.36773956638899,
+                7.310658861985533
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                16.00796679185923,
+                -46.63226043361101,
+                7.310658861985533
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B09-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                7.9920332081407714,
+                -46.63226043361101,
+                7.310658861985533
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B09-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B09-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10",
+      "source_building_id": "preview_B009",
+      "center": [
+        12.0,
+        -15,
+        0
+      ],
+      "height_m": 11.992849898771961,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B10-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                15.782587832192323,
+                -12.270287560164078,
+                1.4991062373464952
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                8.217412167807677,
+                -12.270287560164078,
+                1.4991062373464952
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                15.782587832192323,
+                -17.72971243983592,
+                1.4991062373464952
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                8.217412167807677,
+                -17.72971243983592,
+                1.4991062373464952
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E01-A01",
+              "floor": 1,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                15.782587832192323,
+                -12.270287560164078,
+                4.497318712039485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                8.217412167807677,
+                -12.270287560164078,
+                4.497318712039485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                15.782587832192323,
+                -17.72971243983592,
+                4.497318712039485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                8.217412167807677,
+                -17.72971243983592,
+                4.497318712039485
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                15.782587832192323,
+                -12.270287560164078,
+                7.495531186732476
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                8.217412167807677,
+                -12.270287560164078,
+                7.495531186732476
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                15.782587832192323,
+                -17.72971243983592,
+                7.495531186732476
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                8.217412167807677,
+                -17.72971243983592,
+                7.495531186732476
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                15.782587832192323,
+                -12.270287560164078,
+                10.493743661425466
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                8.217412167807677,
+                -12.270287560164078,
+                10.493743661425466
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E03-A03",
+              "floor": 3,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                15.782587832192323,
+                -17.72971243983592,
+                10.493743661425466
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B10-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                8.217412167807677,
+                -17.72971243983592,
+                10.493743661425466
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B10-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B10-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11",
+      "source_building_id": "preview_B010",
+      "center": [
+        12.0,
+        15,
+        0
+      ],
+      "height_m": 11.700278082339766,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B11-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                8.156380377860092,
+                12.03885231398592,
+                1.4625347602924708
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                15.843619622139908,
+                12.03885231398592,
+                1.4625347602924708
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                8.156380377860092,
+                17.96114768601408,
+                1.4625347602924708
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                15.843619622139908,
+                17.96114768601408,
+                1.4625347602924708
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                8.156380377860092,
+                12.03885231398592,
+                4.3876042808774125
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                15.843619622139908,
+                12.03885231398592,
+                4.3876042808774125
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                8.156380377860092,
+                17.96114768601408,
+                4.3876042808774125
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                15.843619622139908,
+                17.96114768601408,
+                4.3876042808774125
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                8.156380377860092,
+                12.03885231398592,
+                7.312673801462354
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                15.843619622139908,
+                12.03885231398592,
+                7.312673801462354
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                8.156380377860092,
+                17.96114768601408,
+                7.312673801462354
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                15.843619622139908,
+                17.96114768601408,
+                7.312673801462354
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                8.156380377860092,
+                12.03885231398592,
+                10.237743322047296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E03-A02",
+              "floor": 3,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                15.843619622139908,
+                12.03885231398592,
+                10.237743322047296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                8.156380377860092,
+                17.96114768601408,
+                10.237743322047296
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B11-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                15.843619622139908,
+                17.96114768601408,
+                10.237743322047296
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B11-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B11-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12",
+      "source_building_id": "preview_B011",
+      "center": [
+        12.0,
+        44,
+        0
+      ],
+      "height_m": 11.967728007279412,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B12-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                8.190899851441156,
+                41.35341085929645,
+                1.4959660009099265
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E00-A02",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                15.809100148558844,
+                41.35341085929645,
+                1.4959660009099265
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                8.190899851441156,
+                46.64658914070355,
+                1.4959660009099265
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                15.809100148558844,
+                46.64658914070355,
+                1.4959660009099265
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                8.190899851441156,
+                41.35341085929645,
+                4.4878980027297795
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                15.809100148558844,
+                41.35341085929645,
+                4.4878980027297795
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E01-A03",
+              "floor": 1,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                8.190899851441156,
+                46.64658914070355,
+                4.4878980027297795
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                15.809100148558844,
+                46.64658914070355,
+                4.4878980027297795
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                8.190899851441156,
+                41.35341085929645,
+                7.479830004549632
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                15.809100148558844,
+                41.35341085929645,
+                7.479830004549632
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                8.190899851441156,
+                46.64658914070355,
+                7.479830004549632
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                15.809100148558844,
+                46.64658914070355,
+                7.479830004549632
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                8.190899851441156,
+                41.35341085929645,
+                10.471762006369485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                15.809100148558844,
+                41.35341085929645,
+                10.471762006369485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                8.190899851441156,
+                46.64658914070355,
+                10.471762006369485
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B12-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                15.809100148558844,
+                46.64658914070355,
+                10.471762006369485
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B12-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B12-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13",
+      "source_building_id": "preview_B012",
+      "center": [
+        36.0,
+        -44,
+        0
+      ],
+      "height_m": 9.02563038325667,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B13-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                40.221479849620835,
+                -41.057274126031594,
+                1.5042717305427784
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                31.778520150379165,
+                -41.057274126031594,
+                1.5042717305427784
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                40.221479849620835,
+                -46.942725873968406,
+                1.5042717305427784
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                31.778520150379165,
+                -46.942725873968406,
+                1.5042717305427784
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                40.221479849620835,
+                -41.057274126031594,
+                4.512815191628335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                31.778520150379165,
+                -41.057274126031594,
+                4.512815191628335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                40.221479849620835,
+                -46.942725873968406,
+                4.512815191628335
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                31.778520150379165,
+                -46.942725873968406,
+                4.512815191628335
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                40.221479849620835,
+                -41.057274126031594,
+                7.521358652713892
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                31.778520150379165,
+                -41.057274126031594,
+                7.521358652713892
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                40.221479849620835,
+                -46.942725873968406,
+                7.521358652713892
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B13-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                31.778520150379165,
+                -46.942725873968406,
+                7.521358652713892
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B13-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B13-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14",
+      "source_building_id": "preview_B013",
+      "center": [
+        36.0,
+        -15,
+        0
+      ],
+      "height_m": 9.217006371275396,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B14-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                40.02122626962523,
+                -12.40385570487167,
+                1.5361677285458994
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                31.97877373037477,
+                -12.40385570487167,
+                1.5361677285458994
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                40.02122626962523,
+                -17.59614429512833,
+                1.5361677285458994
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                31.97877373037477,
+                -17.59614429512833,
+                1.5361677285458994
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                40.02122626962523,
+                -12.40385570487167,
+                4.608503185637698
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                31.97877373037477,
+                -12.40385570487167,
+                4.608503185637698
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                40.02122626962523,
+                -17.59614429512833,
+                4.608503185637698
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                31.97877373037477,
+                -17.59614429512833,
+                4.608503185637698
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                40.02122626962523,
+                -12.40385570487167,
+                7.680838642729498
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E02-A02",
+              "floor": 2,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                31.97877373037477,
+                -12.40385570487167,
+                7.680838642729498
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                40.02122626962523,
+                -17.59614429512833,
+                7.680838642729498
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B14-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                31.97877373037477,
+                -17.59614429512833,
+                7.680838642729498
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B14-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B14-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15",
+      "source_building_id": "preview_B014",
+      "center": [
+        36.0,
+        15,
+        0
+      ],
+      "height_m": 12.049955514197205,
+      "apartment_count": 16,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B15-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                32.19783363838219,
+                12.169368340716145,
+                1.5062444392746506
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                39.80216636161781,
+                12.169368340716145,
+                1.5062444392746506
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                32.19783363838219,
+                17.830631659283856,
+                1.5062444392746506
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E00-A04",
+              "floor": 0,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                39.80216636161781,
+                17.830631659283856,
+                1.5062444392746506
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                32.19783363838219,
+                12.169368340716145,
+                4.518733317823951
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E01-A02",
+              "floor": 1,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                39.80216636161781,
+                12.169368340716145,
+                4.518733317823951
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                32.19783363838219,
+                17.830631659283856,
+                4.518733317823951
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                39.80216636161781,
+                17.830631659283856,
+                4.518733317823951
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E02-A01",
+              "floor": 2,
+              "family_fictitious": "El Mansouri",
+              "marker_position": [
+                32.19783363838219,
+                12.169368340716145,
+                7.531222196373253
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Berrada",
+              "marker_position": [
+                39.80216636161781,
+                12.169368340716145,
+                7.531222196373253
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                32.19783363838219,
+                17.830631659283856,
+                7.531222196373253
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                39.80216636161781,
+                17.830631659283856,
+                7.531222196373253
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-E03",
+          "floor": 3,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E03-A01",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                32.19783363838219,
+                12.169368340716145,
+                10.543711074922554
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E03-A02",
+              "floor": 3,
+              "family_fictitious": "Amrani",
+              "marker_position": [
+                39.80216636161781,
+                12.169368340716145,
+                10.543711074922554
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E03-A03",
+              "floor": 3,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                32.19783363838219,
+                17.830631659283856,
+                10.543711074922554
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B15-E03-A04",
+              "floor": 3,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                39.80216636161781,
+                17.830631659283856,
+                10.543711074922554
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B15-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B15-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16",
+      "source_building_id": "preview_B015",
+      "center": [
+        36.0,
+        44,
+        0
+      ],
+      "height_m": 9.144415107995739,
+      "apartment_count": 12,
+      "levels": [
+        {
+          "reference": "SAADA-PREVIEW-42-B16-E00",
+          "floor": 0,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E00-A01",
+              "floor": 0,
+              "family_fictitious": "Tazi",
+              "marker_position": [
+                31.67019874440848,
+                41.00738923966962,
+                1.5240691846659564
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E00-A02",
+              "floor": 0,
+              "family_fictitious": "Aït Lahcen",
+              "marker_position": [
+                40.32980125559152,
+                41.00738923966962,
+                1.5240691846659564
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E00-A03",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                31.67019874440848,
+                46.99261076033038,
+                1.5240691846659564
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E00-A04",
+              "floor": 0,
+              "family_fictitious": "Benkirane",
+              "marker_position": [
+                40.32980125559152,
+                46.99261076033038,
+                1.5240691846659564
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-E01",
+          "floor": 1,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E01-A01",
+              "floor": 1,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                31.67019874440848,
+                41.00738923966962,
+                4.5722075539978695
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E01-A02",
+              "floor": 1,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                40.32980125559152,
+                41.00738923966962,
+                4.5722075539978695
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E01-A03",
+              "floor": 1,
+              "family_fictitious": "Alaoui",
+              "marker_position": [
+                31.67019874440848,
+                46.99261076033038,
+                4.5722075539978695
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E01-A04",
+              "floor": 1,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                40.32980125559152,
+                46.99261076033038,
+                4.5722075539978695
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-E02",
+          "floor": 2,
+          "apartments": [
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E02-A01",
+              "floor": 2,
+              "family_fictitious": "Bennis",
+              "marker_position": [
+                31.67019874440848,
+                41.00738923966962,
+                7.620345923329782
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E02-A02",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                40.32980125559152,
+                41.00738923966962,
+                7.620345923329782
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E02-A03",
+              "floor": 2,
+              "family_fictitious": "Benali",
+              "marker_position": [
+                31.67019874440848,
+                46.99261076033038,
+                7.620345923329782
+              ],
+              "area_m2": null,
+              "room_count": null
+            },
+            {
+              "reference": "SAADA-PREVIEW-42-B16-E02-A04",
+              "floor": 2,
+              "family_fictitious": "Idrissi",
+              "marker_position": [
+                40.32980125559152,
+                46.99261076033038,
+                7.620345923329782
+              ],
+              "area_m2": null,
+              "room_count": null
+            }
+          ]
+        }
+      ],
+      "common_zones": [
+        {
+          "reference": "SAADA-PREVIEW-42-B16-FAC1",
+          "type": "façade",
+          "name": "Façade 1",
+          "side": 0
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-FAC2",
+          "type": "façade",
+          "name": "Façade 2",
+          "side": 1
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-FAC3",
+          "type": "façade",
+          "name": "Façade 3",
+          "side": 2
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-FAC4",
+          "type": "façade",
+          "name": "Façade 4",
+          "side": 3
+        },
+        {
+          "reference": "SAADA-PREVIEW-42-B16-TOIT",
+          "type": "toiture",
+          "name": "Toiture"
+        }
+      ]
+    }
+  ],
+  "simulated_anomalies": [
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0001",
+      "instance_id": 1,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -28.12813240559208,
+        -38.2839803870776,
+        10.851820465536603
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0002",
+      "instance_id": 2,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -43.87186759440792,
+        -38.2839803870776,
+        10.851820465536603
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0003",
+      "instance_id": 3,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.341867594407915,
+        -49.2460196129224,
+        11.524327649316337
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0004",
+      "instance_id": 4,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.42186759440792,
+        -38.5039803870776,
+        11.004663007304725
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0005",
+      "instance_id": 5,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -28.12813240559208,
+        -49.7160196129224,
+        11.524327649316337
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0006",
+      "instance_id": 6,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.12186759440792,
+        -49.7960196129224,
+        11.004663007304725
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0007",
+      "instance_id": 7,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.658132405592085,
+        -49.2460196129224,
+        10.851820465536603
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B01-DEF0008",
+      "instance_id": 8,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B01",
+      "zone_reference": "SAADA-PREVIEW-42-B01-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.658132405592077,
+        -38.7539803870776,
+        10.851820465536603
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0009",
+      "instance_id": 9,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.918012539614647,
+        -9.580480179038343,
+        8.450540552683172
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0010",
+      "instance_id": 10,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.08198746038535,
+        -9.58048017903834,
+        7.779378487127108
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0011",
+      "instance_id": 11,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.551987460385355,
+        -10.050480179038338,
+        7.779378487127108
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0012",
+      "instance_id": 12,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor": 1,
+      "approximate_world_position": [
+        -44.551987460385355,
+        -10.050480179038338,
+        4.728641825508634
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0013",
+      "instance_id": 13,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.63198746038535,
+        -20.199519820961658,
+        7.931915320208033
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0014",
+      "instance_id": 14,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.08198746038535,
+        -20.419519820961657,
+        7.779378487127108
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0015",
+      "instance_id": 15,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        -44.08198746038535,
+        -20.419519820961657,
+        4.728641825508634
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0016",
+      "instance_id": 16,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.668012539614647,
+        -20.499519820961662,
+        7.931915320208033
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0017",
+      "instance_id": 17,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.44801253961465,
+        -19.94951982096166,
+        8.450540552683172
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B02-DEF0018",
+      "instance_id": 18,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B02",
+      "zone_reference": "SAADA-PREVIEW-42-B02-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.448012539614645,
+        -10.050480179038342,
+        7.779378487127108
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0019",
+      "instance_id": 19,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -28.29618643057422,
+        9.721809291769336,
+        8.468103636717103
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0020",
+      "instance_id": 20,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor": 1,
+      "approximate_world_position": [
+        -43.70381356942578,
+        9.721809291769336,
+        4.738469544011376
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0021",
+      "instance_id": 21,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -43.95381356942578,
+        9.641809291769338,
+        7.948400525438436
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0022",
+      "instance_id": 22,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.826186430574218,
+        10.191809291769337,
+        7.795546669180004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0023",
+      "instance_id": 23,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -27.826186430574218,
+        19.80819070823066,
+        7.795546669180004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0024",
+      "instance_id": 24,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -28.29618643057422,
+        20.27819070823066,
+        7.795546669180004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0025",
+      "instance_id": 25,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -43.70381356942578,
+        20.278190708230664,
+        7.795546669180004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0026",
+      "instance_id": 26,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.17381356942578,
+        10.191809291769337,
+        8.468103636717103
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0027",
+      "instance_id": 27,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor": 1,
+      "approximate_world_position": [
+        -44.17381356942578,
+        19.80819070823066,
+        4.738469544011376
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B03-DEF0028",
+      "instance_id": 28,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B03",
+      "zone_reference": "SAADA-PREVIEW-42-B03-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -44.25381356942578,
+        20.05819070823066,
+        7.948400525438436
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0029",
+      "instance_id": 29,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.333950481189405,
+        38.24119263287023,
+        10.400210812883602
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0030",
+      "instance_id": 30,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.6660495188106,
+        38.24119263287023,
+        10.400210812883602
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0031",
+      "instance_id": 31,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.196049518810597,
+        38.71119263287023,
+        11.044730919597516
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0032",
+      "instance_id": 32,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.1160495188106,
+        49.53880736712977,
+        10.546692655318584
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0033",
+      "instance_id": 33,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -27.6660495188106,
+        49.75880736712977,
+        11.044730919597516
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0034",
+      "instance_id": 34,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.583950481189405,
+        49.83880736712977,
+        10.546692655318584
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0035",
+      "instance_id": 35,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.8039504811894,
+        49.28880736712977,
+        10.400210812883602
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B04-DEF0036",
+      "instance_id": 36,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B04",
+      "zone_reference": "SAADA-PREVIEW-42-B04-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -44.8039504811894,
+        38.71119263287023,
+        10.400210812883602
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0037",
+      "instance_id": 37,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.730511025434664,
+        -38.5773856018465,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0038",
+      "instance_id": 38,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.519488974565334,
+        -38.497385601846496,
+        10.52463720836711
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0039",
+      "instance_id": 39,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.739488974565333,
+        -39.0473856018465,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0040",
+      "instance_id": 40,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.819488974565335,
+        -49.2026143981535,
+        10.52463720836711
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0041",
+      "instance_id": 41,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.269488974565334,
+        -49.4226143981535,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0042",
+      "instance_id": 42,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.730511025434666,
+        -49.422614398153506,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0043",
+      "instance_id": 43,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -19.269488974565334,
+        -49.4226143981535,
+        8.09812362977136
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0044",
+      "instance_id": 44,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.260511025434667,
+        -48.9526143981535,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0045",
+      "instance_id": 45,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.260511025434663,
+        -39.0473856018465,
+        10.378461691584233
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B05-DEF0046",
+      "instance_id": 46,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B05",
+      "zone_reference": "SAADA-PREVIEW-42-B05-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -4.260511025434667,
+        -48.9526143981535,
+        8.09812362977136
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0047",
+      "instance_id": 47,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.553192987492536,
+        -9.784686237892412,
+        10.405524519269054
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0048",
+      "instance_id": 48,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.696807012507463,
+        -9.70468623789241,
+        10.552081202639041
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0049",
+      "instance_id": 49,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.916807012507462,
+        -10.25468623789241,
+        11.050373926096997
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0050",
+      "instance_id": 50,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.916807012507462,
+        -19.745313762107585,
+        10.405524519269054
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0051",
+      "instance_id": 51,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -19.446807012507463,
+        -20.215313762107584,
+        11.050373926096997
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0052",
+      "instance_id": 52,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.553192987492538,
+        -20.21531376210759,
+        10.405524519269054
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0053",
+      "instance_id": 53,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.083192987492539,
+        -19.745313762107592,
+        10.405524519269054
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B06-DEF0054",
+      "instance_id": 54,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B06",
+      "zone_reference": "SAADA-PREVIEW-42-B06-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        -4.003192987492535,
+        -10.004686237892413,
+        10.552081202639041
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0055",
+      "instance_id": 55,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.8247588064902143,
+        9.897789723480152,
+        7.513539979623575
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0056",
+      "instance_id": 56,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.425241193509784,
+        9.817789723480152,
+        7.660864292949528
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0057",
+      "instance_id": 57,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.3547588064902136,
+        19.63221027651985,
+        7.513539979623575
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0058",
+      "instance_id": 58,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.2747588064902136,
+        10.11778972348015,
+        7.660864292949528
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0059",
+      "instance_id": 59,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.8247588064902143,
+        20.10221027651985,
+        7.513539979623575
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0060",
+      "instance_id": 60,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.175241193509784,
+        20.10221027651985,
+        8.161766958257767
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0061",
+      "instance_id": 61,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        -3.8247588064902143,
+        20.10221027651985,
+        4.567053713104526
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0062",
+      "instance_id": 62,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.645241193509786,
+        19.63221027651985,
+        7.513539979623575
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0063",
+      "instance_id": 63,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.645241193509786,
+        10.36778972348015,
+        8.161766958257767
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B07-DEF0064",
+      "instance_id": 64,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B07",
+      "zone_reference": "SAADA-PREVIEW-42-B07-FAC4",
+      "floor": 1,
+      "approximate_world_position": [
+        -20.645241193509786,
+        19.63221027651985,
+        4.567053713104526
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0065",
+      "instance_id": 65,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -19.599890950956006,
+        38.64102061951537,
+        8.140591673201467
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0066",
+      "instance_id": 66,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        -4.400109049043993,
+        38.64102061951537,
+        7.494046486160195
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0067",
+      "instance_id": 67,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.9301090490439936,
+        48.88897938048463,
+        7.494046486160195
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0068",
+      "instance_id": 68,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor": 1,
+      "approximate_world_position": [
+        -3.9301090490439936,
+        39.11102061951537,
+        4.555204726881688
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0069",
+      "instance_id": 69,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        -3.8501090490439935,
+        38.86102061951537,
+        7.640988574124122
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0070",
+      "instance_id": 70,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -19.599890950956006,
+        49.35897938048463,
+        7.494046486160195
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0071",
+      "instance_id": 71,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        -4.400109049043993,
+        49.35897938048463,
+        4.555204726881688
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0072",
+      "instance_id": 72,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        -4.150109049043993,
+        49.438979380484625,
+        7.640988574124122
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0073",
+      "instance_id": 73,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.069890950956005,
+        48.88897938048463,
+        8.140591673201467
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B08-DEF0074",
+      "instance_id": 74,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B08",
+      "zone_reference": "SAADA-PREVIEW-42-B08-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        -20.069890950956008,
+        39.11102061951537,
+        7.494046486160195
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0075",
+      "instance_id": 75,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        19.54593358371846,
+        -38.73547913277799,
+        8.10021001907997
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0076",
+      "instance_id": 76,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        4.4540664162815435,
+        -38.73547913277799,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0077",
+      "instance_id": 77,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        3.9840664162815433,
+        -39.20547913277799,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0078",
+      "instance_id": 78,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        3.9840664162815425,
+        -48.79452086722201,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0079",
+      "instance_id": 79,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC2",
+      "floor": 1,
+      "approximate_world_position": [
+        3.9040664162815433,
+        -38.95547913277799,
+        4.678821671670741
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0080",
+      "instance_id": 80,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        4.454066416281542,
+        -49.26452086722201,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0081",
+      "instance_id": 81,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        19.54593358371846,
+        -49.26452086722202,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0082",
+      "instance_id": 82,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        4.204066416281542,
+        -49.344520867222016,
+        4.678821671670741
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0083",
+      "instance_id": 83,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        20.015933583718457,
+        -48.79452086722201,
+        8.10021001907997
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B09-DEF0084",
+      "instance_id": 84,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B09",
+      "zone_reference": "SAADA-PREVIEW-42-B09-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        20.015933583718457,
+        -39.20547913277799,
+        7.456872039225243
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0085",
+      "instance_id": 85,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        19.095175664384648,
+        -9.540575120328157,
+        10.643654285160116
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0086",
+      "instance_id": 86,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        4.904824335615355,
+        -9.540575120328157,
+        10.643654285160116
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0087",
+      "instance_id": 87,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        19.095175664384648,
+        -9.540575120328157,
+        7.6454418104671245
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0088",
+      "instance_id": 88,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        4.434824335615355,
+        -10.010575120328156,
+        10.643654285160116
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0089",
+      "instance_id": 89,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        4.434824335615353,
+        -19.98942487967184,
+        10.643654285160116
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0090",
+      "instance_id": 90,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        4.434824335615355,
+        -10.010575120328156,
+        7.6454418104671245
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0091",
+      "instance_id": 91,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        19.095175664384648,
+        -20.459424879671843,
+        11.303261029592573
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0092",
+      "instance_id": 92,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        4.654824335615353,
+        -20.53942487967184,
+        10.793564908894766
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0093",
+      "instance_id": 93,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        19.565175664384647,
+        -10.01057512032816,
+        11.303261029592573
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B10-DEF0094",
+      "instance_id": 94,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B10",
+      "zone_reference": "SAADA-PREVIEW-42-B10-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        19.645175664384645,
+        -20.239424879671844,
+        10.793564908894766
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0095",
+      "instance_id": 95,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        19.217239244279813,
+        9.07770462797184,
+        10.383996798076542
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0096",
+      "instance_id": 96,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        4.782760755720186,
+        9.07770462797184,
+        7.4589272774916004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0097",
+      "instance_id": 97,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        4.532760755720186,
+        8.99770462797184,
+        10.53025027410579
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0098",
+      "instance_id": 98,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        19.687239244279816,
+        20.45229537202816,
+        10.383996798076542
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0099",
+      "instance_id": 99,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        19.687239244279816,
+        9.54770462797184,
+        7.4589272774916004
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0100",
+      "instance_id": 100,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        19.767239244279814,
+        9.29770462797184,
+        10.53025027410579
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0101",
+      "instance_id": 101,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        19.217239244279813,
+        20.92229537202816,
+        10.383996798076542
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0102",
+      "instance_id": 102,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        4.782760755720186,
+        20.92229537202816,
+        11.02751209260523
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0103",
+      "instance_id": 103,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        4.312760755720187,
+        20.45229537202816,
+        10.383996798076542
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B11-DEF0104",
+      "instance_id": 104,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B11",
+      "zone_reference": "SAADA-PREVIEW-42-B11-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        4.312760755720185,
+        9.54770462797184,
+        11.02751209260523
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0105",
+      "instance_id": 105,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        4.851799702882312,
+        38.706821718592906,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0106",
+      "instance_id": 106,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        19.14820029711769,
+        38.706821718592906,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0107",
+      "instance_id": 107,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        19.61820029711769,
+        39.176821718592905,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0108",
+      "instance_id": 108,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        19.61820029711769,
+        48.823178281407095,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0109",
+      "instance_id": 109,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        4.851799702882312,
+        49.293178281407094,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0110",
+      "instance_id": 110,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        19.14820029711769,
+        49.293178281407094,
+        8.287651645040993
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0111",
+      "instance_id": 111,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        19.39820029711769,
+        49.37317828140709,
+        10.770955206551472
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0112",
+      "instance_id": 112,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        4.3817997028823115,
+        39.176821718592905,
+        10.621358606460477
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0113",
+      "instance_id": 113,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        4.381799702882313,
+        48.823178281407095,
+        8.287651645040993
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B12-DEF0114",
+      "instance_id": 114,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B12",
+      "zone_reference": "SAADA-PREVIEW-42-B12-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        4.301799702882313,
+        49.073178281407095,
+        10.770955206551472
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0115",
+      "instance_id": 115,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        43.97295969924166,
+        -38.114548252063194,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0116",
+      "instance_id": 116,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        27.777040300758337,
+        -38.034548252063196,
+        7.822212998822448
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0117",
+      "instance_id": 117,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        27.557040300758334,
+        -38.58454825206319,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0118",
+      "instance_id": 118,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        27.477040300758333,
+        -49.66545174793681,
+        7.822212998822448
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0119",
+      "instance_id": 119,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        28.027040300758333,
+        -49.885451747936806,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0120",
+      "instance_id": 120,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        43.97295969924166,
+        -49.885451747936806,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0121",
+      "instance_id": 121,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        28.027040300758333,
+        -49.885451747936806,
+        5.325121926121436
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0122",
+      "instance_id": 122,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        44.44295969924166,
+        -49.41545174793681,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0123",
+      "instance_id": 123,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        44.44295969924167,
+        -38.58454825206319,
+        7.671785825768169
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B13-DEF0124",
+      "instance_id": 124,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B13",
+      "zone_reference": "SAADA-PREVIEW-42-B13-FAC4",
+      "floor": 1,
+      "approximate_world_position": [
+        44.44295969924166,
+        -49.41545174793681,
+        5.325121926121436
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0125",
+      "instance_id": 125,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        43.57245253925046,
+        -9.80771140974334,
+        8.510369216144284
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0126",
+      "instance_id": 126,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        28.177547460749533,
+        -9.727711409743339,
+        7.988072188438678
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0127",
+      "instance_id": 127,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        27.957547460749534,
+        -10.277711409743338,
+        7.834455415584086
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0128",
+      "instance_id": 128,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        27.957547460749534,
+        -19.72228859025666,
+        7.834455415584086
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0129",
+      "instance_id": 129,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC2",
+      "floor": 1,
+      "approximate_world_position": [
+        27.957547460749534,
+        -10.277711409743338,
+        4.762119958492288
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0130",
+      "instance_id": 130,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        28.427547460749533,
+        -20.19228859025666,
+        7.834455415584086
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0131",
+      "instance_id": 131,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        43.57245253925046,
+        -20.192288590256663,
+        7.834455415584086
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0132",
+      "instance_id": 132,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC3",
+      "floor": 1,
+      "approximate_world_position": [
+        28.427547460749533,
+        -20.19228859025666,
+        4.762119958492288
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0133",
+      "instance_id": 133,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        44.04245253925046,
+        -19.72228859025666,
+        8.510369216144284
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B14-DEF0134",
+      "instance_id": 134,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B14",
+      "zone_reference": "SAADA-PREVIEW-42-B14-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        44.12245253925047,
+        -10.027711409743342,
+        7.988072188438678
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0135",
+      "instance_id": 135,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        43.13433272323561,
+        9.338736681432291,
+        10.694335518850018
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0136",
+      "instance_id": 136,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC1",
+      "floor": 3,
+      "approximate_world_position": [
+        28.615667276764388,
+        9.25873668143229,
+        10.844959962777484
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0137",
+      "instance_id": 137,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        43.604332723235615,
+        20.19126331856771,
+        10.694335518850018
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0138",
+      "instance_id": 138,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC2",
+      "floor": 3,
+      "approximate_world_position": [
+        43.68433272323561,
+        9.55873668143229,
+        10.844959962777484
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0139",
+      "instance_id": 139,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        43.13433272323561,
+        20.66126331856771,
+        11.357083072130866
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0140",
+      "instance_id": 140,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC3",
+      "floor": 3,
+      "approximate_world_position": [
+        28.865667276764388,
+        20.661263318567713,
+        10.694335518850018
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0141",
+      "instance_id": 141,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        28.39566727676439,
+        20.19126331856771,
+        11.357083072130866
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B15-DEF0142",
+      "instance_id": 142,
+      "class_id": 0,
+      "class_name": "crack",
+      "building_reference": "SAADA-PREVIEW-42-B15",
+      "zone_reference": "SAADA-PREVIEW-42-B15-FAC4",
+      "floor": 3,
+      "approximate_world_position": [
+        28.39566727676439,
+        9.80873668143229,
+        10.694335518850018
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0143",
+      "instance_id": 143,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        27.81039748881696,
+        38.01477847933924,
+        7.772752841796377
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0144",
+      "instance_id": 144,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC1",
+      "floor": 2,
+      "approximate_world_position": [
+        44.43960251118304,
+        37.93477847933924,
+        7.925159760262973
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0145",
+      "instance_id": 145,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        44.65960251118304,
+        38.48477847933924,
+        7.772752841796377
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0146",
+      "instance_id": 146,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC2",
+      "floor": 2,
+      "approximate_world_position": [
+        44.65960251118304,
+        49.51522152066076,
+        8.4433432830494
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0147",
+      "instance_id": 147,
+      "class_id": 4,
+      "class_name": "bulge",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        44.18960251118304,
+        49.98522152066076,
+        7.772752841796377
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0148",
+      "instance_id": 148,
+      "class_id": 1,
+      "class_name": "leakage",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC3",
+      "floor": 2,
+      "approximate_world_position": [
+        27.81039748881696,
+        49.98522152066076,
+        8.4433432830494
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0149",
+      "instance_id": 149,
+      "class_id": 2,
+      "class_name": "abscission",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        27.34039748881696,
+        49.51522152066076,
+        7.772752841796377
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    },
+    {
+      "reference": "SAADA-PREVIEW-42-B16-DEF0150",
+      "instance_id": 150,
+      "class_id": 3,
+      "class_name": "corrosion",
+      "building_reference": "SAADA-PREVIEW-42-B16",
+      "zone_reference": "SAADA-PREVIEW-42-B16-FAC4",
+      "floor": 2,
+      "approximate_world_position": [
+        27.26039748881696,
+        38.23477847933924,
+        7.925159760262973
+      ],
+      "source": "blender_ground_truth",
+      "affected_apartments": [],
+      "recipients": []
+    }
+  ],
+  "coordinate_units": "meters",
+  "drone_home": {
+    "reference": "SAADA-DRONE-H",
+    "coordinate_frame": "blender_world_z_up",
+    "pad_center_m": [
+      54.0,
+      -44.0,
+      0.025
+    ],
+    "pad_size_m": [
+      1.5,
+      1.5
+    ],
+    "pad_shape": "circle",
+    "pad_diameter_m": 1.5,
+    "purposes": [
+      "takeoff",
+      "return_and_land"
+    ]
+  }
+}

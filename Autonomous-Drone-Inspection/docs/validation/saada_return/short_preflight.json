@@ -1,0 +1,104 @@
+{
+  "buildings_planned": 1,
+  "facades_planned": 1,
+  "inspection_waypoints_generated": 2,
+  "validated_routes": 2,
+  "unavailable_views": [],
+  "failed": [],
+  "routes": [
+    {
+      "waypoint_id": "WP_0001",
+      "start": [
+        -0.19448073959629397,
+        -0.09587416425489437,
+        4.5088448340248055
+      ],
+      "points": [
+        [
+          -5.1406911156297,
+          0.2762194760129555,
+          4.5088448340248055
+        ]
+      ]
+    },
+    {
+      "waypoint_id": "WP_0002",
+      "start": [
+        -5.1406911156297,
+        0.2762194760129555,
+        4.5088448340248055
+      ],
+      "points": [
+        [
+          -5.1406911156297,
+          0.2762194760129555,
+          6.5088448340248055
+        ]
+      ]
+    }
+  ],
+  "inventory_counts": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "return_route": [
+    [
+      -0.19448073959629397,
+      -0.09587416425489437,
+      4.5088448340248055
+    ]
+  ],
+  "collision_volumes": 408,
+  "mode": "buildings",
+  "waypoints": [
+    {
+      "x": -5.1406911156297,
+      "y": 0.2762194760129555,
+      "z": 4.5088448340248055,
+      "yaw": 3.141592653589793,
+      "target_x": -9.5230211156297,
+      "target_y": 0.2762194760129555,
+      "target_z": 5.009624834024805,
+      "building_id": "SAADA-PREVIEW-42-B13",
+      "building_name": "preview_B012",
+      "facade_id": "SAADA-PREVIEW-42-B13-FAC4",
+      "camera_distance": 4.25,
+      "sample": 0.5,
+      "view_type": "normal",
+      "waypoint_id": "WP_0001",
+      "validated_route": [
+        [
+          -5.1406911156297,
+          0.2762194760129555,
+          4.5088448340248055
+        ]
+      ]
+    },
+    {
+      "x": -5.1406911156297,
+      "y": 0.2762194760129555,
+      "z": 6.5088448340248055,
+      "yaw": 3.141592653589793,
+      "target_x": -9.5230211156297,
+      "target_y": 0.2762194760129555,
+      "target_z": 7.009624834024805,
+      "building_id": "SAADA-PREVIEW-42-B13",
+      "building_name": "preview_B012",
+      "facade_id": "SAADA-PREVIEW-42-B13-FAC4",
+      "camera_distance": 4.25,
+      "sample": 0.5,
+      "view_type": "normal",
+      "waypoint_id": "WP_0002",
+      "validated_route": [
+        [
+          -5.1406911156297,
+          0.2762194760129555,
+          6.5088448340248055
+        ]
+      ]
+    }
+  ],
+  "flight_validated": false
+}

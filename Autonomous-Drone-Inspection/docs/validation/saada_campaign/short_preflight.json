@@ -1,0 +1,55 @@
+{
+  "buildings_planned": 1,
+  "facades_planned": 1,
+  "inspection_waypoints_generated": 2,
+  "validated_routes": 2,
+  "unavailable_views": [],
+  "failed": [],
+  "routes": [
+    {
+      "waypoint_id": "WP_0006",
+      "start": [
+        -0.0034674911918060047,
+        -0.027385395952990166,
+        4.413050921837587
+      ],
+      "points": [
+        [
+          -4.949677867225212,
+          4.043769795579214,
+          2.363050921837587
+        ]
+      ]
+    },
+    {
+      "waypoint_id": "WP_0007",
+      "start": [
+        -4.949677867225212,
+        4.043769795579214,
+        2.363050921837587
+      ],
+      "points": [
+        [
+          -4.949677867225212,
+          5.893300571211393,
+          2.363050921837587
+        ]
+      ]
+    }
+  ],
+  "inventory_counts": {
+    "buildings": 16,
+    "facades": 64,
+    "floors": 56,
+    "apartments": 224
+  },
+  "return_route": [
+    [
+      -0.0034674911918060047,
+      -0.027385395952990166,
+      4.413050921837587
+    ]
+  ],
+  "collision_volumes": 408,
+  "mode": "buildings"
+}

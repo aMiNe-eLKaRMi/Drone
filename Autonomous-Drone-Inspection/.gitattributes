@@ -1,0 +1,1 @@
+gazebo_simulation/worlds/environments/residence_saada.glb filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,118 @@
+[
+  {
+    "time_s": 68,
+    "estimator_baro_bias:0": {
+      "timestamp": 68044000,
+      "bias": 0.3241158723831177,
+      "bias_var": 0.10155157744884491,
+      "innov": 0.07011139392852783,
+      "innov_test_ratio": 4.3956861190963537e-05
+    },
+    "vehicle_gps_position:0": {
+      "timestamp": 68020000,
+      "altitude_msl_m": 466.0096435546875,
+      "vel_d_m_s": 0.2441370189189911
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 68020000,
+      "baro_alt_meter": 0.2582256495952606
+    },
+    "vehicle_local_position:0": {
+      "timestamp": 67996000,
+      "z": 0.1162465438246727,
+      "ref_alt": 466.327392578125
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 67996000,
+      "z": -0.019999859854578972,
+      "ref_alt": 466.5498962402344
+    }
+  },
+  {
+    "time_s": 80,
+    "estimator_baro_bias:0": {
+      "timestamp": 80044000,
+      "bias": 0.2776206135749817,
+      "bias_var": 0.10149228572845459,
+      "innov": -0.11935147643089294,
+      "innov_test_ratio": 0.0001273868401767686
+    },
+    "vehicle_gps_position:0": {
+      "timestamp": 80020000,
+      "altitude_msl_m": 469.933837890625,
+      "vel_d_m_s": 0.1506587713956833
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 80020000,
+      "baro_alt_meter": 4.446176052093506
+    },
+    "vehicle_local_position:0": {
+      "timestamp": 79996000,
+      "z": -4.300453186035156,
+      "ref_alt": 466.327392578125
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 80004000,
+      "z": -4.202951431274414,
+      "ref_alt": 466.5498962402344
+    }
+  },
+  {
+    "time_s": 90,
+    "estimator_baro_bias:0": {
+      "timestamp": 90048000,
+      "bias": 0.03816383704543114,
+      "bias_var": 0.10165149718523026,
+      "innov": -0.12171797454357147,
+      "innov_test_ratio": 0.00013248722825665027
+    },
+    "vehicle_gps_position:0": {
+      "timestamp": 90020000,
+      "altitude_msl_m": 469.5622253417969,
+      "vel_d_m_s": -0.016612831503152847
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 90020000,
+      "baro_alt_meter": 4.13161039352417
+    },
+    "vehicle_local_position:0": {
+      "timestamp": 90000000,
+      "z": -4.237329959869385,
+      "ref_alt": 466.327392578125
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 90008000,
+      "z": -3.888796806335449,
+      "ref_alt": 466.5498962402344
+    }
+  },
+  {
+    "time_s": 100,
+    "estimator_baro_bias:0": {
+      "timestamp": 100000000,
+      "bias": -0.16602134704589844,
+      "bias_var": 0.10149793326854706,
+      "innov": -0.15752235054969788,
+      "innov_test_ratio": 0.00022191990865394473
+    },
+    "vehicle_gps_position:0": {
+      "timestamp": 100020000,
+      "altitude_msl_m": 469.7256774902344,
+      "vel_d_m_s": 0.13587169349193573
+    },
+    "vehicle_air_data:0": {
+      "timestamp": 100020000,
+      "baro_alt_meter": 3.854604721069336
+    },
+    "vehicle_local_position:0": {
+      "timestamp": 100000000,
+      "z": -4.20676326751709,
+      "ref_alt": 466.327392578125
+    },
+    "vehicle_local_position_groundtruth:0": {
+      "timestamp": 100008000,
+      "z": -3.6152615547180176,
+      "ref_alt": 466.5498962402344
+    }
+  }
+]

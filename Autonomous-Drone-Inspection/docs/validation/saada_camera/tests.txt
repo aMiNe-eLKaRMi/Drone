@@ -1,0 +1,6 @@
+..................ssss..............................................................
+----------------------------------------------------------------------
+Ran 84 tests in 4.025s
+
+OK (skipped=4)
+WARNING: stationary_camera_and_vehicle; MP4 is readable, mission quality is assessed separately.

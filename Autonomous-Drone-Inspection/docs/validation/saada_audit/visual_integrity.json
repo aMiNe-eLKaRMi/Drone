@@ -1,0 +1,18 @@
+{
+  "source": "gazebo_simulation/worlds/environments/residence_saada.glb",
+  "prepared": "rosbags/map_cache/custom_map_475cf410b194d0ad4643837d9e45a8fa3a9221b16cdc9e250765d55e8a7dddb5_quality_v2_4096.glb",
+  "source_bytes": 274238416,
+  "prepared_bytes": 274238416,
+  "source_triangles": 1366974,
+  "prepared_triangles": 1366974,
+  "identical": {
+    "nodes": true,
+    "scenes": true,
+    "accessors": true,
+    "meshes": true,
+    "materials": true,
+    "textures": true,
+    "samplers": true,
+    "image_hashes": true
+  }
+}
