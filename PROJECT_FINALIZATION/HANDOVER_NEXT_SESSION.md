@@ -4,7 +4,8 @@
 - **Production 8080/8000** : non modifiée par la migration Groq (images `before_groq_20261204` = images actuelles). La migration `ee0106` n'y a pas encore été appliquée.
 - **Pile isolée 8081/8001** : code Groq et migration `ee0106`. Relance avec la clé via `PROJECT_FINALIZATION/compose_with_groq.sh <env> -p residia-e2e -f docker-compose.yml -f docker-compose.test.yml up -d --no-deps api`. Toujours `--no-deps`, car `uas_source_files` est partagé.
 - `appdrone-executor` actif, profil **stable**. `uas_sim` redémarré le 4 déc. (montages vides, ISS-75).
-- Missions utilisateur `planned` : ne pas les toucher. Rien n'est commité.
+- Missions utilisateur `planned` : ne pas les toucher.
+- **Dépôt unique** `git@github.com:aMiNe-eLKaRMi/Drone.git` (branche main), avec l'historique d'AppDrone et du simulateur conservé. Les anciens `.git` sont archivés dans `_archive_old_git_20261204/`. État et travail restant : `PROJECT_STATUS.md` à la racine.
 
 ## À faire, par priorité
 1. **Banc d'essai Groq** (`evidence/ai_benchmark/`) : l'unité `groq-benchmark` exécute `run_dev_strategies.sh` sur `dev8`. Stratégies : S1 standard medium, S2 + planche de référence, S3 standard low, S4 adaptatif, S5 détaillé. Le journal est `run_dev_strategies.log`. Noter chaque stratégie avec `score.py dev8 <results>`, garder la meilleure, puis faire l'évaluation indépendante (test sim, puis réel Özgenel). Le quota réel est **200 000 jetons/jour** (fenêtre glissante) et 7 000 ITPM : `--patience` attend le quota sans le contourner. Ensuite, rédiger FINAL_AI_BENCHMARK_REPORT.md. Les identifiants d'organisation Groq doivent rester masqués dans les journaux.
