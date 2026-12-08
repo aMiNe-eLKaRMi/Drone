@@ -86,7 +86,7 @@ test("détection YOLO réelle → revue humaine → rapport publié → PDF clie
   expect((await (await page.request.get(`/api/inspections/${inspectionId}`, auth)).json()).review_status).toBe("approved");
   await publish.click();
   await expect(page.getByText("Publié aux clients", { exact: true })).toBeVisible();
-  await page.screenshot({ path: `../docs/validation/finalisation_20261130/chaine-B-rapport-${inspectionId}.png`, fullPage: true });
+  await page.screenshot({ path: `test-results/evidence/finalisation_20261130/chaine-B-rapport-${inspectionId}.png`, fullPage: true });
 
   // The linked client downloads the PDF.
   const client = await browser.newPage();
@@ -98,7 +98,7 @@ test("détection YOLO réelle → revue humaine → rapport publié → PDF clie
   await client.getByRole("button", { name: "Télécharger le rapport PDF" }).first().click();
   const pdf = await download;
   expect(pdf.suggestedFilename()).toMatch(/\.pdf$/);
-  await pdf.saveAs(`../docs/validation/finalisation_20261130/chaine-B-rapport-${inspectionId}.pdf`);
+  await pdf.saveAs(`test-results/evidence/finalisation_20261130/chaine-B-rapport-${inspectionId}.pdf`);
   await client.close();
 
   // Intervention from the confirmed anomaly.

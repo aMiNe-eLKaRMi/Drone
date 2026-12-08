@@ -1,20 +1,16 @@
 import { test, expect } from "@playwright/test";
-import { credential } from "./saada-helpers";
+import { login as sharedLogin } from "./saada-helpers";
 import type { Page } from "@playwright/test";
 
 async function login(
   page: Page,
   role: "Administrateur" | "Client" | "Technicien",
 ) {
-  await page.goto("/connexion");
-  // The login page no longer offers per-role demo shortcuts; use the
-  // seeded demo accounts through the visible form.
+  // Seeded demo accounts; the first login per account uses the visible form,
+  // later ones reuse its session (saada-helpers, RI-08).
   const email = { Administrateur: "admin@residia.demo", Client: "yasmine@residia.demo",
     Technicien: "amine@residia.demo" }[role];
-  await page.getByLabel("Adresse email").fill(email);
-  await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
-  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await sharedLogin(page, email);
 }
 async function logout(page: Page) {
   await page

@@ -1151,7 +1151,7 @@ function StandardEntityForm({
             >
               Annuler
             </button>
-            <button className="btn btn-primary" disabled={busy}>
+            <button type="submit" className="btn btn-primary" disabled={busy}>
               {busy ? (
                 <LoaderCircle size={17} className="spin" />
               ) : (

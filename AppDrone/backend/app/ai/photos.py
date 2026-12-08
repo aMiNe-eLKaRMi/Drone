@@ -61,6 +61,18 @@ def _scan_run(run: Path) -> list[dict]:
     return photos
 
 
+def read_metadata(photo: dict) -> dict:
+    """Capture sidecar of a run photo (read-only); {} when there is none."""
+    path = photo.get("path")
+    if photo.get("source") != "run" or not isinstance(path, Path):
+        return {}
+    try:
+        meta = json.loads(path.with_suffix(".json").read_text())
+    except (OSError, ValueError):
+        return {}
+    return meta if isinstance(meta, dict) else {}
+
+
 def run_photos() -> list[dict]:
     root = settings.simulator_runs_path
     try:

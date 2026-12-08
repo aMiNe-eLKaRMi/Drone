@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées (20.6s)
+
+
+  1) e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.') with timeout 20000ms
+      - waiting for getByText('L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.')
+
+
+       5 |   await login(page);
+       6 |   await page.goto("/app/inspections");
+    >  7 |   await expect(page.getByText("L’exécuteur WSL est hors ligne. L’inspection ne peut pas être lancée.")).toBeVisible({ timeout: 20_000 });
+         |                                                                                                         ^
+       8 |   await page.getByRole("radio", { name: /Bâtiments/ }).click();
+       9 |   await page.locator(".saada-target-list label").filter({ has: page.locator("strong", { hasText: /^Bâtiment A$/ }) }).locator("input").check();
+      10 |   await expect(page.getByRole("button", { name: "Calculer le plan", exact: true })).toBeDisabled();
+        at /home/amine/Project/Drone/AppDrone/frontend/e2e/executor-offline.spec.ts:7:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_executor-offline/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_executor-offline/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_executor-offline/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_executor-offline/executor-offline-exécuteur-b1105-iché-et-actions-désactivées/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/executor-offline.spec.ts:4:1 › exécuteur indisponible : état affiché et actions désactivées 

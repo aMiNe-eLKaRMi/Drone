@@ -1,21 +1,31 @@
-# Reprise de session
+# HANDOVER — reprise de session (mis à jour le 8 déc. 2026, 15 h)
 
-## État de la machine (4 déc. 2026, après-midi)
-- **Production 8080/8000** : non modifiée par la migration Groq (images `before_groq_20261204` = images actuelles). La migration `ee0106` n'y a pas encore été appliquée.
-- **Pile isolée 8081/8001** : code Groq et migration `ee0106`. Relance avec la clé via `PROJECT_FINALIZATION/compose_with_groq.sh <env> -p residia-e2e -f docker-compose.yml -f docker-compose.test.yml up -d --no-deps api`. Toujours `--no-deps`, car `uas_source_files` est partagé.
-- `appdrone-executor` actif, profil **stable**. `uas_sim` redémarré le 4 déc. (montages vides, ISS-75).
-- Missions utilisateur `planned` : ne pas les toucher.
-- **Dépôt unique** `git@github.com:aMiNe-eLKaRMi/Drone.git` (branche main), avec l'historique d'AppDrone et du simulateur conservé. Les anciens `.git` sont archivés dans `_archive_old_git_20261204/`. État et travail restant : `PROJECT_STATUS.md` à la racine.
+## État
+- Finalisation terminée. Rapport principal : `FINAL_PROJECT_STATUS.md` ; tâches : `MASTER_TASKS.md` (phase finale) ; problèmes : `../REMAINING_ISSUES.md` (section « État au 8 décembre »).
+- **Aucun vol, aucun moniteur, aucun processus lourd en cours.** `uas_sim` reste démarré au repos, sans PX4 : le drone est posé et désarmé. L'exécuteur est actif, sans mission (`queued`/`running` : 0).
+- Production 8080/8000 déployée et recettée. La pile de validation 8081/8001 contient les vols du 8 déc. (`7ececca4`, `cf438240`).
+- **Rien n'a été commité ni poussé** : attendre l'autorisation explicite de la propriétaire.
 
-## À faire, par priorité
-1. **Banc d'essai Groq** (`evidence/ai_benchmark/`) : l'unité `groq-benchmark` exécute `run_dev_strategies.sh` sur `dev8`. Stratégies : S1 standard medium, S2 + planche de référence, S3 standard low, S4 adaptatif, S5 détaillé. Le journal est `run_dev_strategies.log`. Noter chaque stratégie avec `score.py dev8 <results>`, garder la meilleure, puis faire l'évaluation indépendante (test sim, puis réel Özgenel). Le quota réel est **200 000 jetons/jour** (fenêtre glissante) et 7 000 ITPM : `--patience` attend le quota sans le contourner. Ensuite, rédiger FINAL_AI_BENCHMARK_REPORT.md. Les identifiants d'organisation Groq doivent rester masqués dans les journaux.
-2. **Image simulateur** `uas/sim_stack:no_onboard_ai_20261204` (dérivée de `latest`, sans torch, mêmes paquets système). Valider 12 démarrages (`evidence/ros_startup/run_series_capture_only.sh 12 <dossier>`) et 1 vol avant de toucher `latest`. **Ne pas reconstruire l'image depuis zéro** : apt installe un Gazebo plus récent, incompatible avec le volume `px4_build` (EKF2 ne reçoit aucune donnée). Si SonarQube tourne, la mémoire disponible passe sous 10,5 Go et le contrôle avant vol refuse le démarrage : arrêter SonarQube pendant les séries.
-3. **Déploiement de production** : `pg_dump`, puis reconstruction des images api et web, migration `ee0106` et relance via `compose_with_groq.sh` (AI_ANALYSIS_ENABLED=true). Retour arrière : tags `before_groq_20261204`.
-4. **SonarQube** : `docker start sonarqube` (arrêté pendant les séries), exporter `SONAR_TOKEN`, puis `bash PROJECT_FINALIZATION/sonar_scan.sh initial`.
-5. Série de 50 démarrages ; vols VO/EKF2 (n ≥ 5 par profil) ; audit UI en 3 rôles (captures dans `evidence/`).
+## Fichiers modifiés aujourd'hui (non commités)
+- **Simulateur** :
+  - `scripts/navigation/safety/recovery.py` et `safety/ros_guard.py` (`live_voxel_escape`) ;
+  - `scripts/navigation/path_follower.py` (libellés de fin de sortie) ;
+  - `scripts/appdrone_executor.py` (comparer puis écrire) ;
+  - `scripts/reference/reference_tool.py` (`human-review`) ;
+  - tests : `tests/navigation/test_live_voxel_escape.py` et `test_end_of_sortie_labels.py` (nouveaux), `tests/analysis/test_reference_tool.py` ;
+  - données : `data/reference_defects/*`.
+- **AppDrone** :
+  - backend : `app/simulator.py`, `app/ai/service.py`, `app/ai/reference.py`, `backend/.dockerignore`, `tests/test_simulator.py`, `tests/test_reference_provider.py` ;
+  - frontend : `src/pages/{InspectionsPage,AiPhotoViewer,DetailPage,AuthPage,BusinessPanels,EntityForm,ProfilePage,TicketWizard,Dashboard}.tsx`, `src/ai.ts`, `e2e/saada-video-playback.spec.ts` (nouveau) ;
+  - `scripts/verify_persistence.py`.
+- **PROJECT_FINALIZATION** : `sonar_scan.sh` et les rapports `FINAL_*`.
 
-## Précautions apprises
-- Docker Desktop : les variables d'environnement WSL n'atteignent pas `docker.exe`. Passer les secrets par un fichier d'environnement temporaire en mode 600 (`compose_with_groq.sh`).
-- Les routes génériques `/{kind}/{ident}` capturent les routes déclarées après elles : le routeur IA est inclus juste après l'authentification.
-- Les tests Playwright écrivent par défaut dans `AppDrone/docs/validation/` : définir `UX_SHOTS` et les variables `*_EVIDENCE_DIR` vers `PROJECT_FINALIZATION/evidence/`.
-- `stop_simulation.sh` : définir `UAS_SIM_CONTAINER=uas_sim`.
+## Si la session reprend
+1. Ne pas relancer la campagne. Ne pas changer les seuils 1 m / 15° / 0,70.
+2. Prochaines actions possibles, par ordre d'utilité :
+   - quelques vols longs (un bâtiment complet), pour observer `live_voxel_escape` en vol ;
+   - copier `backups/20261208_final` sur un support externe ;
+   - un administrateur SonarQube reporte les revues des 4 alertes ;
+   - ajouter `pytest-cov` à l'image `uas_sim`.
+3. Playwright : la limite de 10 connexions par compte et par 15 min se déclenche si l'on enchaîne toutes les suites. `test-results/` est vidé à chaque exécution : utiliser `--output` vers un autre dossier pour conserver le cache de session.
+4. Validation sur 8081 d'abord (`docker compose -p residia-e2e … up -d --build --no-deps api web`), puis prod. Sauvegarder la prod avant.

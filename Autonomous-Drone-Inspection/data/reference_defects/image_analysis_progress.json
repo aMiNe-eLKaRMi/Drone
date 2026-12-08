@@ -1,0 +1,37 @@
+{
+ "mission_id": "cf0c7449-2fb3-42f3-93c0-49be6fe98787",
+ "updated_at": "2026-12-08T11:48:36Z",
+ "total_photos": 1628,
+ "analyzed": 1628,
+ "remaining": 0,
+ "last_analyzed_point": "B15_FAC3_E03_P0.187500",
+ "next_point": null,
+ "status_counts": {
+  "defect_detected": 271,
+  "no_defect": 1357,
+  "needs_review": 0,
+  "insufficient_quality": 0
+ },
+ "defect_counts": {
+  "crack": 63,
+  "leakage": 86,
+  "abscission": 72,
+  "corrosion": 0,
+  "bulge": 64
+ },
+ "needs_review_points": [],
+ "human_reviewed_points": [
+  "B03_FAC1_E00_P0.062500",
+  "B03_FAC1_E00_P0.187500",
+  "B03_FAC1_E01_P0.062500",
+  "B03_FAC1_E01_P0.187500",
+  "B05_FAC3_E03_P0.937500",
+  "B06_FAC1_E02_P0.937500",
+  "B08_FAC1_E02_P0.937500",
+  "B08_FAC2_E01_P0.416667",
+  "B08_FAC2_E02_P0.250000",
+  "B08_FAC3_E00_P0.687500",
+  "B15_FAC3_E03_P0.187500"
+ ],
+ "method": "Claude (Claude Code) visual reading of each photo via 2x2 contact sheets at 640x360 per photo, full resolution re-opened when ambiguous; scripts only inventory, hash and record. Points listed in human_reviewed_points were classified by the owner after a human check of the photos (reference annotation, physical nature not scientifically confirmed)."
+}

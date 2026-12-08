@@ -51,6 +51,23 @@ from std_msgs.msg import Bool, String
 from tf2_msgs.msg import TFMessage
 
 
+
+TERMINAL_LANDED_STATUSES = ('MISSION_COMPLETE', 'MISSION_INCOMPLETE', 'ABORT_LANDED')
+
+
+def incomplete_phase(stop_reason, landing_status):
+    """Display phase of an incomplete sortie, without hiding real incidents.
+
+    - landed outside the H or landing not confirmed: safety landing (never shown as normal);
+    - planned battery return that landed on the H: normal end of sortie, more points to come;
+    - anything else (planner, capture or safety stop that landed on the H): incomplete sortie.
+    """
+    if landing_status not in (None, 'landed_on_H', 'landed'):
+        return 'LANDED_OUTSIDE_H' if landing_status == 'outside_H' else 'EMERGENCY'
+    if str(stop_reason or '').startswith('battery_return_reserve') and landing_status == 'landed_on_H':
+        return 'BATTERY_RETURN_LANDED'
+    return 'INCOMPLETE'
+
 class PathFollower(Node):
     def __init__(self):
         super().__init__('path_follower')
@@ -461,6 +478,13 @@ class PathFollower(Node):
             self._begin_return(f'battery_return_reserve: {detail}')
 
     def _abort_landing_cb(self, msg: Bool):
+        if msg.data and self.landing and self.landed and not self.state.armed and \
+                self.current_status in TERMINAL_LANDED_STATUSES:
+            # Shutdown abort after a landing already confirmed and disarmed: nothing left to command. Keep the real
+            # outcome (complete / incomplete battery return) instead of relabelling it as an abort landing.
+            self.get_logger().info(f'[MISSION] Abort request after terminal landing ignored; '
+                                   f'status stays {self.current_status}')
+            return
         if msg.data:
             self._stop_reason = self._stop_reason or 'operator_or_shutdown_abort'
             self.get_logger().warning(f'[MISSION] Stopping because: {self._stop_reason}')
@@ -1689,6 +1713,9 @@ class PathFollower(Node):
             COVERAGE_DONE='REVISIT_PLANNING',REVISIT_ACTIVE='REVISITING',REVISIT_LEG_DONE='COMPLETION_CHECK',
             RETURN_HOME='RETURN_HOME',LANDING='LANDING',MISSION_COMPLETE='COMPLETE',MISSION_INCOMPLETE='EMERGENCY',
             GEOFENCE_FAILSAFE='EMERGENCY',BATTERY_CRITICAL='EMERGENCY')
+        if status == 'MISSION_INCOMPLETE':
+            phases['MISSION_INCOMPLETE'] = incomplete_phase(
+                self._stop_reason, (getattr(self, '_landing_result', None) or {}).get('status'))
         if status in phases:
             self._set_phase(phases[status])
         if hasattr(self, '_nav_work_pub') and self.explicit_capture_control:

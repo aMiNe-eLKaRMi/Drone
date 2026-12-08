@@ -17,10 +17,10 @@ async function login(page:any){
 
 test("Saada : ouvrir une galerie importée et arrêter le second vol avec retour au H",async({page})=>{
   test.setTimeout(60*60*1000);
-  let missionSnapshots:any[]=[];
+  const missionSnapshots:any[]=[];
   page.on("response",async(response)=>{
     if(response.url().includes("/api/saada/missions/")&&!response.url().endsWith("/start")&&!response.url().endsWith("/stop")){
-      try{const body=await response.json();if(body?.executor?.runs)missionSnapshots.push(body);}catch{}
+      try{const body=await response.json();if(body?.executor?.runs)missionSnapshots.push(body);}catch{/* réponse non JSON : ignorée */}
     }
   });
   await login(page);

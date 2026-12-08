@@ -10,6 +10,9 @@ test("les pages HTML portent les en-têtes de sécurité et fonctionnent sous la
     const response = await page.goto(path);
     const h = response!.headers();
     expect(h["content-security-policy"], path).toContain("frame-ancestors 'none'");
+    // 7 Dec 2026: flight videos play from a blob: URL; without media-src the
+    // browser fell back to default-src 'self' and refused them.
+    expect(h["content-security-policy"], path).toContain("media-src 'self' blob:");
     expect(h["x-frame-options"], path).toBe("DENY");
     expect(h["x-content-type-options"], path).toBe("nosniff");
     await expect(page.locator("input[type=email], input[name=email]").first()).toBeVisible();

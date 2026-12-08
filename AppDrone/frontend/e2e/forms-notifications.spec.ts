@@ -1,12 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
-import { credential } from "./saada-helpers";
+import { login as sharedLogin } from "./saada-helpers";
 
 async function loginAs(page: Page, email: string) {
-  await page.goto("/connexion");
-  await page.getByLabel("Adresse email").fill(email);
-  await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
-  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await sharedLogin(page, email); // session reused after the first form login (RI-08)
 }
 
 test("formulaire : données invalides refusées et double clic sans doublon", async ({ page }) => {

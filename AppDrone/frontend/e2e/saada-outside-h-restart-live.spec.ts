@@ -6,7 +6,7 @@ const missionId = "c880868e-7eb0-4d77-8a2b-c7fb931100ed";
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
 const missionDir = path.join(simulatorRoot, "rosbags/app_missions", missionId);
 const checkpointPath = path.join(missionDir, "checkpoint.json");
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_campaign_20261125_resume2";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_campaign_20261125_resume2";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 function credential(name: string) {

@@ -5,7 +5,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { credential } from "./saada-helpers";
+import { login as sharedLogin } from "./saada-helpers";
 
 const evidence = process.env.AUDIT_EVIDENCE_DIR || "test-results/audit-all-pages";
 const roles = [
@@ -16,11 +16,7 @@ const roles = [
 const widths = [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet", width: 820, height: 1180 }, { name: "mobile", width: 390, height: 844 }];
 
 async function signIn(page: Page, email: string) {
-  await page.goto("/connexion");
-  await page.getByLabel("Adresse email").fill(email);
-  await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
-  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await sharedLogin(page, email); // session reused after the first form login (RI-08)
 }
 
 for (const { role, email } of roles) {

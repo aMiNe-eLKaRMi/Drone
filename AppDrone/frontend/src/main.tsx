@@ -9,11 +9,14 @@ import { Dashboard } from "./pages/Dashboard";
 import { RecordsPage } from "./pages/RecordsPage";
 import { DetailPage } from "./pages/DetailPage";
 import { ProfilePage } from "./pages/ProfilePage";
-import { SaadaPage } from "./pages/SaadaPage";
-import { InspectionsPage } from "./pages/InspectionsPage";
-import { AnomaliesPage } from "./pages/AnomaliesPage";
-import { AiAnalysisPage } from "./pages/AiAnalysisPage";
 import "./styles.css";
+
+// A-14: heavy admin pages (3D model, gallery, AI review) are split from the
+// main bundle and loaded on first visit.
+const SaadaPage = React.lazy(() => import("./pages/SaadaPage").then((m) => ({ default: m.SaadaPage })));
+const InspectionsPage = React.lazy(() => import("./pages/InspectionsPage").then((m) => ({ default: m.InspectionsPage })));
+const AnomaliesPage = React.lazy(() => import("./pages/AnomaliesPage").then((m) => ({ default: m.AnomaliesPage })));
+const AiAnalysisPage = React.lazy(() => import("./pages/AiAnalysisPage").then((m) => ({ default: m.AiAnalysisPage })));
 
 function App() {
   const { user, loading, startupError } = useApp();
@@ -26,6 +29,7 @@ function App() {
       />
     );
   return (
+    <React.Suspense fallback={<Loading />}>
     <Routes>
       <Route
         path="/connexion"
@@ -58,6 +62,7 @@ function App() {
         element={<Navigate to={user ? "/app" : "/connexion"} replace />}
       />
     </Routes>
+    </React.Suspense>
   );
 }
 

@@ -6,7 +6,7 @@ const missionId = "c880868e-7eb0-4d77-8a2b-c7fb931100ed";
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
 const missionDir = path.join(simulatorRoot, "rosbags/app_missions", missionId);
 const checkpointPath = path.join(missionDir, "checkpoint.json");
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_resume_campaign_20261126";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_resume_campaign_20261126";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 function envValue(name: string) {
@@ -69,7 +69,7 @@ test("reprise AppDrone du prévol SITL interrompu, preuve photo durable et sorti
     return snapshot.body.mission_id;
   }, { timeout: 30_000 }).toBe(missionId);
   expect(snapshot.body.status).toBe("failed");
-  await expect(page.getByText(new RegExp(`${initialCount} \/ 1628 point\\(s\\) photo validé\\(s\\)`)))
+  await expect(page.getByText(new RegExp(`${initialCount} / 1628 point\\(s\\) photo validé\\(s\\)`)))
     .toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Réessayer après échec de démarrage" })).toBeVisible();
   await page.screenshot({ path: path.join(evidenceDir, `01-echec-prevol-${initialCount}-sur-1628.png`), fullPage: true });

@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+COUNTS {"aConfirmer":95,"partieCommune":0,"appartement":0,"imgs":0}
+HEAD Détections et anomalies Les résultats YOLO restent des candidats jusqu’à leur validation humaine. Chargement de la photo… CANDIDATE À VÉRIFIER abscission À examiner Score YOLO : 86.9 % Bâtiment F · Façade à confirmer · Étage à confirmer Secteur présumé de F16 · appartement à confirmer · position du défaut dans le secteur présumé de ce logement ; la source ne fournit ni cloisons ni lien fenêtres-logement, l’attribution au logement et à son client reste à confirmer Mission 7fcc628f-b209-4b30-8114-f3aca36d9062 · run full_inspection_20261202_165905_12625 · waypoint non localisé Voir l’inspection d’origine Chargement de la photo… CANDIDATE À VÉRIFIER bulge À examiner Score YOLO : 63.3 % Bâtiment 
+ERRORS 96 ["CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)"]
+  ✓  1 e2e/anomalies-probe.spec.ts:3:1 › anomalies : résultats, attribution, photo (6.7s)
+
+  1 passed (7.2s)

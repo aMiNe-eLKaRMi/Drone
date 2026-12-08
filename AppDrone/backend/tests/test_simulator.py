@@ -773,3 +773,33 @@ def test_paused_finished_campaign_can_be_resumed_only_through_executor_checks(cl
     answers["refuse"]=False
     resumed=client.post(f"/api/saada/missions/{mission_id}/retry-safe-startup",headers=auth["admin"])
     assert resumed.status_code==200,resumed.text and resumed.json()["status"]=="queued"
+
+
+def test_finished_mission_has_no_active_error_but_keeps_its_incident_history(client,auth,monkeypatch):
+    """Sortie 13 of cf0c7449 failed outside the H; later sorties finished the campaign. The finished mission must
+    not show that old failure as its current error, and the incident must stay in the history."""
+    from uuid import uuid4
+    with SessionLocal() as db:
+        admin=db.scalar(select(User).where(User.email=="admin@residia.demo"))
+        mission_id=str(uuid4())
+        db.add(simulator.SimulatorMission(id=mission_id,idempotency_key=uuid4().hex,requested_by_id=admin.id,
+            scope="residence",target_references=[],status="running",executor_status={},plan={"inspection_points":2},
+            error="Navigation en vol : Current position conflicts with updated obstacle clearance"))
+        db.commit()
+    failed={"run_id":"full_inspection_20261208_024401_295080","failure_stage":"Navigation en vol",
+            "first_error":"Current position conflicts with updated obstacle clearance",
+            "run_status":{"mission":"navigation_failed","landing_result":{"status":"outside_H","horizontal_error_m":80.3}}}
+    ok={"run_id":"full_inspection_20261208_042858_488451","run_status":{"mission":"complete"}}
+    snapshot={"id":mission_id,"state":"finished","error":"","runs":[failed,ok]}
+    monkeypatch.setattr(simulator,"_executor",lambda method,path,payload=None:snapshot)
+    monkeypatch.setattr(simulator,"_terminal_run_state",lambda snap:snap["state"])
+    body=client.get(f"/api/saada/missions/{mission_id}",headers=auth["admin"]).json()
+    assert body["status"]=="finished" and body["error"]==""
+    assert body["incidents"]==[{"run_id":failed["run_id"],"stage":"Navigation en vol","error":failed["first_error"],
+                                "mission":"navigation_failed","landing":"outside_H","horizontal_error_m":80.3}]
+    history=[m for m in client.get("/api/saada/missions",headers=auth["admin"]).json() if m["mission_id"]==mission_id][0]
+    assert history["error"]=="" and history["incidents"]==1
+    # The same failure is the active error while the mission itself is failed or locked.
+    snapshot["state"]="recovery_required"; snapshot["runs"]=[failed]
+    body=client.get(f"/api/saada/missions/{mission_id}",headers=auth["admin"]).json()
+    assert body["status"]=="recovery_required" and "Current position conflicts" in body["error"]

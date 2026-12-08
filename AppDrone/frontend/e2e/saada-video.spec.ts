@@ -7,7 +7,7 @@ import { login, sessionToken } from "./saada-helpers";
 // download, and no video ever announced for a run without a checked file.
 const withVideo = process.env.VIDEO_MISSION_ID || "";
 const without = process.env.NO_VIDEO_MISSION_ID || "";
-const evidenceDir = process.env.VIDEO_EVIDENCE_DIR || "../docs/validation/dernieres_simulations_20261129";
+const evidenceDir = process.env.VIDEO_EVIDENCE_DIR || "test-results/evidence/dernieres_simulations_20261129";
 
 test("vidéo disponible : lecture et téléchargement", async ({ page }) => {
   test.skip(!withVideo, "VIDEO_MISSION_ID requis");

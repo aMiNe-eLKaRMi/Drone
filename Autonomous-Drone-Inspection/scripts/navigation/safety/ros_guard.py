@@ -20,9 +20,9 @@ from .collisions import navigation_boxes
 from .validation import validate_waypoint
 from .trajectory import (cached_route_is_safe,
                          obstacle_tracking_margin)
-from .recovery import Recovery, vertical_recovery, static_envelope_escape
+from .recovery import Recovery, vertical_recovery, static_envelope_escape, live_voxel_escape
 from .visualization import NavigationVisuals
-from .obstacle_freshness import SIM_CLOCK_FUTURE_SKEW_S
+from .obstacle_freshness import SIM_CLOCK_FUTURE_SKEW_S, return_replan_map_usable
 from .latest_snapshot import close_latest_queue, offer_latest
 from .planning_worker import PlanningExecutor
 
@@ -437,12 +437,16 @@ class NavigationGuard:
         now = time.monotonic()
         pose_age = now-self.pose_time if self.pose_time is not None else math.inf
         map_age = now-self.map_time if self.map_time is not None else math.inf
+        depth_time = getattr(self, 'depth_time', None)  # absent = no depth evidence
+        depth_age = now-depth_time if depth_time is not None else math.inf
         if (pose_age < 0 or pose_age > self.config['navigation']['pose_timeout'] or
-                map_age < 0 or map_age > self.config['navigation']['map_timeout'] or
+                not return_replan_map_usable(map_age, self.config['navigation']['map_timeout'],
+                                             getattr(self, 'map_stamp', None) is not None, depth_age) or
                 not self.map.point_free(position) or not self.fence.contains(position, safe=True)):
             self.node.get_logger().error('[RETURN_REPLAN_REJECTED] '+__import__('json').dumps(
                 dict(reason='stale_or_unsafe_current_state', position=position,
-                     pose_age_s=pose_age, map_age_s=map_age), allow_nan=False))
+                     pose_age_s=pose_age, map_age_s=map_age,
+                     depth_age_s=depth_age if math.isfinite(depth_age) else None), allow_nan=False))
             return False
 
         margin = obstacle_tracking_margin(self.config, returning_home=True)
@@ -721,11 +725,16 @@ class NavigationGuard:
     MAX_ENVELOPE_ESCAPES = 3
 
     def _start_envelope_escape(self, p, context, requested):
-        """Leave a shallow static clearance intrusion instead of landing in place."""
+        """Leave a shallow static or live-voxel clearance intrusion instead of landing in place."""
         import json
         count = getattr(self, '_envelope_escapes', 0)
         max_depth = float(self.config['navigation'].get('tracking_margin', .4))
         target, details = static_envelope_escape(p, self.map, self.fence, max_depth)
+        if target is None and details.get('refused') == 'no_static_conflict':
+            # Sortie 13 (run 024401_295080): live voxels only, a few cm inside the band.
+            static_refusal = details
+            target, details = live_voxel_escape(p, self.map, self.fence, max_depth)
+            details['static_refusal'] = static_refusal.get('refused')
         details.update(context=context, escape_index=count+1, map_revision=self.map.revision)
         if target is None or count >= self.MAX_ENVELOPE_ESCAPES:
             if target is not None:

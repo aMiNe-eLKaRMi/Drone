@@ -6,7 +6,7 @@ import { placeLabel, partLabel, useSaadaNames } from "../naming";
 import { Badge, PageHeader } from "../components";
 import { useApp } from "../context";
 
-type Attachment = { id: number; filename: string; content_type: string };
+type Attachment = { id: number; filename: string; content_type: string; file_available?: boolean };
 type Anomaly = Record<string, any> & { id: number; source_metadata?: Record<string, any>; evidence_attachments?: Attachment[] };
 
 export function AnomaliesPage() {
@@ -53,7 +53,8 @@ export function AnomaliesPage() {
 
 function EvidenceImage({ attachments, alt }: { attachments: Attachment[]; alt: string }) {
   const [src, setSrc] = useState("");
-  const image = attachments.find((item) => item.content_type?.startsWith("image/"));
+  const image = attachments.find((item) => item.content_type?.startsWith("image/") && item.file_available !== false);
+  const lost = !image && attachments.some((item) => item.content_type?.startsWith("image/") && item.file_available === false);
   useEffect(() => {
     let active = true; let objectUrl = "";
     if (image) api<Blob>(`/attachments/${image.id}`, { headers: { Accept: "application/octet-stream" } })
@@ -61,5 +62,5 @@ function EvidenceImage({ attachments, alt }: { attachments: Attachment[]; alt: s
       .catch(() => { if (active) setSrc(""); });
     return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [image?.id]);
-  return src ? <img className="saada-anomaly-photo" src={src} alt={`Photo de la détection ${alt}`} loading="lazy"/> : <div className="saada-anomaly-photo saada-no-photo"><ImageOff/><span>{image ? "Chargement de la photo…" : "Photo de détection indisponible"}</span></div>;
+  return src ? <img className="saada-anomaly-photo" src={src} alt={`Photo de la détection ${alt}`} loading="lazy"/> : <div className="saada-anomaly-photo saada-no-photo"><ImageOff/><span>{image ? "Chargement de la photo…" : lost ? "Fichier photo indisponible (perdu, non recréé)" : "Photo de détection indisponible"}</span></div>;
 }

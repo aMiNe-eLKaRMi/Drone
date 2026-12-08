@@ -9,7 +9,7 @@ import {
 import { api } from "../api";
 import { Badge, ErrorState, Panel } from "../components";
 import { useApp } from "../context";
-import { dateFr, label } from "../labels";
+import { dateFr } from "../labels";
 import type { Entity } from "../types";
 
 const when = (v: string) =>

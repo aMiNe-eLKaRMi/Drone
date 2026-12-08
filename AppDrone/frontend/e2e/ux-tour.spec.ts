@@ -3,7 +3,7 @@ import { login } from "./saada-helpers";
 
 // Read-only tour that captures each role's main pages (desktop, tablet, phone)
 // and checks the short building/apartment codes are what users see.
-const OUT = process.env.UX_SHOTS || "../docs/validation/audit_ux_20261128/apres";
+const OUT = process.env.UX_SHOTS || "test-results/evidence/audit_ux_20261128/apres";
 const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
 const noTechnicalRefs = async (page: Page) => {
   await expect(page.locator("main"), "exactly one main landmark").toHaveCount(1);

@@ -56,3 +56,20 @@ def depth_stream_required(returning_home, home_approach_phase):
     return not returning_home and not home_descent_can_use_initialized_map(
         returning_home, home_approach_phase
     )
+
+
+def return_replan_map_usable(map_age_s, map_timeout_s, map_initialized, depth_receipt_age_s,
+                             depth_timeout_s=DEPTH_SOURCE_RECEIPT_TIMEOUT_S):
+    """Map condition for ONE collision-checked return replan (A-05, 7 Dec 2026).
+
+    A recent OctoMap revision is always usable. An unchanged one is usable only
+    when it was initialized AND the depth stream is still alive: in open sky
+    every depth image has no return (sanitizer « no_finite_points »), so the
+    octree is not republished although the sensor is fresh. Run
+    full_inspection_20261207_032717_66439 then rejected the replan at
+    map_age=141 s with depth 0.1 s old and landed 22 m off H. This matches the
+    in-flight guard, which already keeps the initialized map in that case.
+    A dead depth stream or a never-initialized map still rejects the replan."""
+    if 0 <= map_age_s <= map_timeout_s:
+        return True
+    return bool(map_initialized) and 0 <= depth_receipt_age_s <= depth_timeout_s

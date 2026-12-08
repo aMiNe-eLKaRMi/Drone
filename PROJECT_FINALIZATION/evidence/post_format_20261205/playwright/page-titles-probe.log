@@ -1,0 +1,24 @@
+
+Running 1 test using 1 worker
+
+PAGE clients ["Clients"] error_state=0 pageerrors=0
+PAGE technicians ["Techniciens"] error_state=0 pageerrors=0
+PAGE residences ["Résidences"] error_state=0 pageerrors=0
+PAGE buildings ["Bâtiments"] error_state=0 pageerrors=0
+PAGE zones ["Zones communes"] error_state=0 pageerrors=0
+PAGE reopens ["Demandes de reprise"] error_state=0 pageerrors=0
+PAGE email-deliveries ["Envois email"] error_state=0 pageerrors=0
+PAGE apartments ["Appartements"] error_state=0 pageerrors=0
+PAGE purchases ["Achats & propriétaires"] error_state=0 pageerrors=0
+PAGE inspections ["Inspections Saada"] error_state=0 pageerrors=0
+PAGE anomalies ["Détections et anomalies"] error_state=0 pageerrors=0
+PAGE tickets ["Signalements"] error_state=0 pageerrors=0
+PAGE interventions ["Interventions"] error_state=0 pageerrors=0
+PAGE reports ["Rapports"] error_state=0 pageerrors=0
+PAGE notifications ["Notifications"] error_state=0 pageerrors=0
+PAGE audit ["Journal d’activité"] error_state=0 pageerrors=0
+PAGE profil ["Mon profil"] error_state=0 pageerrors=0
+PAGE saada ["Résidence Saada"] error_state=0 pageerrors=0
+  ✓  1 e2e/page-titles-probe.spec.ts:3:1 › titres des pages admin (30.5s)
+
+  1 passed (31.1s)

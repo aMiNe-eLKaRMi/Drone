@@ -240,8 +240,9 @@ export function PrivateFile({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const { toast } = useApp();
+  const missing = file.file_available === false; // A-16: record kept, file lost
   useEffect(() => {
-    if (!file.content_type.startsWith("image/")) return;
+    if (missing || !file.content_type.startsWith("image/")) return;
     const controller = new AbortController();
     let objectUrl = "";
     api<Blob>(`/attachments/${file.id}`, {
@@ -259,7 +260,7 @@ export function PrivateFile({
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [file.id, file.content_type]);
+  }, [file.id, file.content_type, missing]);
   async function remove() {
     if (!window.confirm("Supprimer définitivement cette pièce jointe ?"))
       return;
@@ -278,12 +279,14 @@ export function PrivateFile({
     <div className="file-card">
       <button
         className="file-preview"
+        disabled={missing}
+        title={missing ? "Fichier indisponible : il a été perdu et n’est pas recréé." : undefined}
         onClick={() =>
           download(`/attachments/${file.id}`, file.filename).catch((e) =>
             toast(e.message, true),
           )
         }
-        aria-label={`Télécharger ${file.filename}`}
+        aria-label={missing ? `${file.filename} : fichier indisponible` : `Télécharger ${file.filename}`}
       >
         {url ? <img src={url} alt={file.filename} /> : <FileText size={30} />}
         <span className="file-download">
@@ -295,6 +298,7 @@ export function PrivateFile({
           <span className="internal-tag">Interne</span>
         )}
         <strong title={file.filename}>{file.filename}</strong>
+        {missing && <span className="internal-tag">Fichier indisponible</span>}
         <span>
           {label(file.phase)} · {Math.ceil(file.size / 1024)} Ko
         </span>

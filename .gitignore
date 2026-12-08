@@ -33,6 +33,8 @@ coverage/
 
 # Playwright traces record network requests (login form bodies): kept locally only
 trace.zip
+# Unzipped Playwright trace artifacts (same content as trace.zip, incl. login bodies)
+.playwright-artifacts-*/
 
 # Databases and dumps: never versioned
 *.sqlite

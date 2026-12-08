@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/gps_chain_20261117";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/gps_chain_20261117";
 const apartment = "SAADA-PREVIEW-42-B13-E00-A01";
 fs.mkdirSync(evidence, { recursive: true });
 

@@ -20,6 +20,9 @@ os.environ.update(
     DEMO_SEED="true",
     SECRET_KEY="test-only-key-do-not-use-in-production-123456",
 )
+# Existing tests drive the analysis engine synchronously with a fake provider;
+# the reference provider has its own tests (test_reference_provider.py).
+os.environ.setdefault("AI_PROVIDER", "groq")
 
 from alembic import command
 from alembic.config import Config

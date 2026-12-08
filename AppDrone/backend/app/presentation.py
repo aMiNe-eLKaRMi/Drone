@@ -257,8 +257,17 @@ def serialize(db: Session, kind: str, obj, viewer: User):
     return data
 
 
+def file_available(attachment: Attachment) -> bool:
+    """A-16: some historical attachments lost their file (RI-03). The record is
+    kept as it is (nothing is recreated); clients use this flag to show
+    « fichier indisponible » instead of requesting a missing file."""
+    from .config import settings
+    key = attachment.storage_key or ""
+    return bool(key) and "/" not in key and (settings.storage_path / key).is_file()
+
+
 def attachment_data(attachment: Attachment):
-    return {
+    return {"file_available": file_available(attachment)} | {
         k: getattr(attachment, k)
         for k in (
             "id",

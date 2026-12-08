@@ -6,7 +6,7 @@ import { login, sessionToken } from "./saada-helpers";
 // Post-flight check of an existing mission (no launch): terminal state, H
 // landing, imported photos and their unit attribution as shown to the user.
 const missionId = process.env.VERIFY_MISSION_ID || "";
-const evidenceDir = process.env.VERIFY_EVIDENCE_DIR || "../docs/validation/appartement_cible_20261129";
+const evidenceDir = process.env.VERIFY_EVIDENCE_DIR || "test-results/evidence/appartement_cible_20261129";
 
 test(`vérification post-vol ${missionId.slice(0, 8)}`, async ({ page }) => {
   test.skip(!missionId, "VERIFY_MISSION_ID requis");
@@ -21,6 +21,7 @@ test(`vérification post-vol ${missionId.slice(0, 8)}`, async ({ page }) => {
     landing: st.landing_result?.status, error_m: st.landing_result?.horizontal_error_m, disarm: st.disarm_confirmed,
     photos: (st.coverage_keys_photographed || []).length, inspections: imports.map((i: any) => i.inspection_id) };
   console.log("RESULT", JSON.stringify(record));
+  fs.mkdirSync(evidenceDir, { recursive: true });
   fs.appendFileSync(path.join(evidenceDir, "vols.jsonl"), JSON.stringify(record) + "\n");
   expect(st.landing_result?.status).toBe("landed_on_H");
   expect(st.disarm_confirmed).toBe(true);

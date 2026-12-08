@@ -14,12 +14,38 @@ export function credential(name: string) {
   return row ? row.slice(name.length + 1).trim().replace(/^['"]|['"]$/g, "") : "";
 }
 
+// Session cache (RI-08 / A-19): the API allows 10 login attempts per account
+// per 15 minutes, successful ones included, so a full Playwright run used to
+// lock itself out. The first login of each account goes through the real form;
+// later calls reuse its token once /api/auth/me accepts it. E2E_FRESH_LOGIN=1
+// forces the form every time. Tokens stay in test-results/ (mode 600, ignored).
+const SESSION_DIR = path.resolve(process.cwd(), "test-results/.sessions");
+const sessionFile = (email: string) => path.join(SESSION_DIR, `${email.replace(/[^a-z0-9.@_-]/gi, "_")}.token`);
+
+async function reuseSession(page: Page, email: string) {
+  if (process.env.E2E_FRESH_LOGIN === "1" || !fs.existsSync(sessionFile(email))) return false;
+  const token = fs.readFileSync(sessionFile(email), "utf8").trim();
+  const me = await page.request.get("/api/auth/me", { headers: { Authorization: `Bearer ${token}` } });
+  if (!me.ok() || (await me.json().catch(() => ({}))).email !== email) return false;
+  await page.goto("/connexion");
+  await page.evaluate(t => sessionStorage.setItem("residia.session", t), token);
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  return true;
+}
+
 export async function login(page: Page, email = "admin@residia.demo") {
+  if (await reuseSession(page, email)) return;
   await page.goto("/connexion");
   await page.getByLabel("Adresse email").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  const token = await page.evaluate(() => sessionStorage.getItem("residia.session") || "");
+  if (token) {
+    fs.mkdirSync(SESSION_DIR, { recursive: true, mode: 0o700 });
+    fs.writeFileSync(sessionFile(email), token, { mode: 0o600 });
+  }
 }
 
 /** Poll the API without keeping the heavy Inspections page (3D + gallery)

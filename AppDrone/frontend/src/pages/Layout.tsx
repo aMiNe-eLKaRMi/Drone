@@ -30,7 +30,6 @@ import { api } from "../api";
 import { Brand } from "../components";
 import { useApp } from "../context";
 import { initials, label } from "../labels";
-import type { Page } from "../types";
 import { EntityForm } from "./EntityForm";
 
 export const pageTitles: Record<string, string> = {

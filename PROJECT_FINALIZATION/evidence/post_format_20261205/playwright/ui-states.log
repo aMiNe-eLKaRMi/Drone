@@ -1,0 +1,18 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 e2e/ui-states.spec.ts:16:1 › modèle 3D : chargement, rotation, zoom, vue initiale (58.4s)
+  ✓  2 e2e/ui-states.spec.ts:44:3 › télémétrie absente (1.5s)
+  ✓  3 e2e/ui-states.spec.ts:44:3 › télémétrie périmée (3.5s)
+  ✓  4 e2e/ui-states.spec.ts:44:3 › télémétrie fraîche (4.0s)
+OVERFLOW /app 0
+OVERFLOW /app/inspections 0
+OVERFLOW /app/anomalies 0
+OVERFLOW /app/clients 0
+OVERFLOW /app/saada 0
+  ✓  5 e2e/ui-states.spec.ts:68:1 › petit écran : menu mobile, navigation, aucun débordement horizontal (10.0s)
+  ✓  6 e2e/ui-states.spec.ts:83:1 › clavier : connexion et navigation sans souris (563ms)
+ERROR_UI résidia. Résidia Immobilier Administrateur Tableau de bord RÉSIDENCE Résidence Saada INSPECTIONS & RÉSULTATS Inspections Inspections terrain Analyse intelligente Anomalies Rapports CLIENTS & INTERVENTIONS Clients Techniciens Interventions MON ESPACE Journal d’activité Mon profil Un patrimoine suivi.
+  ✓  7 e2e/ui-states.spec.ts:103:1 › service indisponible : erreur visible, pas d'écran blanc (3.6s)
+
+  7 passed (1.4m)

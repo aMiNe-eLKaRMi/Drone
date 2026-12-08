@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 e2e/ux-tour.spec.ts:15:3 › tour admin (9.3s)
+  ✓  2 e2e/ux-tour.spec.ts:15:3 › tour client (6.6s)
+  ✓  3 e2e/ux-tour.spec.ts:15:3 › tour technicien (6.7s)
+  ✓  4 e2e/ux-tour.spec.ts:31:1 › admin Saada inventory uses Bâtiment A / A1 codes (813ms)
+  ✓  5 e2e/ux-tour.spec.ts:42:3 › responsive tablette (3.5s)
+  ✓  6 e2e/ux-tour.spec.ts:42:3 › responsive mobile (3.4s)
+  ✓  7 e2e/ux-tour.spec.ts:54:1 › dashboard overview per role (2.1s)
+  ✓  8 e2e/ux-tour.spec.ts:80:1 › 3D viewer: labelled buildings, zoom/rotate buttons, keyboard focus (21.1s)
+
+  8 passed (54.1s)

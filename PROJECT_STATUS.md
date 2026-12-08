@@ -1,3 +1,18 @@
+# État du projet Drone — mise à jour du 7 décembre 2026 (après formatage du PC)
+
+Restauration terminée : voir **`POST_FORMAT_RESTORATION_REPORT.md`** et **`REMAINING_ISSUES.md`**.
+
+- **Emplacement :** le dépôt est dans `/home/amine/Project/Drone/`. Les liens symboliques `/home/amine/Project/{AppDrone,Autonomous-Drone-Inspection,PROJECT_FINALIZATION,ai_evaluation}` conservent les anciens chemins absolus.
+- **Production (8080/8000) :** données du 4 déc. restaurées, migration `ee0106` appliquée, Groq actif. Il faut réappliquer la clé après chaque redémarrage (RI-06).
+- **Pile isolée (8081/8001) :** copie des données de production, Groq actif.
+- **Simulateur :** image reconstruite `uas/sim_stack:no_onboard_ai_20261205` (= `latest`), PX4 v1.15.2 recompilé. Corrections : MAVROS 2.17, `rootfs/etc`, fuite de descripteurs de l'exécuteur, outils `tmux`/`ffmpeg` sur l'hôte.
+- **Tests :** backend 115/1, frontend 33/33, simulateur 587 réussis et 2 ignorés.
+- **Vols :** vol 1 réussi (3/3 photos, H à 2,1 cm). Vol 2 : photos validées, mais atterrissage d'urgence hors H (RI-01).
+- **Rendu GPU :** fuite toujours présente (345 Mo/min), les vols restent en rendu logiciel.
+- **Données perdues :** 1 905 photos des 1er et 2 déc., état de l'exécuteur, jeux de données IA (RI-03).
+
+---
+
 # État du projet Drone — 4 décembre 2026
 
 Dépôt unique : `git@github.com:aMiNe-eLKaRMi/Drone.git`.

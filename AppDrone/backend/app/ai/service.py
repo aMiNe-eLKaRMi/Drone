@@ -32,6 +32,7 @@ from ..models import (AiAnalysisJob, AiAnalysisResult, AiAnalysisTask, AiFinding
                       Attachment, Building, Inspection, User)
 from . import imaging, photos, prompt
 from .groq import GroqVisionProvider
+from .reference import ReferenceDefectProvider
 from .provider import AuthenticationFailed, ProviderError, RateLimited, VisionProvider
 from .quota import QuotaGate, backoff_seconds, next_utc_midnight, utcnow
 from .schemas import CLASS_LABELS_FR, ImageQuality, ModelAnswer
@@ -66,12 +67,32 @@ class Cancelled(Exception):
     pass
 
 
-class AnalysisEngine:
-    def __init__(self, provider: VisionProvider | None = None, session_factory=SessionLocal):
-        self.provider = provider or GroqVisionProvider(
+def default_provider():
+    """Provider chosen by AI_PROVIDER. « reference » (default) needs no key and
+    sends nothing outside; « groq » is optional; « yolo » stays disabled."""
+    if settings.ai_provider == "groq":
+        return GroqVisionProvider(
             settings.groq_api_key.get_secret_value(), settings.groq_model,
             settings.groq_timeout_seconds, settings.groq_max_completion_tokens,
             reasoning_effort=settings.groq_reasoning_effort, reference=_reference_sheet())
+    return ReferenceDefectProvider(settings.reference_defects_path,
+                                   max_position_m=settings.reference_max_position_m,
+                                   max_angle_deg=settings.reference_max_angle_deg,
+                                   min_similarity=settings.reference_min_similarity)
+
+
+def worker_enabled() -> bool:
+    """The background worker runs for the reference lookup (local, no cost) or
+    for Groq only when it is explicitly enabled with a key."""
+    if settings.ai_provider == "reference":
+        return True
+    return (settings.ai_provider == "groq" and settings.ai_analysis_enabled
+            and bool(settings.groq_api_key.get_secret_value()))
+
+
+class AnalysisEngine:
+    def __init__(self, provider: VisionProvider | None = None, session_factory=SessionLocal):
+        self.provider = provider or default_provider()
         self.gate = QuotaGate(settings.groq_max_requests_per_minute, settings.groq_max_tokens_per_minute)
         self.session_factory = session_factory
         self.paused_reason = ""
@@ -182,6 +203,14 @@ class AnalysisEngine:
         stats["processing_ms"] = int((time.monotonic() - started) * 1000)
         return answer, stats
 
+    def _reference_answer(self, photo: dict, data: bytes) -> tuple[ModelAnswer, dict]:
+        started = time.monotonic()
+        imaging.open_image(data)  # unreadable JPEG -> UnreadableImage, as for any provider
+        answer, info = self.provider.analyze_photo(photos.read_metadata(photo), data)
+        return answer, {"requests": 0, "prompt_tokens": 0, "completion_tokens": 0, "tiles": [],
+                        "local_quality": {}, "reference_match": info,
+                        "processing_ms": int((time.monotonic() - started) * 1000)}
+
     def _variant(self) -> str:
         return getattr(self.provider, "variant", self.provider.model)
 
@@ -241,6 +270,11 @@ class AnalysisEngine:
             self._fail(task, "photo_unavailable", getattr(exc, "detail", type(exc).__name__))
             return
         key = cache_key(sha, self.provider.name, self._variant(), task.mode)
+        if getattr(self.provider, "name", "") == "reference":
+            # A cached reference answer belongs to ANOTHER photo key (a capture of
+            # the same bytes elsewhere): each photo of each mission gets its own
+            # result, and the same photo is never analysed twice by one job.
+            key = hashlib.sha256(f"{key}|{task.photo_key}".encode()).hexdigest()
         cached = None if job.force else db.scalar(select(AiAnalysisResult).where(
             AiAnalysisResult.cache_key == key).order_by(AiAnalysisResult.id.desc()))
         if cached:
@@ -248,7 +282,10 @@ class AnalysisEngine:
             return
         task.attempts += 1
         try:
-            answer, stats = self.analyze_bytes(data, task.mode, self._cancelled(task.id))
+            if getattr(self.provider, "name", "") == "reference":
+                answer, stats = self._reference_answer(photo, data)
+            else:
+                answer, stats = self.analyze_bytes(data, task.mode, self._cancelled(task.id))
         except Cancelled:
             task.status, task.locked_at = "cancelled", None
             return
@@ -289,6 +326,8 @@ class AnalysisEngine:
     def _store(self, db, photo_key, sha, key, mode, answer: ModelAnswer, stats) -> AiAnalysisResult:
         db.execute(update(AiAnalysisResult).where(AiAnalysisResult.photo_key == photo_key).values(current=False))
         quality = answer.image_quality.model_dump() | {"local": stats["local_quality"], "tiles": stats["tiles"]}
+        if "reference_match" in stats:
+            quality["reference_match"] = stats["reference_match"]
         result = AiAnalysisResult(
             photo_key=photo_key, image_sha256=sha, cache_key=key, provider=self.provider.name,
             model=self._variant(), prompt_version=prompt.PROMPT_VERSION,
@@ -372,7 +411,7 @@ def set_engine(value: AnalysisEngine | None):
 
 
 # -------------------------------------------------------------------- review
-def _inspection_for(db: Session, photo: dict, actor: User) -> Inspection:
+def _inspection_for(db: Session, photo: dict, actor: User, provider: str = "groq") -> Inspection:
     from fastapi import HTTPException
 
     building = db.scalar(select(Building).where(Building.reference == photo.get("building_ref")))
@@ -386,16 +425,61 @@ def _inspection_for(db: Session, photo: dict, actor: User) -> Inspection:
     from ..nomenclature import building_label
     inspection = Inspection(
         reference=f"IA-{photo['mission_id'][:8]}-{building.reference[-6:]}",
-        title=f"Analyse IA post-vol — {building_label(building)}", building_id=building.id,
+        title=(f"Inspection drone (référence de simulation) — {building_label(building)}" if provider == "reference"
+               else f"Analyse IA post-vol — {building_label(building)}"), building_id=building.id,
         target_type="building", responsible_id=actor.id, scheduled_date=date.today(),
         completed_date=date.today(), status="completed",
-        observations=("Constats issus de l’analyse post-vol des photographies du drone par un modèle de vision "
-                      "(Groq). Chaque constat a été examiné et validé par un administrateur."),
+        observations=(("Constats issus de la correspondance des photographies du drone avec la référence "
+                       "préannotée de l’environnement simulé (pas une détection IA en temps réel). ")
+                      if provider == "reference" else
+                      "Constats issus de l’analyse post-vol des photographies du drone par un modèle de vision "
+                      "(Groq). ") + "Chaque constat a été examiné et validé par un administrateur.",
         conclusion="", review_status="draft", source="ai_analysis", external_reference=external,
         source_metadata={"mission_id": photo["mission_id"], "building_ref": building.reference})
     db.add(inspection)
     db.flush()
     return inspection
+
+
+def queue_reference_analysis(db: Session, run_id: str, actor: User) -> dict:
+    """Automatic reference lookup of the accepted photos of an imported run.
+
+    Idempotent (one job per run, key ``auto-reference:<run_id>``), local only
+    (no external call) and never creates an anomaly: findings stay
+    suggestions until an administrator confirms them."""
+    from uuid import uuid4
+    eng = engine()
+    if eng.provider.name != "reference" or settings.ai_provider != "reference":
+        return {"queued": 0, "reason": "provider_not_reference"}
+    if not eng.provider.status().get("available"):
+        return {"queued": 0, "reason": "reference_unavailable"}
+    try:
+        ref, _digest = eng.provider._load()
+        if any(point.source_run_id == run_id for point in ref.points.values()):
+            # The reference was built from this run: matching it against itself proves nothing.
+            return {"queued": 0, "reason": "reference_source_run"}
+    except (OSError, ValueError):
+        return {"queued": 0, "reason": "reference_unavailable"}
+    key = f"auto-reference:{run_id}"
+    existing = db.scalar(select(AiAnalysisJob).where(AiAnalysisJob.idempotency_key == key))
+    if existing:
+        return {"queued": 0, "job_id": existing.id, "reason": "already_queued"}
+    keys = [p["key"] for p in photos.run_photos() if p.get("run_id") == run_id]
+    if not keys:
+        return {"queued": 0, "reason": "no_photo"}
+    job = AiAnalysisJob(id=str(uuid4()), idempotency_key=key, created_by_id=actor.id, mode="standard",
+                        scope="photos", status="queued", total=len(keys), force=False,
+                        selection={"scope": "photos", "run_id": run_id, "automatic": True, "photo_count": len(keys)})
+    db.add(job)
+    db.flush()
+    now = utcnow()
+    db.add_all([AiAnalysisTask(job_id=job.id, photo_key=k, mode="standard", status="queued", attempts=0,
+                               next_attempt_at=now, error_code="", error="", from_cache=False) for k in keys])
+    from ..services import audit
+    audit(db, actor, "ai_reference_job_created", "ai_job", 0, f"{job.id} run={run_id} photos={len(keys)} automatic")
+    db.flush()
+    eng.wake()
+    return {"queued": len(keys), "job_id": job.id}
 
 
 def promote(db: Session, finding: AiFinding, actor: User) -> Anomaly:
@@ -404,17 +488,24 @@ def promote(db: Session, finding: AiFinding, actor: User) -> Anomaly:
         return db.get(Anomaly, finding.anomaly_id)
     result = finding.result
     photo = photos.resolve(result.photo_key)
-    inspection = _inspection_for(db, photo, actor)
+    inspection = _inspection_for(db, photo, actor, result.provider)
     parts = [photo.get("building_ref"), photo.get("facade_ref") and f"façade {photo['facade_ref'].split('-')[-1]}",
              photo.get("floor_ref") and f"étage {photo['floor_ref'].split('-')[-1]}", finding.visual_location_fr]
     anomaly = Anomaly(
-        inspection_id=inspection.id, title=f"{CLASS_LABELS_FR[finding.class_name]} — constat IA validé",
+        inspection_id=inspection.id, title=f"{CLASS_LABELS_FR[finding.class_name]} — " + (
+            "constat de référence validé" if result.provider == "reference" else "constat IA validé"),
         category=CATEGORY[finding.class_name],
-        description=(f"{finding.description_fr}\n\nOrigine : analyse IA post-vol ({result.provider}, modèle "
-                     f"{result.model}, prompt {result.prompt_version}, mode {result.mode}) d’une photographie du drone, "
-                     "validée par un administrateur. Logement : attribution à confirmer."),
+        description=(f"{finding.description_fr}\n\nOrigine : " + (
+                     f"correspondance avec la référence préannotée de simulation ({result.model}, point "
+                     f"{(result.image_quality or {}).get('reference_match', {}).get('point_id')}) d’une photographie "
+                     "du drone, validée par un administrateur. Ce n’est pas une détection IA en temps réel."
+                     if result.provider == "reference" else
+                     f"analyse IA post-vol ({result.provider}, modèle {result.model}, prompt "
+                     f"{result.prompt_version}, mode {result.mode}) d’une photographie du drone, validée par un "
+                     "administrateur.") + " Logement : attribution à confirmer."),
         severity="medium", location=" · ".join(p for p in parts if p)[:200], status="confirmed",
-        zone_id=None, source="ai_groq", external_reference=f"ai_finding:{finding.id}",
+        zone_id=None, source="ai_reference" if result.provider == "reference" else "ai_groq",
+        external_reference=f"ai_finding:{finding.id}",
         source_metadata={"finding_id": finding.id, "result_id": result.id, "photo_key": result.photo_key,
                          "image_sha256": result.image_sha256, "provider": result.provider, "model": result.model,
                          "prompt_version": result.prompt_version, "mode": result.mode,

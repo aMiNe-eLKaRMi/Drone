@@ -129,7 +129,13 @@ def build_embeddings(
         embeddings_dict[cls_id] = cls_embedding.squeeze(0).cpu()
         print(f"  -> Processed [{cls_id}]: prompt length {len(prompt)} chars, {len(crop_features_list)} ref crop(s).")
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    if not has_transformers:
+        # A-20: random tensors must never be mistaken for real embeddings, so a
+        # mock run can only write a file whose name says so.
+        root, ext = os.path.splitext(output_path)
+        if not root.endswith(".MOCK"):
+            output_path = f"{root}.MOCK{ext or '.pt'}"
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     torch.save(embeddings_dict, output_path)
     print(f"\n[SUCCESS] Saved {len(embeddings_dict)} offline class embedding(s) to: {output_path}")
 

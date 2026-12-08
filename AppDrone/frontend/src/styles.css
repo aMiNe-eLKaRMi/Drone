@@ -3910,3 +3910,4 @@ svg {
 @media(max-width:1200px){.ai-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.ai-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.ai-grid-2{grid-template-columns:1fr}.ai-viewer-body{grid-template-columns:1fr;overflow:auto}.ai-viewer-scroll{overflow:visible}.ai-jobs li{grid-template-columns:1fr auto}.ai-jobs .ai-progress{grid-column:1/-1}}
 @media(max-width:560px){.ai-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-filters{grid-template-columns:1fr}.ai-bars li{grid-template-columns:110px 1fr 30px}.ai-viewer-bar{flex-wrap:wrap}.ai-actions .btn{flex:1 1 100%}}
+.ai-reference{border-top:1px solid #e5e1d8;padding-top:8px;margin-top:8px}.ai-reference h3{font-size:14px;margin:0 0 6px}.ai-reference-figure{margin:8px 0 0}.ai-reference-figure img{width:100%;border-radius:6px;display:block}.ai-reference-figure figcaption{font-size:12px;color:#6b6b6b}

@@ -41,11 +41,20 @@ class Settings(BaseSettings):
     # free tier, i.e. about 55 photos with reasoning. Local cap kept just below it.
     groq_max_daily_tokens: int = Field(default=190_000, ge=1)
     groq_image_token_cost: int = 2048  # Groq: "each image counts as 2048 input tokens"
-    groq_max_completion_tokens: int = Field(default=1200, ge=200, le=8000)
+    groq_max_completion_tokens: int = Field(default=3000, ge=200, le=8000)
     # "" = provider default; none|default|low|medium|high (qwen/qwen3.8-27b).
     groq_reasoning_effort: str = Field(default="", pattern=r"^(|none|default|low|medium|high)$")
     # Optional few-shot reference sheet (JPEG path, read-only). Empty = none.
     groq_reference_sheet_path: str = ""
+    # Active defect provider: "reference" (default: lookup in the pre-annotated
+    # simulation reference image_defects.json, no external call), "groq"
+    # (optional, needs AI_ANALYSIS_ENABLED and GROQ_API_KEY) or "yolo" (kept
+    # disabled: no integration is active).
+    ai_provider: str = Field(default="reference", pattern=r"^(reference|groq|yolo)$")
+    reference_defects_path: Path = Path("/simulator/reference/image_defects.json")
+    reference_max_position_m: float = Field(default=1.0, gt=0, le=10)
+    reference_max_angle_deg: float = Field(default=15.0, gt=0, le=90)
+    reference_min_similarity: float = Field(default=0.70, ge=0, le=1)
     # Above this number of photos, a job needs an explicit administrator confirmation.
     ai_mass_analysis_threshold: int = Field(default=20, ge=1)
 

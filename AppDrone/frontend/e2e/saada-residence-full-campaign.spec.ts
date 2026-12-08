@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_full_campaign_20261119";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_full_campaign_20261119";
 fs.mkdirSync(evidence, { recursive: true });
 
 async function missionSnapshot(page: Page, missionId: string) {

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/b13_after_homepad_fix";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/b13_after_homepad_fix";
 fs.mkdirSync(evidence, { recursive: true });
 
 test("Saada : recovery_required sans preuve terminale reste verrouillé", async ({ page }) => {

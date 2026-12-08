@@ -2,34 +2,24 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
-  ArrowDownToLine,
   ArrowLeft,
   ArrowUpRight,
-  Building2,
-  Calendar,
   CheckCircle2,
   ClipboardList,
   Download,
-  ExternalLink,
   FileCheck2,
-  Home,
   LoaderCircle,
   Mail,
-  MapPin,
-  MessageSquare,
   Pencil,
   Plus,
   Send,
-  ShieldCheck,
   Trash2,
   Upload,
-  UserRound,
   Wrench,
 } from "lucide-react";
 import { api, download, post } from "../api";
 import {
   Badge,
-  Empty,
   ErrorState,
   Loading,
   PageHeader,
@@ -206,7 +196,7 @@ const infoFields: Record<string, string[]> = {
 
 export function DetailPage() {
   const { kind = "", id = "" } = useParams();
-  const { user, version, refresh, toast } = useApp();
+  const { user, refresh, toast } = useApp();
   const [data, setData] = useState<Entity | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -881,7 +871,7 @@ export function DetailPage() {
                     ))}
                 </select>
               </label>
-              <button
+              <button type="submit"
                 className="btn btn-primary"
                 disabled={
                   busy ||
@@ -1110,7 +1100,7 @@ export function DetailPage() {
                   rows={3}
                   onChange={(e) => setComment(e.target.value)}
                 />
-                <button
+                <button type="submit"
                   className="btn btn-primary btn-sm"
                   disabled={busy || !comment.trim()}
                 >

@@ -6,7 +6,7 @@ const missionId = process.env.SAADA_RECOVERY_MISSION_ID || "451c830f-8ec5-4102-8
 const oldRunId = "full_inspection_20261117_175650_58759";
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
 const checkpointPath = path.join(simulatorRoot, "rosbags/app_missions", missionId, "checkpoint.json");
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_b13_sitl_recovery_20261118/screenshots";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_b13_sitl_recovery_20261118/screenshots";
 fs.mkdirSync(evidence, { recursive: true });
 
 async function snapshot(page: Page) {
@@ -21,7 +21,7 @@ const checkpoint = () => JSON.parse(fs.readFileSync(checkpointPath, "utf8"));
 
 test("B13 : reprendre après retour H vérifié et terminer la couverture", async ({ page }) => {
   test.setTimeout(6 * 60 * 60 * 1000);
-  let outsideHRestartUsed = false;
+  let outsideHRestartUsed: boolean;
   let startupRetryUsed = false;
   expect(process.env.E2E_ADMIN_PASSWORD).toBeTruthy();
   await page.goto("/connexion");
@@ -95,7 +95,7 @@ test("B13 : reprendre après retour H vérifié et terminer la couverture", asyn
   if (activeRunId) existingRuns.delete(activeRunId);
   const newlyLaunched: any[] = [];
   const landedScreenshots = new Set<string>();
-  let deadline = Date.now() + 5 * 60 * 60 * 1000;
+  const deadline = Date.now() + 5 * 60 * 60 * 1000;
   while (Date.now() < deadline) {
     state = await snapshot(page);
     const runs: any[] = state.executor?.runs || [];

@@ -93,4 +93,12 @@ EOF
 echo "[bootstrap_px4] Building PX4 SITL firmware"
 make px4_sitl_default
 
+# PX4 creates rootfs/etc -> <build>/etc on its first start (main.cpp,
+# create_symlinks_if_needed); run_full_inspection.sh reads rootfs/etc/init.d-posix/rcS
+# before that first start, so a fresh px4_build volume failed (5 Dec 2026).
+ROOTFS="$PX4_DIR/build/px4_sitl_default/rootfs"
+if [ ! -e "$ROOTFS/etc" ]; then
+  ln -s "$PX4_DIR/build/px4_sitl_default/etc" "$ROOTFS/etc"
+fi
+
 echo "[bootstrap_px4] Build complete"

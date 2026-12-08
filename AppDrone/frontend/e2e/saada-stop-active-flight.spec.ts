@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const missionId = process.env.SAADA_ACTIVE_MISSION_ID;
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_3d_viewer_20261113";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_3d_viewer_20261113";
 
 test("Saada : demander le retour coopératif du vol actif et vérifier l’export", async ({ page }) => {
   test.setTimeout(20 * 60 * 1000);

@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/application.spec.ts:28:1 › administrateur : toutes les pages et création/modification/suppression d’une résidence (5.8s)
+  ✓  2 e2e/application.spec.ts:93:1 › achat → activation → signalement avec photo → intervention → clôture (11.5s)
+  ✓  3 e2e/application.spec.ts:245:1 › client : biens privés, rapport PDF, filtres et navigation mobile (1.8s)
+  ✓  4 e2e/application.spec.ts:297:1 › inspection manuelle avec anomalie et publication du PDF au client concerné (5.2s)
+
+  4 passed (24.9s)

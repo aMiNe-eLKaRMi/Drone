@@ -1,0 +1,95 @@
+{
+  "links": [
+    "/app",
+    "/app/interventions",
+    "/app/inspections",
+    "/app/profil"
+  ],
+  "report": [
+    {
+      "width": "desktop",
+      "href": "/app",
+      "heading": "Bonjour, Amine 👋",
+      "ms": 646,
+      "chars": 1815
+    },
+    {
+      "width": "desktop",
+      "href": "/app/interventions",
+      "heading": "Mes interventions",
+      "ms": 618,
+      "chars": 718
+    },
+    {
+      "width": "desktop",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 603,
+      "chars": 317
+    },
+    {
+      "width": "desktop",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 596,
+      "chars": 456
+    },
+    {
+      "width": "tablet",
+      "href": "/app",
+      "heading": "Bonjour, Amine 👋",
+      "ms": 646,
+      "chars": 1799
+    },
+    {
+      "width": "tablet",
+      "href": "/app/interventions",
+      "heading": "Mes interventions",
+      "ms": 614,
+      "chars": 646
+    },
+    {
+      "width": "tablet",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 608,
+      "chars": 274
+    },
+    {
+      "width": "tablet",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 601,
+      "chars": 456
+    },
+    {
+      "width": "mobile",
+      "href": "/app",
+      "heading": "Bonjour, Amine 👋",
+      "ms": 635,
+      "chars": 1743
+    },
+    {
+      "width": "mobile",
+      "href": "/app/interventions",
+      "heading": "Mes interventions",
+      "ms": 608,
+      "chars": 646
+    },
+    {
+      "width": "mobile",
+      "href": "/app/inspections",
+      "heading": "Inspections",
+      "ms": 599,
+      "chars": 274
+    },
+    {
+      "width": "mobile",
+      "href": "/app/profil",
+      "heading": "Mon profil",
+      "ms": 606,
+      "chars": 456
+    }
+  ],
+  "problems": []
+}

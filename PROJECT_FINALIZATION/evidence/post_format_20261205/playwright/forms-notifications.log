@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 e2e/forms-notifications.spec.ts:12:1 › formulaire : données invalides refusées et double clic sans doublon (1.9s)
+UNREAD_BEFORE 15
+UNREAD_AFTER 0
+  ✓  2 e2e/forms-notifications.spec.ts:35:1 › notifications : liste et marquage comme lues (607ms)
+
+  2 passed (3.1s)

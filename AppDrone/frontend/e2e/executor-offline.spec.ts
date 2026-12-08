@@ -8,6 +8,6 @@ test("exécuteur indisponible : état affiché et actions désactivées", async 
   await page.getByRole("radio", { name: /Bâtiments/ }).click();
   await page.locator(".saada-target-list label").filter({ has: page.locator("strong", { hasText: /^Bâtiment A$/ }) }).locator("input").check();
   await expect(page.getByRole("button", { name: "Calculer le plan", exact: true })).toBeDisabled();
-  fs.mkdirSync("../docs/validation/saada_app_audit_20261128", { recursive: true });
-  await page.screenshot({ path: "../docs/validation/dernieres_simulations_20261129/executeur-hors-ligne.png" });
+  fs.mkdirSync("test-results/evidence/saada_app_audit_20261128", { recursive: true });
+  await page.screenshot({ path: "test-results/evidence/dernieres_simulations_20261129/executeur-hors-ligne.png" });
 });

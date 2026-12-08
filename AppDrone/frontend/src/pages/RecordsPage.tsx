@@ -6,8 +6,6 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import {
-  ArrowDownToLine,
-  ArrowRight,
   ArrowUpRight,
   Bell,
   Building2,
@@ -35,7 +33,7 @@ import {
   Pagination,
 } from "../components";
 import { useApp } from "../context";
-import { dateFr, initials, label, numberFr, statusOptions } from "../labels";
+import { dateFr, initials, label, statusOptions } from "../labels";
 import type { Entity, Page } from "../types";
 import { EntityForm } from "./EntityForm";
 import { pageTitles } from "./Layout";

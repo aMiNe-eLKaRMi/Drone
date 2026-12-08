@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 from safety.config import ROOT,load_config
 
 
@@ -326,6 +327,26 @@ def global_report(checkpoint,metadata):
     return report
 
 
+def wait_for_resources(env,stop_request=None,wait_s=None,poll_s=15.0,run=subprocess.run,sleep=time.sleep,clock=time.monotonic):
+    """A-03 (7 Dec 2026): run the resource preflight, waiting a bounded time.
+
+    Right after a sortie, the simulator teardown has not yet returned its
+    memory: sortie 2 of e9853d94 was refused at 10299 MB < 10500 MB a few
+    seconds after landing and the whole mission failed. The threshold is
+    unchanged; only the measurement is repeated for RESOURCE_PREFLIGHT_WAIT_S
+    (default 180 s). No takeoff happens while waiting and an operator stop
+    request ends the wait at once."""
+    wait_s=float(os.environ.get('RESOURCE_PREFLIGHT_WAIT_S','180') if wait_s is None else wait_s)
+    deadline=clock()+max(0.0,wait_s)
+    while True:
+        result=run([sys.executable,str(ROOT/'scripts/navigation/resource_preflight.py'),str(ROOT/'rosbags')],
+                   capture_output=True,text=True,env=env)
+        if result.returncode==0 or clock()>=deadline or (stop_request is not None and Path(stop_request).exists()):
+            return result
+        print(f'[RESOURCE_PREFLIGHT] attente des ressources avant la sortie suivante : {result.stdout.strip()[:300]}',flush=True)
+        sleep(poll_s)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('glb',type=Path);p.add_argument('--config',required=True,type=Path)
@@ -431,8 +452,7 @@ def main():
                 env['APP_MISSION_ID']=os.environ['APP_MISSION_ID']
                 env['APP_STOP_REQUEST_FILE']=str(stop_request)
             print(f'[CAMPAIGN] sortie={len(checkpoint["sorties"])+1} completed={len(checkpoint["completed"])} checkpoint={checkpoint_path}',flush=True)
-            preflight=subprocess.run([sys.executable,str(ROOT/'scripts/navigation/resource_preflight.py'),str(ROOT/'rosbags')],
-                                     capture_output=True,text=True,env=env)
+            preflight=wait_for_resources(env,stop_request if app_mission else None)
             if preflight.returncode!=0:
                 raise SystemExit(f'Ressources insuffisantes avant la sortie {len(checkpoint["sorties"])+1}; aucun décollage; '
                                  f'checkpoint inchangé ({checkpoint_path}) : {preflight.stdout.strip() or preflight.stderr.strip()}')

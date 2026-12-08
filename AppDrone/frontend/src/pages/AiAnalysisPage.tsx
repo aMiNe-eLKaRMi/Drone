@@ -83,8 +83,13 @@ export function AiAnalysisPage() {
       <button className="btn btn-secondary" onClick={refresh}><RefreshCw size={16} /> Actualiser</button>
     </PageHeader>
 
-    {!status.enabled && <p className="saada-inline-warning" role="alert"><AlertTriangle size={16} /> Analyse désactivée sur ce serveur (AI_ANALYSIS_ENABLED). Les résultats existants restent consultables.</p>}
-    {status.enabled && !status.configured && <p className="saada-inline-warning" role="alert">Aucune clé de fournisseur n’est configurée côté serveur.</p>}
+    {status.provider === "reference" ? <>
+      <p className="ai-notice" role="note">Fournisseur actif : <strong>base de référence visuelle préannotée de la simulation</strong>. Chaque photo de la campagne de référence a été examinée visuellement par Claude ; une nouvelle photo reprend les annotations de son point permanent seulement si l’environnement, la pose et le cadrage correspondent. Ce n’est ni YOLO ni une IA en temps réel : chaque constat reste à valider par un administrateur. Groq est facultatif et désactivé ; YOLO est conservé mais désactivé.</p>
+      {!status.configured && <p className="saada-inline-warning" role="alert"><AlertTriangle size={16} /> Base de référence indisponible{status.reference?.error ? ` : ${status.reference.error}` : ""}.</p>}
+    </> : <>
+      {!status.enabled && <p className="saada-inline-warning" role="alert"><AlertTriangle size={16} /> Analyse désactivée sur ce serveur (AI_ANALYSIS_ENABLED). Les résultats existants restent consultables.</p>}
+      {status.enabled && !status.configured && <p className="saada-inline-warning" role="alert">Aucune clé de fournisseur n’est configurée côté serveur.</p>}
+    </>}
     {status.paused_reason && <p className="saada-inline-error" role="alert"><PauseCircle size={16} /> Analyses suspendues : {status.paused_reason} <button className="btn btn-secondary btn-sm" onClick={() => post("/ai/provider/resume").then(refresh)}>Reprendre</button></p>}
     {error && <p className="saada-inline-error" role="alert">{error}</p>}
     {message && <p className="ai-notice" role="status">{message}</p>}
@@ -97,6 +102,14 @@ export function AiAnalysisPage() {
     </section>
 
     <div className="ai-grid-2">
+      {status.provider === "reference" ? <Panel title="Base de référence" subtitle={status.model}>
+        <dl className="ai-meta">
+          <dt>Points annotés</dt><dd>{status.reference?.points ?? 0}</dd>
+          <dt>Environnement</dt><dd>{status.reference?.environment_version ? status.reference.environment_version.slice(0, 12) : "?"}</dd>
+          <dt>Appels externes</dt><dd>aucun (consultation locale du fichier)</dd>
+          <dt>Fournisseurs</dt><dd>{(status.providers ?? []).map((p) => `${p.label}${p.active ? " — actif" : ""}`).join(" · ")}</dd>
+        </dl>
+      </Panel> :
       <Panel title="Modèle et quotas" subtitle={`${status.provider} · ${status.model} · prompt ${status.prompt_version}`}>
         <dl className="ai-meta">
           <dt>Aujourd’hui</dt><dd>{status.quota.requests_today} / {status.limits.daily_requests} requêtes · {status.quota.tokens_today.toLocaleString("fr-FR")}{status.limits.daily_tokens ? ` / ${status.limits.daily_tokens.toLocaleString("fr-FR")}` : ""} jetons (plafonds locaux)</dd>
@@ -105,7 +118,7 @@ export function AiAnalysisPage() {
           <dt>État</dt><dd>{status.quota.blocked_for_s > 0 ? `En attente du quota (${Math.ceil(status.quota.blocked_for_s)} s) : ${status.quota.block_reason}` : status.worker_running ? "Prêt" : "Traitement arrêté sur ce serveur"}{status.quota.rate_limited_today ? ` · ${status.quota.rate_limited_today} refus 429 aujourd’hui` : ""}</dd>
         </dl>
         <p className="muted ai-small">Offre gratuite uniquement : aucune option payante n’est activée. Seuls les pixels de la photo sont envoyés (ni nom, ni adresse, ni identifiant).</p>
-      </Panel>
+      </Panel>}
       <Panel title="Répartition par classe" subtitle={`${c.findings_to_review} constat(s) à examiner`}>
         <ul className="ai-bars">{status.classes.map((k) => <li key={k.class_name}><span>{k.label}</span>
           <span className="ai-bar"><i style={{ width: `${(k.count / maxClass) * 100}%`, background: CLASS_COLOR[k.class_name] }} /></span><strong>{k.count}</strong></li>)}</ul>

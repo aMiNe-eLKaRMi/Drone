@@ -15,6 +15,18 @@ export type AnalysisResult = {
   mode: AnalysisMode; image_quality: { level?: string; issues?: string[] }; overall_uncertainty: string;
   needs_human_review: boolean; summary_fr: string; analyzed_at: string; processing_ms: number;
   requests_count: number; prompt_tokens: number; completion_tokens: number; findings: Finding[]; disclaimer: string;
+  reference_match?: ReferenceMatch | null;
+};
+export type ReferenceMatch = {
+  match_status: "matched" | "reference_not_found" | "environment_changed" | "view_mismatch" | "metadata_missing" | "reference_unavailable";
+  point_id: string | null; reason_fr?: string; position_error_m?: number | null; orientation_error_deg?: number | null;
+  view_similarity?: number | null; reference_status?: string | null; reference_mission_id?: string | null;
+  reference_run_id?: string | null; reference_image?: string; reference_human_review_status?: string; reference_analysis_source?: string;
+};
+export const MATCH_LABEL: Record<ReferenceMatch["match_status"], string> = {
+  matched: "Point reconnu, vue compatible", reference_not_found: "Point absent de la base de référence",
+  environment_changed: "Environnement de simulation modifié", view_mismatch: "Cadrage incompatible avec la référence",
+  metadata_missing: "Métadonnées de pose manquantes", reference_unavailable: "Base de référence indisponible",
 };
 export type AiPhoto = {
   key: string; source: "run"; mission_id: string; run_id: string | null; name: string;
@@ -29,6 +41,8 @@ export type AiJob = {
 };
 export type AiStatus = {
   enabled: boolean; configured: boolean; provider: string; model: string; prompt_version: string; paused_reason: string;
+  provider_setting?: string; reference?: { available: boolean; points?: number; environment_version?: string; error?: string; file_sha256?: string };
+  providers?: { name: string; label: string; active: boolean }[];
   worker_running: boolean; mass_threshold: number;
   limits: { requests_per_minute: number; tokens_per_minute: number; daily_requests: number; daily_tokens?: number;
     estimated_tokens_per_request: number };

@@ -6,7 +6,7 @@ import { login } from "./saada-helpers";
 // pinned id existed only in the local production database (30 Nov 2026).
 let missionId = process.env.UI_MISSION_ID || "";
 
-const evidenceDir = "../docs/validation/audit_20261128";
+const evidenceDir = "test-results/evidence/audit_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 async function canvasShot(page: Page) {

@@ -219,7 +219,7 @@ export function AuthPage({
                   {error}
                 </div>
               )}
-              <button className="btn btn-primary auth-submit" disabled={busy}>
+              <button type="submit" className="btn btn-primary auth-submit" disabled={busy}>
                 {busy ? (
                   <LoaderCircle className="spin" size={18} />
                 ) : (

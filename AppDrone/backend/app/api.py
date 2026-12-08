@@ -2,7 +2,7 @@ from datetime import date
 from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from . import schemas as S
 from .access import (
     MODELS,
@@ -13,6 +13,7 @@ from .access import (
 from .config import settings
 from .database import get_db
 from .models import (
+    Zone,
     Apartment,
     Anomaly,
     AuditLog,
@@ -205,6 +206,19 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
     )
 
 
+CATALOG_EAGER = {
+    "apartments": lambda: (joinedload(Apartment.building).joinedload(Building.residence),),
+    "zones": lambda: (joinedload(Zone.building).joinedload(Building.residence),),
+    "buildings": lambda: (joinedload(Building.residence),),
+    "inspections": lambda: (joinedload(Inspection.building).joinedload(Building.residence),
+                            joinedload(Inspection.responsible), joinedload(Inspection.zone),
+                            selectinload(Inspection.apartments)),
+    "anomalies": lambda: (joinedload(Anomaly.inspection).joinedload(Inspection.building).joinedload(Building.residence),
+                          joinedload(Anomaly.zone), selectinload(Anomaly.apartments),
+                          selectinload(Anomaly.recipients)),
+}
+
+
 @router.get("/catalog")
 def catalog(user: User = Depends(current_user), db: Session = Depends(get_db)):
     result = {}
@@ -214,10 +228,10 @@ def catalog(user: User = Depends(current_user), db: Session = Depends(get_db)):
     elif user.role == "technician":
         kinds += ["inspections", "anomalies"]
     for kind in kinds:
-        result[kind] = [
-            serialize(db, kind, x, user)
-            for x in db.scalars(scoped_query(kind, user).limit(1000))
-        ]
+        query = scoped_query(kind, user).limit(1000)
+        if kind in CATALOG_EAGER:  # A-15: load the relations serialize() reads in a few queries, not one per row
+            query = query.options(*CATALOG_EAGER[kind]())
+        result[kind] = [serialize(db, kind, x, user) for x in db.scalars(query).unique()]
     if user.role != "client":
         result["staff"] = [
             user_data(x)

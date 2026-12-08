@@ -7,7 +7,6 @@ import {
   LoaderCircle,
   Save,
   ShieldCheck,
-  UserRound,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { api, patch, post, setToken } from "../api";
@@ -120,7 +119,7 @@ export function ProfilePage() {
                 onChange={(e) => setPhone(e.target.value)}
               />
             </label>
-            <button className="btn btn-primary" disabled={!!busy}>
+            <button type="submit" className="btn btn-primary" disabled={!!busy}>
               {busy === "profile" ? (
                 <LoaderCircle className="spin" size={17} />
               ) : (
@@ -171,7 +170,7 @@ export function ProfilePage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </label>
-            <button className="btn btn-secondary" disabled={!!busy}>
+            <button type="submit" className="btn btn-secondary" disabled={!!busy}>
               {busy === "password" ? (
                 <LoaderCircle className="spin" size={17} />
               ) : (

@@ -3,13 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   CalendarDays,
-  CalendarPlus,
-  Check,
   CheckCircle2,
   ChevronRight,
-  Circle,
   ClipboardCheck,
   Clock3,
   Home,
@@ -253,7 +249,7 @@ export function Dashboard() {
                 <h2 id="inspection-status-title">{admin ? "Inspections par drone" : "Mes inspections"}</h2>
                 <p>{admin ? "État des missions lancées depuis l’application." : "Les visites qui concernent vos logements."}</p>
               </div>
-              <Link to={`/app/${admin ? "inspections" : "inspections"}`} className="text-link">
+              <Link to="/app/inspections" className="text-link">
                 {admin ? "Préparer une inspection" : "Tout voir"} <ArrowRight size={16} />
               </Link>
             </div>

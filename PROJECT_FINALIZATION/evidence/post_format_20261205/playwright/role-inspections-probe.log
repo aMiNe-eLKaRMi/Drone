@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+ROLEPAGE yasmine@residia.demo ["Inspections"] errors= []
+  ✓  1 e2e/role-inspections-probe.spec.ts:4:3 › inspections page as yasmine@residia.demo (3.5s)
+ROLEPAGE amine@residia.demo ["Inspections"] errors= []
+  ✓  2 e2e/role-inspections-probe.spec.ts:4:3 › inspections page as amine@residia.demo (3.5s)
+
+  2 passed (7.6s)

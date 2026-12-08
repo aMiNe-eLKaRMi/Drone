@@ -1,6 +1,7 @@
 """Run 'before', restart the isolated E2E stack, then run 'after'. No auth tokens are saved."""
 
 import hashlib
+import os
 from io import BytesIO
 import json
 from pathlib import Path
@@ -25,7 +26,7 @@ def main(mode):
             time.sleep(1)
         login = client.post(
             "/auth/login",
-            json={"email": "admin@residia.demo", "password": "DemoResidia2026!"},
+            json={"email": "admin@residia.demo", "password": os.environ["DEMO_PASSWORD"]},  # from e2e.env, never hard-coded
         )
         login.raise_for_status()
         client.headers["Authorization"] = "Bearer " + login.json()["access_token"]

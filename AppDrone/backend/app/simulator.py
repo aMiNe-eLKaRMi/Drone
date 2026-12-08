@@ -24,6 +24,7 @@ from .database import get_db
 from .models import Anomaly, Apartment, Attachment, Building, ClientApartment, Inspection, Purchase, Residence, SimulatorMission, User, Zone, now
 from .security import administrator, current_user
 from .services import audit
+from .ai.service import queue_reference_analysis
 
 router = APIRouter(prefix="/saada", tags=["Résidence Saada"])
 from .nomenclature import building_label
@@ -594,6 +595,11 @@ def mission_status(mission_id:str,actor:User=Depends(administrator),db:Session=D
                     "attribution":(item.source_metadata or {}).get("attribution","ambiguous"),
                     "attribution_reason":(item.source_metadata or {}).get("attribution_reason"),
                     "status":item.status} for item in persisted]
+                try:
+                    result["reference_analysis"]=queue_reference_analysis(db,run["run_id"],actor)
+                except Exception as exc:  # the run import itself must not fail because of the lookup queue
+                    logger.exception("reference analysis queue failed run=%s",run.get("run_id"))
+                    result["reference_analysis"]={"queued":0,"reason":f"error:{type(exc).__name__}"}
                 imported.append(result)
             except HTTPException as exc:
                 imported.append({"run_id":run.get("run_id"),"import_error":exc.detail})
@@ -601,13 +607,19 @@ def mission_status(mission_id:str,actor:User=Depends(administrator),db:Session=D
         row.executor_status=snapshot;row.status=_terminal_run_state(snapshot)
         if row.status=="planned" and isinstance(snapshot.get("plan"),dict):
             row.plan=snapshot["plan"]
-        failed_runs=[run for run in snapshot.get("runs",[])
-            if (run.get("run_status") or {}).get("mission") in {"startup_failed","navigation_failed","runtime_failed"}
-            and run.get("first_error")]
-        if failed_runs:
+        failed_runs=_failed_runs(snapshot)
+        if row.status not in ACTIVE_ERROR_STATES:
+            # A finished, planned or running mission has no active error. Earlier failed sorties stay visible in
+            # the incident history returned below (never erased, never presented as the current state).
+            row.error=""
+        elif failed_runs and (failed_runs[-1].get("run_id")==((snapshot.get("runs") or [{}])[-1] or {}).get("run_id")
+                              or not snapshot.get("error")):
             failed_run=failed_runs[-1]
             row.error=(f"{failed_run.get('failure_stage','Démarrage')} : "
                        f"{failed_run['first_error']} (run {failed_run.get('run_id','inconnu')})")
+        elif snapshot.get("error"):
+            # A-04: cause recorded by the executor (refused next sortie, safety stop…).
+            row.error=str(snapshot["error"])[:1000]
         if row.status in {"finished","recovery_required"} and row.finished_at is None: row.finished_at=now()
         db.commit()
     except HTTPException:
@@ -615,14 +627,36 @@ def mission_status(mission_id:str,actor:User=Depends(administrator),db:Session=D
         snapshot["stale"]=True
     return {"mission_id":row.id,"scope":row.scope,"target_references":row.target_references,
         "plan":_compact_plan(row.plan),"status":row.status,"executor":_compact_executor(snapshot),"error":row.error,
-        "updated_at":row.updated_at.isoformat() if row.updated_at else None}
+        "incidents":_incidents(snapshot),"updated_at":row.updated_at.isoformat() if row.updated_at else None}
+
+
+ACTIVE_ERROR_STATES={"failed","recovery_required","plan_failed"}
+FAILED_RUN_STATES={"startup_failed","navigation_failed","runtime_failed"}
+
+
+def _failed_runs(snapshot:dict)->list[dict]:
+    return [run for run in (snapshot or {}).get("runs",[])
+            if (run.get("run_status") or {}).get("mission") in FAILED_RUN_STATES and run.get("first_error")]
+
+
+def _incidents(snapshot:dict)->list[dict]:
+    """Every failed sortie of the mission, kept as history whatever the final state."""
+    out=[]
+    for run in _failed_runs(snapshot):
+        status=run.get("run_status") or {}
+        landing=status.get("landing_result") or {}
+        out.append({"run_id":run.get("run_id"),"stage":run.get("failure_stage"),"error":run.get("first_error"),
+                    "mission":status.get("mission"),"landing":landing.get("status"),
+                    "horizontal_error_m":landing.get("horizontal_error_m")})
+    return out
 
 
 @router.get("/missions")
 def mission_history(actor:User=Depends(administrator),db:Session=Depends(get_db)):
     rows=db.scalars(select(SimulatorMission).order_by(SimulatorMission.created_at.desc()).limit(30)).all()
     return [{"mission_id":r.id,"scope":r.scope,"target_references":r.target_references,
-        "status":r.status,"error":r.error,"created_at":r.created_at.isoformat(),"executor":_compact_executor(r.executor_status,history=True),
+        "status":r.status,"error":r.error if r.status in ACTIVE_ERROR_STATES else "",
+        "incidents":len(_incidents(r.executor_status or {})),"created_at":r.created_at.isoformat(),"executor":_compact_executor(r.executor_status,history=True),
         "plan_summary":{"inspection_points":r.plan.get("inspection_points",0),"transit_segments":r.plan.get("transit_segments",0)}} for r in rows]
 
 

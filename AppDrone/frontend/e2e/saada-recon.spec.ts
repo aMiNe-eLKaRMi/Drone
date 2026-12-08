@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import path from "node:path";
 import { login, missionId, missionSnapshot } from "./saada-helpers";
 
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_campaign_20261127_soir";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_campaign_20261127_soir";
 
 test("reconnaissance état mission Saada", async ({ page }) => {
   await login(page);

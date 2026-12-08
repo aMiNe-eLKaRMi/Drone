@@ -4,7 +4,7 @@ import path from "node:path";
 
 test("Saada : le plan long répond sans 504 et ne lance pas le simulateur", async ({ page }) => {
   test.setTimeout(20 * 60 * 1000);
-  const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_plan_async";
+  const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_plan_async";
   fs.mkdirSync(evidence, { recursive: true });
   const password = process.env.E2E_ADMIN_PASSWORD;
   expect(password, "E2E_ADMIN_PASSWORD doit être fourni localement").toBeTruthy();

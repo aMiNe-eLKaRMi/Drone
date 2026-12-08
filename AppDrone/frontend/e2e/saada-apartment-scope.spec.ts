@@ -6,9 +6,8 @@ import { login, simulatorRoot } from "./saada-helpers";
 // Apartment selection plans only the selected units' own facade cells.
 // Everything is driven from the browser like an operator; each plan shown in
 // the UI is then checked against the executor's own plan.json (no flight).
-const evidenceDir = "../docs/validation/appartement_cible_20261129";
+const evidenceDir = "test-results/evidence/appartement_cible_20261129";
 fs.mkdirSync(evidenceDir, { recursive: true });
-const REF = "SAADA-PREVIEW-42-";
 
 async function planFor(page: Page, building: string | null, codes: string[], shot: string, buildingRefs: string[] = []) {
   await page.goto("/app/inspections");

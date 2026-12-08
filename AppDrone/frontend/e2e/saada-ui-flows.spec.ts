@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { login, sessionToken } from "./saada-helpers";
 
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_app_audit_20261128";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_app_audit_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 async function chooseScope(page: Page, title: string) {

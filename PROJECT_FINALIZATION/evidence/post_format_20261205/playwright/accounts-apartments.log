@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 e2e/accounts-apartments.spec.ts:18:1 › utilisateurs : création, modification, désactivation refusée côté serveur, réactivation (10.0s)
+  ✓  2 e2e/accounts-apartments.spec.ts:57:1 › client possédant plusieurs appartements Saada : association, accès et dissociation (3.5s)
+
+  2 passed (14.3s)

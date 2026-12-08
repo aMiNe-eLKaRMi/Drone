@@ -139,3 +139,7 @@ node_modules/
 
 # SonarScanner working directory
 .scannerwork/
+
+# Reference photo copies of the visual defect base (regenerable from the campaign runs); the JSON files stay versionable.
+data/reference_defects/images/
+data/reference_defects/inventory.json

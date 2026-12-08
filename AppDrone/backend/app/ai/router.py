@@ -46,9 +46,14 @@ def _result(r: AiAnalysisResult) -> dict:
             "requests_count": r.requests_count, "prompt_tokens": r.prompt_tokens,
             "completion_tokens": r.completion_tokens, "current": r.current,
             "findings": [_finding(f) for f in r.findings],
-            "disclaimer": ("Candidats proposés par un modèle de vision généraliste. L’incertitude est déclarée par "
-                           "le modèle, ce n’est pas une probabilité calibrée. Aucune anomalie n’est retenue sans "
-                           "validation humaine.")}
+            "reference_match": (r.image_quality or {}).get("reference_match"),
+            "disclaimer": (("Correspondance avec une référence préannotée de l’environnement simulé (analyse visuelle "
+                            "réalisée par Claude puis enregistrée dans image_defects.json). Ce n’est ni une détection "
+                            "IA en temps réel ni une vérité scientifique. Aucune anomalie n’est retenue sans "
+                            "validation humaine.") if r.provider == "reference" else
+                           ("Candidats proposés par un modèle de vision généraliste. L’incertitude est déclarée par "
+                            "le modèle, ce n’est pas une probabilité calibrée. Aucune anomalie n’est retenue sans "
+                            "validation humaine."))}
 
 
 def _current_results(db: Session) -> dict[str, AiAnalysisResult]:
@@ -79,7 +84,15 @@ def status(actor: User = Depends(administrator), db: Session = Depends(get_db)):
     usage = db.get(AiProviderUsage, (eng.provider.name, utcnow().date()))
     latest = _latest_tasks(db)
     return {
-        "enabled": settings.ai_analysis_enabled, "configured": bool(settings.groq_api_key.get_secret_value()),
+        "enabled": settings.ai_analysis_enabled if eng.provider.name != "reference" else True,
+        "configured": (eng.provider.status().get("available", False) if eng.provider.name == "reference"
+                       else bool(settings.groq_api_key.get_secret_value())),
+        "provider_setting": settings.ai_provider,
+        "reference": eng.provider.status() if eng.provider.name == "reference" else None,
+        "providers": [{"name": "reference", "active": settings.ai_provider == "reference",
+                       "label": "Base de référence visuelle préannotée (simulation)"},
+                      {"name": "groq", "active": settings.ai_provider == "groq", "label": "Groq (facultatif)"},
+                      {"name": "yolo", "active": False, "label": "YOLO (conservé, désactivé)"}],
         "provider": eng.provider.name, "model": eng.provider.model, "prompt_version": prompt.PROMPT_VERSION,
         "preprocess_version": imaging.PREPROCESS_VERSION, "paused_reason": eng.paused_reason,
         "worker_running": bool(eng._threads), "mass_threshold": settings.ai_mass_analysis_threshold,
@@ -166,6 +179,25 @@ def photo_image(key: str = Query(max_length=300), thumbnail: bool = False, actor
                                                             "X-Image-SHA256": sha})
 
 
+@router.get("/reference/image")
+def reference_image(point_id: str = Query(pattern=r"^[A-Za-z0-9_.-]{3,80}$"), actor: User = Depends(administrator)):
+    """Reference photo of a permanent inspection point (read-only reference directory)."""
+    eng = engine()
+    if eng.provider.name != "reference":
+        raise HTTPException(409, "Le fournisseur actif n’utilise pas de base de référence.")
+    try:
+        ref, _digest = eng.provider._load()
+        point = ref.points.get(point_id)
+        if point is None:
+            raise HTTPException(404, "Point absent de la base de référence.")
+        path = eng.provider.reference_image_path(point)
+        data = path.read_bytes()
+    except (OSError, ValueError):
+        raise HTTPException(404, "Photo de référence indisponible.") from None
+    return Response(data, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600",
+                                                            "X-Image-SHA256": point.reference_sha256})
+
+
 def _selection(body: JobCreate, db: Session) -> list[dict]:
     every = photos.all_photos()
     if body.scope == "photos":
@@ -190,16 +222,28 @@ def _selection(body: JobCreate, db: Session) -> list[dict]:
     return items
 
 
+def provider_ready(eng) -> None:
+    """409 with the reason when the active provider cannot run a job."""
+    if settings.ai_provider == "yolo":
+        raise HTTPException(409, "YOLO est conservé mais désactivé : aucune intégration active (AI_PROVIDER=yolo).")
+    if eng.provider.name == "reference":
+        state = eng.provider.status()
+        if not state.get("available"):
+            raise HTTPException(409, f"Base de référence indisponible : {state.get('error')}.")
+        return
+    if not settings.ai_analysis_enabled:
+        raise HTTPException(409, "L’analyse intelligente est désactivée (AI_ANALYSIS_ENABLED).")
+    if not settings.groq_api_key.get_secret_value():
+        raise HTTPException(409, "Aucune clé de fournisseur configurée côté serveur (GROQ_API_KEY).")
+
+
 @router.post("/jobs", status_code=201)
 def create_job(body: JobCreate, actor: User = Depends(administrator), db: Session = Depends(get_db)):
     if body.idempotency_key:
         existing = db.scalar(select(AiAnalysisJob).where(AiAnalysisJob.idempotency_key == body.idempotency_key))
         if existing:
             return _job(db, existing) | {"idempotent_replay": True}
-    if not settings.ai_analysis_enabled:
-        raise HTTPException(409, "L’analyse intelligente est désactivée (AI_ANALYSIS_ENABLED).")
-    if not settings.groq_api_key.get_secret_value():
-        raise HTTPException(409, "Aucune clé de fournisseur configurée côté serveur (GROQ_API_KEY).")
+    provider_ready(engine())
     items = _selection(body, db)
     active = set(db.scalars(select(AiAnalysisTask.photo_key).where(
         AiAnalysisTask.status.in_(ACTIVE), AiAnalysisTask.mode == body.mode)))
@@ -207,7 +251,8 @@ def create_job(body: JobCreate, actor: User = Depends(administrator), db: Sessio
     if not todo:
         raise HTTPException(409, "Toutes les photos sélectionnées sont déjà en file d’attente (ou aucune photo).")
     low, high = REQUESTS_PER_PHOTO[body.mode]
-    if len(todo) > settings.ai_mass_analysis_threshold and not body.confirm_mass:
+    external = engine().provider.name != "reference"  # the reference lookup sends nothing outside
+    if external and len(todo) > settings.ai_mass_analysis_threshold and not body.confirm_mass:
         raise HTTPException(409, {"code": "confirmation_required", "photos": len(todo),
                                   "estimated_requests": [low * len(todo), high * len(todo)],
                                   "message": (f"{len(todo)} photos ({low * len(todo)} à {high * len(todo)} requêtes). "

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_3d_viewer_20261113";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_3d_viewer_20261113";
 const missionId = process.env.SAADA_EXISTING_MISSION_ID || "7515bcec-a99b-4703-ac98-e1f17f720c8d";
 
 test("Saada : modèle 3D, marqueurs et caméra indépendante sur grand et petit écran", async ({ page }) => {

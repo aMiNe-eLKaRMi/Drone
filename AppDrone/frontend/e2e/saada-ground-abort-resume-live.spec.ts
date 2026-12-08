@@ -6,7 +6,7 @@ const missionId = "c880868e-7eb0-4d77-8a2b-c7fb931100ed";
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
 const missionDir = path.join(simulatorRoot, "rosbags/app_missions", missionId);
 const checkpointPath = path.join(missionDir, "checkpoint.json");
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_ground_abort_resume_20261126";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_ground_abort_resume_20261126";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 function envValue(name: string) {
@@ -68,7 +68,7 @@ test("reprise après échec au sol depuis AppDrone, photo durable et deux retour
   const retryBody = await retryResponse.json();
   console.log(`SAFE_RETRY_HTTP=${retryResponse.status()} mission=${missionId} state=${retryBody.status}`);
 
-  let priorRunIds = new Set<string>(before.sorties.map((item: any) => item.run_id).filter(Boolean));
+  const priorRunIds = new Set<string>(before.sorties.map((item: any) => item.run_id).filter(Boolean));
   state = await snapshot(page);
   for (const run of state.body.executor?.runs || []) priorRunIds.add(run.run_id);
   let firstRun: any;
@@ -96,7 +96,7 @@ test("reprise après échec au sol depuis AppDrone, photo durable et deux retour
     try { const value=JSON.parse(fs.readFileSync(firstStatusPath, "utf8")); return value.landing_result?.status || ""; }
     catch { return ""; }
   }, { timeout: 40 * 60_000, intervals: [3_000, 8_000] }).toBe("landed_on_H");
-  let firstStatus = JSON.parse(fs.readFileSync(firstStatusPath, "utf8"));
+  const firstStatus = JSON.parse(fs.readFileSync(firstStatusPath, "utf8"));
   expect(firstStatus.landing_result.horizontal_error_m).toBeLessThan(0.5);
   console.log(`FIRST_RETURN run=${firstRun.run_id} reason=${firstStatus.stop_reason} battery=${firstStatus.battery_percent} h_error_m=${firstStatus.landing_result.horizontal_error_m} export=${firstStatus.export}`);
 

@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 e2e/business-v2.spec.ts:59:1 › technicien : zone commune sans appartement affecté, soumission, validation et publication (3.7s)
+  ✓  2 e2e/business-v2.spec.ts:155:1 › rendez-vous confirmé, confidentialité d’une note et reprise client motivée (5.9s)
+  ✓  3 e2e/business-v2.spec.ts:303:1 › mobile : bien prérempli, validation sans perte et envoi unique avec photo (1.7s)
+
+  3 passed (11.9s)

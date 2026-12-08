@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+EXPIRED_UI résidia. L’immobilier, dans la durée. Chaque adresse mérite toute votre attention. Un espace commun pour suivre vos biens, entretenir la confiance et voir plus loin. GESTION IMMOBILIÈRE & MAINTENANCE 
+  ✓  1 e2e/session-security.spec.ts:17:1 › session expirée côté serveur : retour à la connexion (683ms)
+  ✓  2 e2e/session-security.spec.ts:27:1 › déconnexion : l'ancien jeton est refusé par le serveur (571ms)
+RATE_LIMIT_UI Trop de tentatives. Réessayez dans 15 minutes.
+  ✓  3 e2e/session-security.spec.ts:37:1 › limitation des essais de connexion : message après 10 échecs (2.3s)
+
+  3 passed (4.1s)

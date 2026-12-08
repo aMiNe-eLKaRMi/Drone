@@ -102,6 +102,9 @@ def build_pdf(db, report, viewer):
         if a.get("source") == "simulator_yolo":
             story.append(p("Origine : détection automatique (YOLO) lors d’une inspection par drone ; "
                            "état et logements fixés par revue humaine d’un administrateur."))
+        elif a.get("source") == "ai_reference":
+            story.append(p("Origine : correspondance avec une référence visuelle préannotée de l’environnement simulé "
+                           "(photographie du drone) ; constat validé par un administrateur."))
         elif a.get("source") == "ai_groq":
             story.append(p("Origine : analyse post-vol d’une photographie du drone par un modèle de vision (Groq) ; "
                            "constat validé par un administrateur."))

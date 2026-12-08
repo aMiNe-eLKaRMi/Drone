@@ -268,3 +268,16 @@ class ResourcePreflightRefusalTest(unittest.TestCase):
                 self.assertFalse(executor.safe_preflight_refusal({"id": mid}, {"runs": [{"run_id": "r"}]}))
                 (mission / "executor.log").write_text("Ressources insuffisantes avant la sortie 1; aucun décollage; checkpoint inchangé\n")
                 self.assertTrue(executor.safe_preflight_refusal({"id": mid}, {"runs": []}))
+
+    def test_missing_host_command_before_any_run_releases_the_queue(self):
+        # 5 Dec 2026: tmux absent after a reinstall; the launcher exits before any simulator start.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); mid = "8ea9d2c6-2c95-454a-85bd-578fa8efbc66"
+            mission = root / "rosbags" / "app_missions" / mid
+            mission.mkdir(parents=True)
+            (mission / "executor.log").write_text("[RENDER] UAS_GZ_RENDERER=software\nCommande manquante : tmux\n")
+            with patch.object(executor, "ROOT", root):
+                self.assertTrue(executor.safe_preflight_refusal({"id": mid}, {"runs": []}))
+                self.assertFalse(executor.safe_preflight_refusal({"id": mid}, {"runs": [{"run_id": "r"}]}))
+                (mission / "live.json").write_text('{"armed": true}')
+                self.assertFalse(executor.safe_preflight_refusal({"id": mid}, {"runs": []}))

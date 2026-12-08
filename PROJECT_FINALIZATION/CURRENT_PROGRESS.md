@@ -1,5 +1,30 @@
 # CURRENT PROGRESS — point de reprise
 
+## 8 déc. 2026, 15 h — MASTER FINAL MISSION terminée
+Toutes les sections ont été traitées. Statuts et preuves : `MASTER_TASKS.md` (tableau « Phase finale ») et `FINAL_VALIDATION_MATRIX.md`. Reprise : `HANDOVER_NEXT_SESSION.md`.
+
+Résumé :
+- vols de validation appartement et B12 (112 points, 2 sorties) posés sur le H ;
+- 81,3 % de correspondance de référence ;
+- vidéos validées dans Chromium ;
+- Playwright à 0 problème sur 8081 et 8080 ;
+- suites de tests vertes ;
+- SonarQube : Quality Gates PASSED ;
+- sauvegarde restaurable ;
+- prod déployée.
+
+Partiels :
+- sortie 13 non observée en vol ;
+- GPU ;
+- sauvegarde hors disque ;
+- couverture Sonar du simulateur.
+
+Bloqué : mot de passe PostgreSQL de production. Pas de commit.
+
+---
+
+# CURRENT PROGRESS — point de reprise
+
 ## SESSION DU 4 DÉC. 2026 (mission « Groq, retrait de YOLO, nettoyage ») — état
 
 ### Mise à jour 4 déc., ~16:00 UTC (reprise « finalisation »)

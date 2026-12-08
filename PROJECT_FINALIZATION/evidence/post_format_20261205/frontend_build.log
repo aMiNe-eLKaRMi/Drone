@@ -1,0 +1,19 @@
+
+> residia-maintenance@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1623 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.67 kB │ gzip:   0.40 kB
+dist/assets/index-AL--Rw_F.css               81.40 kB │ gzip:  17.91 kB
+dist/assets/SaadaModelViewer-BFcREUQf.js     83.50 kB │ gzip:  25.45 kB
+dist/assets/index-BkkHgdc-.js             1,096.78 kB │ gzip: 300.69 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.00s

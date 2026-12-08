@@ -41,6 +41,20 @@ docker run --rm -v px4_build:/v -v /mnt/d/sauvegarde_drone:/out alpine tar czf /
 
 Vérifier les noms exacts des volumes avec `docker volume ls`. Sans `residia_prod.dump` et les fichiers téléversés, **les données de l'application sont perdues**.
 
+### Leçons de la restauration du 5 au 7 décembre 2026 (à appliquer la prochaine fois)
+
+Ces éléments **n'avaient pas été copiés** et ont été perdus ou reconstruits (voir `REMAINING_ISSUES.md`, RI-03 et RI-04) :
+- `docker save` de `uas/sim_stack:latest` et le volume PX4, aujourd'hui `autonomous-drone-inspection_px4_build` (vérifier le nom avec `docker volume ls`) ;
+- l'archive à jour du volume `residia_uploads_data`. Seule celle du 29 nov. existait : 1 905 photos ont été perdues ;
+- `Autonomous-Drone-Inspection/rosbags/app_missions/` (état de l'exécuteur), `ai_eval_*` et `preserved_user_runs_*` ;
+- `ai_evaluation/datasets/` ;
+- `evidence/ai_benchmark/usage.db`.
+
+Après la réinstallation, en plus des prérequis listés plus bas :
+- activer l'intégration WSL de Docker Desktop pour la distribution, puis ajouter l'utilisateur au groupe `docker` ;
+- installer sur l'hôte `git-lfs`, `tmux`, `ffmpeg-free`, `nodejs22` et `python3.12`. Pour Playwright, installer aussi `nss`, `nspr` et les autres bibliothèques nécessaires à Chromium ;
+- si le dépôt est cloné dans `Project/Drone/`, recréer les liens `Project/{AppDrone,Autonomous-Drone-Inspection,PROJECT_FINALIZATION,ai_evaluation}` vers `Drone/…`.
+
 ### Clés à retrouver (non sauvegardées en clair)
 - **GROQ_API_KEY** : sur console.groq.com (offre gratuite). Ne jamais la mettre dans Git.
 - **SONAR_TOKEN** : à régénérer dans SonarQube (http://localhost:9000) après sa réinstallation.

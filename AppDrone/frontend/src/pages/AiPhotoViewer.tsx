@@ -4,7 +4,7 @@ import { api, post } from "../api";
 import {
   boxFromDrag, boxStyle, CLASS_COLOR, CLASS_LABEL, DEFECT_CLASSES, MODE_LABEL, photoTitle, reviewLabel,
   stateLabel, stateTone, uncertaintyLabel, type AiPhoto, type AnalysisMode, type AnalysisResult, type BBox,
-  type DefectClass, type Finding,
+  type DefectClass, type Finding, MATCH_LABEL, type ReferenceMatch,
 } from "../ai";
 import { useAuthImage } from "../useAuthImage";
 
@@ -19,6 +19,29 @@ export function Annotations({ findings, visible, activeId }: { findings: Finding
 }
 
 type Draw = { findingId: number | "new"; start?: { x: number; y: number }; box?: BBox };
+
+function ReferencePanel({ match }: { match: ReferenceMatch }) {
+  const ok = match.match_status === "matched";
+  const image = useAuthImage(match.point_id && match.reference_image ? `/ai/reference/image?point_id=${encodeURIComponent(match.point_id)}` : null);
+  return <section className="ai-reference" aria-label="Correspondance avec la référence">
+    <h3>Correspondance de référence (simulation)</h3>
+    <p className={`ai-pill ai-pill-${ok ? "success" : "warning"}`}>{MATCH_LABEL[match.match_status] ?? match.match_status}</p>
+    <dl className="ai-meta">
+      <dt>Point permanent</dt><dd>{match.point_id ?? "non identifié"}</dd>
+      {match.position_error_m != null && <><dt>Écart de position</dt><dd>{match.position_error_m.toFixed(2)} m</dd></>}
+      {match.orientation_error_deg != null && <><dt>Écart d’orientation</dt><dd>{match.orientation_error_deg.toFixed(1)}°</dd></>}
+      {match.view_similarity != null && <><dt>Similarité de vue</dt><dd>{match.view_similarity.toFixed(2)} (contrôle du cadrage uniquement)</dd></>}
+      {match.reference_mission_id && <><dt>Mission de référence</dt><dd>{match.reference_mission_id.slice(0, 8)} · {match.reference_run_id}</dd></>}
+      <dt>Source</dt><dd>{match.reference_analysis_source === "human_review"
+        ? "Référence préannotée de simulation (classe retenue après vérification humaine du propriétaire ; nature physique non confirmée) — ni YOLO, ni IA en temps réel"
+        : "Référence préannotée de simulation (examen visuel Claude) — ni YOLO, ni IA en temps réel"}</dd>
+    </dl>
+    {match.reason_fr && <p className="muted ai-small">{match.reason_fr}</p>}
+    {match.point_id && match.reference_image && (image.url
+      ? <figure className="ai-reference-figure"><img src={image.url} alt={`Photo de référence du point ${match.point_id}`} /><figcaption>Photo de référence</figcaption></figure>
+      : image.error ? <p className="muted ai-small">Photo de référence indisponible.</p> : null)}
+  </section>;
+}
 
 export function AiPhotoViewer({ photo, onClose, onChanged }: { photo: AiPhoto; onClose: () => void; onChanged: () => void }) {
   const image = useAuthImage(`/ai/photos/image?key=${encodeURIComponent(photo.key)}`);
@@ -104,14 +127,15 @@ export function AiPhotoViewer({ photo, onClose, onChanged }: { photo: AiPhoto; o
         </> : <>
           <div className="ai-result-head">
             <span className={`ai-pill ai-pill-${stateTone(result.status)}`}>{stateLabel(result.status)}</span>
-            <small>{result.model} · {result.mode} · prompt {result.prompt_version}</small>
+            <small>{result.provider === "reference" ? `référence · ${result.model}` : `${result.model} · ${result.mode} · prompt ${result.prompt_version}`}</small>
           </div>
           {result.summary_fr && <p>{result.summary_fr}</p>}
           <dl className="ai-meta">
             <dt>Qualité</dt><dd>{result.image_quality.level ?? "?"}{result.image_quality.issues?.length ? ` (${result.image_quality.issues.join(", ")})` : ""}</dd>
-            <dt>Incertitude</dt><dd>{uncertaintyLabel(result.overall_uncertainty)} (déclarée par le modèle)</dd>
+            <dt>Incertitude</dt><dd>{uncertaintyLabel(result.overall_uncertainty)} ({result.provider === "reference" ? "certitude de l’annotation de référence" : "déclarée par le modèle"})</dd>
             <dt>Analyse</dt><dd>{new Date(result.analyzed_at).toLocaleString("fr-FR")} · {result.requests_count} requête(s) · {(result.processing_ms / 1000).toFixed(1)} s</dd>
           </dl>
+          {result.reference_match && <ReferencePanel match={result.reference_match} />}
           <p className="ai-disclaimer">{result.disclaimer}</p>
           <h3>Constats ({result.findings.length})</h3>
           {!result.findings.length && <p className="muted">Aucun défaut visible signalé.</p>}
@@ -142,7 +166,7 @@ export function AiPhotoViewer({ photo, onClose, onChanged }: { photo: AiPhoto; o
             <label>Classe<select value={manual.class_name} onChange={(e) => setManual({ ...manual, class_name: e.target.value as DefectClass })}>{DEFECT_CLASSES.map((c) => <option key={c} value={c}>{CLASS_LABEL[c]}</option>)}</select></label>
             <label>Description<textarea required minLength={3} maxLength={600} value={manual.description_fr} onChange={(e) => setManual({ ...manual, description_fr: e.target.value })} /></label>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setDraw({ findingId: "new" })}><Square size={15} /> {draw?.findingId === "new" && draw.box ? "Zone tracée ✓" : "Tracer la zone (facultatif)"}</button>
-            <div className="ai-finding-actions"><button className="btn btn-primary btn-sm" disabled={busy}>Ajouter</button><button type="button" className="btn btn-secondary btn-sm" onClick={() => { setManual(null); setDraw(null); }}>Annuler</button></div>
+            <div className="ai-finding-actions"><button type="submit" className="btn btn-primary btn-sm" disabled={busy}>Ajouter</button><button type="button" className="btn btn-secondary btn-sm" onClick={() => { setManual(null); setDraw(null); }}>Annuler</button></div>
           </form> : <button className="btn btn-secondary btn-sm" onClick={() => setManual({ class_name: "crack", description_fr: "" })}><Plus size={15} /> Ajouter une anomalie manuellement</button>}
         </>}
         <div className="ai-reanalyze">

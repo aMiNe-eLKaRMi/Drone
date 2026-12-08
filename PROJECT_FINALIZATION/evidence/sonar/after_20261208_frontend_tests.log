@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/amine/Project/Drone/AppDrone/frontend
+      Coverage enabled with v8
+
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  14:30:20
+   Duration  1.61s (transform 544ms, setup 0ms, import 1.03s, tests 813ms, environment 454ms)
+

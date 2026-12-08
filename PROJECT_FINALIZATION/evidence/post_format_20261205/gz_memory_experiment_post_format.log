@@ -1,0 +1,10 @@
+61 MiB
+SAMPLE gpu_d3d12_4hz t=60s rss=2354MB
+SAMPLE gpu_d3d12_4hz t=120s rss=2671MB
+SAMPLE gpu_d3d12_4hz t=180s rss=3035MB
+RESULT gpu_d3d12_4hz rate=4 1280x720 subscribe=yes env=[]: 1998 -> 3035 MB over 180 s (345 MB/min); rgb_frames_10s=39 cpu_cores=0.47
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="x500_depth"]/link[@name="rgbd_camera_link"]/sensor[@name="rgbd_camera"]/camera/anti_aliasing:/tmp/gzmem_models_gpu_d3d12_4hz/x500_depth/model.sdf:L32]: XML Element[anti_aliasing], child of element[camera], not defined in SDF. Copying[anti_aliasing] as children of [camera].
+SAMPLE soft_llvmpipe_4hz t=60s rss=3292MB
+SAMPLE soft_llvmpipe_4hz t=120s rss=3292MB
+SAMPLE soft_llvmpipe_4hz t=180s rss=3292MB
+RESULT soft_llvmpipe_4hz rate=4 1280x720 subscribe=yes env=[LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe]: 3292 -> 3292 MB over 180 s (0 MB/min); rgb_frames_10s=40 cpu_cores=1.94

@@ -13,14 +13,14 @@ from . import nomenclature  # noqa: F401 — registers automatic code assignment
 from .config import settings
 from .database import SessionLocal
 from .ai import router as ai_router
-from .ai.service import engine as ai_engine
+from .ai.service import engine as ai_engine, worker_enabled
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # The worker runs only when the analysis is enabled and a key is present;
     # tests drive the engine synchronously instead.
-    worker = settings.ai_analysis_enabled and bool(settings.groq_api_key.get_secret_value())
+    worker = worker_enabled()
     if worker:
         ai_engine().start()
     yield

@@ -6,7 +6,7 @@ const missionId = process.env.SAADA_RECOVERY_MISSION_ID || "451c830f-8ec5-4102-8
 const oldRunId = "full_inspection_20261117_175650_58759";
 const simulatorRoot = process.env.SIMULATOR_ROOT || "/home/amine/Project/Autonomous-Drone-Inspection";
 const checkpointPath = path.join(simulatorRoot, "rosbags/app_missions", missionId, "checkpoint.json");
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_b13_sitl_recovery_20261118";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_b13_sitl_recovery_20261118";
 fs.mkdirSync(evidence, { recursive: true });
 
 async function missionSnapshot(page: Page) {

@@ -247,8 +247,8 @@ class Anomaly(ProblemTracking, Record, Base):
               postgresql_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL"),
               sqlite_where=text("source = 'simulator_yolo' AND external_reference IS NOT NULL")),
         Index("uq_ai_finding_anomaly", "external_reference", unique=True,
-              postgresql_where=text("source = 'ai_groq' AND external_reference IS NOT NULL"),
-              sqlite_where=text("source = 'ai_groq' AND external_reference IS NOT NULL")),
+              postgresql_where=text("source IN ('ai_groq', 'ai_reference') AND external_reference IS NOT NULL"),
+              sqlite_where=text("source IN ('ai_groq', 'ai_reference') AND external_reference IS NOT NULL")),
         CheckConstraint(
             "severity in ('low','medium','high','critical')", name="anomaly_severity"
         ),

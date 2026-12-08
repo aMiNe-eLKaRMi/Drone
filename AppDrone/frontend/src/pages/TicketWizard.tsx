@@ -352,7 +352,7 @@ export function TicketWizard({
                 Retour
               </button>
             )}
-            <button className="btn btn-primary" disabled={busy}>
+            <button type="submit" className="btn btn-primary" disabled={busy}>
               {busy ? (
                 <LoaderCircle size={16} className="spin" />
               ) : step === 4 ? (

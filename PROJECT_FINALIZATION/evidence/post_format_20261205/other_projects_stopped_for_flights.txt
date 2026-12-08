@@ -1,0 +1,12 @@
+hadoop-pig-docker-hiveserver2-1
+hadoop-pig-docker-pig-1
+hadoop-pig-docker-hive-metastore-1
+hadoop-pig-docker-datanode-1
+hadoop-pig-docker-namenode-1
+flight-analytics-web-1
+flight-analytics-api-1
+flight-analytics-streaming-1
+hadoop-pig-docker-hive-postgres-1
+hadoop-pig-docker-historyserver-1
+hadoop-pig-docker-nodemanager-1
+hadoop-pig-docker-resourcemanager-1

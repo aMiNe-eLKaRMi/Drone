@@ -7,7 +7,7 @@ import { apiSnapshot, login, missionId, missionSnapshot, readCheckpoint, session
 // follow N consecutive sorties to a terminal verdict each. A failed sortie
 // ends the test with its diagnostic instead of waiting for a return that
 // cannot happen.
-const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_campaign_20261127_soir";
+const evidenceDir = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_campaign_20261127_soir";
 const sorties = Number(process.env.SAADA_SORTIES || "2");
 const journal = path.join(evidenceDir, "sorties.jsonl");
 fs.mkdirSync(evidenceDir, { recursive: true });
@@ -20,7 +20,7 @@ function navigationFacts(runPath: string) {
   let log = "";
   try { log = fs.readFileSync(path.join(hostPath(runPath), "navigation.log"), "utf8"); } catch { /* absent */ }
   const trigger = log.match(/\[RETURN_TRIGGER\] (\{.*\})/);
-  let returnTrigger: any = null;
+  let returnTrigger: any;
   try { returnTrigger = trigger ? JSON.parse(trigger[1]) : null; } catch { returnTrigger = trigger?.[1]; }
   const plans = [...log.matchAll(/\[RETURN_ROUTE_PLAN\] (\{.*\})/g)].map(m => { try { return JSON.parse(m[1]).strategy; } catch { return "?"; } });
   const escapes = (log.match(/\[ENVELOPE_ESCAPE\]/g) || []).length;

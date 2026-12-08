@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import path from "node:path";
 import { login, sessionToken } from "./saada-helpers";
-const evidenceDir = "../docs/validation/saada_app_audit_20261128";
+const evidenceDir = "test-results/evidence/saada_app_audit_20261128";
 const missionId = process.env.STOP_MISSION_ID!;
 test("vol actif : première photo, suivi 3D, arrêt visible et retour au H", async ({ page }) => {
   test.setTimeout(60 * 60_000);

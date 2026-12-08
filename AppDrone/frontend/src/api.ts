@@ -30,6 +30,7 @@ export async function api<T = any>(
       throw error;
     throw new Error(
       "Le serveur est indisponible. Vérifiez votre connexion et réessayez.",
+      { cause: error },
     );
   }
   if (!response.ok) {

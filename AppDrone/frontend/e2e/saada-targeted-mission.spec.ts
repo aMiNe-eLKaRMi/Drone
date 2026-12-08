@@ -5,7 +5,7 @@ import { login, sessionToken } from "./saada-helpers";
 
 // Full targeted mission from the browser: plan one apartment, launch, then a
 // terminal verdict from the archived run status (an HTTP 2xx is not proof).
-const evidenceDir = "../docs/validation/audit_20261128";
+const evidenceDir = "test-results/evidence/audit_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
 const apartment = process.env.TARGET_APARTMENT || "SAADA-PREVIEW-42-B08-E02-A03";
 const stopAfterPhoto = process.env.STOP_AFTER_PHOTO === "1";

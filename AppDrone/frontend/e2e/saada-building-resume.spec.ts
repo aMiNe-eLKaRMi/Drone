@@ -8,7 +8,7 @@ import { login, sessionToken, simulatorRoot } from "./saada-helpers";
 // sorties; landing evidence from each run status (never an HTTP 200).
 let missionId = process.env.RESUME_MISSION_ID || "";
 const planBuilding = process.env.PLAN_BUILDING || "";   // e.g. "Bâtiment L": plan + launch from the UI
-const evidenceDir = process.env.RESUME_EVIDENCE_DIR || "../docs/validation/dernieres_simulations_20261129";
+const evidenceDir = process.env.RESUME_EVIDENCE_DIR || "test-results/evidence/dernieres_simulations_20261129";
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 function checkpoint() {

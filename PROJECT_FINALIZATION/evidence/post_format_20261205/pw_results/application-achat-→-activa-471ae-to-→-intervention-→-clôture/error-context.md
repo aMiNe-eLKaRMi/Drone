@@ -1,0 +1,291 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: application.spec.ts >> achat → activation → signalement avec photo → intervention → clôture
+- Location: e2e/application.spec.ts:93:1
+
+# Error details
+
+```
+Test timeout of 45000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f1e3]:
+  - complementary [ref=f1e4]:
+    - link "résidia." [ref=f1e5] [cursor=pointer]:
+      - /url: /app
+    - generic [ref=f1e19]:
+      - text: Résidia Immobilier
+      - generic [ref=f1e20]: Administrateur
+    - navigation [ref=f1e23]:
+      - link "Tableau de bord" [ref=f1e24] [cursor=pointer]:
+        - /url: /app
+      - generic [ref=f1e31]:
+        - generic [ref=f1e32]: RÉSIDENCE
+        - link "Résidence Saada" [ref=f1e33] [cursor=pointer]:
+          - /url: /app/saada
+      - generic [ref=f1e39]:
+        - generic [ref=f1e40]: INSPECTIONS & RÉSULTATS
+        - link "Inspections" [ref=f1e41] [cursor=pointer]:
+          - /url: /app/inspections
+        - link "Inspections terrain" [ref=f1e46] [cursor=pointer]:
+          - /url: /app/inspections-terrain
+        - link "Analyse intelligente" [ref=f1e51] [cursor=pointer]:
+          - /url: /app/analyse-ia
+        - link "Anomalies" [ref=f1e65] [cursor=pointer]:
+          - /url: /app/anomalies
+        - link "Rapports" [ref=f1e71] [cursor=pointer]:
+          - /url: /app/reports
+      - generic [ref=f1e77]:
+        - generic [ref=f1e78]: CLIENTS & INTERVENTIONS
+        - link "Clients" [ref=f1e79] [cursor=pointer]:
+          - /url: /app/clients
+        - link "Techniciens" [ref=f1e86] [cursor=pointer]:
+          - /url: /app/technicians
+        - link "Interventions" [ref=f1e90] [cursor=pointer]:
+          - /url: /app/interventions
+      - generic [ref=f1e94]:
+        - generic [ref=f1e95]: MON ESPACE
+        - link "Journal d’activité" [ref=f1e96] [cursor=pointer]:
+          - /url: /app/audit
+        - link "Mon profil" [ref=f1e100] [cursor=pointer]:
+          - /url: /app/profil
+    - generic [ref=f1e105]:
+      - generic [ref=f1e106]:
+        - paragraph [ref=f1e110]:
+          - text: Un patrimoine suivi.
+          - strong [ref=f1e111]: Une confiance durable.
+        - generic [ref=f1e112]: À vos côtés, chaque jour.
+      - button "LB Lina Benali Administrateur" [ref=f1e113] [cursor=pointer]:
+        - generic [ref=f1e114]: LB
+        - generic [ref=f1e115]:
+          - strong [ref=f1e116]: Lina Benali
+          - generic [ref=f1e117]: Administrateur
+      - button "Se déconnecter" [ref=f1e121] [cursor=pointer]
+  - generic [ref=f1e125]:
+    - banner [ref=f1e126]:
+      - generic [ref=f1e127]:
+        - generic [ref=f1e128]: Espace administrateur
+        - generic [ref=f1e129]: /
+        - strong [ref=f1e130]: Achats & propriétaires
+      - generic [ref=f1e131]:
+        - generic [ref=f1e132]:
+          - textbox "Rechercher un bien ou une intervention" [ref=f1e136]:
+            - /placeholder: Rechercher un bien…
+          - generic [ref=f1e137]: ↵
+        - link "2 notifications non lues" [ref=f1e138] [cursor=pointer]:
+          - /url: /app/notifications
+        - link "LB" [ref=f1e144] [cursor=pointer]:
+          - /url: /app/profil
+    - main [ref=f1e145]:
+      - generic [ref=f1e146]:
+        - generic [ref=f1e147]:
+          - generic [ref=f1e148]: PATRIMOINE
+          - heading "Achats & propriétaires" [level=1] [ref=f1e149]
+          - paragraph [ref=f1e150]: Enregistrez les achats et conservez l’historique des propriétaires.
+        - button "Enregistrer un achat" [ref=f1e152] [cursor=pointer]
+      - generic [ref=f1e154]:
+        - generic [ref=f1e155]:
+          - generic [ref=f1e156]:
+            - strong [ref=f1e157]: "12"
+            - text: élément(s)
+          - textbox "Rechercher dans cette liste" [ref=f1e163]:
+            - /placeholder: Rechercher…
+        - table [ref=f1e165]:
+          - rowgroup [ref=f1e166]:
+            - row [ref=f1e167]:
+              - columnheader "RÉFÉRENCE DE L’ACHAT" [ref=f1e168]
+              - columnheader "DATE D’ACHAT" [ref=f1e169]
+              - columnheader "ÉTAT" [ref=f1e170]
+              - columnheader [ref=f1e171]
+          - rowgroup [ref=f1e172]:
+            - row [ref=f1e173] [cursor=pointer]:
+              - cell "ACT-2026-0012 Yasmine El Amrani · C-404" [ref=f1e174]:
+                - generic [ref=f1e176]:
+                  - link "ACT-2026-0012" [ref=f1e177]:
+                    - /url: /app/purchases/12
+                  - generic [ref=f1e178]: Yasmine El Amrani · C-404
+              - cell "13 sept. 2026" [ref=f1e179]
+              - cell "Propriétaire actuel" [ref=f1e180]
+              - cell [ref=f1e183]
+            - row [ref=f1e186] [cursor=pointer]:
+              - cell "ACT-2026-0011 Omar Alami · C-303" [ref=f1e187]:
+                - generic [ref=f1e189]:
+                  - link "ACT-2026-0011" [ref=f1e190]:
+                    - /url: /app/purchases/11
+                  - generic [ref=f1e191]: Omar Alami · C-303
+              - cell "06 sept. 2026" [ref=f1e192]
+              - cell "Propriétaire actuel" [ref=f1e193]
+              - cell [ref=f1e196]
+            - row [ref=f1e199] [cursor=pointer]:
+              - cell "ACT-2026-0010 Salma Berrada · C-202" [ref=f1e200]:
+                - generic [ref=f1e202]:
+                  - link "ACT-2026-0010" [ref=f1e203]:
+                    - /url: /app/purchases/10
+                  - generic [ref=f1e204]: Salma Berrada · C-202
+              - cell "30 août 2026" [ref=f1e205]
+              - cell "Propriétaire actuel" [ref=f1e206]
+              - cell [ref=f1e209]
+            - row [ref=f1e212] [cursor=pointer]:
+              - cell "ACT-2026-0009 Mehdi Tazi · C-101" [ref=f1e213]:
+                - generic [ref=f1e215]:
+                  - link "ACT-2026-0009" [ref=f1e216]:
+                    - /url: /app/purchases/9
+                  - generic [ref=f1e217]: Mehdi Tazi · C-101
+              - cell "23 août 2026" [ref=f1e218]
+              - cell "Propriétaire actuel" [ref=f1e219]
+              - cell [ref=f1e222]
+            - row [ref=f1e225] [cursor=pointer]:
+              - cell "ACT-2026-0008 Omar Alami · B-404" [ref=f1e226]:
+                - generic [ref=f1e228]:
+                  - link "ACT-2026-0008" [ref=f1e229]:
+                    - /url: /app/purchases/8
+                  - generic [ref=f1e230]: Omar Alami · B-404
+              - cell "16 août 2026" [ref=f1e231]
+              - cell "Propriétaire actuel" [ref=f1e232]
+              - cell [ref=f1e235]
+            - row [ref=f1e238] [cursor=pointer]:
+              - cell "ACT-2026-0007 Mehdi Tazi · B-303" [ref=f1e239]:
+                - generic [ref=f1e241]:
+                  - link "ACT-2026-0007" [ref=f1e242]:
+                    - /url: /app/purchases/7
+                  - generic [ref=f1e243]: Mehdi Tazi · B-303
+              - cell "09 août 2026" [ref=f1e244]
+              - cell "Propriétaire actuel" [ref=f1e245]
+              - cell [ref=f1e248]
+            - row [ref=f1e251] [cursor=pointer]:
+              - cell "ACT-2026-0006 Salma Berrada · B-202" [ref=f1e252]:
+                - generic [ref=f1e254]:
+                  - link "ACT-2026-0006" [ref=f1e255]:
+                    - /url: /app/purchases/6
+                  - generic [ref=f1e256]: Salma Berrada · B-202
+              - cell "02 août 2026" [ref=f1e257]
+              - cell "Propriétaire actuel" [ref=f1e258]
+              - cell [ref=f1e261]
+            - row [ref=f1e264] [cursor=pointer]:
+              - cell "ACT-2026-0005 Yasmine El Amrani · B-101" [ref=f1e265]:
+                - generic [ref=f1e267]:
+                  - link "ACT-2026-0005" [ref=f1e268]:
+                    - /url: /app/purchases/5
+                  - generic [ref=f1e269]: Yasmine El Amrani · B-101
+              - cell "26 juil. 2026" [ref=f1e270]
+              - cell "Propriétaire actuel" [ref=f1e271]
+              - cell [ref=f1e274]
+            - row [ref=f1e277] [cursor=pointer]:
+              - cell "ACT-2026-0004 Omar Alami · A-404" [ref=f1e278]:
+                - generic [ref=f1e280]:
+                  - link "ACT-2026-0004" [ref=f1e281]:
+                    - /url: /app/purchases/4
+                  - generic [ref=f1e282]: Omar Alami · A-404
+              - cell "19 juil. 2026" [ref=f1e283]
+              - cell "Propriétaire actuel" [ref=f1e284]
+              - cell [ref=f1e287]
+            - row [ref=f1e290] [cursor=pointer]:
+              - cell "ACT-2026-0003 Salma Berrada · A-303" [ref=f1e291]:
+                - generic [ref=f1e293]:
+                  - link "ACT-2026-0003" [ref=f1e294]:
+                    - /url: /app/purchases/3
+                  - generic [ref=f1e295]: Salma Berrada · A-303
+              - cell "12 juil. 2026" [ref=f1e296]
+              - cell "Propriétaire actuel" [ref=f1e297]
+              - cell [ref=f1e300]
+            - row [ref=f1e303] [cursor=pointer]:
+              - cell "ACT-2026-0002 Mehdi Tazi · A-202" [ref=f1e304]:
+                - generic [ref=f1e306]:
+                  - link "ACT-2026-0002" [ref=f1e307]:
+                    - /url: /app/purchases/2
+                  - generic [ref=f1e308]: Mehdi Tazi · A-202
+              - cell "05 juil. 2026" [ref=f1e309]
+              - cell "Propriétaire actuel" [ref=f1e310]
+              - cell [ref=f1e313]
+            - row [ref=f1e316] [cursor=pointer]:
+              - cell "ACT-2026-0001 Yasmine El Amrani · A-101" [ref=f1e317]:
+                - generic [ref=f1e319]:
+                  - link "ACT-2026-0001" [ref=f1e320]:
+                    - /url: /app/purchases/1
+                  - generic [ref=f1e321]: Yasmine El Amrani · A-101
+              - cell "28 juin 2026" [ref=f1e322]
+              - cell "Propriétaire actuel" [ref=f1e323]
+              - cell [ref=f1e326]
+        - generic [ref=f1e329]:
+          - generic [ref=f1e330]: 1–12 sur 12 résultats
+          - generic [ref=f1e331]:
+            - button "Page précédente" [disabled] [ref=f1e332]
+            - generic [ref=f1e335]: Page 1 sur 1
+            - button "Page suivante" [disabled] [ref=f1e336]
+      - dialog [ref=f1e339]:
+        - generic [ref=f1e340]:
+          - generic [ref=f1e341]:
+            - heading "Créer un achat" [level=2] [ref=f1e342]
+            - paragraph [ref=f1e343]: Les champs marqués d’un astérisque sont obligatoires.
+          - button "Fermer" [active] [ref=f1e344] [cursor=pointer]
+        - generic [ref=f1e348]:
+          - generic [ref=f1e349]:
+            - generic [ref=f1e350]:
+              - generic [ref=f1e351]:
+                - text: Appartement
+                - generic [aria-hidden] [ref=f1e352]: "*"
+              - combobox "Appartement" [ref=f1e353]:
+                - option "Sélectionner…" [selected]
+                - option "A-101 · Bâtiment A · Jasmin · Les Jardins d’Anfa"
+                - option "A-202 · Bâtiment A · Jasmin · Les Jardins d’Anfa"
+                - option "A-303 · Bâtiment A · Jasmin · Les Jardins d’Anfa"
+                - option "A-404 · Bâtiment A · Jasmin · Les Jardins d’Anfa"
+                - option "B-101 · Bâtiment B · Iris · Les Jardins d’Anfa"
+                - option "B-202 · Bâtiment B · Iris · Les Jardins d’Anfa"
+                - option "B-303 · Bâtiment B · Iris · Les Jardins d’Anfa"
+                - option "B-404 · Bâtiment B · Iris · Les Jardins d’Anfa"
+                - option "C-101 · Bâtiment C · Olivier · Le Clos des Oliviers"
+                - option "C-202 · Bâtiment C · Olivier · Le Clos des Oliviers"
+                - option "C-303 · Bâtiment C · Olivier · Le Clos des Oliviers"
+                - option "C-404 · Bâtiment C · Olivier · Le Clos des Oliviers"
+                - option "D-101 · Bâtiment D · Cèdre · Le Clos des Oliviers"
+                - option "D-202 · Bâtiment D · Cèdre · Le Clos des Oliviers"
+                - option "D-303 · Bâtiment D · Cèdre · Le Clos des Oliviers"
+                - option "D-404 · Bâtiment D · Cèdre · Le Clos des Oliviers"
+            - generic [ref=f1e354]:
+              - generic [ref=f1e355]: Client existant
+              - combobox "Client existant" [ref=f1e356]:
+                - option "Aucun / non défini" [selected]
+                - option "Yasmine El Amrani · yasmine@residia.demo"
+                - option "Mehdi Tazi · mehdi@residia.demo"
+                - option "Salma Berrada · salma@residia.demo"
+                - option "Omar Alami · omar@residia.demo"
+              - generic [ref=f1e357]: "Ou renseignez un email ci-dessous : le compte existant sera réutilisé."
+            - generic [ref=f1e358]:
+              - generic [ref=f1e359]: Email du client
+              - textbox "Email du client" [ref=f1e360]
+            - generic [ref=f1e361]:
+              - generic [ref=f1e362]: Nom du nouveau client
+              - textbox "Nom du nouveau client" [ref=f1e363]
+              - generic [ref=f1e364]: Obligatoire uniquement pour un nouveau compte.
+            - generic [ref=f1e365]:
+              - generic [ref=f1e366]:
+                - text: Référence de l’acte
+                - generic [aria-hidden] [ref=f1e367]: "*"
+              - textbox "Référence de l’acte" [ref=f1e368]
+            - generic [ref=f1e369]:
+              - generic [ref=f1e370]:
+                - text: Date d’achat
+                - generic [aria-hidden] [ref=f1e371]: "*"
+              - textbox "Date d’achat" [ref=f1e372]: 2026-12-05
+            - generic [ref=f1e373]:
+              - generic [ref=f1e374]:
+                - checkbox "Confirmer un transfert de propriété si le bien est déjà vendu L’ancien propriétaire perdra immédiatement l’accès au bien, aux rapports et aux fichiers associés." [ref=f1e375]
+                - text: Confirmer un transfert de propriété si le bien est déjà vendu
+              - generic [ref=f1e376]: L’ancien propriétaire perdra immédiatement l’accès au bien, aux rapports et aux fichiers associés.
+          - generic [ref=f1e377]:
+            - button "Annuler" [ref=f1e378] [cursor=pointer]
+            - button "Enregistrer" [ref=f1e379] [cursor=pointer]
+    - contentinfo [ref=f1e383]:
+      - generic [ref=f1e384]: © 2026 Résidia
+      - generic [ref=f1e385]: Votre patrimoine, en confiance.
+```

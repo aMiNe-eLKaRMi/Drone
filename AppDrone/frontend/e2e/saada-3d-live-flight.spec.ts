@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const evidence = process.env.SAADA_EVIDENCE_DIR || "../docs/validation/saada_3d_viewer_20261113";
+const evidence = process.env.SAADA_EVIDENCE_DIR || "test-results/evidence/saada_3d_viewer_20261113";
 const apartmentRef = process.env.SAADA_TEST_APARTMENT || "SAADA-PREVIEW-42-B01-E00-A02";
 const missionScope = process.env.SAADA_TEST_SCOPE || "apartments";
 

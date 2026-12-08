@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 e2e/gallery.spec.ts:4:1 › galerie de campagne : pagination, chargement à la demande, ouverture d'une photo (3.0m)
+
+
+  1) e2e/gallery.spec.ts:4:1 › galerie de campagne : pagination, chargement à la demande, ouverture d'une photo 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for locator('[data-mission-id="c880868e-7eb0-4d77-8a2b-c7fb931100ed"]')
+
+
+      10 |   await login(page);
+      11 |   await page.goto("/app/inspections");
+    > 12 |   await page.locator(`[data-mission-id="${missionId}"]`).click();
+         |                                                          ^
+      13 |   const cards = page.locator(".saada-photo-card");
+      14 |   await expect(cards.first()).toBeVisible({ timeout: 60_000 });
+      15 |   expect(await cards.count()).toBe(60);
+        at /home/amine/Project/Drone/AppDrone/frontend/e2e/gallery.spec.ts:12:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_gallery/gallery-galerie-de-campagn-338c6-mande-ouverture-d-une-photo/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_gallery/gallery-galerie-de-campagn-338c6-mande-ouverture-d-une-photo/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_gallery/gallery-galerie-de-campagn-338c6-mande-ouverture-d-une-photo/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../PROJECT_FINALIZATION/evidence/post_format_20261205/playwright/results_gallery/gallery-galerie-de-campagn-338c6-mande-ouverture-d-une-photo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/gallery.spec.ts:4:1 › galerie de campagne : pagination, chargement à la demande, ouverture d'une photo 

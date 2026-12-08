@@ -8,7 +8,6 @@ import {
   LoaderCircle,
   Plus,
   RotateCcw,
-  ShieldCheck,
 } from "lucide-react";
 import { api, post } from "../api";
 import { Badge, Modal, Panel } from "../components";
@@ -198,7 +197,7 @@ function ActionDialog({
           >
             Annuler
           </button>
-          <button className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? (
               <LoaderCircle className="spin" size={16} />
             ) : (
@@ -340,7 +339,7 @@ export function InspectionWorkflow({
               )}
             </div>
             <div className="button-row">
-              <button className="btn btn-primary" disabled={busy}>
+              <button type="submit" className="btn btn-primary" disabled={busy}>
                 Enregistrer la visite
               </button>
               <button

@@ -27,6 +27,6 @@ test("galerie de campagne : pagination, chargement à la demande, ouverture d'un
   const dialog = page.getByRole("dialog", { name: "Détail de la capture" });
   await expect(dialog.locator("img")).toBeVisible({ timeout: 30_000 });
   await page.keyboard.press("Escape");
-  await page.screenshot({ path: "../docs/validation/audit_20261128/galerie-pagination.png" });
+  await page.screenshot({ path: "test-results/evidence/audit_20261128/galerie-pagination.png" });
   expect(failed).toEqual([]);
 });

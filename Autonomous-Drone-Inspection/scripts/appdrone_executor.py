@@ -313,8 +313,11 @@ def plan_worker(mission_id):
 
 def schedule_plans():
     with PLAN_LOCK:
-        with db() as conn:
+        conn=db()  # every second: close explicitly (see schedule_queue)
+        try:
             rows=conn.execute("SELECT id FROM missions WHERE state='planning' ORDER BY created").fetchall()
+        finally:
+            conn.close()
         for row in rows:
             mid=row['id']
             if mid in PLAN_ACTIVE: continue
@@ -1787,10 +1790,18 @@ def reconcile(conn, row):
             # scans all run folders); an operator decision taken meanwhile
             # (recovery acknowledgement → failed) was overwritten by this
             # stale recomputation and re-locked the executor.
-            cursor=conn.execute('UPDATE missions SET state=?,updated=?,snapshot=? WHERE id=? AND state=?',
+            # A-04 (7 Dec 2026): a failed or interrupted mission must say why.
+            # The reason was only in executor.log / navigation.log and the
+            # application showed « failed » with an empty error.
+            failure_reason=(mission_failure_reason(mission_dir,status)
+                            if state in {'failed','recovery_required'} else '')
+            cursor=conn.execute("UPDATE missions SET state=?,updated=?,snapshot=? WHERE id=? AND state=?",
                          (state,time.time(),json.dumps(snap),row['id'],row['state']))
             if not cursor.rowcount:
                 log_lifecycle(mission_dir,'stale_reconcile_discarded',computed_state=state,read_state=row['state'])
+            elif failure_reason:
+                # Same transaction: the reason is written only when the compare-and-set won.
+                conn.execute("UPDATE missions SET error=? WHERE id=?",(failure_reason,row['id']))
             conn.commit();row=conn.execute('SELECT * FROM missions WHERE id=?',(row['id'],)).fetchone()
     return row
 
@@ -1811,6 +1822,27 @@ def latest_launch_refused_before_takeoff(mission_dir):
     segment=log.rsplit('[SIM] Facteur demandé',1)[-1] if '[SIM] Facteur demandé' in log else ''
     return bool(re.search(r'Ressources insuffisantes avant la sortie \d+; aucun décollage',segment) or
                 '[RESOURCE_PREFLIGHT] ressources insuffisantes : aucun démarrage' in segment)
+
+
+def mission_failure_reason(mission_dir, status=None):
+    """Operator-readable cause of a failed sortie, from recorded evidence only.
+
+    Order: refusal of the next sortie before takeoff (executor.log, latest
+    launch segment), then the stop/failure reason of the latest run status.
+    Returns '' when no evidence names a cause (never a guess)."""
+    try:
+        log=(Path(mission_dir)/'executor.log').read_text(errors='replace')
+    except OSError:
+        log=''
+    segment=log.rsplit('[SIM] Facteur demandé',1)[-1] if '[SIM] Facteur demandé' in log else log
+    for line in reversed(segment.splitlines()):
+        if 'Ressources insuffisantes avant la sortie' in line or '[RESOURCE_PREFLIGHT] ressources insuffisantes' in line:
+            refusals=re.findall(r'"refusals": \[([^\]]*)\]',line)
+            detail=refusals[0].replace('"','') if refusals else line.split(' : ',1)[0]
+            return ('Sortie suivante refusée avant décollage (drone posé sur H, désarmé) : '+detail)[:500]
+    status=status or {}
+    reason=status.get('navigation_failure_reason') or status.get('stop_reason') or ''
+    return f'Arrêt de la sortie : {reason}'[:500] if reason else ''
 
 
 def consume_previous_stop_request(mission_dir, reason):
@@ -1846,6 +1878,9 @@ def safe_preflight_refusal(row, snapshot):
         # ISS-51 (1 Dec 2026): ISS-28 resource pre-check, before any simulator start.
         '[RESOURCE_PREFLIGHT] ressources insuffisantes : aucun démarrage',
         'Ressources insuffisantes avant la sortie 1; aucun décollage',
+        # 5 Dec 2026 (post-format restore): run_full_inspection.sh checks its host
+        # commands (docker, tmux, python3, npm) before any simulator start.
+        'Commande manquante : ',
     )
     return any(reason in log for reason in explicit_preflight_refusals)
 
@@ -1919,13 +1954,20 @@ def launch_queued(conn, row):
 def schedule_queue():
     with LOCK:
         conn=db()
-        rows=conn.execute("SELECT * FROM missions WHERE state IN ('running','stop_requested','recovery_required','interrupted_sitl','finished') ORDER BY created").fetchall()
-        for row in rows:
-            reconcile(conn,row)
-        blocked=conn.execute("SELECT id FROM missions WHERE state IN ('running','stop_requested','recovery_required','interrupted_sitl') LIMIT 1").fetchone()
-        if blocked: return
-        queued=conn.execute("SELECT * FROM missions WHERE state='queued' ORDER BY created LIMIT 1").fetchone()
-        if queued: launch_queued(conn,queued)
+        # Closed explicitly (7 Dec 2026): this runs every second; an unclosed
+        # connection left 2 file descriptors per tick to the cyclic GC, and the
+        # executor reached its 1024-descriptor limit during a flight
+        # (sqlite3.OperationalError, API timeouts).
+        try:
+            rows=conn.execute("SELECT * FROM missions WHERE state IN ('running','stop_requested','recovery_required','interrupted_sitl','finished') ORDER BY created").fetchall()
+            for row in rows:
+                reconcile(conn,row)
+            blocked=conn.execute("SELECT id FROM missions WHERE state IN ('running','stop_requested','recovery_required','interrupted_sitl') LIMIT 1").fetchone()
+            if blocked: return
+            queued=conn.execute("SELECT * FROM missions WHERE state='queued' ORDER BY created LIMIT 1").fetchone()
+            if queued: launch_queued(conn,queued)
+        finally:
+            conn.close()
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -8,7 +8,7 @@ import { login, sessionToken, simulatorRoot } from "./saada-helpers";
 // step is checked against the stable references the simulator receives; an
 // HTTP 2xx is never taken as proof (terminal run status, H distance, disarm,
 // imported photos in the right mission).
-const evidenceDir = process.env.CHAIN_EVIDENCE_DIR || "../docs/validation/audit_ux_20261128";
+const evidenceDir = process.env.CHAIN_EVIDENCE_DIR || "test-results/evidence/audit_ux_20261128";
 fs.mkdirSync(evidenceDir, { recursive: true });
 const building = process.env.CHAIN_BUILDING || "C";
 const codes = (process.env.CHAIN_CODES || "C5,C6").split(",");

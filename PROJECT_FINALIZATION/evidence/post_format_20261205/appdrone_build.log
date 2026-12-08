@@ -1,0 +1,436 @@
+ Image residia-api Building 
+ Image residia-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 951B done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 473B done
+#2 DONE 0.1s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 358B done
+#3 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/library/node:22-alpine
+#4 ...
+
+#5 [auth] library/node:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] library/nginx:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [web internal] load metadata for docker.io/library/nginx:1.28-alpine
+#8 ...
+
+#9 [api internal] load metadata for docker.io/library/python:3.12-slim
+#9 DONE 1.4s
+
+#10 [api internal] load .dockerignore
+#10 transferring context: 88B done
+#10 DONE 0.0s
+
+#8 [web internal] load metadata for docker.io/library/nginx:1.28-alpine
+#8 DONE 1.5s
+
+#4 [web internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 1.5s
+
+#11 [web internal] load .dockerignore
+#11 transferring context: 77B done
+#11 DONE 0.1s
+
+#12 [web internal] load build context
+#12 DONE 0.0s
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 0.0s done
+#13 ...
+
+#12 [web internal] load build context
+#12 transferring context: 37.55MB 0.2s done
+#12 DONE 0.3s
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 0B / 446B 0.2s
+#13 sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 446B / 446B 0.2s done
+#13 sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 0B / 1.26MB 0.3s
+#13 ...
+
+#14 [api internal] load build context
+#14 transferring context: 179.34MB 1.3s done
+#14 DONE 1.3s
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#15 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.2s done
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 5.24MB / 12.12MB 1.2s
+#15 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 1.2s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 1.2s
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 6.29MB / 12.12MB 1.4s
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 8.39MB / 12.12MB 1.7s
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 9.44MB / 12.12MB 1.8s
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 10.49MB / 12.12MB 2.1s
+#15 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 2.3s done
+#15 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.05MB / 1.29MB 2.6s
+#15 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 2.8s done
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.10MB / 29.84MB 2.9s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 4.19MB / 29.84MB 4.1s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 6.29MB / 29.84MB 5.0s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 8.39MB / 29.84MB 5.9s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 10.49MB / 29.84MB 6.8s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 8.0s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 14.68MB / 29.84MB 9.0s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 16.78MB / 29.84MB 9.9s
+#15 ...
+
+#16 [web stage-1 1/4] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#16 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 0.0s done
+#16 sha256:0151c82f84a9c78800cb330f93f88d6ffe39f030ec9a60dbc0a12c4c7109536c 12.58MB / 20.25MB 7.1s
+#16 sha256:98104829f3fe8d2ead9a69b1f56c1f98955fd2b5933f089301331bb1f349683b 1.40kB / 1.40kB 0.3s done
+#16 sha256:44fa0a5a779fdf3b85972e8dfb3b2755a72a97290b682794f57212d88fa3a631 1.21kB / 1.21kB 0.2s done
+#16 sha256:8f7c784e247120771f7bdb83b2ab8e17af75af4858332b63e0ed40610f5a9b59 405B / 405B 0.2s done
+#16 sha256:d631a49fb4f72e5bc609d0af4ce6d3ed054498068dc16c730be6b4e37c4a7f6c 956B / 956B 0.2s done
+#16 sha256:e914c6e98e37815624beb8c5043be292f121898059d4d50c0709bc4da661f685 626B / 626B 0.2s done
+#16 sha256:1d9cbdb003be4f77dc59400a5eb400afcac245934b539c7bffe52abae7720f3c 1.83MB / 1.83MB 1.8s done
+#16 sha256:589002ba0eaed121a1dbf42f6648f29e5be55d5c8a6ee0f8eaa0285cc21ac153 3.86MB / 3.86MB 2.4s done
+#16 extracting sha256:589002ba0eaed121a1dbf42f6648f29e5be55d5c8a6ee0f8eaa0285cc21ac153 0.1s done
+#16 extracting sha256:1d9cbdb003be4f77dc59400a5eb400afcac245934b539c7bffe52abae7720f3c 0.1s done
+#16 extracting sha256:e914c6e98e37815624beb8c5043be292f121898059d4d50c0709bc4da661f685 0.0s done
+#16 extracting sha256:d631a49fb4f72e5bc609d0af4ce6d3ed054498068dc16c730be6b4e37c4a7f6c 0.0s done
+#16 extracting sha256:8f7c784e247120771f7bdb83b2ab8e17af75af4858332b63e0ed40610f5a9b59 0.0s done
+#16 extracting sha256:44fa0a5a779fdf3b85972e8dfb3b2755a72a97290b682794f57212d88fa3a631 0.0s done
+#16 extracting sha256:98104829f3fe8d2ead9a69b1f56c1f98955fd2b5933f089301331bb1f349683b 0.0s done
+#16 ...
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 18.87MB / 29.84MB 10.7s
+#15 ...
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 1.26MB / 1.26MB 1.6s done
+#13 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 51.38MB / 56.25MB 9.2s
+#13 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 1.2s done
+#13 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.1s done
+#13 ...
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 20.97MB / 29.84MB 11.9s
+#15 ...
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 54.53MB / 56.25MB 10.5s
+#13 ...
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 23.07MB / 29.84MB 12.9s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 25.17MB / 29.84MB 13.5s
+#15 ...
+
+#16 [web stage-1 1/4] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#16 sha256:0151c82f84a9c78800cb330f93f88d6ffe39f030ec9a60dbc0a12c4c7109536c 20.25MB / 20.25MB 10.5s done
+#16 extracting sha256:0151c82f84a9c78800cb330f93f88d6ffe39f030ec9a60dbc0a12c4c7109536c 0.3s done
+#16 DONE 13.7s
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 extracting sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 1.0s done
+#13 extracting sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 0.1s done
+#13 DONE 13.8s
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 ...
+
+#13 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#13 extracting sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 0.0s done
+#13 DONE 13.8s
+
+#17 [web stage-1 2/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#17 DONE 0.2s
+
+#18 [web build 2/6] WORKDIR /app
+#18 DONE 0.0s
+
+#19 [web build 3/6] COPY package.json package-lock.json ./
+#19 DONE 0.1s
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 ...
+
+#20 [web stage-1 3/4] COPY security_headers.conf /etc/nginx/snippets/security_headers.conf
+#20 DONE 0.1s
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 27.26MB / 29.84MB 14.3s
+#15 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 14.5s done
+#15 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#15 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.8s done
+#15 DONE 15.4s
+
+#21 [web build 4/6] RUN npm ci
+#21 ...
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#15 DONE 15.6s
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#15 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.5s done
+#15 DONE 16.0s
+
+#21 [web build 4/6] RUN npm ci
+#21 ...
+
+#15 [api 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#15 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.0s done
+#15 DONE 16.0s
+
+#22 [api 2/5] WORKDIR /app
+#22 DONE 0.1s
+
+#23 [api 3/5] COPY requirements.txt .
+#23 DONE 0.0s
+
+#24 [api 4/5] RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+#24 1.281 Collecting pip>=26.2
+#24 1.575   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#24 1.624 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#24 2.882    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.9 MB/s eta 0:00:00
+#24 2.892 Installing collected packages: pip
+#24 2.892   Attempting uninstall: pip
+#24 2.894     Found existing installation: pip 25.0.1
+#24 2.917     Uninstalling pip-25.0.1:
+#24 3.091       Successfully uninstalled pip-25.0.1
+#24 3.695 Successfully installed pip-26.3
+#24 3.695 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#24 4.565 Collecting fastapi==0.162.0 (from -r requirements.txt (line 1))
+#24 4.652   Downloading fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+#24 4.692 Collecting opentelemetry-api==1.45.3 (from -r requirements.txt (line 2))
+#24 ...
+
+#21 [web build 4/6] RUN npm ci
+#21 6.805 
+#21 6.805 added 180 packages, and audited 181 packages in 7s
+#21 6.805 
+#21 6.805 35 packages are looking for funding
+#21 6.805   run `npm fund` for details
+#21 6.806 
+#21 6.806 found 0 vulnerabilities
+#21 6.807 npm notice
+#21 6.807 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#21 6.807 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#21 6.807 npm notice To update run: npm install -g npm@12.2.3
+#21 6.807 npm notice
+#21 DONE 6.9s
+
+#24 [api 4/5] RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+#24 4.722   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#24 4.761 Collecting uvicorn==0.54.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 4.787   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#24 ...
+
+#25 [web build 5/6] COPY . .
+#25 DONE 0.2s
+
+#24 [api 4/5] RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+#24 5.076 Collecting SQLAlchemy==2.1.6 (from -r requirements.txt (line 4))
+#24 5.100   Downloading sqlalchemy-2.1.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#24 5.137 Collecting psycopg==3.3.6 (from psycopg[binary]==3.3.6->-r requirements.txt (line 5))
+#24 5.164   Downloading psycopg-3.3.6-py3-none-any.whl.metadata (4.4 kB)
+#24 5.202 Collecting alembic==1.20.1 (from -r requirements.txt (line 6))
+#24 5.225   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#24 5.256 Collecting pwdlib==0.3.1 (from pwdlib[argon2]==0.3.1->-r requirements.txt (line 7))
+#24 5.283   Downloading pwdlib-0.3.1-py3-none-any.whl.metadata (5.6 kB)
+#24 5.317 Collecting python-multipart==0.0.33 (from -r requirements.txt (line 8))
+#24 5.344   Downloading python_multipart-0.0.33-py3-none-any.whl.metadata (6.3 kB)
+#24 5.442 Collecting reportlab==5.1.0 (from -r requirements.txt (line 9))
+#24 5.470   Downloading reportlab-5.1.0-py3-none-any.whl.metadata (1.6 kB)
+#24 5.630 Collecting Pillow==13.0.0 (from -r requirements.txt (line 10))
+#24 5.654   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#24 5.696 Collecting pydantic-settings==2.16.2 (from -r requirements.txt (line 11))
+#24 5.724   Downloading pydantic_settings-2.16.2-py3-none-any.whl.metadata (4.0 kB)
+#24 5.751 Collecting email-validator==2.3.0 (from -r requirements.txt (line 12))
+#24 5.775   Downloading email_validator-2.3.0-py3-none-any.whl.metadata (26 kB)
+#24 5.825 Collecting pypdf==6.21.4 (from -r requirements.txt (line 13))
+#24 5.850   Downloading pypdf-6.21.4-py3-none-any.whl.metadata (7.6 kB)
+#24 6.026 Collecting cryptography==50.0.2 (from -r requirements.txt (line 15))
+#24 6.054   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#24 6.089 Collecting tzdata==2026.6 (from -r requirements.txt (line 16))
+#24 6.119   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#24 6.155 Collecting starlette>=0.46.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#24 6.185   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#24 6.285 Collecting pydantic>=2.9.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#24 6.309   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#24 6.384 Collecting typing-extensions>=4.8.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#24 6.412   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#24 6.444 Collecting typing-inspection>=0.4.2 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#24 6.472   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#24 6.506 Collecting annotated-doc>=0.0.2 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#24 6.534   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#24 6.565 Collecting click>=7.0 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 6.592   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#24 6.623 Collecting h11>=0.8 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 6.647   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#24 6.686 Collecting Mako (from alembic==1.20.1->-r requirements.txt (line 6))
+#24 6.716   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#24 6.836 Collecting charset-normalizer (from reportlab==5.1.0->-r requirements.txt (line 9))
+#24 6.861   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#24 6.905 Collecting python-dotenv>=1.2.2 (from pydantic-settings==2.16.2->-r requirements.txt (line 11))
+#24 6.929   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#24 6.968 Collecting dnspython>=2.0.0 (from email-validator==2.3.0->-r requirements.txt (line 12))
+#24 6.996   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+#24 7.033 Collecting idna>=2.0.0 (from email-validator==2.3.0->-r requirements.txt (line 12))
+#24 7.059   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#24 7.169 Collecting cffi>=2.0.0 (from cryptography==50.0.2->-r requirements.txt (line 15))
+#24 7.196   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#24 7.389 Collecting psycopg-binary==3.3.6 (from psycopg[binary]==3.3.6->-r requirements.txt (line 5))
+#24 7.419   Downloading psycopg_binary-3.3.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#24 7.457 Collecting argon2-cffi>=23.1.0 (from pwdlib[argon2]==0.3.1->-r requirements.txt (line 7))
+#24 7.485   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+#24 7.535 Collecting httptools>=0.8.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 7.562   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#24 7.608 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 7.636   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#24 7.689 Collecting uvloop>=0.15.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 7.723   Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#24 7.808 Collecting watchfiles>=0.20 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 7.836   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#24 7.957 Collecting websockets>=13.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#24 7.984   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#24 8.023 Collecting argon2-cffi-bindings (from argon2-cffi>=23.1.0->pwdlib[argon2]==0.3.1->-r requirements.txt (line 7))
+#24 8.047   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+#24 8.079 Collecting pycparser (from cffi>=2.0.0->cryptography==50.0.2->-r requirements.txt (line 15))
+#24 8.108   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#24 8.142 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#24 8.171   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#24 8.745 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#24 8.773   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#24 8.813 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#24 8.842   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#24 8.910 Collecting MarkupSafe>=2.0 (from Mako->alembic==1.20.1->-r requirements.txt (line 6))
+#24 8.938   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#24 8.965 Downloading fastapi-0.162.0-py3-none-any.whl (148 kB)
+#24 9.005 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#24 9.037 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#24 9.073 Downloading sqlalchemy-2.1.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+#24 9.486    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 11.4 MB/s  0:00:00
+#24 9.511 Downloading psycopg-3.3.6-py3-none-any.whl (215 kB)
+#24 9.557 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#24 9.612 Downloading pwdlib-0.3.1-py3-none-any.whl (9.3 kB)
+#24 9.644 Downloading python_multipart-0.0.33-py3-none-any.whl (32 kB)
+#24 9.669 Downloading reportlab-5.1.0-py3-none-any.whl (2.0 MB)
+#24 9.844    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 11.5 MB/s  0:00:00
+#24 9.867 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#24 10.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 11.8 MB/s  0:00:00
+#24 10.50 Downloading pydantic_settings-2.16.2-py3-none-any.whl (81 kB)
+#24 10.54 Downloading email_validator-2.3.0-py3-none-any.whl (35 kB)
+#24 10.57 Downloading pypdf-6.21.4-py3-none-any.whl (410 kB)
+#24 10.63 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#24 11.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 11.6 MB/s  0:00:00
+#24 11.07 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#24 11.14 Downloading psycopg_binary-3.3.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.2 MB)
+#24 11.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 11.5 MB/s  0:00:00
+#24 11.61 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#24 11.64 Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#24 11.67 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#24 11.72 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#24 11.75 Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+#24 11.81 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#24 11.84 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#24 11.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 10.3 MB/s  0:00:00
+#24 11.91 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#24 11.95 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#24 12.01 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#24 12.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 11.6 MB/s  0:00:00
+#24 12.24 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#24 12.26 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#24 12.29 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+#24 12.37    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 10.9 MB/s  0:00:00
+#24 12.39 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#24 12.43 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#24 12.48 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#24 12.52 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#24 12.54 Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#24 12.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 11.0 MB/s  0:00:00
+#24 12.97 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#24 13.04 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#24 13.09 Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#24 13.12 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#24 13.17 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#24 13.21 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#24 13.24 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#24 13.39 Installing collected packages: websockets, uvloop, tzdata, typing-extensions, pyyaml, python-multipart, python-dotenv, pypdf, pycparser, pwdlib, psycopg-binary, Pillow, MarkupSafe, idna, httptools, h11, dnspython, click, charset-normalizer, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, reportlab, pydantic-core, psycopg, opentelemetry-api, Mako, email-validator, cffi, anyio, watchfiles, starlette, pydantic, cryptography, argon2-cffi-bindings, alembic, pydantic-settings, fastapi, argon2-cffi
+#24 ...
+
+#26 [web build 6/6] RUN npm run build
+#26 0.276 
+#26 0.276 > residia-maintenance@1.0.0 build
+#26 0.276 > tsc -b && vite build
+#26 0.276 
+#26 4.727 vite v7.3.7 building client environment for production...
+#26 4.779 transforming...
+#26 7.976 ✓ 1623 modules transformed.
+#26 8.179 rendering chunks...
+#26 8.394 computing gzip size...
+#26 8.418 dist/index.html                               0.67 kB │ gzip:   0.40 kB
+#26 8.418 dist/assets/index-AL--Rw_F.css               81.40 kB │ gzip:  17.91 kB
+#26 8.418 dist/assets/SaadaModelViewer-BFcREUQf.js     83.50 kB │ gzip:  25.45 kB
+#26 8.418 dist/assets/index-BkkHgdc-.js             1,096.78 kB │ gzip: 300.70 kB
+#26 8.418 
+#26 8.418 (!) Some chunks are larger than 500 kB after minification. Consider:
+#26 8.418 - Using dynamic import() to code-split the application
+#26 8.418 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#26 8.418 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#26 8.418 ✓ built in 3.67s
+#26 DONE 8.5s
+
+#24 [api 4/5] RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+#24 ...
+
+#27 [web stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+#27 DONE 0.1s
+
+#28 [web] exporting to image
+#28 exporting layers
+#28 exporting layers 1.1s done
+#28 exporting manifest sha256:9b34939ed784e903996b64d1285e23359c9c82b9bacb96e643abd0b9d62b3f10 done
+#28 exporting config sha256:1214eaadc30d4f66051a518315a11762237e9f0af3e04ec12648daf066df6a10 done
+#28 exporting attestation manifest sha256:a2eef56f546d45e1a57f7c10cffdf112973ce420534068f7490425ff95e0497c 0.0s done
+#28 exporting manifest list sha256:a024e0714eab269b0b2dfd4dcdea3e50bc33f57b0791494e48cb78e9cdc6f741 0.0s done
+#28 naming to docker.io/library/residia-web:latest done
+#28 unpacking to docker.io/library/residia-web:latest
+#28 unpacking to docker.io/library/residia-web:latest 0.2s done
+#28 DONE 1.3s
+
+#29 [web] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#24 [api 4/5] RUN pip install --no-cache-dir --upgrade "pip>=26.2" && pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m residia && mkdir -p /app/data/uploads && chown -R residia:residia /app
+#24 16.70 
+#24 16.70 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 Pillow-13.0.0 SQLAlchemy-2.1.6 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 dnspython-2.9.2 email-validator-2.3.0 fastapi-0.162.0 h11-0.16.0 httptools-0.9.0 idna-3.21 opentelemetry-api-1.45.3 psycopg-3.3.6 psycopg-binary-3.3.6 pwdlib-0.3.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.2 pypdf-6.21.4 python-dotenv-1.2.4 python-multipart-0.0.33 pyyaml-6.0.4 reportlab-5.1.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#24 16.70 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#24 DONE 17.0s
+
+#30 [api 5/5] COPY --chown=residia:residia . .
+#30 DONE 1.0s
+
+#31 [api] exporting to image
+#31 exporting layers 4.3s done
+#31 exporting manifest sha256:e658d680102cb25d68be657da3992c1f777e4b1865718466fc47d8b66520280b done
+#31 exporting config sha256:eeca7268265b5754140ce2dffedb877cd78b9c0b6e8d5bbec8a5f6d06c251f18 done
+#31 exporting attestation manifest sha256:214dba1c088c15376f70d3dc61d365f65b4313d93a8afa9acd799ee516a110e2 0.0s done
+#31 exporting manifest list sha256:650a562a0e0fb2d9cc6625397a2fba9393b5fd22f4d3d9289d1462e6012b93d2 0.0s done
+#31 naming to docker.io/library/residia-api:latest done
+#31 unpacking to docker.io/library/residia-api:latest
+#31 unpacking to docker.io/library/residia-api:latest 3.0s done
+#31 DONE 7.3s
+
+#32 [api] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image residia-api Built 
+ Image residia-web Built 
