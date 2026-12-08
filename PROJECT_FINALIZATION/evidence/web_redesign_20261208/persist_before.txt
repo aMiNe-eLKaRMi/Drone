@@ -1,0 +1,7 @@
+23|completed|5
+24|cancelled|1
+10
+BL_A13_I001.jpg|defect|["crack", "leakage"]
+BL_F01_E03_I002.jpg|no_defect|[]
+BL_F04_E03_I001.jpg|defect|["corrosion"]
+1

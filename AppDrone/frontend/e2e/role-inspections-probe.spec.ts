@@ -9,7 +9,7 @@ for (const email of ["yasmine@residia.demo", "amine@residia.demo"]) {
     await page.getByLabel("Adresse email").fill(email);
     await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
     await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-    await page.getByRole("heading", { name: /Bonjour,/ }).waitFor();
+    await page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ }).waitFor();
     await page.goto("/app/inspections"); await page.waitForTimeout(3000);
     console.log("ROLEPAGE", email, JSON.stringify(await page.locator("h1,h2").allInnerTexts()).slice(0, 300), "errors=", JSON.stringify(errors).slice(0, 300));
   });

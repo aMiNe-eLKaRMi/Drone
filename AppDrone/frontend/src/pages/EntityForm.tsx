@@ -564,19 +564,6 @@ function fieldsFor(
   const fields = baseFieldsFor(kind, c, v, edit);
   const inspect = c.inspections?.find((i) => i.id === Number(v.inspection_id));
   const buildingId = Number(v.building_id || inspect?.building_id);
-  const zoneOptions = (c.zones || [])
-    .filter((z) => !buildingId || z.building_id === buildingId)
-    .map((z) => ({ value: z.id, text: `${z.name} · ${z.building_name}` }));
-  const zoneField: Field = {
-    key: "zone_id",
-    title: "Zone physique réutilisable",
-    type: "select",
-    options: zoneOptions,
-    required:
-      (kind === "interventions" && !v.apartment_id) ||
-      (kind === "inspections" && ["facade", "common"].includes(v.target_type)),
-    wide: true,
-  };
   const recipients: Field = {
     key: "recipient_apartment_ids",
     title: "Appartements destinataires de la communication",
@@ -694,18 +681,15 @@ function fieldsFor(
       });
   }
   if (kind === "inspections") {
-    fields.splice(3, 0, zoneField);
     const recipient = fields.find((f) => f.key === "apartment_ids");
     if (recipient)
       recipient.title = "Appartements destinataires de l’inspection";
   }
   if (kind === "anomalies") {
-    fields.splice(1, 0, { ...zoneField, required: false });
     const affected = fields.find((f) => f.key === "apartment_ids");
     if (affected) {
       affected.required = false;
-      affected.hint =
-        "Aucun appartement peut être directement affecté si une zone commune est choisie.";
+      affected.hint = "Laissez vide pour une anomalie de façade ou de parties communes.";
     }
     fields.splice(fields.length - 1, 0, { ...recipients, required: true });
     const status = fields.find((f) => f.key === "status");
@@ -715,7 +699,7 @@ function fieldsFor(
       );
   }
   if (kind === "interventions") {
-    fields.splice(3, 0, zoneField, recipients);
+    fields.splice(3, 0, recipients);
     fields.push(
       {
         key: "priority_reason",

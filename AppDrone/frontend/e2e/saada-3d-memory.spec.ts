@@ -45,7 +45,7 @@ test("vue 3D : mémoire stable sur 20 ouvertures", async ({ page }) => {
       await page.getByRole("button", { name: "Tourner à droite" }).click();
     }
     await navigate("/app");
-    await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
     const dom = await page.evaluate(() => ({ nodes: document.getElementsByTagName("*").length,
       created: (window as any).__webgl,
       live_contexts: ((window as any).__contexts || []).filter((c: any) => !c.isContextLost()).length,

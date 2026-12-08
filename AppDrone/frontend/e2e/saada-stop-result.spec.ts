@@ -17,7 +17,7 @@ test("Saada : résultats importés du vol arrêté et atterrissage affichés san
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(adminPassword!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
 
   const historyResponsePromise = page.waitForResponse((response) =>
     response.url().endsWith("/api/saada/missions") && response.request().method() === "GET");

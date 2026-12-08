@@ -1,0 +1,225 @@
+{
+ "CX": 24,
+ "results": [
+  [
+   "PASS",
+   "second intervention created",
+   "201"
+  ],
+  [
+   "PASS",
+   "cancel without reason refused",
+   "422"
+  ],
+  [
+   "PASS",
+   "cancel with too short reason refused",
+   "422"
+  ],
+  [
+   "PASS",
+   "stale concurrent change refused",
+   "409"
+  ],
+  [
+   "PASS",
+   "unassigned technician cannot cancel",
+   "404"
+  ],
+  [
+   "PASS",
+   "UI: confirm disabled without reason",
+   ""
+  ],
+  [
+   "PASS",
+   "cancelled with reason",
+   "cancelled"
+  ],
+  [
+   "PASS",
+   "cancelled never late",
+   ""
+  ],
+  [
+   "PASS",
+   "history records reason",
+   ""
+  ],
+  [
+   "PASS",
+   "admin notified of cancellation",
+   ""
+  ],
+  [
+   "PASS",
+   "client notified of cancellation",
+   ""
+  ],
+  [
+   "PASS",
+   "no transition from cancelled",
+   "409"
+  ],
+  [
+   "PASS",
+   "anonymous: inspections",
+   "GET /hub/inspections → 401"
+  ],
+  [
+   "PASS",
+   "anonymous: photo image",
+   "GET /hub/photos/1639/image → 401"
+  ],
+  [
+   "PASS",
+   "client: photo decision",
+   "POST /hub/photos/1639/decision → 403"
+  ],
+  [
+   "PASS",
+   "client: publish",
+   "POST /hub/inspections/367/report/publish → 403"
+  ],
+  [
+   "PASS",
+   "client: PDF preview",
+   "GET /hub/inspections/367/report/preview → 403"
+  ],
+  [
+   "PASS",
+   "client: video",
+   "GET /hub/inspections/367/sorties/1/video → 403"
+  ],
+  [
+   "PASS",
+   "client: associations",
+   "POST /hub/clients/1/apartments → 403"
+  ],
+  [
+   "PASS",
+   "client: create intervention",
+   "POST /hub/interventions → 403"
+  ],
+  [
+   "PASS",
+   "client: reschedule",
+   "POST /hub/interventions/23/reschedule → 403"
+  ],
+  [
+   "PASS",
+   "client: technician stats",
+   "GET /hub/technician/stats → 403"
+  ],
+  [
+   "PASS",
+   "other client: intervention",
+   "GET /hub/interventions/23 → 404"
+  ],
+  [
+   "PASS",
+   "other client: respond",
+   "POST /hub/interventions/23/respond → 404"
+  ],
+  [
+   "PASS",
+   "other client: photo",
+   "GET /hub/photos/1639/image → 404"
+  ],
+  [
+   "PASS",
+   "other client: hidden photo of the same inspection",
+   "GET /hub/photos/1640/image → 404"
+  ],
+  [
+   "PASS",
+   "technician: inspection detail",
+   "GET /hub/inspections/367 → 404"
+  ],
+  [
+   "PASS",
+   "technician: decision",
+   "POST /hub/photos/1639/decision → 403"
+  ],
+  [
+   "PASS",
+   "technician list scoped",
+   "3 items"
+  ],
+  [
+   "PASS",
+   "technician: unassigned intervention",
+   "GET /hub/interventions/24 → 404"
+  ],
+  [
+   "PASS",
+   "technician: respond as client",
+   "POST /hub/interventions/23/respond → 403"
+  ],
+  [
+   "PASS",
+   "legacy creation endpoint",
+   "POST /interventions → 422"
+  ],
+  [
+   "PASS",
+   "client: own validated photo allowed",
+   "200"
+  ],
+  [
+   "PASS",
+   "technician: photo of own intervention allowed",
+   "200"
+  ],
+  [
+   "PASS",
+   "URL yasmine /app/clients",
+   "→ /app"
+  ],
+  [
+   "PASS",
+   "URL yasmine /app/inspections-terrain",
+   "→ /app/inspections"
+  ],
+  [
+   "PASS",
+   "URL yasmine /app/audit",
+   "→ /app"
+  ],
+  [
+   "PASS",
+   "URL amine /app/inspections",
+   "→ /app"
+  ],
+  [
+   "PASS",
+   "URL amine /app/inspections/367",
+   "→ /app/interventions"
+  ],
+  [
+   "PASS",
+   "URL amine /app/clients",
+   "→ /app"
+  ],
+  [
+   "PASS",
+   "URL admin /app/anomalies",
+   "→ /app/inspections"
+  ],
+  [
+   "PASS",
+   "URL admin /app/analyse-ia",
+   "→ /app/inspections"
+  ],
+  [
+   "PASS",
+   "URL mehdi /app/interventions/23",
+   "→ /app/interventions/23"
+  ],
+  [
+   "PASS",
+   "other client sees an error, not the data",
+   ""
+  ]
+ ]
+}

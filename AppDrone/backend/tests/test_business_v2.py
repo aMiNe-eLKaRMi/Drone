@@ -92,9 +92,10 @@ def create_work(client, auth, ids, **extra):
         description="Vérification et traitement de la zone concernée.",
     )
     payload.update(extra)
-    return assert_ok(
-        client.post("/api/interventions", headers=auth["admin"], json=payload), 201
-    )
+    # Independent creation is closed to the API since gg0108; the legacy
+    # workflows (reopen, appointments…) still apply to existing interventions.
+    from tests.conftest import create_legacy_intervention
+    return create_legacy_intervention(payload)
 
 
 def text_pdf(response):
@@ -1129,7 +1130,8 @@ def test_reopen_followup_denied_after_property_transfer(client, auth, ids):
             "reopen_request_id": request["id"],
         },
     )
-    assert response.status_code == 409, response.text
+    # Refused in every case: independent creation is closed (410) since gg0108.
+    assert response.status_code in (409, 410), response.text
 
 
 def test_error_logs_exclude_private_contents(client, auth, ids, caplog):

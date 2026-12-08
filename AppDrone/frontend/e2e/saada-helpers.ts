@@ -30,7 +30,7 @@ async function reuseSession(page: Page, email: string) {
   await page.goto("/connexion");
   await page.evaluate(t => sessionStorage.setItem("residia.session", t), token);
   await page.goto("/app");
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
   return true;
 }
 
@@ -40,7 +40,7 @@ export async function login(page: Page, email = "admin@residia.demo") {
   await page.getByLabel("Adresse email").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
   const token = await page.evaluate(() => sessionStorage.getItem("residia.session") || "");
   if (token) {
     fs.mkdirSync(SESSION_DIR, { recursive: true, mode: 0o700 });

@@ -1,4 +1,62 @@
-# Audit SonarQube final — 8 déc. 2026
+# Audit SonarQube — refonte web du 8 déc. 2026 (soir)
+
+**Statut :**
+- **AppDrone : Quality Gate PASSED** après corrections ;
+- **Simulateur : Quality Gate ERROR**, uniquement sur la couverture du code nouveau. Ce code vient du commit utilisateur `999a814` du 8 déc. à 15:58, et le simulateur n'a pas été modifié par la refonte.
+
+Le jeton est lu dans `~/.config/appdrone/sonar.token` ; il n'a jamais été affiché.
+
+Méthode : `PROJECT_FINALIZATION/sonar_scan.sh` (tests et couverture frescos, puis analyse des deux projets). Le code nouveau est défini par rapport à l'analyse précédente, celle de 13:17 UTC.
+
+| Projet | Mesure | Analyse de 14 h (après corrections) | Refonte, 1re analyse | Refonte, finale |
+|---|---|---|---|---|
+| AppDrone | Quality Gate | PASSED | **ERROR** (couverture du nouveau code 68,5 %, 15 nouvelles violations) | **PASSED** |
+| | Nouvelles violations | — | 15 | **0** |
+| | Couverture du nouveau code | — | 68,5 % | **82,6 %** (seuil 80 %) |
+| | Bugs | 31 | 39 | **30** |
+| | Vulnérabilités | 2 | 2 | 2 |
+| | Code smells | 8 | 14 | 8 |
+| | Security hotspots | 0 | 0 | 0 |
+| | Couverture globale | 60,2 % | 62,2 % | **67,3 %** |
+| | Duplication | 0,5 % | 0,5 % | 0,5 % |
+| | Lignes de code | 25 913 | 29 801 | 29 815 |
+| Simulateur | Quality Gate | PASSED | ERROR | ERROR |
+| | Nouvelles violations | — | 0 | 0 |
+| | Couverture du nouveau code | — | 0,0 % (1 112 lignes nouvelles, 407 à couvrir) | 0,0 % |
+| | Bugs / vulnérabilités / smells | 0 / 2 / 0 | 0 / 2 / 0 | 0 / 2 / 0 |
+
+Preuves dans `evidence/sonar/` :
+- `redesign_20261208_*` : première analyse et liste des 15 problèmes (`…_AppDrone_new_issues.json`) ;
+- `redesign_20261208_after_*` : après les corrections ;
+- `redesign_20261208_final_*` : avec les tests ajoutés, et les conditions des portes (`*_gate.json`).
+
+## Les 15 nouvelles alertes, toutes dans le code de la refonte, toutes corrigées
+
+| Règle | Où | Correction |
+|---|---|---|
+| python:S8786 (regex à retour arrière) | `hub/naming.py` | Les chiffres finaux du code sont lus sans expression régulière |
+| typescript:S9383 ×9 (promesse non gérée) | `InspectionDetail.tsx` ×3, `Spaces.tsx` ×6 | `void navigate(...)` et `void publish()` ; `load()` termine par `.catch` ; actions de notification dans des fonctions `try/catch` qui affichent l'erreur |
+| typescript:S6848 ×3 (élément interactif non natif) | fonds des modales | `role="presentation"` (le clic hors de la fenêtre la ferme ; la touche Échap reste disponible) |
+| typescript:S6853 ×2 (libellé sans texte accessible) | Cases à cocher des techniciens et des appartements | `aria-label` explicite |
+
+## Couverture du code nouveau
+
+Tests ajoutés pour atteindre le seuil, sans exclusion de fichiers ni baisse du seuil :
+- `frontend/src/__tests__/hub.test.tsx` : 17 tests de composants (explorateur, détail, visionneuse, validation groupée, vidéo, PDF, assistant d'intervention, interventions par rôle, tableau de bord, biens, associations, notifications) ;
+- `backend/tests/test_inspection_hub.py` : 13 tests (images, miniatures, téléchargement et vidéos ajoutés).
+
+## Limite (simulateur, WR-04)
+
+Le code nouveau du simulateur (commit `999a814`) n'a pas de rapport de couverture.
+- Ses tests tournent dans `uas_sim`, où `pytest-cov` n'est pas installé.
+- Certains tests démarrent des processus de simulation (`test_gazebo_health`, `test_launch_parameters`).
+- La mission interdit toute simulation et toute modification du simulateur pour la partie web : rien n'y a été lancé ni installé.
+
+Le simulateur n'a **aucune nouvelle violation**. `git status` n'y montre aucun fichier modifié.
+
+---
+
+# Audit SonarQube final — 8 déc. 2026 (14 h, avant la refonte)
 
 **Statut : ANALYSÉ.** Quality Gate **PASSED** pour les deux projets, avant et après corrections.
 

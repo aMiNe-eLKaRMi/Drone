@@ -72,7 +72,7 @@ export function ActionCenter() {
           title={tech ? "Mes rendez-vous du jour" : "Mon prochain rendez-vous"}
           subtitle={
             tech
-              ? "Adresse, zone et accès nécessaires à vos missions"
+              ? "Adresse et accès nécessaires à vos missions"
               : "Une proposition reste à confirmer avant le rendez-vous."
           }
         >
@@ -92,7 +92,7 @@ export function ActionCenter() {
                 <Badge value={row.appointment_status} />
                 <p>
                   <MapPin size={14} />
-                  {row.address} · {row.zone_name || row.apartment_code || row.apartment_reference}
+                  {row.address} · {row.apartment_code || row.apartment_reference}
                 </p>
                 {tech && (
                   <>

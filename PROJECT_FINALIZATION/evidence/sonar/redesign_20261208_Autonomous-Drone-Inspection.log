@@ -1,0 +1,135 @@
+[INFO]  Bootstrapper: Unable to read "package.json" file: Error: ENOENT: no such file or directory, open '/home/amine/Project/Drone/Autonomous-Drone-Inspection/package.json'
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://localhost:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 26.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Using JRE from the cache
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=84ms
+[INFO]  ScannerEngine: Server id: 1ACAD261-AaJHd0Nn-rDefLi-VMEh
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=18ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=5ms
+[INFO]  ScannerEngine: Load project settings for component key: 'Autonomous-Drone-Inspection'
+[INFO]  ScannerEngine: Load project settings for component key: 'Autonomous-Drone-Inspection' (done) | time=16ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=144ms
+[INFO]  ScannerEngine: Project key: Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Base dir: /home/amine/Project/Drone/Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Working dir: /home/amine/Project/Drone/Autonomous-Drone-Inspection/.scannerwork
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=30ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=150ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache | time=69ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 5 languages detected in 295 preprocessed files (done) | time=117ms
+[INFO]  ScannerEngine: 0 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 7 directories skipped because of exclusion patterns (content not counted)
+[INFO]  ScannerEngine: 26 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=11ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=92ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/__pycache__/**, scripts/rosbags/**, src/uas_earthen_inspection/test/**, **/*.glb, **/*.blend, **/*.pt, **/*.onnx, **/build/**, **/install/**, **/.env*
+[INFO]  ScannerEngine: 295 files indexed (done) | time=30ms
+[INFO]  ScannerEngine: Quality profile for docker: Sonar way core
+[INFO]  ScannerEngine: Quality profile for json: Sonar way comprehensive
+[INFO]  ScannerEngine: Quality profile for py: Sonar way core
+[INFO]  ScannerEngine: Quality profile for xml: Sonar way core
+[INFO]  ScannerEngine: Quality profile for yaml: Sonar way comprehensive
+[INFO]  ScannerEngine: ------------- Run sensors on module Autonomous-Drone-Inspection
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=20ms
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=45ms
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the CloudFormation language
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Azure Resource Manager language
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Java language
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=349ms
+[INFO]  ScannerEngine: Sensor Python Sensor [python]
+[INFO]  ScannerEngine: Starting global symbols computation
+[INFO]  ScannerEngine: 241 source files to be analyzed
+[INFO]  ScannerEngine: 241/241 source files have been analyzed
+[INFO]  ScannerEngine: Finished step global symbols computation in 1657ms
+[INFO]  ScannerEngine: Starting rules execution
+[INFO]  ScannerEngine: 241 source files to be analyzed
+[INFO]  ScannerEngine: 241/241 source files have been analyzed
+[INFO]  ScannerEngine: Finished step rules execution in 3322ms
+[INFO]  ScannerEngine: The Python analyzer was able to leverage cached data from previous analyses for 0 out of 241 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor Python Sensor [python] (done) | time=5391ms
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python]
+[WARN]  ScannerEngine: No report was found for sonar.python.coverage.reportPaths using pattern coverage-reports/coverage.xml
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python] (done) | time=60ms
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python]
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python] (done) | time=52ms
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python]
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python] (done) | time=2ms
+[INFO]  ScannerEngine: Sensor XML Sensor [xml]
+[INFO]  ScannerEngine: 3 source files to be analyzed
+[INFO]  ScannerEngine: 3/3 source files have been analyzed
+[INFO]  ScannerEngine: Sensor XML Sensor [xml] (done) | time=86ms
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Kubernetes language
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac] (done) | time=37ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 24
+[INFO]  ScannerEngine: Using 24 threads for analysis.
+[INFO]  ScannerEngine: Start fetching files for the text and secrets analysis
+[INFO]  ScannerEngine: Using Git CLI to retrieve dirty files
+[INFO]  ScannerEngine: Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: Starting the text and secrets analysis
+[INFO]  ScannerEngine: 288 source files to be analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: 288/288 source files have been analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=504ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO]  ScannerEngine: No input files found for analysis
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=7ms
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=31ms
+[INFO]  ScannerEngine: ------------- Gather SCA dependencies on project
+[INFO]  ScannerEngine: Dependency analysis skipped
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 15 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 15/15 source files have been analyzed (done) | time=217ms
+[INFO]  ScannerEngine: CPD Executor 5 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 139 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=48ms
+[INFO]  ScannerEngine: SCM revision ID '999a81444ca72191001a23ff5c405898c1be89c5'
+[INFO]  ScannerEngine: Analysis report generated in 87ms, dir size=5.3 MB
+[INFO]  ScannerEngine: Analysis report compressed in 275ms, zip size=3.0 MB
+[INFO]  ScannerEngine: Analysis report uploaded in 96ms
+[INFO]  ScannerEngine: ------------- Check Quality Gate status
+[INFO]  ScannerEngine: Waiting for the analysis report to be processed (max 900s)
+[ERROR] ScannerEngine: QUALITY GATE STATUS: FAILED - View details on http://localhost:9000/dashboard?id=Autonomous-Drone-Inspection
+[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1

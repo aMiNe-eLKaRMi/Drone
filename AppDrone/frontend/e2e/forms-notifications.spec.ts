@@ -36,7 +36,7 @@ test("notifications : liste et marquage comme lues", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Notifications", exact: true })).toBeVisible();
   console.log("UNREAD_BEFORE", await unread());
   const all = page.getByRole("button", { name: /Tout marquer comme lu/ });
-  if (await all.isVisible().catch(() => false)) {
+  if (await all.isEnabled().catch(() => false)) {
     await all.click();
     await expect.poll(unread).toBe(0);
   }

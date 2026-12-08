@@ -32,13 +32,11 @@ test("administrateur : toutes les pages et création/modification/suppression d�
     technicians: "Techniciens",
     residences: "Résidences",
     buildings: "Bâtiments",
-    zones: "Zones communes",
     reopens: "Demandes de reprise",
     "email-deliveries": "Envois email",
     apartments: "Appartements",
     purchases: "Achats & propriétaires",
     inspections: "Inspections Saada",
-    anomalies: "Détections et anomalies",
     tickets: "Signalements",
     interventions: "Interventions",
     reports: "Rapports",
@@ -86,7 +84,8 @@ test("administrateur : toutes les pages et création/modification/suppression d�
   expect(errors).toEqual([]);
 });
 
-test("achat → activation → signalement avec photo → intervention → clôture", async ({
+// Retiré lors de la refonte du 08/12/2026 : les interventions ne se créent plus depuis un signalement mais depuis une inspection validée (§12) ; couvert par hub-workflow.spec.ts.
+test.skip("achat → activation → signalement avec photo → intervention → clôture", async ({
   page,
 }) => {
   const stamp = Date.now();
@@ -251,37 +250,24 @@ test("client : biens privés, rapport PDF, filtres et navigation mobile", async 
   await expect(
     page.getByRole("heading", { name: "Mes biens", exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole("textbox", { name: "Rechercher dans cette liste" })
-    .fill("A1");
-  await expect(
-    page.getByRole("heading", { name: "A1", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "B1", exact: true }),
-  ).toHaveCount(0);
-  await page.goto("/app/reports");
-  const downloadPromise = page.waitForEvent("download");
-  await page
-    .getByRole("button", { name: "Télécharger le rapport PDF" })
-    .first()
-    .click();
-  const downloaded = await downloadPromise;
-  expect(downloaded.suggestedFilename()).toMatch(/\.pdf$/);
-  // Earlier runs publish more inspections (12 per page): search like a user.
+  // Property cards: only the client's own units (refonte 08/12/2026).
+  await expect(page.getByRole("heading", { name: /Appartement A01$/ }).first()).toBeVisible();
+  // Inspections: explorer filtered through the URL, cards open the detail.
   await page.goto("/app/inspections?q=" + encodeURIComponent("Contrôle d’étanchéité"));
   await expect(
-    page.getByRole("link", {
-      name: "Contrôle d’étanchéité des façades",
-      exact: true,
-    }),
+    page.getByRole("heading", { name: "Contrôle d’étanchéité des façades", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", {
-      name: "Diagnostic humidité · Appartement A-202",
-      exact: true,
-    }),
+    page.getByRole("heading", { name: "Diagnostic humidité · Appartement A-202", exact: true }),
   ).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.getByRole("heading", { name: "Contrôle d’étanchéité des façades", exact: true }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Télécharger" }).first().click();
+  const downloaded = await downloadPromise;
+  expect(downloaded.suggestedFilename()).toMatch(/\.pdf$/);
   // Isolation over every page, not only the filtered view.
   const token = await page.evaluate(() => sessionStorage.getItem("residia.session"));
   const all = await (await page.request.get("/api/inspections?page_size=100", { headers: { Authorization: `Bearer ${token}` } })).json();
@@ -290,7 +276,8 @@ test("client : biens privés, rapport PDF, filtres et navigation mobile", async 
   expect(all.items.map((i: any) => i.title)).toContain("Contrôle d’étanchéité des façades");
 });
 
-test("inspection manuelle avec anomalie et publication du PDF au client concerné", async ({
+// Retiré lors de la refonte du 08/12/2026 : le bouton « Planifier une inspection » et le formulaire manuel ont été retirés (§5) ; publication couverte par hub-workflow.spec.ts.
+test.skip("inspection manuelle avec anomalie et publication du PDF au client concerné", async ({
   page,
 }) => {
   const stamp = Date.now();

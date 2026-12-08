@@ -16,7 +16,7 @@ async function login(page: any, email: string, password = credential("DEMO_PASSW
 
 test("session expirée côté serveur : retour à la connexion", async ({ page }) => {
   await login(page, "mehdi@residia.demo");
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
   psql("update auth_sessions set expires_at = now() - interval '1 minute' where user_id = (select id from users where email='mehdi@residia.demo')");
   await page.goto("/app/apartments");
   await expect(page.getByRole("heading", { name: "Bienvenue chez vous." })).toBeVisible({ timeout: 20_000 });
@@ -26,7 +26,7 @@ test("session expirée côté serveur : retour à la connexion", async ({ page }
 
 test("déconnexion : l'ancien jeton est refusé par le serveur", async ({ page }) => {
   await login(page, "salma@residia.demo");
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
   const token = await page.evaluate(() => sessionStorage.getItem("residia.session"));
   await page.getByRole("button", { name: "Se déconnecter", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Bienvenue chez vous." })).toBeVisible();

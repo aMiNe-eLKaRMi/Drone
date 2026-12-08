@@ -19,6 +19,7 @@ os.environ.update(
     ENVIRONMENT="development",
     DEMO_SEED="true",
     SECRET_KEY="test-only-key-do-not-use-in-production-123456",
+    HUB_SYNC_ON_STARTUP="false",
 )
 # Existing tests drive the analysis engine synchronously with a fake provider;
 # the reference provider has its own tests (test_reference_provider.py).
@@ -110,3 +111,14 @@ def ids(client):
             select(Zone.id).where(Zone.building_id == result["building"])
         )
         return result
+
+
+def create_legacy_intervention(payload: dict) -> dict:
+    """Pre-gg0108 intervention (ticket, reopen…): the API no longer creates
+    independent interventions, but the legacy workflows still apply to them."""
+    from fastapi.encoders import jsonable_encoder
+    from app import schemas as S
+    from app.api import save_intervention
+    with SessionLocal() as db:
+        actor = db.scalar(select(User).where(User.role == "admin"))
+        return jsonable_encoder(save_intervention(db, actor, S.InterventionInput(**payload)))

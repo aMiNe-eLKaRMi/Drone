@@ -39,7 +39,7 @@ test("récupération explicite après atterrissage hors H puis reprise depuis Ap
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(credential("DEMO_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
   const checkResponsePromise = page.waitForResponse(response => response.request().method() === "POST" &&
     response.url().includes(`/api/saada/missions/${missionId}/outside-h-restart-check`), { timeout: 30_000 })
     .catch(() => null);

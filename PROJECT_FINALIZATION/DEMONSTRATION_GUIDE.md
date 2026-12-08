@@ -1,6 +1,6 @@
 # Guide de démonstration — AppDrone + simulateur d'inspection (Résidence Saada)
 
-Mis à jour le 8 déc. 2026 (15 h). Tout fonctionne **en local uniquement** (aucune exposition publique). Il s'agit d'un **système simulé** (PX4 SITL, Gazebo, ROS 2) : il n'est pas validé pour des inspections réelles.
+Mis à jour le 8 déc. 2026 (soir, refonte web). Tout fonctionne **en local uniquement** (aucune exposition publique). Il s'agit d'un **système simulé** (PX4 SITL, Gazebo, ROS 2) : il n'est pas validé pour des inspections réelles.
 
 ## 1. Démarrer le projet
 
@@ -70,17 +70,35 @@ Sur la même page : phase (décollage, navigation, inspection, retour au H, atte
 - Ce n'est **ni YOLO, ni une IA en temps réel, ni une vérité terrain** : c'est une consultation locale d'observations préannotées sur des images de simulation (aucun appel externe, 0 jeton). Le taux de correspondance mesure si la photo a été reconnue, pas une précision de détection.
 - YOLO (modèles conservés) et Groq (fournisseur facultatif) sont désactivés.
 
-## 8. Valider une anomalie, rapport PDF, intervention
+## 8. Valider les photos, rapport PDF, intervention (refonte du 8 déc. soir)
 
-1. **Analyse intelligente** (administrateur) → choisir une photo → panneau « Correspondance de référence (simulation) » : statut, point permanent, écarts, photo de référence.
-2. **Confirmer** un constat : il devient une anomalie (source « constat de référence validé »), une seule fois. **Rejeter** : aucune trace métier.
-3. **Anomalies** → ouvrir l'anomalie → **Générer le rapport PDF**, puis **Publier** pour le client.
-4. **Créer une intervention** depuis l'anomalie, l'assigner à un technicien.
+1. **Inspections terrain** (administrateur) : une carte par mission (« Inspection par drone — Bâtiment L », « — Résidence Saada »…). Filtres interdépendants (bâtiment, appartement, façade, étage, inspection, statut, type de défaut) et bouton « Réinitialiser ».
+2. Ouvrir une inspection. Elle présente les informations, le périmètre et la couverture, les résultats avec une barre de validation, puis trois galeries : **avec anomalie présumée**, **À examiner**, **sans anomalie présumée**. Chaque photo porte son nom métier, par exemple `BL_F02_E03_I001.jpg`.
+3. Cliquer une photo pour ouvrir la visionneuse. Elle montre la proposition du référentiel puis la décision finale. Actions possibles :
+   - **Confirmer l'anomalie** ou **Déclarer une anomalie**, avec un ou plusieurs types ;
+   - **Rejeter l'anomalie**, **Confirmer : aucune anomalie** ou **Laisser à examiner** ;
+   - corriger l'**Appartement associé**, ce qui renomme la photo, par exemple en `BL_A13_I001.jpg` ;
+   - consulter l'**Historique**.
+   Les flèches ← et → passent d'une photo à l'autre.
+4. **Générer le rapport PDF** : un aperçu s'affiche dans la page. Il reste « provisoire » tant que des photos ne sont pas validées, et la publication est bloquée. Une fois tout validé, **Publier le rapport** crée la V1 et notifie les clients concernés.
+5. **Créer une intervention** depuis l'inspection, en 4 étapes :
+   1. anomalies confirmées ;
+   2. un ou plusieurs techniciens ;
+   3. rendez-vous ;
+   4. vérification.
+   Les clients concernés reçoivent une seule proposition chacun.
+
+Astuce : pour qu'un client voie une photo, elle doit être validée **et** rattachée avec certitude à son logement. Sur une photo de façade, corriger d'abord l'association.
 
 ## 9. Rôles client et technicien
 
-- **Client** (ex. `yasmine@residia.demo`) : voit seulement ses appartements, les rapports publiés et ses notifications ; aucun accès aux photos internes, vidéos ni outils du drone (403).
-- **Technicien** (`amine@residia.demo`) : voit ses interventions, change leur statut, ajoute un compte rendu ; le client et l'administrateur sont notifiés.
+- **Client** (ex. `yasmine@residia.demo`) : menu Mes biens, Inspections, Interventions, Notifications, Mon profil.
+  - Il voit ses biens, ses inspections publiées, la copie PDF limitée à ses logements, et seulement les photos validées de ses logements.
+  - Sur une intervention, il peut **accepter le rendez-vous** ou **demander un report**, avec un motif et un créneau souhaité. Le report ne déplace pas le rendez-vous.
+- **Technicien** (`amine@residia.demo`, `nora@residia.demo`) : menu Tableau de bord, Mes interventions, Notifications, Mon profil.
+  - Le tableau de bord présente des indicateurs et un diagramme circulaire : terminées, en cours, planifiées ou en attente, en retard, annulées.
+  - Sur une intervention, il peut **démarrer** (une fois le créneau accepté), **marquer comme terminée** ou **annuler** (motif obligatoire). Il ne peut pas changer le rendez-vous.
+- **Administrateur** : il reçoit les demandes de report et propose un nouveau créneau (**Modifier le rendez-vous**). L'ancien créneau et les réponses restent dans l'historique.
 
 ## 10. Scénario de démonstration court (≈ 25 min, sans nouvelle campagne)
 
@@ -89,9 +107,9 @@ Sur la même page : phase (décollage, navigation, inspection, retour au H, atte
 | 1. Services verts, connexion administrateur | 2 min | §2, §3 |
 | 2. Mission **appartement** `SAADA-PREVIEW-42-B12-E03-A01` (3 points) : plan, lancement, suivi 3D, retour, atterrissage sur le H, désarmement | 12 min | vol réel en simulation |
 | 3. Pendant le vol : la mission **bâtiment B12** `cf438240`, déjà volée sur la **pile de validation** <http://localhost:8081> (mot de passe des comptes : `DEMO_PASSWORD` dans `e2e.env`) : photos, vidéo, carte | 4 min | données réelles d'une sortie de validation |
-| 4. (8081) Analyse intelligente de B12 : photos `B12_FAC2_E03_P0.083333` (gonflement + amorce de fissure) et `B12_FAC3_E03_P0.937500` (gonflement + fuite), un point sans défaut | 3 min | correspondance automatique, multi-défauts |
-| 5. Confirmer un constat → anomalie → PDF → publication → intervention (sur 8081, la fuite et le gonflement de `B12_FAC3_E03_P0.937500` ont déjà été confirmés pendant la validation et la fissure de `…0.083333` rejetée : choisir un autre constat « en attente ») | 3 min | chaîne métier |
-| 6. Client (rapport publié, notification), technicien (intervention) | 2 min | rôles |
+| 4. (8081) Inspection « Inspection par drone — Bâtiment L » (`cf438240`, 112 photos, 2 sorties) : galeries, visionneuse, proposition du référentiel, vidéos par sortie | 3 min | correspondance automatique, multi-défauts |
+| 5. (8081) Inspections « Bâtiment L, appartement A13 » (367 et 373) : déjà validées, publiées, avec une intervention terminée (scénario de recette). Pour refaire la chaîne : prendre l'inspection 364 (3 photos non validées), corriger l'association vers A13, valider, PDF, publier, créer l'intervention | 3 min | chaîne métier |
+| 6. Client Yasmine (Mes biens, rapport, accepter ou reporter), technicienne Nora (tableau de bord, démarrer, terminer) | 2 min | rôles |
 | 7. Retour à la mission appartement : 3 photos « à examiner » (`reference_not_found`) | 1 min | limite honnête : un point hors de la grille de référence n'est jamais déclaré sain |
 
 ## 11. Limites à présenter honnêtement

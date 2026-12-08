@@ -88,7 +88,7 @@ test("clavier : connexion et navigation sans souris", async ({ page }) => {
   const { credential } = await import("./saada-helpers");
   await page.keyboard.type(credential("DEMO_PASSWORD"));
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
   let reached = "";
   for (let i = 0; i < 40 && !reached; i++) {
     await page.keyboard.press("Tab");

@@ -1107,4 +1107,13 @@ def import_run(run_id:str, actor:User=Depends(administrator), db:Session=Depends
     if not already_imported or photo_count or candidate_count:
       audit(db,actor,"Run Saada importé", "inspections",next(iter(inspections.values())).id if inspections else 0,f"run={run_id}; bâtiments={len(inspections)}; captures={photo_count}; captures_non_rattachées={unresolved_frames}; candidates={candidate_count}; landing={landed.get('status')}")
     db.commit()
+    # gg0108: every sortie of one mission belongs to ONE business inspection;
+    # name and classify the new photos right away (never blocks the import).
+    try:
+        from .hub.sync import sync_all
+        sync_all(db, keys={f"mission:{mission_id}" if mission_id else f"run:{run_id}"})
+        db.commit()
+    except Exception:
+        db.rollback()
+        logging.getLogger(__name__).exception("hub_sync_after_import_failed run=%s", run_id)
     return {"inspection_id":next(iter(inspections.values())).id if inspections else None,"inspection_ids":[i.id for i in inspections.values()],"run_id":run_id,"already_imported":already_imported and photo_count==0 and candidate_count==0,"captures_imported":photo_count,"unresolved_capture_count":unresolved_frames,"detections_as_candidates":candidate_count,"raw_detections_unassigned":max(0,report.get("raw_detections",0)-len(report.get("anomalies",[])),),"detections":imported_detections,"safe_landing":safe_landing,"raw_detection_count":report.get("raw_detections",0)}

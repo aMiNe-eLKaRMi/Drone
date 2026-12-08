@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { login, missionId } from "./saada-helpers";
 
-test("galerie de campagne : pagination, chargement à la demande, ouverture d'une photo", async ({ page }) => {
+// Retiré lors de la refonte du 08/12/2026 : galerie de campagne remplacée par les galeries de l’inspection (§8) ; couvert par hub-workflow.spec.ts.
+test.skip("galerie de campagne : pagination, chargement à la demande, ouverture d'une photo", async ({ page }) => {
   test.setTimeout(180_000);
   const failed: string[] = [];
   page.on("console", m => { if (/ERR_INSUFFICIENT_RESOURCES/.test(m.text())) failed.push(m.text()); });

@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { AppProvider, useApp } from "./context";
 import { ErrorState, Loading } from "./components";
 import { AuthPage } from "./pages/AuthPage";
@@ -15,8 +15,40 @@ import "./styles.css";
 // main bundle and loaded on first visit.
 const SaadaPage = React.lazy(() => import("./pages/SaadaPage").then((m) => ({ default: m.SaadaPage })));
 const InspectionsPage = React.lazy(() => import("./pages/InspectionsPage").then((m) => ({ default: m.InspectionsPage })));
-const AnomaliesPage = React.lazy(() => import("./pages/AnomaliesPage").then((m) => ({ default: m.AnomaliesPage })));
-const AiAnalysisPage = React.lazy(() => import("./pages/AiAnalysisPage").then((m) => ({ default: m.AiAnalysisPage })));
+import { InspectionExplorer } from "./pages/hub/InspectionExplorer";
+import { InspectionDetail } from "./pages/hub/InspectionDetail";
+import { InterventionDetail, InterventionsList } from "./pages/hub/Interventions";
+import { MyProperties, NotificationsPage, TechDashboard } from "./pages/hub/Spaces";
+import { PageHeader } from "./components";
+import "./hub.css";
+
+// gg0108: pages a client or a technician may open; any other list redirects.
+const CLIENT_KINDS = new Set(["apartments"]);
+
+function InspectionsTerrain() {
+  return (
+    <div className="hx-page">
+      <PageHeader eyebrow="SUIVI & MAINTENANCE" title="Inspections terrain"
+        description="Une inspection par mission : toutes les sorties d’une même mission sont regroupées." />
+      <InspectionExplorer variant="terrain" />
+    </div>
+  );
+}
+function ClientInspections() {
+  return (
+    <div className="hx-page">
+      <PageHeader eyebrow="MON LOGEMENT" title="Inspections"
+        description="Les inspections publiées concernant vos appartements." />
+      <InspectionExplorer variant="client" />
+    </div>
+  );
+}
+function RoleGuard({ children }: { children: React.ReactNode }) {
+  const { user } = useApp();
+  const { kind = "" } = useParams();
+  if (user?.role !== "admin" && !CLIENT_KINDS.has(kind)) return <Navigate to="/app" replace />;
+  return <>{children}</>;
+}
 
 function App() {
   const { user, loading, startupError } = useApp();
@@ -45,17 +77,24 @@ function App() {
         path="/app"
         element={user ? <Layout /> : <Navigate to="/connexion" replace />}
       >
-        <Route index element={<Dashboard />} />
+        <Route index element={user?.role === "client" ? <MyProperties /> : user?.role === "technician" ? <TechDashboard /> : <Dashboard />} />
         <Route path="profil" element={<ProfilePage />} />
         <Route path="saada" element={<SaadaPage />} />
         {/* Saada missions for administrators; clients and technicians keep
             their own inspection list (they were shown the empty Saada page). */}
-        <Route path="inspections" element={user?.role === "admin" ? <InspectionsPage /> : <RecordsPage kind="inspections" />} />
-        <Route path="inspections-terrain" element={user?.role === "admin" ? <RecordsPage kind="inspections" /> : <Navigate to="/app/inspections" replace />} />
-        <Route path="anomalies" element={<AnomaliesPage />} />
-        <Route path="analyse-ia" element={user?.role === "admin" ? <AiAnalysisPage /> : <Navigate to="/app" replace />} />
-        <Route path=":kind" element={<RecordsPage />} />
-        <Route path=":kind/:id" element={<DetailPage />} />
+        <Route path="inspections" element={user?.role === "admin" ? <InspectionsPage /> : user?.role === "client" ? <ClientInspections /> : <Navigate to="/app" replace />} />
+        <Route path="inspections-terrain" element={user?.role === "admin" ? <InspectionsTerrain /> : <Navigate to="/app/inspections" replace />} />
+        <Route path="inspections/:id" element={user?.role === "technician" ? <Navigate to="/app/interventions" replace /> : <InspectionDetail />} />
+        <Route path="interventions" element={<InterventionsList />} />
+        <Route path="interventions/:id" element={<InterventionDetail />} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        {/* Former pages: anomalies are validated inside each inspection. */}
+        <Route path="anomalies" element={<Navigate to="/app/inspections" replace />} />
+        <Route path="anomalies/:id" element={<Navigate to="/app/inspections" replace />} />
+        <Route path="analyse-ia" element={<Navigate to="/app/inspections" replace />} />
+        <Route path="apartments" element={user?.role === "client" ? <MyProperties /> : user?.role === "admin" ? <RecordsPage kind="apartments" /> : <Navigate to="/app" replace />} />
+        <Route path=":kind" element={<RoleGuard><RecordsPage /></RoleGuard>} />
+        <Route path=":kind/:id" element={<RoleGuard><DetailPage /></RoleGuard>} />
       </Route>
       <Route
         path="*"

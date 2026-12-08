@@ -75,7 +75,7 @@ export function TicketWizard({
       step === 1 &&
       !draft[draft.target === "zone" ? "zone_id" : "apartment_id"]
     ) {
-      setError("Choisissez le bien ou la zone concernée.");
+      setError("Choisissez le bien ou la partie commune concernée.");
       return;
     }
     if (step === 2 && String(draft.title || "").trim().length < 3) {
@@ -193,13 +193,13 @@ export function TicketWizard({
                   </label>
                 ) : (
                   <label>
-                    Zone commune
+                    Partie commune
                     <select
                       required
                       value={draft.zone_id || ""}
                       onChange={(e) => change("zone_id", e.target.value)}
                     >
-                      <option value="">Choisir une zone…</option>
+                      <option value="">Choisir une partie commune…</option>
                       {catalog.zones?.map((z) => (
                         <option key={z.id} value={z.id}>
                           {z.name} · {z.building_name} · {z.residence_name}
@@ -209,7 +209,7 @@ export function TicketWizard({
                   </label>
                 )}
                 <p className="workflow-help">
-                  Seuls vos biens et les zones des bâtiments où vous êtes
+                  Seuls vos biens et les parties communes des bâtiments où vous êtes
                   propriétaire sont proposés.
                 </p>
               </>

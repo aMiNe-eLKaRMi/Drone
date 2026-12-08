@@ -8,6 +8,23 @@ Les preuves citées sont rangées dans `PROJECT_FINALIZATION/evidence/post_forma
 
 Gravité : Critique, Haute, Moyenne, Basse. Priorité : P1 (avant toute campagne), P2 (prochaine session), P3 (plus tard).
 
+## État au 8 décembre 2026, soir (refonte web)
+
+Rapport : `PROJECT_FINALIZATION/FINAL_WEB_REDESIGN_REPORT.md`.
+
+| ID | Gravité / priorité | Statut | Description et suite à donner |
+|---|---|---|---|
+| WR-01 | Moyenne / P2 | OUVERT (par conception) | Seules 3 photos sur 6 342 ont un appartement **certain**. Une photo de façade n'est jamais rattachée arbitrairement ; un client ne voit une photo que si elle est validée et associée avec certitude, ou corrigée, à son logement. Pour une démonstration côté client, l'administrateur doit d'abord corriger l'association des photos concernées (visionneuse → « Appartement associé ») |
+| WR-02 | Basse / P3 | ACCEPTÉ | Mission `3348e5b1` (1 633 photos, 16 sorties) : les dossiers de sortie ont été supprimés avant cette session ; aucune proposition du référentiel n'est possible, toutes les photos sont « À examiner ». Les vidéos de ces sorties sont indisponibles |
+| WR-03 | Basse / P3 | ACCEPTÉ | 6 342 photos sont « Non validées » en production : aucune décision humaine n'existait avant la refonte (les 39 constats IA historiques sont tous « pending »). La validation reste un travail d'administrateur ; la validation groupée « sans anomalie » accélère le tri, mais ne confirme jamais d'anomalie |
+| WR-04 | Moyenne / P2 | OUVERT | SonarQube, simulateur : la Quality Gate échoue uniquement sur la couverture du code nouveau (0 %), issu du commit utilisateur `999a814` du 8 déc. à 15:58. Le rapport de couverture du simulateur se produit dans `uas_sim` ; il n'a pas été relancé ici, car certains tests démarrent des processus de simulation, interdits par la mission. Aucun nouveau problème (0 nouvelle violation). Voir `FINAL_SONARQUBE_AUDIT.md` |
+| WR-05 | Basse / P3 | ACCEPTÉ | 6 tests Playwright historiques sont ignorés avec un motif écrit : ils testent des fonctions retirées par la mission (zone commune, création d'intervention hors inspection, menu « signalements » du client, ancienne galerie de campagne, planification manuelle). Les specs de vol ne sont pas lancées (aucune simulation) |
+| WR-06 | Basse / P3 | ACCEPTÉ | Les signalements (tickets) d'un client ne sont plus accessibles depuis son menu ni par URL (§13 : menu limité à 5 entrées). Les données sont conservées ; l'administrateur les voit toujours |
+| WR-07 | Basse / P3 | ACCEPTÉ | Interventions antérieures à la refonte (6 en production) : statuts relus dans la nouvelle nomenclature ; sans créneau horaire, elles affichent leur date « (horaire non précisé) » |
+| WR-08 | Basse / P3 | OUVERT | La page Zones reste joignable par l'administrateur via l'URL directe `/app/zones` (retirée du menu ; données conservées pour le simulateur). La supprimer est possible si les zones ne servent plus |
+| WR-09 | Basse / P3 | ACCEPTÉ | Aperçu PDF intégré : il s'affiche dans les navigateurs de bureau ; un Chromium sans interface montre un cadre gris (pas de visionneuse PDF). Le téléchargement fonctionne partout |
+| WR-10 | Basse / P3 | OUVERT | ESLint : 110 avertissements, des `any` hérités pour la plupart ; 0 erreur |
+
 ## État au 8 décembre 2026, 15 h (finalisation)
 
 Le détail du 7 déc. est conservé plus bas. Il est complété ici, sans être réécrit.

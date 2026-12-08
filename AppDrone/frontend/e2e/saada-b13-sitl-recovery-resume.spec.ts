@@ -33,7 +33,7 @@ test("B13 : confirmer la perte SITL puis reprendre au checkpoint et finir toutes
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(process.env.E2E_ADMIN_PASSWORD!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
 
   await page.goto("/app/inspections");
   await expect(page.locator(".saada-status-pill")).toHaveText(/Vérification nécessaire|Interrompu — session SITL perdue|Inspection échouée/, { timeout: 60_000 });

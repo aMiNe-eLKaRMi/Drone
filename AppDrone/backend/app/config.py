@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     # disabled: no integration is active).
     ai_provider: str = Field(default="reference", pattern=r"^(reference|groq|yolo)$")
     reference_defects_path: Path = Path("/simulator/reference/image_defects.json")
+    hub_sync_on_startup: bool = True
     reference_max_position_m: float = Field(default=1.0, gt=0, le=10)
     reference_max_angle_deg: float = Field(default=15.0, gt=0, le=90)
     reference_min_similarity: float = Field(default=0.70, ge=0, le=1)

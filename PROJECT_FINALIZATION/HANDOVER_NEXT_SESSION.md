@@ -1,5 +1,20 @@
 # HANDOVER — reprise de session (mis à jour le 8 déc. 2026, 15 h)
 
+## Mise à jour — 8 déc. 2026, soir (refonte web)
+
+- **État.** Refonte web livrée sur 8080/8000 (`gg0108`) et recettée sur 8081/8001. Rapports `FINAL_*` du jour, plus `../REMAINING_ISSUES.md` (section « refonte web », WR-01 à WR-10).
+- **Retour arrière possible** :
+  - images `residia-{api,web}:before_redesign_20261208` ;
+  - `backups/20261208_web_redesign/residia_predeploy.dump` (révision `ff0107`) ;
+  - `alembic downgrade ff0107`, testé.
+- **Modifications non commitées.** Elles portent sur AppDrone : backend `app/hub/*`, migration `gg0108`, tests ; frontend `src/pages/hub/*`, `hub.css`, `hub.ts`, `main.tsx`, `Layout.tsx`, specs e2e. Le simulateur n'a pas été modifié. Attendre l'autorisation de la propriétaire avant tout commit.
+- **Comptes de production** : `~/.config/appdrone/prod_accounts.txt` (mode 600). Les comptes de la pile isolée utilisent `DEMO_PASSWORD`.
+- **Prochaines étapes conseillées** :
+  1. corriger les associations des photos de façade utiles aux clients (WR-01) ;
+  2. produire la couverture du simulateur hors simulation pour sa Quality Gate (WR-04) ;
+  3. réduire les avertissements ESLint (WR-10).
+
+
 ## État
 - Finalisation terminée. Rapport principal : `FINAL_PROJECT_STATUS.md` ; tâches : `MASTER_TASKS.md` (phase finale) ; problèmes : `../REMAINING_ISSUES.md` (section « État au 8 décembre »).
 - **Aucun vol, aucun moniteur, aucun processus lourd en cours.** `uas_sim` reste démarré au repos, sans PX4 : le drone est posé et désarmé. L'exécuteur est actif, sans mission (`queued`/`running` : 0).
