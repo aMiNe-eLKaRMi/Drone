@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Building2, Camera, ClipboardCheck, FileText, Film, RotateCcw, Search, SearchX, TriangleAlert } from "lucide-react";
 import { api } from "../../api";
@@ -6,38 +6,46 @@ import { useApp } from "../../context";
 import type { Facets, InspectionSummary, Option } from "../../hub";
 import { apartmentList, fmtDate } from "../../hub";
 import { EmptyState, Pill, Skeleton } from "./ui";
+import { Pagination } from "../../components";
+
+const PAGE_SIZE = 12;
 
 const FILTERS: { key: keyof Facets; label: string; all: string }[] = [
   { key: "building", label: "Bâtiment", all: "Tous les bâtiments" },
   { key: "apartment", label: "Appartement", all: "Tous les appartements" },
-  { key: "facade", label: "Façade", all: "Toutes les façades" },
-  { key: "floor", label: "Étage", all: "Tous les étages" },
   { key: "inspection", label: "Inspection", all: "Toutes les inspections" },
   { key: "status", label: "Statut", all: "Tous les statuts" },
   { key: "defect", label: "Type de défaut", all: "Tous les types" },
 ];
-const STATE_TONE: Record<string, string> = { to_validate: "amber", in_progress: "blue", validated: "green", published: "forest" };
+// Inspections terrain: building, apartment, status, defect type. Clients: building, apartment, inspection, defect type.
+const VISIBLE: Record<"terrain" | "client", (keyof Facets)[]> = {
+  terrain: ["building", "apartment", "status", "defect"],
+  client: ["building", "apartment", "inspection", "defect"],
+};
+const STATE_TONE: Record<string, string> = { to_validate: "amber", in_progress: "blue", ready: "blue", validated: "green", published: "forest" };
 const REPORT_LABEL: Record<string, string> = {
-  none: "Aucun rapport", ready: "Prêt à publier", published: "Publié", outdated: "À régénérer",
+  none: "Aucun rapport", generated: "Généré, non publié", published: "Publié", outdated: "À actualiser",
 };
 
-export function InspectionExplorer({ variant }: { variant: "terrain" | "results" | "client" }) {
+export function InspectionExplorer({ variant }: { variant: "terrain" | "client" }) {
   const { user, version } = useApp();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState<{ items: InspectionSummary[]; facets: Facets } | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState(params.get("q") || "");
-  const visibleFilters = variant === "client" ? FILTERS.filter((f) => ["building", "apartment", "inspection", "defect"].includes(f.key)) : FILTERS;
+  const [page, setPage] = useState(1);
+  const top = useRef<HTMLDivElement>(null);
+  const visibleFilters = useMemo(() => FILTERS.filter((f) => VISIBLE[variant].includes(f.key)), [variant]);
   const query = useMemo(() => {
     const search = new URLSearchParams();
-    for (const f of FILTERS) {
+    for (const f of visibleFilters) {
       const value = params.get(f.key);
       if (value) search.set(f.key, value);
     }
     if (params.get("q")) search.set("q", params.get("q")!);
     return search.toString();
-  }, [params]);
+  }, [params, visibleFilters]);
 
   useEffect(() => {
     let active = true;
@@ -50,6 +58,7 @@ export function InspectionExplorer({ variant }: { variant: "terrain" | "results"
       active = false;
     };
   }, [query, version]);
+  useEffect(() => setPage(1), [query]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -71,7 +80,7 @@ export function InspectionExplorer({ variant }: { variant: "terrain" | "results"
     setQ("");
     setParams(new URLSearchParams(), { replace: true });
   }
-  const active = FILTERS.some((f) => params.get(f.key)) || !!params.get("q");
+  const active = visibleFilters.some((f) => params.get(f.key)) || !!params.get("q");
   const options = (key: keyof Facets): Option[] => {
     const list = data?.facets[key] || [];
     const current = params.get(key);
@@ -80,14 +89,17 @@ export function InspectionExplorer({ variant }: { variant: "terrain" | "results"
     return list;
   };
 
+  // Client-side pagination of the inspections terrain list (the API returns the filtered set with its facets).
+  const paged = variant === "terrain";
+  const current = Math.min(page, Math.max(1, Math.ceil((data?.items.length || 0) / PAGE_SIZE)));
   return (
-    <div className="hx-explorer">
+    <div className="hx-explorer" ref={top}>
       <div className="hx-filterbar" role="search">
         <label className="hx-search">
           <Search size={16} aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une inspection…" aria-label="Rechercher une inspection" />
         </label>
-        <div className="hx-filter-grid">
+        <div className="hx-filter-grid" data-count={visibleFilters.length}>
           {visibleFilters.map((f) => {
             const list = options(f.key);
             return (
@@ -134,8 +146,14 @@ export function InspectionExplorer({ variant }: { variant: "terrain" | "results"
         />
       ) : (
         <div className={`hx-card-grid ${loading ? "is-refreshing" : ""}`}>
-          {data?.items.map((item) => <InspectionCard key={item.id} item={item} admin={user?.role === "admin"} />)}
+          {(paged ? data!.items.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE) : data?.items)?.map((item) => (
+            <InspectionCard key={item.id} item={item} admin={user?.role === "admin"} />
+          ))}
         </div>
+      )}
+      {paged && data && data.items.length > PAGE_SIZE && (
+        <Pagination page={current} total={data.items.length} pageSize={PAGE_SIZE}
+          onChange={(n) => { setPage(n); top.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }); }} />
       )}
     </div>
   );

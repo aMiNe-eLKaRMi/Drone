@@ -23,9 +23,14 @@ export type InspectionSummary = {
   findings_count: number;
   validated_anomalies: number;
   validated_count: number;
-  validation_state: "no_photos" | "to_validate" | "in_progress" | "validated" | "published";
+  validation_state: "no_photos" | "to_validate" | "in_progress" | "ready" | "validated" | "published";
   validation_label: string;
-  report: { state: string; version: number | null; id?: number; published_at?: string };
+  report: {
+    state: "none" | "generated" | "published" | "outdated"; version: number | null; id?: number; label?: string;
+    generated_at?: string | null; published_at?: string | null; published?: boolean; last_published_version?: number | null;
+  };
+  validated_at?: string | null;
+  validated_by?: string | null;
   coverage: {
     complete: boolean | null;
     planned_points: number | null;

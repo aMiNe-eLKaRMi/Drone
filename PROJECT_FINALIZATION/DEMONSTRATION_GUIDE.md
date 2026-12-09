@@ -129,3 +129,6 @@ Attendre que le drone soit **posé et désarmé** (ou utiliser **Arrêter la mis
 systemctl --user stop appdrone-executor.service   # seulement si aucun vol n'est en cours
 cd ~/Project/Drone/AppDrone && docker compose stop    # garde les données (jamais « down -v »)
 ```
+
+## 09/12/2026 — Corrections finales
+Voir `FINAL_FIXES_20261209.md` : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.

@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..access import scoped_query
@@ -33,8 +34,10 @@ from .common import DEFECT_TYPES, TYPE_LABELS
 from .sync import MISSION_SOURCE, assign_name, refresh_business_inspection
 
 router = APIRouter(prefix="/hub", tags=["Inspections"])
-STATE_LABELS = {"no_photos": "Sans photographie", "to_validate": "À valider", "in_progress": "Validation en cours", "validated": "Validée",
-                "published": "Rapport publié"}
+STATE_LABELS = {"no_photos": "Sans photographie", "to_validate": "À valider", "in_progress": "Validation en cours",
+                "ready": "Prête à être validée", "validated": "Validée", "published": "Rapport publié"}
+REPORT_LABELS = {"none": "Aucun rapport", "generated": "Généré, non publié", "published": "Publié",
+                 "outdated": "À actualiser", "superseded": "Version remplacée"}
 
 
 # --------------------------------------------------------------------------- list
@@ -79,12 +82,24 @@ def _report_status(db: Session, inspection: Inspection, state: str, user: User) 
     query = select(Report).where(Report.inspection_id == inspection.id)
     if user.role == "client":
         query = scoped_query("reports", user).where(Report.inspection_id == inspection.id)
+    else:
+        query = query.where(Report.status == "published") if user.role != "admin" else query
     latest = db.scalar(query.order_by(Report.version.desc()))
     if latest is None:
-        return {"state": "none" if state != "validated" else "ready", "version": None}
-    outdated = (latest.snapshot or {}).get("validation_signature") != _signature(db, inspection) if user.role == "admin" else False
-    return {"state": "outdated" if outdated else "published", "version": latest.version, "id": latest.id,
-            "published_at": common.iso(latest.published_at)}
+        return {"state": "none", "version": None}
+    outdated = user.role == "admin" and _report_outdated(db, inspection, latest)
+    status = "outdated" if outdated else latest.status
+    return {"state": status, "label": REPORT_LABELS[status], "version": latest.version, "id": latest.id,
+            "generated_at": common.iso(latest.generated_at or latest.published_at),
+            "published_at": common.iso(latest.published_at) if latest.status == "published" else None,
+            "published": latest.status == "published",
+            "last_published_version": db.scalar(select(func.max(Report.version)).where(
+                Report.inspection_id == inspection.id, Report.status == "published"))}
+
+
+def _report_outdated(db: Session, inspection: Inspection, report: Report) -> bool:
+    signature = (report.snapshot or {}).get("validation_signature")
+    return signature is not None and signature != _signature(db, inspection)
 
 
 def _signature(db: Session, inspection: Inspection) -> str:
@@ -122,6 +137,10 @@ def _summary(db: Session, inspection: Inspection, photos, user: User) -> dict:
         owned = common.owned_apartment_ids(db, user)
         apartments = [a for a in apartments if a.id in owned]
     report = _report_status(db, inspection, state, user)
+    if state == "validated":
+        # All photographs are validated; the inspection itself is « Validée » only
+        # once an administrator confirmed it and its report matches the decisions.
+        state = "validated" if report["state"] in ("generated", "published") else "ready"
     if report["state"] == "published" and state in ("validated", "no_photos"):
         state = "published"
     sorties = meta.get("sorties") or []
@@ -141,7 +160,15 @@ def _summary(db: Session, inspection: Inspection, photos, user: User) -> dict:
                      "photographed_buildings": len(meta.get("photographed_buildings") or []),
                      "mission_status": meta.get("mission_status"), "scope": meta.get("scope")},
         "published": inspection.published,
+        **_validation_info(db, inspection, state),
     }
+
+
+def _validation_info(db: Session, inspection: Inspection, state: str) -> dict:
+    if state not in ("validated", "published") or not inspection.reviewed_at:
+        return {"validated_at": None, "validated_by": None}
+    reviewer = db.get(User, inspection.reviewed_by_id) if inspection.reviewed_by_id else None
+    return {"validated_at": common.iso(inspection.reviewed_at), "validated_by": reviewer.name if reviewer else None}
 
 
 class _Filters(BaseModel):
@@ -332,7 +359,11 @@ def inspection_detail(inspection_id: int, user: User = Depends(current_user), db
     reports_q = select(Report).where(Report.inspection_id == inspection.id)
     if user.role == "client":
         reports_q = scoped_query("reports", user).where(Report.inspection_id == inspection.id)
-    data["reports"] = [{"id": r.id, "version": r.version, "published_at": common.iso(r.published_at),
+    if user.role != "admin":
+        reports_q = reports_q.where(Report.status == "published")
+    data["reports"] = [{"id": r.id, "version": r.version, "status": r.status,
+                        "generated_at": common.iso(r.generated_at or r.published_at),
+                        "published_at": common.iso(r.published_at) if r.status == "published" else None,
                         "format": (r.snapshot or {}).get("format", "legacy")}
                        for r in db.scalars(reports_q.order_by(Report.version.desc()))]
     if user.role == "admin":
@@ -406,13 +437,19 @@ def sortie_video(inspection_id: int, index: int, download: bool = False, actor: 
 
 # --------------------------------------------------------------------------- validation
 class Decision(BaseModel):
-    decision: str = Field(pattern="^(defect|no_defect|to_review)$")
+    # reset: back to « Non validée », the reference proposal is shown again.
+    decision: str = Field(pattern="^(defect|no_defect|to_review|reset)$")
     types: list[str] = Field(default_factory=list, max_length=5)
     note: str = Field(default="", max_length=1000)
 
 
 class BulkDecision(Decision):
-    photo_ids: list[int] = Field(min_length=1, max_length=2000)
+    photo_ids: list[int] = Field(min_length=1, max_length=5000)
+    # Gallery the selection was made in. Every photograph must still belong to it,
+    # so that a stale page never validates a photograph the administrator did not see.
+    gallery: str | None = Field(default=None, pattern="^(defect|no_defect|to_review)$")
+    # Confirm each presumed anomaly with ITS OWN proposed types.
+    keep_types: bool = False
 
 
 def _snapshot(photo: InspectionPhoto) -> dict:
@@ -422,26 +459,36 @@ def _snapshot(photo: InspectionPhoto) -> dict:
             "validated_by_id": photo.validated_by_id, "validated_at": common.iso(photo.validated_at)}
 
 
-def _apply(db: Session, photo: InspectionPhoto, body: Decision, actor: User) -> None:
-    types = sorted(set(body.types))
+def _apply(db: Session, photo: InspectionPhoto, body: Decision, actor: User, types: list[str] | None = None) -> bool:
+    """Record one decision. Returns False when it would change nothing (no event)."""
+    types = sorted(set(body.types if types is None else types))
     if any(t not in DEFECT_TYPES for t in types):
         raise HTTPException(422, "Type d’anomalie inconnu.")
     if body.decision == "defect" and not types:
-        raise HTTPException(422, "Choisissez au moins un type d’anomalie.")
+        raise HTTPException(422, f"Choisissez au moins un type d’anomalie ({photo.business_name}).")
     before = _snapshot(photo)
-    photo.final_status = body.decision
-    photo.final_types = types if body.decision == "defect" else []
-    if body.decision == "to_review":
-        photo.validation_status, photo.validated_by_id, photo.validated_at = "not_validated", None, None
-    else:
+    validated = body.decision in ("defect", "no_defect")
+    new_status = None if body.decision == "reset" else body.decision
+    new_types = types if body.decision == "defect" else []
+    unchanged = (before["final_status"] == new_status and sorted(before["final_types"]) == new_types
+                 and before["validation_status"] == ("validated" if validated else "not_validated")
+                 and (not body.note or body.note == photo.note))
+    if unchanged:
+        return False
+    photo.final_status = new_status
+    photo.final_types = new_types
+    if validated:
         photo.validation_status, photo.validated_by_id, photo.validated_at = "validated", actor.id, now()
+    else:
+        photo.validation_status, photo.validated_by_id, photo.validated_at = "not_validated", None, None
     if body.note:
         photo.note = body.note
     action = {"defect": "anomaly_confirmed" if photo.proposed_status == "defect" else "anomaly_declared",
               "no_defect": "anomaly_rejected" if before["final_status"] == "defect" or photo.proposed_status == "defect" else "no_defect_confirmed",
-              "to_review": "left_to_review"}[body.decision]
+              "to_review": "left_to_review", "reset": "reset_to_unvalidated"}[body.decision]
     db.add(PhotoClassificationEvent(photo_id=photo.id, actor_id=actor.id, action=action, previous=before,
                                     new=_snapshot(photo), note=body.note))
+    return True
 
 
 @router.post("/photos/{photo_id}/decision")
@@ -465,12 +512,30 @@ def bulk_decide(inspection_id: int, body: BulkDecision, actor: User = Depends(ad
                                                       InspectionPhoto.id.in_(body.photo_ids))).all()
     if len(photos) != len(set(body.photo_ids)):
         raise HTTPException(422, "Certaines photographies n’appartiennent pas à cette inspection.")
-    for photo in photos:
-        _apply(db, photo, body, actor)
-    audit(db, actor, "Validation groupée", "inspections", inspection.id, f"{len(photos)} photos: {body.decision} {body.types}")
+    if body.gallery:
+        moved = [p.business_name for p in photos if p.effective_status != body.gallery]
+        if moved:
+            raise HTTPException(409, f"{len(moved)} photographie(s) ont changé de galerie depuis l’affichage "
+                                     f"(ex. {moved[0]}). Actualisez la page avant de valider.")
+    if body.keep_types and body.decision != "defect":
+        raise HTTPException(422, "Les types proposés ne s’appliquent qu’à une confirmation d’anomalie.")
+    if body.decision == "no_defect" and body.gallery is None:
+        unknown = [p.business_name for p in photos if p.effective_status == "to_review"]
+        if unknown:
+            # A photograph to examine is never made « normal » implicitly.
+            raise HTTPException(422, "Une photographie à examiner exige une classification explicite "
+                                     "(indiquez la galerie « to_review »).")
+    if body.keep_types:
+        missing = [p.business_name for p in photos if not p.effective_types]
+        if missing:
+            raise HTTPException(422, f"{len(missing)} photographie(s) n’ont aucun type proposé (ex. {missing[0]}) : "
+                                     "choisissez le type explicitement.")
+    changed = [p for p in photos if _apply(db, p, body, actor, list(p.effective_types) if body.keep_types else None)]
+    audit(db, actor, "Validation groupée", "inspections", inspection.id,
+          f"{len(changed)}/{len(photos)} photos: {body.decision} {'types proposés' if body.keep_types else body.types}")
     db.commit()
     all_photos = db.scalars(select(InspectionPhoto).where(InspectionPhoto.inspection_id == inspection.id)).all()
-    return {"updated": len(photos), "counts": _counts(all_photos),
+    return {"updated": len(changed), "unchanged": len(photos) - len(changed), "counts": _counts(all_photos),
             "photos": [common.photo_data(p, actor) for p in photos]}
 
 
@@ -536,24 +601,94 @@ def report_preview(inspection_id: int, download: bool = False, actor: User = Dep
     return _pdf_response(content, f"{inspection.reference}_apercu.pdf", download)
 
 
-@router.post("/inspections/{inspection_id}/report/publish", status_code=201)
-def report_publish(inspection_id: int, actor: User = Depends(administrator), db: Session = Depends(get_db)):
-    inspection = common.resolve_business(db, inspection_id)
-    photos = db.scalars(select(InspectionPhoto).where(InspectionPhoto.inspection_id == inspection.id)).all()
+def _all_photos(db: Session, inspection: Inspection) -> list[InspectionPhoto]:
+    return db.scalars(select(InspectionPhoto).where(InspectionPhoto.inspection_id == inspection.id)).all()
+
+
+def _require_validated(photos: list[InspectionPhoto]) -> None:
     if not photos:
-        raise HTTPException(409, "Aucune photographie : rien à publier.")
+        raise HTTPException(409, "Aucune photographie : il n’y a rien à valider.")
     pending = sum(1 for p in photos if p.validation_status != "validated")
     if pending:
-        raise HTTPException(409, f"{pending} photographie(s) restent à valider : le rapport ne peut être que provisoire.")
-    snapshot = pdf.freeze(db, inspection, actor)
-    snapshot["validation_signature"] = _signature(db, inspection)
+        raise HTTPException(409, f"{pending} photographie(s) restent non validées ou à examiner : "
+                                 "l’inspection ne peut pas encore être validée.")
+
+
+def _generate(db: Session, inspection: Inspection, actor: User) -> tuple[Report, bool]:
+    """Validate the inspection and store its report; idempotent.
+
+    Returns the report matching the current decisions, created only if no
+    version matches them yet (double click, reload or concurrent request).
+    """
+    photos = _all_photos(db, inspection)
+    _require_validated(photos)
+    signature = _signature(db, inspection)
     latest = common.latest_report(db, inspection.id)
-    if latest and (latest.snapshot or {}).get("validation_signature") == snapshot["validation_signature"]:
-        raise HTTPException(409, f"La version V{latest.version} correspond déjà aux validations actuelles.")
+    if latest and (latest.snapshot or {}).get("validation_signature") == signature:
+        return latest, False
+    snapshot = pdf.freeze(db, inspection, actor)
+    snapshot["validation_signature"] = signature
+    try:
+        # Render once now: a report that cannot be produced is never recorded.
+        pdf.render(snapshot, version=(latest.version + 1) if latest else 1, viewer_apartments=None)
+    except Exception as exc:  # noqa: BLE001 - surfaced to the administrator, validations are kept
+        raise HTTPException(500, "La génération du rapport PDF a échoué ; les validations des photographies "
+                                 "sont conservées. Réessayez.") from exc
     version = (db.scalar(select(func.max(Report.version)).where(Report.inspection_id == inspection.id)) or 0) + 1
-    report = Report(inspection_id=inspection.id, generated_by=actor.id, version=version, snapshot=snapshot)
+    stamp = now()
+    report = Report(inspection_id=inspection.id, generated_by=actor.id, version=version, snapshot=snapshot,
+                    status="generated", generated_at=stamp, published_at=stamp)
     db.add(report)
-    db.flush()
+    inspection.review_status = "validated"
+    inspection.reviewed_at, inspection.reviewed_by_id = stamp, actor.id
+    try:
+        db.flush()
+    except IntegrityError:
+        # Another request created this version at the same time: use it.
+        db.rollback()
+        existing = common.latest_report(db, inspection.id)
+        if existing and (existing.snapshot or {}).get("validation_signature") == signature:
+            return existing, False
+        raise HTTPException(409, "Un autre rapport vient d’être généré ; actualisez la page.") from None
+    audit(db, actor, "Inspection validée", "inspections", inspection.id, f"Rapport V{version} généré")
+    return report, True
+
+
+def _report_row(db: Session, report: Report, latest_ids: dict[int, int]) -> dict:
+    snap = report.snapshot or {}
+    inspection = report.inspection
+    v3 = snap.get("format") == "v3"
+    latest = latest_ids.get(report.inspection_id) == report.id
+    status = report.status
+    if v3 and latest and _report_outdated(db, inspection, report):
+        status = "outdated"
+    elif not latest and status == "generated":
+        status = "superseded"
+    anomalies = len(snap.get("anomalies") or []) if v3 else None
+    return {"id": report.id, "version": report.version, "status": status, "status_label": REPORT_LABELS[status],
+            "published": report.status == "published", "format": snap.get("format", "legacy"),
+            "title": f"Rapport d’inspection — {inspection.title}" if inspection else f"Rapport {report.id}",
+            "inspection": {"id": inspection.id, "reference": inspection.reference, "title": inspection.title}
+            if inspection else None,
+            "buildings": snap.get("buildings") or [], "apartments": snap.get("apartments") or [],
+            "generated_at": common.iso(report.generated_at or report.published_at),
+            "published_at": common.iso(report.published_at) if report.status == "published" else None,
+            "anomalies": anomalies, "latest": latest,
+            "can_publish": report.status == "generated" and latest and status != "outdated"}
+
+
+@router.post("/inspections/{inspection_id}/validate")
+def validate_inspection(inspection_id: int, actor: User = Depends(administrator), db: Session = Depends(get_db)):
+    inspection = common.resolve_business(db, inspection_id)
+    report, created = _generate(db, inspection, actor)
+    db.commit()
+    latest_ids = {report.inspection_id: report.id}
+    return {"created": created, "report": _report_row(db, report, latest_ids)}
+
+
+def _publish(db: Session, report: Report, actor: User) -> int:
+    inspection = report.inspection
+    photos = _all_photos(db, inspection)
     from ..models import ClientApartment, Purchase, ReportApartmentRecipient, ReportRecipient
     apartment_ids = sorted({p.apartment_id for p in photos if p.apartment_id and p.association_status in ("certain", "corrected")})
     recipients = owners(db, apartment_ids)
@@ -563,25 +698,67 @@ def report_publish(inspection_id: int, actor: User = Depends(administrator), db:
                                client_id=purchase.client_id))
     for link in db.scalars(select(ClientApartment).where(ClientApartment.apartment_id.in_(apartment_ids or [-1]))):
         db.add(ReportApartmentRecipient(report_id=report.id, apartment_id=link.apartment_id, client_id=link.client_id))
+    first = not db.scalar(select(func.count()).select_from(Report).where(
+        Report.inspection_id == inspection.id, Report.status == "published"))
+    report.status, report.published_at, report.published_by_id = "published", now(), actor.id
     inspection.published = True
     inspection.review_status = "approved"
-    inspection.reviewed_at, inspection.reviewed_by_id = now(), actor.id
     link = f"/app/inspections/{inspection.id}"
     for client_id in sorted({r.client_id for r in recipients}):
         common.notify(db, client_id, "Nouveau rapport disponible",
-                      f"{inspection.title} — rapport V{version} publié pour vos biens.", "report_available", link,
+                      f"{inspection.title} — rapport V{report.version} publié pour vos biens.", "report_available", link,
                       "inspections", inspection.id)
-        if version == 1:
+        if first:
             common.notify(db, client_id, "Nouvelle inspection publiée", inspection.title, "inspection_published",
                           link, "inspections", inspection.id)
-    audit(db, actor, "Rapport publié", "inspections", inspection.id, f"V{version}; destinataires={len(recipients)}")
+    audit(db, actor, "Rapport publié", "inspections", inspection.id, f"V{report.version}; destinataires={len(recipients)}")
+    return len({r.client_id for r in recipients})
+
+
+@router.post("/inspections/{inspection_id}/report/publish", status_code=201)
+def report_publish(inspection_id: int, actor: User = Depends(administrator), db: Session = Depends(get_db)):
+    """Validate if needed, then publish the report matching the current decisions."""
+    inspection = common.resolve_business(db, inspection_id)
+    report, _created = _generate(db, inspection, actor)
+    if report.status == "published":
+        raise HTTPException(409, f"La version V{report.version} correspond déjà aux validations actuelles.")
+    count = _publish(db, report, actor)
     db.commit()
-    return {"id": report.id, "version": version, "recipients": len({r.client_id for r in recipients})}
+    return {"id": report.id, "version": report.version, "recipients": count}
+
+
+@router.post("/reports/{report_id}/publish")
+def publish_report(report_id: int, actor: User = Depends(administrator), db: Session = Depends(get_db)):
+    report = db.get(Report, report_id)
+    if report is None or (report.snapshot or {}).get("format") != "v3":
+        raise HTTPException(404, "Rapport introuvable.")
+    if report.status == "published":
+        raise HTTPException(409, f"La version V{report.version} est déjà publiée.")
+    latest = common.latest_report(db, report.inspection_id)
+    if latest is None or latest.id != report.id:
+        raise HTTPException(409, "Une version plus récente existe : publiez la dernière version.")
+    if _report_outdated(db, report.inspection, report):
+        raise HTTPException(409, "L’inspection a été modifiée depuis ce rapport : validez-la de nouveau pour "
+                                 "générer une version à jour.")
+    count = _publish(db, report, actor)
+    db.commit()
+    return {"id": report.id, "version": report.version, "recipients": count}
+
+
+@router.get("/reports")
+def list_reports(actor: User = Depends(administrator), db: Session = Depends(get_db)):
+    reports = db.scalars(select(Report).order_by(Report.id.desc())).all()
+    latest_ids: dict[int, int] = {}
+    for r in sorted(reports, key=lambda r: r.version):
+        latest_ids[r.inspection_id] = r.id
+    return [_report_row(db, r, latest_ids) for r in reports]
 
 
 @router.get("/reports/{report_id}/pdf")
 def report_pdf(report_id: int, download: bool = True, user: User = Depends(current_user), db: Session = Depends(get_db)):
     report = db.scalar(scoped_query("reports", user).where(Report.id == report_id)) if user.role != "technician" else None
+    if report is not None and user.role == "client" and report.status != "published":
+        report = None
     if report is None:
         raise HTTPException(404, "Rapport introuvable ou non accessible.")
     if (report.snapshot or {}).get("format") != "v3":

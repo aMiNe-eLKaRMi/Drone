@@ -1,4 +1,4 @@
-import { InspectionExplorer } from "./hub/InspectionExplorer";
+import { Link } from "react-router-dom";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { api, post } from "../api";
 import { placeLabel, partLabel, setSaadaTree } from "../naming";
@@ -107,6 +107,7 @@ const SaadaModelViewer = lazy(() =>
 const SELECTED_MISSION_KEY = "residia.saada.selectedMissionId";
 
 export function InspectionsPage() {
+  const [showAllHistory, setShowAllHistory] = useState(false);
   const { user, refresh, toast } = useApp();
   const [tree, setTree] = useState<Tree | null>(null),
     [busy, setBusy] = useState(false),
@@ -1855,28 +1856,24 @@ export function InspectionsPage() {
               )}
             </section>
           )}
-          {admin && (
+          {admin && history.length > 0 && (
             <section
               className="panel saada-section"
-              aria-labelledby="results-title"
+              aria-labelledby="mission-history-title"
             >
               <div className="saada-section-title">
                 <div>
-                  <span className="eyebrow">03 · RÉSULTATS</span>
-                  <h2 id="results-title">Inspections réalisées</h2>
+                  <span className="eyebrow">03 · SUIVI</span>
+                  <h2 id="mission-history-title">Historique des missions du drone</h2>
                   <p>
-                    Une inspection par mission du drone. Les filtres ne proposent
-                    que les valeurs présentes dans les inspections disponibles.
+                    Suivi technique des vols. Les inspections réalisées et leurs
+                    photographies se consultent dans{" "}
+                    <Link to="/app/inspections-terrain">Inspections terrain</Link>.
                   </p>
                 </div>
               </div>
-              <InspectionExplorer variant="results" />
-              <details className="saada-tech">
-                <summary>Historique technique des missions (suivi du simulateur)</summary>
-              {history.length > 0 && (
-                <div className="saada-history">
-                  
-                  {history.map((h: any) => (
+              <div className="saada-history">
+                  {(showAllHistory ? history : history.slice(0, 5)).map((h: any) => (
                     <button
                       key={h.mission_id}
                       data-mission-id={h.mission_id}
@@ -1899,9 +1896,12 @@ export function InspectionsPage() {
                       </span>
                     </button>
                   ))}
-                </div>
+              </div>
+              {history.length > 5 && (
+                <button className="btn btn-ghost btn-sm" onClick={() => setShowAllHistory((v) => !v)}>
+                  {showAllHistory ? "Afficher les 5 plus récentes" : `Afficher tout l’historique (${history.length} missions)`}
+                </button>
               )}
-              </details>
             </section>
           )}
         </>

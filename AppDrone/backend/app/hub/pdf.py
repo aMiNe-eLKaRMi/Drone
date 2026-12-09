@@ -15,6 +15,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
+from reportlab.lib.utils import ImageReader
 from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from sqlalchemy import select
 
@@ -90,13 +91,17 @@ def _styles():
                                  spaceAfter=2),
         "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=16, textColor=FOREST, leading=20,
                                 spaceAfter=6),
-        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=12.5, textColor=FOREST, leading=16,
-                             spaceBefore=14, spaceAfter=8),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=FOREST, leading=14,
+                             spaceBefore=11, spaceAfter=6),
         "body": ParagraphStyle("body", parent=base["BodyText"], fontName="Helvetica", fontSize=9.5, leading=13,
                                alignment=TA_LEFT),
         "small": ParagraphStyle("small", fontName="Helvetica", fontSize=8.5, leading=11, textColor=MUTED),
         "cell": ParagraphStyle("cell", fontName="Helvetica", fontSize=9, leading=12),
         "cellb": ParagraphStyle("cellb", fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=FOREST),
+        "kicker_r": ParagraphStyle("kicker_r", fontName="Helvetica-Bold", fontSize=8.5, textColor=MUTED, leading=11,
+                                   alignment=2),
+        "tile": ParagraphStyle("tile", fontName="Helvetica", fontSize=9, leading=15, textColor=FOREST),
+        "caption": ParagraphStyle("caption", fontName="Helvetica", fontSize=7.4, leading=9.2, textColor=colors.HexColor("#33443a")),
         "banner": ParagraphStyle("banner", fontName="Helvetica-Bold", fontSize=9.5, leading=13, textColor=colors.white),
     }
 
@@ -121,6 +126,16 @@ def _table(rows, widths, header=False, zebra=True):
     return table
 
 
+def _validation_text(snapshot: dict) -> str:
+    validators = snapshot.get("validators") or {}
+    if not validators:
+        return "Aucune photographie validée"
+    text = ", ".join(f"{name} ({count})" for name, count in validators.items())
+    if snapshot.get("last_validation"):
+        text += f" — dernière décision le {_date(snapshot['last_validation'])}"
+    return text
+
+
 def _date(value: str | None) -> str:
     if not value:
         return "—"
@@ -136,117 +151,191 @@ def _residence_line(residence: dict) -> str:
     return " — ".join(x for x in parts if x) or "—"
 
 
+GRID_GAP = 0.35 * cm
+
+
+def _stat_tiles(items, width, s):
+    """One row of compact figures: value above its label."""
+    cells = [[Paragraph(f'<font size="15"><b>{escape(str(v))}</b></font><br/><font size="7.5" color="#6b776f">'
+                        f'{escape(k)}</font>', s["tile"]) for k, v in items]]
+    table = Table(cells, colWidths=[width / len(items)] * len(items), hAlign="LEFT")
+    table.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, LINE), ("INNERGRID", (0, 0), (-1, -1), 0.6, LINE),
+                               ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafbf8")),
+                               ("TOPPADDING", (0, 0), (-1, -1), 7), ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+                               ("LEFTPADDING", (0, 0), (-1, -1), 8)]))
+    return table
+
+
+def _photo_cell(item, col_w, box_h, s):
+    """Photo fitted (never cropped nor stretched) in a fixed box, with a short caption."""
+    box_w = col_w - 2 * GRID_GAP
+    path = settings.storage_path / item["storage_key"]
+    visual = None
+    if path.is_file():
+        try:
+            iw, ih = ImageReader(str(path)).getSize()
+            scale = min(box_w / iw, box_h / ih)
+            visual = Image(str(path), width=iw * scale, height=ih * scale)
+        except (OSError, ValueError):
+            visual = None
+    if visual is None:
+        visual = _p("Image indisponible", s["small"])
+    parts = (item.get("location") or "").split(" · ")
+    building, place = parts[0], " · ".join(parts[1:]) or "—"
+    name = item["name"].rsplit(".", 1)[0]
+    types = ", ".join(TYPE_LABELS.get(t, t) for t in item.get("types", []))
+    caption = Paragraph(f"<b>{escape(name)}</b><br/>{escape(building)} · {escape(place)}<br/>"
+                        f'<font color="#a8432f"><b>{escape(types or "—")}</b></font>', s["caption"])
+    cell = Table([[visual], [caption]], colWidths=[box_w], rowHeights=[box_h, None])
+    cell.setStyle(TableStyle([("ALIGN", (0, 0), (0, 0), "CENTER"), ("VALIGN", (0, 0), (0, 0), "MIDDLE"),
+                              ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#f3f5f1")),
+                              ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                              ("TOPPADDING", (0, 0), (0, 0), 0), ("BOTTOMPADDING", (0, 0), (0, 0), 0),
+                              ("TOPPADDING", (0, 1), (0, 1), 4), ("BOTTOMPADDING", (0, 1), (0, 1), 2)]))
+    return cell
+
+
+def _photo_grid(anomalies, width, s):
+    """Two photos per row for a few anomalies (more detail), three otherwise.
+
+    Each row is its own flowable so pages fill row by row (no large blank area)
+    and the section title can stay with the first row.
+    """
+    columns = 2 if len(anomalies) <= 4 else 3
+    col_w = width / columns
+    # Slightly flatter than 4:3 to fit more rows per page; images are fitted
+    # inside (letterboxed), never cropped or stretched.
+    box_h = (col_w - 2 * GRID_GAP) * 0.62
+    cells = [_photo_cell(a, col_w, box_h, s) for a in anomalies]
+    rows = []
+    for i in range(0, len(cells), columns):
+        chunk = cells[i:i + columns]
+        row = Table([chunk + [""] * (columns - len(chunk))], colWidths=[col_w] * columns, hAlign="LEFT")
+        row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), GRID_GAP),
+                                 ("RIGHTPADDING", (0, 0), (-1, -1), GRID_GAP), ("TOPPADDING", (0, 0), (-1, -1), 0),
+                                 ("BOTTOMPADDING", (0, 0), (-1, -1), GRID_GAP * 1.4)]))
+        rows.append(row)
+    return rows, columns
+
+
+def _locations(anomalies, s, width):
+    grouped: dict[str, list] = {}
+    for a in anomalies:
+        grouped.setdefault(a.get("location") or "—", []).append(a)
+    rows = [[_p("Localisation", s["cellb"]), _p("Photos", s["cellb"]), _p("Types confirmés", s["cellb"])]]
+    for location, items in sorted(grouped.items()):
+        kinds = Counter(t for a in items for t in a.get("types", []))
+        rows.append([_p(location, s["cell"]), _p(len(items), s["cell"]),
+                     _p(", ".join(f"{TYPE_LABELS.get(t, t)} ({n})" for t, n in kinds.most_common()), s["cell"])])
+    return _table(rows, [7.4 * cm, 1.6 * cm, width - 9 * cm], header=True)
+
+
+def _pairs(items, width, s):
+    """Identification as label/value pairs, two per row."""
+    rows = []
+    for i in range(0, len(items), 2):
+        row = []
+        for k, v in items[i:i + 2]:
+            row += [_p(k, s["cellb"]), _p(v, s["cell"])]
+        rows.append(row + [""] * (4 - len(row)))
+    lw = 3.3 * cm
+    return _table(rows, [lw, width / 2 - lw, lw, width / 2 - lw])
+
+
 def render(snapshot: dict, version: int | None, viewer_apartments: set[int] | None) -> bytes:
     data = _restrict(snapshot, viewer_apartments) if viewer_apartments is not None else snapshot
     s = _styles()
     final = version is not None and snapshot.get("all_validated")
     ins = data["inspection"]
     out = BytesIO()
-    doc = SimpleDocTemplate(out, pagesize=(21 * cm, 29.7 * cm), leftMargin=1.8 * cm, rightMargin=1.8 * cm,
-                            topMargin=1.7 * cm, bottomMargin=1.8 * cm,
+    doc = SimpleDocTemplate(out, pagesize=(21 * cm, 29.7 * cm), leftMargin=1.6 * cm, rightMargin=1.6 * cm,
+                            topMargin=1.4 * cm, bottomMargin=1.7 * cm,
                             title=f"Rapport {ins['reference']}" + (f" — V{version}" if version else " — provisoire"),
                             author="Résidia")
-    width = 17.4 * cm
-    story = [_p("résidia.", s["brand"]), Spacer(1, 6),
-             _p("RAPPORT D’INSPECTION" + (f" — VERSION {version}" if version else ""), s["kicker"]),
-             _p(ins["title"], s["title"])]
+    width = 17.8 * cm
+    story = [Table([[_p("résidia.", s["brand"]),
+                     _p("RAPPORT D’INSPECTION" + (f" · VERSION {version}" if version else ""), s["kicker_r"])]],
+                   colWidths=[width / 2, width / 2], style=[("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
+                                                            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                                            ("RIGHTPADDING", (0, 0), (-1, -1), 0)]),
+             Spacer(1, 6), _p(ins["title"], s["title"])]
     if final:
         banner_text = "Rapport définitif : toutes les photographies ont été validées par un administrateur."
     elif snapshot.get("all_validated"):
-        banner_text = "APERÇU AVANT PUBLICATION — toutes les photographies sont validées ; publiez pour obtenir la version définitive."
+        banner_text = "APERÇU AVANT PUBLICATION — toutes les photographies sont validées."
     else:
         banner_text = ("RAPPORT PROVISOIRE — l’inspection n’est pas entièrement validée ; ce document ne peut pas être "
                        "publié comme rapport définitif.")
     banner = Table([[_p(banner_text, s["banner"])]], colWidths=[width])
     banner.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), GREEN if final else ORANGE),
-                                ("LEFTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 7),
-                                ("BOTTOMPADDING", (0, 0), (-1, -1), 7)]))
-    story += [banner, Spacer(1, 12)]
+                                ("LEFTPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 5),
+                                ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+    story += [banner, Spacer(1, 8)]
     if data.get("client_copy"):
         story += [_p("Version personnelle : seuls vos logements et leurs photographies figurent dans ce document.",
-                     s["small"]), Spacer(1, 8)]
+                     s["small"]), Spacer(1, 6)]
     cov = ins.get("coverage") or {}
-    buildings = ", ".join(f"Bâtiment {b['code']}" for b in data["buildings"]) or "—"
-    apartments = ", ".join(f"{a['building_code']} · {a['code']} ({common.floor_label(a['floor'])})"
-                           for a in data["apartments"]) or "Aucun appartement identifié avec certitude"
+    buildings = ", ".join(b["code"] for b in data["buildings"]) or "—"
+    apartments = ", ".join(f"{a['building_code']}·{a['code']}" for a in data["apartments"]) \
+        or "Aucun appartement identifié avec certitude"
     perimeter = []
     if ins.get("drone"):
         perimeter.append(f"{ins.get('sorties') or 0} sortie(s) du drone")
     if cov.get("planned_points"):
-        perimeter.append(f"{cov.get('photographed_points') or 0} point(s) photographié(s) sur {cov['planned_points']} prévus")
+        perimeter.append(f"{cov.get('photographed_points') or 0}/{cov['planned_points']} points")
     if cov.get("complete") is False:
         perimeter.append("couverture incomplète")
-    residence = data["residence"]
     identity = [
-        ("Résidence", _residence_line(residence)),
         ("Référence", ins["reference"]), ("Date de l’inspection", _date(ins.get("date"))),
-        ("Bâtiments concernés", buildings), ("Appartements concernés", apartments),
-        ("Périmètre réellement inspecté", " · ".join(perimeter) or "Inspection sur place"),
-        ("Date de génération", _date(snapshot.get("generated_at"))),
+        ("Résidence", _residence_line(data["residence"])), ("Périmètre", " · ".join(perimeter) or "Inspection sur place"),
+        ("Bâtiments", buildings), ("Appartements", apartments),
+        ("Généré le", _date(snapshot.get("generated_at"))),
+        ("Validation", _validation_text(snapshot)),
     ]
-    story += [_p("Identification", s["h2"]),
-              _table([[_p(k, s["cellb"]), _p(v, s["cell"])] for k, v in identity], [5 * cm, width - 5 * cm])]
+    story += [_p("Identification", s["h2"]), _pairs(identity, width, s)]
     photos = data["photos"]
     validated = [p for p in photos if p.get("status") in ("defect", "no_defect")]
     confirmed = [p for p in validated if p["status"] == "defect"]
     total = len(photos)
-    summary = [("Photographies au total", total), ("Photographies validées", f"{len(validated)} sur {total}"),
-               ("Sans anomalie (validées)", sum(1 for p in validated if p["status"] == "no_defect")),
-               ("Avec anomalie confirmée", len(confirmed)),
-               ("Non validées ou à examiner", total - len(validated))]
+    normal = sum(1 for p in validated if p["status"] == "no_defect")
     story += [_p("Synthèse", s["h2"]),
-              _table([[_p(k, s["cellb"]), _p(v, s["cell"])] for k, v in summary], [9 * cm, width - 9 * cm])]
+              _stat_tiles([("photographies inspectées", total), ("normales (validées)", normal),
+                           ("avec anomalie confirmée", len(confirmed)), ("non validées", total - len(validated))],
+                          width, s)]
     by_type = Counter(t for p in confirmed for t in p.get("types", []))
-    rows = [[_p("Type d’anomalie", s["cellb"]), _p("Photographies concernées", s["cellb"])]]
-    rows += [[_p(TYPE_LABELS[t], s["cell"]), _p(by_type.get(t, 0), s["cell"])] for t in DEFECT_TYPES]
+    type_rows = [[_p(TYPE_LABELS[t], s["cellb"]) for t in DEFECT_TYPES],
+                 [_p(by_type.get(t, 0), s["cell"]) for t in DEFECT_TYPES]]
     story += [_p("Répartition des anomalies confirmées par type", s["h2"]),
-              _table(rows, [9 * cm, width - 9 * cm], header=True)]
-    validators = snapshot.get("validators") or {}
-    story += [_p("Validation administrative", s["h2"]),
-              _p(("Validé par " + ", ".join(f"{name} ({count} photo(s))" for name, count in validators.items())
-                  if validators else "Aucune photographie validée à ce jour.")
-                 + (f" — dernière décision le {_date(snapshot.get('last_validation'))}." if snapshot.get("last_validation") else ""),
-                 s["body"]),
-              _p("La classification proposée par la référence de simulation n’est pas une validation : seules les "
-                 "décisions d’un administrateur sont reprises comme anomalies confirmées.", s["small"])]
+              _table(type_rows, [width / len(DEFECT_TYPES)] * len(DEFECT_TYPES), header=True, zebra=False),
+              Spacer(1, 3),
+              _p("Une photographie peut présenter plusieurs types. La proposition du référentiel de simulation n’est "
+                 "pas une validation : seules les décisions d’un administrateur figurent ici.", s["small"])]
     anomalies = data["anomalies"]
-    story.append(_p(f"Anomalies confirmées ({len(anomalies)})", s["h2"]))
+    if anomalies:
+        story += [_p("Localisation des anomalies", s["h2"]), _locations(anomalies, s, width)]
+    heading = _p(f"Photographies des anomalies confirmées ({len(anomalies)})", s["h2"])
     if not anomalies:
-        story.append(_p("Aucune anomalie confirmée dans le périmètre de ce document.", s["body"]))
-    for item in anomalies:
-        block = []
-        path = settings.storage_path / item["storage_key"]
-        if path.is_file():
-            try:
-                image = Image(str(path))
-                image._restrictSize(width, 8.6 * cm)
-                image.hAlign = "LEFT"
-                block.append(image)
-            except OSError:
-                block.append(_p("Image illisible.", s["small"]))
-        else:
-            block.append(_p("Fichier de la photographie indisponible.", s["small"]))
-        block.append(Spacer(1, 4))
-        details = [("Photographie", item["name"]), ("Localisation", item["location"]),
-                   ("Type(s)", ", ".join(TYPE_LABELS.get(t, t) for t in item["types"])),
-                   ("Validée par", f"{item.get('validated_by') or '—'} le {_date(item.get('validated_at'))}")]
-        if item.get("note"):
-            details.append(("Commentaire", item["note"]))
-        block.append(_table([[_p(k, s["cellb"]), _p(v, s["cell"])] for k, v in details], [3.6 * cm, width - 3.6 * cm],
-                            zebra=False))
-        block.append(Spacer(1, 14))
-        story.append(KeepTogether(block))
+        story += [heading, _p("Aucune anomalie confirmée dans le périmètre de ce document. Les photographies normales "
+                              "ne sont pas reproduites ; leur nombre figure dans la synthèse.", s["body"])]
+    else:
+        rows, _cols = _photo_grid(anomalies, width, s)
+        story += [KeepTogether([heading, rows[0]]), *rows[1:]]
+        notes = [a for a in anomalies if a.get("note")]
+        if notes:
+            story += [_p("Commentaires de validation", s["h2"]),
+                      _table([[_p(a["name"].rsplit(".", 1)[0], s["cellb"]), _p(a["note"], s["cell"])] for a in notes],
+                             [4 * cm, width - 4 * cm])]
     reference = ins["reference"]
 
     def decorate(canvas, document):
         canvas.saveState()
         canvas.setStrokeColor(LINE)
-        canvas.line(1.8 * cm, 1.35 * cm, 19.2 * cm, 1.35 * cm)
+        canvas.line(1.6 * cm, 1.3 * cm, 19.4 * cm, 1.3 * cm)
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(MUTED)
-        canvas.drawString(1.8 * cm, 0.9 * cm, f"Résidia · {reference} · " + (f"Version {version}" if version else "Provisoire")
+        canvas.drawString(1.6 * cm, 0.85 * cm, f"Résidia · {reference} · " + (f"Version {version}" if version else "Provisoire")
                           + " · Document privé")
-        canvas.drawRightString(19.2 * cm, 0.9 * cm, f"Page {document.page}")
+        canvas.drawRightString(19.4 * cm, 0.85 * cm, f"Page {document.page}")
         if not final and not snapshot.get("all_validated"):
             canvas.setFont("Helvetica-Bold", 60)
             canvas.setFillColor(colors.Color(0.75, 0.45, 0.25, alpha=0.08))

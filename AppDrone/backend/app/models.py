@@ -427,6 +427,7 @@ class Report(Record, Base):
     __tablename__ = "reports"
     __table_args__ = (
         UniqueConstraint("inspection_id", "version", name="uq_report_version"),
+        CheckConstraint("status in ('generated','published')", name="report_status"),
     )
     inspection_id: Mapped[int] = mapped_column(ForeignKey("inspections.id"), index=True)
     generated_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
@@ -434,6 +435,11 @@ class Report(Record, Base):
     inspection: Mapped[Inspection] = relationship()
     version: Mapped[int] = mapped_column(Integer, default=1)
     snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    # generated: produced automatically when the inspection is validated, not yet
+    # visible to clients; published: released to the clients concerned.
+    status: Mapped[str] = mapped_column(String(20), default="published", server_default="published")
+    generated_at: Mapped[datetime | None] = mapped_column(DateTime, default=now)
+    published_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     recipients: Mapped[list["ReportRecipient"]] = relationship(
         cascade="all, delete-orphan"
     )

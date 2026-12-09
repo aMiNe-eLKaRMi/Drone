@@ -58,6 +58,9 @@ for (const [label, flight, active, expected] of [
       await route.fulfill({ response, json: body });
     });
     await page.goto("/app/inspections");
+    // Only the 5 most recent missions are listed until the history is expanded.
+    const more = page.getByRole("button", { name: /Afficher tout l’historique/ });
+    if (await page.locator(`[data-mission-id="${missionId}"]`).count() === 0 && await more.count()) await more.click();
     await page.locator(`[data-mission-id="${missionId}"]`).click();
     await expect(page.getByText(expected).first()).toBeVisible({ timeout: 20_000 });
     await page.screenshot({ path: `${evidenceDir}/telemetrie-${label}.png` });
@@ -93,21 +96,22 @@ test("clavier : connexion et navigation sans souris", async ({ page }) => {
   for (let i = 0; i < 40 && !reached; i++) {
     await page.keyboard.press("Tab");
     const t = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.innerText || "");
-    if (/Anomalies/.test(t)) reached = t;
+    if (/Inspections terrain/.test(t)) reached = t;
   }
-  expect(reached).toMatch(/Anomalies/);
+  expect(reached).toMatch(/Inspections terrain/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/app\/anomalies/);
+  await expect(page).toHaveURL(/\/app\/inspections-terrain/);
 });
 
 test("service indisponible : erreur visible, pas d'écran blanc", async ({ page }) => {
   await login(page);
-  await page.route("**/api/reports**", route => route.abort("connectionrefused"));
+  await page.route(/\/api\/(hub\/)?reports/, route => route.abort("connectionrefused"));
   await page.goto("/app/reports");
   await page.waitForTimeout(3000);
   const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
   console.log("ERROR_UI", text.slice(0, 300));
   expect(text.length).toBeGreaterThan(50);
   await expect(page.getByRole("heading", { name: "Rapports", exact: true })).toBeVisible();
+  await expect(page.getByRole("alert")).toBeVisible();
   await page.screenshot({ path: `${evidenceDir}/api-indisponible.png` });
 });

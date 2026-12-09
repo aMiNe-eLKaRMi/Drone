@@ -177,9 +177,21 @@ def test_validation_moves_photos_and_keeps_history(client, auth):
     assert history[0]["previous"]["final_types"] == ["corrosion", "crack"]
     # Bulk validation is explicit and never confirms anomalies by itself.
     ids = list(photos_of(made["inspections"][0]).values())
-    bulk = client.post(f"/api/hub/inspections/{made['inspections'][0]}/photos/bulk", headers=auth["admin"],
-                       json={"photo_ids": ids, "decision": "no_defect"}).json()
+    refused = client.post(f"/api/hub/inspections/{made['inspections'][0]}/photos/bulk", headers=auth["admin"],
+                          json={"photo_ids": ids, "decision": "no_defect"})
+    # A photograph « à examiner » is never made normal without an explicit choice.
+    assert refused.status_code == 422
+    url = f"/api/hub/inspections/{made['inspections'][0]}/photos/bulk"
+    detail = client.get(f"/api/hub/inspections/{made['inspections'][0]}", headers=auth["admin"]).json()
+    for gallery in ("no_defect", "to_review"):
+        chosen = [p["id"] for p in detail["photos"] if p["effective_status"] == gallery]
+        if chosen:
+            r = client.post(url, headers=auth["admin"], json={"photo_ids": chosen, "decision": "no_defect", "gallery": gallery})
+            assert r.status_code == 200, r.text
+    bulk = client.post(url, headers=auth["admin"], json={"photo_ids": ids, "decision": "no_defect", "gallery": "no_defect"}).json()
     assert bulk["counts"]["validated"] == 4 and bulk["counts"]["confirmed_defects"] == 0
+    # Re-sending the same decision changes nothing (double click).
+    assert bulk["updated"] == 0 and bulk["unchanged"] == 4
 
 
 def test_association_correction_renames_and_reference_file_untouched(client, auth):
@@ -198,9 +210,13 @@ def test_association_correction_renames_and_reference_file_untouched(client, aut
 
 def _validate_all(client, auth, inspection_id, defect_name="BA_A01_I001.jpg"):
     photos = photos_of(inspection_id)
-    others = [pid for name, pid in photos.items() if name != defect_name]
-    client.post(f"/api/hub/inspections/{inspection_id}/photos/bulk", headers=auth["admin"],
-                json={"photo_ids": others, "decision": "no_defect"})
+    detail = client.get(f"/api/hub/inspections/{inspection_id}", headers=auth["admin"]).json()
+    for gallery in ("defect", "no_defect", "to_review"):
+        chosen = [p["id"] for p in detail["photos"] if p["effective_status"] == gallery and p["business_name"] != defect_name]
+        if chosen:
+            r = client.post(f"/api/hub/inspections/{inspection_id}/photos/bulk", headers=auth["admin"],
+                            json={"photo_ids": chosen, "decision": "no_defect", "gallery": gallery})
+            assert r.status_code == 200, r.text
     client.post(f"/api/hub/photos/{photos[defect_name]}/decision", headers=auth["admin"],
                 json={"decision": "defect", "types": ["leakage"]})
     return photos[defect_name]
@@ -227,7 +243,7 @@ def test_report_is_provisional_until_validated_then_versioned_and_client_scoped(
     report_id = detail["reports"][0]["id"]
     text = " ".join(p.extract_text() for p in PdfReader(BytesIO(
         client.get(f"/api/hub/reports/{report_id}/pdf", headers=auth["client"]).content)).pages)
-    assert "BA_A01_I001.jpg" in text and "Version personnelle" in text and "BA_F02" not in text
+    assert "BA_A01_I001" in text and "Version personnelle" in text and "BA_F02" not in text
     # Mehdi has no apartment in this inspection.
     assert client.get(f"/api/hub/inspections/{iid}", headers=auth["other"]).status_code == 404
     assert client.get(f"/api/hub/reports/{report_id}/pdf", headers=auth["other"]).status_code == 404
@@ -247,6 +263,7 @@ def test_intervention_workflow_postpone_reschedule_accept_start_complete(client,
     made = make_mission()
     iid = made["inspections"][0]
     defect = _validate_all(client, auth, iid)
+    assert client.post(f"/api/hub/inspections/{iid}/validate", headers=auth["admin"]).status_code == 200
     # Legacy independent creation is closed.
     assert client.post("/api/interventions", headers=auth["admin"], json={
         "title": "Travaux indépendants", "building_id": ids["building"], "apartment_id": ids["apt"]["A-101"],
@@ -308,6 +325,7 @@ def test_cancellation_needs_a_reason_and_notifies_everyone(client, auth, ids):
     made = make_mission()
     iid = made["inspections"][0]
     defect = _validate_all(client, auth, iid)
+    assert client.post(f"/api/hub/inspections/{iid}/validate", headers=auth["admin"]).status_code == 200
     iv = client.post("/api/hub/interventions", headers=auth["admin"], json={
         "inspection_id": iid, "photo_ids": [defect], "technician_ids": [ids["user"]["amine"], ids["user"]["nora"]],
         "start": _future(24), "duration_minutes": 60}).json()

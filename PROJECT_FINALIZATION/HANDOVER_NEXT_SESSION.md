@@ -44,3 +44,6 @@
    - ajouter `pytest-cov` à l'image `uas_sim`.
 3. Playwright : la limite de 10 connexions par compte et par 15 min se déclenche si l'on enchaîne toutes les suites. `test-results/` est vidé à chaque exécution : utiliser `--output` vers un autre dossier pour conserver le cache de session.
 4. Validation sur 8081 d'abord (`docker compose -p residia-e2e … up -d --build --no-deps api web`), puis prod. Sauvegarder la prod avant.
+
+## 09/12/2026 — Corrections finales
+Voir `FINAL_FIXES_20261209.md` : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.

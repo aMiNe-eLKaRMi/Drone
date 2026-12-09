@@ -236,6 +236,7 @@ def scoped_query(kind, user):
             Purchase.client_id == user.id, Purchase.ended_at.is_(None)
         )
         return q.where(
+            Report.status == "published",
             Report.inspection.has(Inspection.published.is_(True)),
             or_(
                 Report.recipients.any(and_(ReportRecipient.client_id == user.id, ReportRecipient.purchase_id.in_(current_purchases))),

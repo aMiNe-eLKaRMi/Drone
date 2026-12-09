@@ -1,0 +1,177 @@
+[INFO]  Bootstrapper: Unable to read "package.json" file: Error: ENOENT: no such file or directory, open '/home/amine/Project/Drone/AppDrone/package.json'
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://localhost:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 26.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Using JRE from the cache
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=117ms
+[INFO]  ScannerEngine: Server id: 1ACAD261-AaJHd0Nn-rDefLi-VMEh
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=126ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=6ms
+[INFO]  ScannerEngine: Load project settings for component key: 'AppDrone'
+[INFO]  ScannerEngine: Load project settings for component key: 'AppDrone' (done) | time=22ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=133ms
+[INFO]  ScannerEngine: Project key: AppDrone
+[INFO]  ScannerEngine: Base dir: /home/amine/Project/Drone/AppDrone
+[INFO]  ScannerEngine: Working dir: /home/amine/Project/Drone/AppDrone/.scannerwork
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=69ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=190ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache | time=130ms
+[INFO]  ScannerEngine: Preprocessing files...
+[WARN]  ScannerEngine: File '/home/amine/Project/Drone/AppDrone/backend/.venv/bin/python3.12' is ignored. It is a symbolic link targeting a file not located in project basedir.
+[INFO]  ScannerEngine: 8 languages detected in 213 preprocessed files (done) | time=342ms
+[INFO]  ScannerEngine: 1 file ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 562 directories skipped because of exclusion patterns (content not counted)
+[INFO]  ScannerEngine: 7844 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=12ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=86ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/node_modules/**, **/dist/**, **/__pycache__/**, **/test-results/**, frontend/public/**, **/*.tsbuildinfo, backend/tests/**, frontend/e2e/**, frontend/src/__tests__/**, **/coverage/**, **/.env*
+[INFO]  ScannerEngine: 213 files indexed (done) | time=20ms
+[INFO]  ScannerEngine: Quality profile for css: Sonar way core
+[INFO]  ScannerEngine: Quality profile for docker: Sonar way core
+[INFO]  ScannerEngine: Quality profile for js: Sonar way core
+[INFO]  ScannerEngine: Quality profile for json: Sonar way comprehensive
+[INFO]  ScannerEngine: Quality profile for py: Sonar way core
+[INFO]  ScannerEngine: Quality profile for ts: Sonar way core
+[INFO]  ScannerEngine: Quality profile for web: Sonar way core
+[INFO]  ScannerEngine: Quality profile for yaml: Sonar way comprehensive
+[INFO]  ScannerEngine: ------------- Run sensors on module AppDrone
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=23ms
+[INFO]  ScannerEngine: Reflections took 47 ms to scan 1 urls, producing 30 keys and 313 values
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=29ms
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the CloudFormation language
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Kustomization Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Azure Resource Manager language
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Java language
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 3 source files to be analyzed
+[INFO]  ScannerEngine: 3/3 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=125ms
+[INFO]  ScannerEngine: Sensor Python Sensor [python]
+[INFO]  ScannerEngine: Starting global symbols computation
+[INFO]  ScannerEngine: 75 source files to be analyzed
+[INFO]  ScannerEngine: 75/75 source files have been analyzed
+[INFO]  ScannerEngine: Finished step global symbols computation in 824ms
+[INFO]  ScannerEngine: Starting rules execution
+[INFO]  ScannerEngine: 75 source files to be analyzed
+[INFO]  ScannerEngine: 75/75 source files have been analyzed
+[INFO]  ScannerEngine: Finished step rules execution in 2075ms
+[INFO]  ScannerEngine: The Python analyzer was able to leverage cached data from previous analyses for 0 out of 75 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor Python Sensor [python] (done) | time=3309ms
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python]
+[INFO]  ScannerEngine: Python test coverage
+[INFO]  ScannerEngine: Parsing report '/home/amine/Project/Drone/AppDrone/coverage-reports/backend-coverage.xml'
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python] (done) | time=196ms
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python]
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python] (done) | time=124ms
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python]
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python] (done) | time=4ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=21ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript]
+[INFO]  ScannerEngine: Analysing [/home/amine/Project/Drone/AppDrone/coverage-reports/frontend/lcov.info]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=28ms
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Kubernetes language
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac] (done) | time=37ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 24
+[INFO]  ScannerEngine: Using 24 threads for analysis.
+[INFO]  ScannerEngine: Start fetching files for the text and secrets analysis
+[INFO]  ScannerEngine: Using Git CLI to retrieve dirty files
+[INFO]  ScannerEngine: Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: Starting the text and secrets analysis
+[INFO]  ScannerEngine: 204 source files to be analyzed for the text and secrets analysis
+[WARN]  ScannerEngine: Invalid character encountered in file /home/amine/Project/Drone/AppDrone/backend/.coverage at line 2 for encoding UTF-8. Please fix file content or configure the encoding to be used using property 'sonar.sourceEncoding'.
+[WARN]  ScannerEngine: The file 'backend/.coverage' contains binary data and will not be included in the text and secrets analysis.
+[WARN]  ScannerEngine: Please check this file and/or remove the extension from the 'sonar.text.inclusions' property.
+[INFO]  ScannerEngine: 204/204 source files have been analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=329ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO]  ScannerEngine: Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+[INFO]  ScannerEngine: Deploy location /home/amine/.sonar/js/node-runtime, tagetRuntime: /home/amine/.sonar/js/node-runtime/node,  version: /home/amine/.sonar/js/node-runtime/version.txt
+[INFO]  ScannerEngine: Using embedded Node.js runtime.
+[INFO]  ScannerEngine: Using Node.js executable: '/home/amine/.sonar/js/node-runtime/node'.
+[INFO]  ScannerEngine: Memory configuration: OS (15592 MB), Node.js (4288 MB).
+[INFO]  ScannerEngine: gRPC analyze-project server listening on 127.0.0.1:33613
+[INFO]  ScannerEngine: Plugin version: [14.6.0.46571]
+[INFO]  ScannerEngine: Found 1 tsconfig.json file(s): [/home/amine/Project/Drone/AppDrone/frontend/tsconfig.json]
+[INFO]  ScannerEngine: 116 source files to be analyzed
+[INFO]  ScannerEngine: Creating TypeScript(6.0.3) program with configuration file /home/amine/Project/Drone/AppDrone/frontend/tsconfig.json [lib: lib.es2022.d.ts, lib.dom.d.ts, lib.dom.iterable.d.ts]
+[INFO]  ScannerEngine: Analyzing 44 file(s) from tsconfig /home/amine/Project/Drone/AppDrone/frontend/tsconfig.json (765 total files in program)
+[INFO]  ScannerEngine: Analyzing 69 file(s) using merged compiler options [lib: lib.esnext.d.ts, lib.dom.d.ts]
+[INFO]  ScannerEngine: 116/116 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 114
+[INFO]  ScannerEngine: Miss the cache for 114 out of 114: ANALYSIS_MODE_INELIGIBLE [114/114]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=9916ms
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=4ms
+[INFO]  ScannerEngine: ------------- Gather SCA dependencies on project
+[INFO]  ScannerEngine: Dependency analysis skipped
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 75 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 57/75 source files have been analyzed (done) | time=363ms
+[WARN]  ScannerEngine: Missing blame information for the following files:
+[WARN]  ScannerEngine:   * backend/app/hub/inspections.py
+[WARN]  ScannerEngine:   * frontend/src/pages/hub/InspectionDetail.tsx
+[WARN]  ScannerEngine:   * frontend/e2e/final-fixes.spec.ts
+[WARN]  ScannerEngine:   * backend/app/hub/pdf.py
+[WARN]  ScannerEngine:   * frontend/src/hub.ts
+[WARN]  ScannerEngine:   * backend/app/access.py
+[WARN]  ScannerEngine:   * frontend/src/hub.css
+[WARN]  ScannerEngine:   * backend/tests/test_inspection_hub.py
+[WARN]  ScannerEngine:   * frontend/src/pages/hub/Reports.tsx
+[WARN]  ScannerEngine:   * frontend/e2e/hub-workflow.spec.ts
+[WARN]  ScannerEngine:   * frontend/src/main.tsx
+[WARN]  ScannerEngine:   * backend/tests/test_inspection_validation.py
+[WARN]  ScannerEngine:   * frontend/src/pages/hub/InspectionExplorer.tsx
+[WARN]  ScannerEngine:   * frontend/src/pages/InspectionsPage.tsx
+[WARN]  ScannerEngine:   * backend/app/models.py
+[WARN]  ScannerEngine:   * frontend/e2e/accounts-apartments.spec.ts
+[WARN]  ScannerEngine:   * frontend/src/__tests__/hub.test.tsx
+[WARN]  ScannerEngine:   * backend/alembic/versions/hh0109_report_status.py
+[WARN]  ScannerEngine: This may lead to missing/broken features in SonarQube
+[INFO]  ScannerEngine: CPD Executor 8 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 95 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=38ms
+[INFO]  ScannerEngine: SCM revision ID '808fa8f3be4c3156ac286a7396a0759a02d6430b'
+[INFO]  ScannerEngine: Analysis report generated in 75ms, dir size=5.4 MB
+[INFO]  ScannerEngine: Analysis report compressed in 225ms, zip size=2.9 MB
+[INFO]  ScannerEngine: Analysis report uploaded in 108ms
+[INFO]  ScannerEngine: ------------- Check Quality Gate status
+[INFO]  ScannerEngine: Waiting for the analysis report to be processed (max 900s)
+[ERROR] ScannerEngine: QUALITY GATE STATUS: FAILED - View details on http://localhost:9000/dashboard?id=AppDrone
+[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1

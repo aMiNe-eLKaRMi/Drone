@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarClock, CalendarX2, CheckCircle2, Clock3, Play, Users, Wrench, XCircle } from "lucide-react";
 import { api, post } from "../../api";
 import { useApp } from "../../context";
 import type { InterventionSummary, Photo, ResponseRow } from "../../hub";
 import { INTERVENTION_STATUS, apartmentList, fmtDateTime, fmtSlot, fromLocalInput, toLocalInput, typeLabel } from "../../hub";
 import { EmptyState, Pill, Section, Skeleton, Thumb } from "./ui";
+import { InspectionPicker } from "./InspectionPicker";
+import { InterventionWizard } from "./InterventionWizard";
 
 export const STATUS_TONE: Record<string, string> = {
   pending_confirmation: "amber", postpone_requested: "amber", planned: "blue", in_progress: "blue",
@@ -28,6 +30,9 @@ export function InterventionsList() {
   const [rows, setRows] = useState<InterventionSummary[] | null>(null);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("active");
+  const [picking, setPicking] = useState(false);
+  const [inspectionId, setInspectionId] = useState<number | null>(null);
+  const navigate = useNavigate();
   useEffect(() => {
     api<InterventionSummary[]>("/hub/interventions").then(setRows).catch((e: Error) => setError(e.message));
   }, [version]);
@@ -55,7 +60,7 @@ export function InterventionsList() {
           <p>{tech ? "Les interventions auxquelles vous êtes affecté." : client ? "Les rendez-vous proposés pour vos biens et leur historique."
             : "Chaque intervention est créée depuis une inspection validée (action « Créer une intervention »)."}</p>
         </div>
-        {user?.role === "admin" && <Link to="/app/inspections-terrain" className="btn btn-secondary"><Wrench size={16} /> Choisir une inspection</Link>}
+        {user?.role === "admin" && <button className="btn btn-secondary" onClick={() => setPicking(true)}><Wrench size={16} /> Choisir une inspection</button>}
       </header>
       <div className="hx-tabs" role="tablist" aria-label="Filtrer les interventions">
         {tabs.map(([key, text]) => (
@@ -89,6 +94,9 @@ export function InterventionsList() {
           ))}
         </div>
       )}
+      {picking && <InspectionPicker onClose={() => setPicking(false)} onConfirm={(c) => { setPicking(false); setInspectionId(c.id); }} />}
+      {inspectionId !== null && <InterventionWizard inspectionId={inspectionId} onClose={() => setInspectionId(null)}
+        onCreated={(id) => { setInspectionId(null); navigate(`/app/interventions/${id}`); }} />}
     </div>
   );
 }

@@ -288,26 +288,80 @@ def status_of_value(value: str | None) -> str | None:
     return LEGACY_MAP.get(value, value) if value else value
 
 
+def _taken(db: Session, photo_ids: list[int]) -> dict[int, str]:
+    """Confirmed anomalies already handled by a non-cancelled intervention (photo id -> reference)."""
+    taken: dict[int, str] = {}
+    for row in db.execute(select(intervention_photos.c.photo_id, Intervention.reference, Intervention.status)
+                          .join(Intervention, Intervention.id == intervention_photos.c.intervention_id)
+                          .where(intervention_photos.c.photo_id.in_(photo_ids or [-1]))):
+        if row.status != "cancelled":
+            taken[row.photo_id] = row.reference
+    return taken
+
+
+def _confirmed(db: Session, inspection_ids: list[int]):
+    return db.scalars(select(InspectionPhoto).where(InspectionPhoto.inspection_id.in_(inspection_ids or [-1]),
+                                                    InspectionPhoto.validation_status == "validated",
+                                                    InspectionPhoto.final_status == "defect")
+                      .order_by(InspectionPhoto.building_id, InspectionPhoto.business_name)).all()
+
+
+def _validation_state(db: Session, inspection: Inspection, actor: User) -> str:
+    from .inspections import _photo_rows, _summary
+    return _summary(db, inspection, _photo_rows(db, [inspection.id], actor), actor)["validation_state"]
+
+
+def _scope(db: Session, photos) -> dict:
+    """Buildings, apartments and clients concerned by confirmed anomalies."""
+    apartments = sorted({p.apartment for p in photos if p.apartment_id and p.association_status in ("certain", "corrected")},
+                        key=lambda a: a.id)
+    client_ids = sorted({c.client_id for c in owners(db, [a.id for a in apartments])})
+    clients = db.scalars(select(User).where(User.id.in_(client_ids or [-1])).order_by(User.name)).all()
+    return {"buildings": common.building_codes(db, {p.building_id for p in photos if p.building_id}),
+            "apartments": common.apartment_rows(apartments),
+            "clients": [{"id": c.id, "name": c.name} for c in clients],
+            "types": sorted({t for p in photos for t in (p.final_types or [])})}
+
+
+@router.get("/intervention-candidates")
+def intervention_candidates(actor: User = Depends(administrator), db: Session = Depends(get_db)):
+    """Validated inspections whose confirmed anomalies can still be handled by an intervention."""
+    from .inspections import STATE_LABELS, _business_query
+    inspections = {i.id: i for i in db.scalars(_business_query(db, actor)).all()}
+    by_insp: dict[int, list] = {}
+    for p in _confirmed(db, list(inspections)):
+        by_insp.setdefault(p.inspection_id, []).append(p)
+    taken = _taken(db, [p.id for photos in by_insp.values() for p in photos])
+    rows = []
+    for iid, photos in by_insp.items():
+        inspection = inspections[iid]
+        state = _validation_state(db, inspection, actor)
+        if state not in ("validated", "published"):
+            continue
+        available = [p for p in photos if p.id not in taken]
+        date = inspection.completed_date or inspection.scheduled_date
+        rows.append({"id": inspection.id, "reference": inspection.reference, "title": inspection.title,
+                     "date": date.isoformat() if date else None, "state": state, "state_label": STATE_LABELS[state],
+                     "confirmed": len(photos), "available": len(available), **_scope(db, available or photos)})
+    rows.sort(key=lambda r: r["date"] or "", reverse=True)
+    rows.sort(key=lambda r: r["available"] == 0)
+    return rows
+
+
 @router.get("/inspections/{inspection_id}/intervention-options")
 def intervention_options(inspection_id: int, actor: User = Depends(administrator), db: Session = Depends(get_db)):
     inspection = common.resolve_business(db, inspection_id)
-    photos = db.scalars(select(InspectionPhoto).where(InspectionPhoto.inspection_id == inspection.id,
-                                                      InspectionPhoto.validation_status == "validated",
-                                                      InspectionPhoto.final_status == "defect")
-                        .order_by(InspectionPhoto.building_id, InspectionPhoto.business_name)).all()
-    taken = {}
-    for row in db.execute(select(intervention_photos.c.photo_id, Intervention.reference, Intervention.status)
-                          .join(Intervention, Intervention.id == intervention_photos.c.intervention_id)
-                          .where(intervention_photos.c.photo_id.in_([p.id for p in photos] or [-1]))):
-        if row.status != "cancelled":
-            taken[row.photo_id] = row.reference
+    photos = _confirmed(db, [inspection.id])
+    taken = _taken(db, [p.id for p in photos])
     technicians = db.scalars(select(User).where(User.role == "technician", User.active.is_(True)).order_by(User.name)).all()
     anomalies = []
     for p in photos:
         clients = owners(db, [p.apartment_id]) if p.apartment_id and p.association_status in ("certain", "corrected") else []
         anomalies.append(common.photo_data(p, actor) | {"types": p.final_types or [], "already_in": taken.get(p.id),
                                                        "client_count": len({c.client_id for c in clients})})
-    return {"inspection": {"id": inspection.id, "title": inspection.title, "reference": inspection.reference},
+    state = _validation_state(db, inspection, actor)
+    return {"inspection": {"id": inspection.id, "title": inspection.title, "reference": inspection.reference,
+                           "validated": state in ("validated", "published"), **_scope(db, photos)},
             "anomalies": anomalies,
             "technicians": [{"id": t.id, "name": t.name, "specialty": t.specialty} for t in technicians]}
 
@@ -348,6 +402,13 @@ def create_intervention(body: CreateIntervention, actor: User = Depends(administ
         raise HTTPException(422, "Certaines anomalies n’appartiennent pas à cette inspection.")
     if any(p.validation_status != "validated" or p.final_status != "defect" for p in photos):
         raise HTTPException(422, "Seules les anomalies confirmées par un administrateur peuvent être traitées.")
+    if _validation_state(db, inspection, actor) not in ("validated", "published"):
+        raise HTTPException(409, "Validez l’inspection avant de créer une intervention.")
+    # One active intervention per anomaly: also absorbs a double submission.
+    taken = _taken(db, [p.id for p in photos])
+    if taken:
+        raise HTTPException(409, "Ces anomalies sont déjà traitées par l’intervention "
+                            + ", ".join(sorted(set(taken.values()))) + ".")
     technicians = db.scalars(select(User).where(User.id.in_(set(body.technician_ids)), User.role == "technician",
                                                 User.active.is_(True))).all()
     if len(technicians) != len(set(body.technician_ids)):

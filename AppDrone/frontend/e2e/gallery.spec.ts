@@ -10,6 +10,9 @@ test.skip("galerie de campagne : pagination, chargement à la demande, ouverture
   page.on("request", r => { if (/\/frames\//.test(r.url())) frameRequests.push(r.url()); });
   await login(page);
   await page.goto("/app/inspections");
+  // Only the 5 most recent missions are listed until the history is expanded.
+  const allHistory = page.getByRole("button", { name: /Afficher tout l’historique/ });
+  if (await page.locator(`[data-mission-id="${missionId}"]`).count() === 0 && await allHistory.count()) await allHistory.click();
   await page.locator(`[data-mission-id="${missionId}"]`).click();
   const cards = page.locator(".saada-photo-card");
   await expect(cards.first()).toBeVisible({ timeout: 60_000 });

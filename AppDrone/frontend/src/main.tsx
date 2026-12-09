@@ -17,6 +17,7 @@ const SaadaPage = React.lazy(() => import("./pages/SaadaPage").then((m) => ({ de
 const InspectionsPage = React.lazy(() => import("./pages/InspectionsPage").then((m) => ({ default: m.InspectionsPage })));
 import { InspectionExplorer } from "./pages/hub/InspectionExplorer";
 import { InspectionDetail } from "./pages/hub/InspectionDetail";
+import { ReportsPage } from "./pages/hub/Reports";
 import { InterventionDetail, InterventionsList } from "./pages/hub/Interventions";
 import { MyProperties, NotificationsPage, TechDashboard } from "./pages/hub/Spaces";
 import { PageHeader } from "./components";
@@ -93,6 +94,7 @@ function App() {
         <Route path="anomalies/:id" element={<Navigate to="/app/inspections" replace />} />
         <Route path="analyse-ia" element={<Navigate to="/app/inspections" replace />} />
         <Route path="apartments" element={user?.role === "client" ? <MyProperties /> : user?.role === "admin" ? <RecordsPage kind="apartments" /> : <Navigate to="/app" replace />} />
+        <Route path="reports" element={user?.role === "admin" ? <ReportsPage /> : <Navigate to="/app" replace />} />
         <Route path=":kind" element={<RoleGuard><RecordsPage /></RoleGuard>} />
         <Route path=":kind/:id" element={<RoleGuard><DetailPage /></RoleGuard>} />
       </Route>

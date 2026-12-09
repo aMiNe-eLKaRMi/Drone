@@ -55,25 +55,26 @@ test("client possédant plusieurs appartements Saada : association, accès et di
   // Test runs add clients (12 per page, newest first): search like a user.
   await page.goto("/app/clients?q=Omar");
   await page.getByText("Omar Alami").first().click();
-  await expect(page.getByRole("heading", { name: "Appartements Saada associés" })).toBeVisible();
-  const panel = page.locator(".saada-client-apartment-list");
-  const pick = async (building: string, apartment: string, on: boolean) => {
-    const group = panel.locator("details").filter({ has: page.locator(`summary[title="${building}"]`) });
-    // The list shows short codes (B6); the technical reference stays in the title.
-    const box = group.locator("label").filter({ has: page.locator(`span[title="${apartment}"]`) }).locator("input[type=checkbox]");
-    if (!(await box.isVisible())) await group.locator("summary").click();
-    await expect(box).toBeVisible();
-    // Server-controlled checkbox: its state follows the API response.
+  // Refonte du 08/12/2026 : fiche client → « Appartements associés » et éditeur de sélection.
+  const panel = page.locator("section", { has: page.getByRole("heading", { name: "Appartements associés", exact: true }) });
+  await expect(panel).toBeVisible();
+  const pick = async (apartment: string, on: boolean) => {
+    await panel.getByRole("button", { name: /Modifier les appartements associés/ }).click();
+    const editor = page.getByRole("dialog", { name: "Modifier les appartements associés" });
+    await editor.getByPlaceholder("Ex. : A01, H, B08…").fill(apartment);
+    const box = editor.locator(".hx-pick-list input[type=checkbox]");
+    await expect(box).toHaveCount(1);
     if ((await box.isChecked()) !== on) await box.click();
-    const alert = page.getByRole("alert");
-    await expect.poll(async () => (await alert.count()) ? `ERROR ${await alert.first().innerText()}` : String(await box.isChecked()),
-      { timeout: 15_000 }).toBe(String(on));
+    const saved = page.waitForResponse(r => r.request().method() === "POST" && /\/api\/hub\/clients\/\d+\/apartments$/.test(new URL(r.url()).pathname));
+    await editor.getByRole("button", { name: "Enregistrer les associations" }).click();
+    expect((await saved).status()).toBe(200);
+    await expect(editor).toHaveCount(0);
   };
-  await pick("SAADA-PREVIEW-42-B02", "SAADA-PREVIEW-42-B02-E01-A02", true);
-  await pick("SAADA-PREVIEW-42-B05", "SAADA-PREVIEW-42-B05-E03-A04", true);
-  // Short codes: building B, floor 1, 2nd apartment = B6; building E, floor 3, 4th = E16.
-  await expect(panel.locator('span[title="SAADA-PREVIEW-42-B02-E01-A02"]')).toHaveText("B6");
-  await expect(panel.locator('span[title="SAADA-PREVIEW-42-B05-E03-A04"]')).toHaveText("E16");
+  await pick("SAADA-PREVIEW-42-B02-E01-A02", true);
+  await pick("SAADA-PREVIEW-42-B05-E03-A04", true);
+  // Business codes on the cards (same tokens as the photo names: BB_A06…).
+  await expect(panel.getByRole("heading", { name: /Bâtiment B · Appartement A06/ })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: /Bâtiment E · Appartement A16/ })).toBeVisible();
 
   const client = await browser.newPage();
   await loginAs(client, "omar@residia.demo");
@@ -84,9 +85,9 @@ test("client possédant plusieurs appartements Saada : association, accès et di
   // Inspections/missions Saada restent réservées à l'administrateur.
   expect((await client.request.get("/api/saada/missions", { headers: { Authorization: `Bearer ${token}` } })).status()).toBe(403);
 
-  await pick("SAADA-PREVIEW-42-B05", "SAADA-PREVIEW-42-B05-E03-A04", false);
+  await pick("SAADA-PREVIEW-42-B05-E03-A04", false);
   const after = await (await client.request.get("/api/saada/tree", { headers: { Authorization: `Bearer ${token}` } })).json();
   expect(after.buildings.flatMap((b: any) => b.apartments.map((a: any) => a.reference))).toEqual(["SAADA-PREVIEW-42-B02-E01-A02"]);
-  await pick("SAADA-PREVIEW-42-B02", "SAADA-PREVIEW-42-B02-E01-A02", false);
+  await pick("SAADA-PREVIEW-42-B02-E01-A02", false);
   await client.close();
 });

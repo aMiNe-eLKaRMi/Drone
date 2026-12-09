@@ -57,7 +57,7 @@ test("admin : détail d’une inspection, galeries, visionneuse et aperçu PDF",
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   await expect(page.getByText("Proposition du référentiel")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: /Générer le rapport PDF/ }).click();
+  await page.getByRole("button", { name: /Aperçu du rapport/ }).click();
   await expect(page.getByText(/Rapport provisoire|Aperçu/).first()).toBeVisible({ timeout: 20_000 });
 });
 

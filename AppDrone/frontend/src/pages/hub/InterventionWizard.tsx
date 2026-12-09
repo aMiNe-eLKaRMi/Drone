@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { api, post } from "../../api";
 import { useApp } from "../../context";
-import type { Photo } from "../../hub";
-import { fromLocalInput, toLocalInput, typeLabel } from "../../hub";
+import type { ApartmentRef, BuildingRef, Photo } from "../../hub";
+import { apartmentList, fromLocalInput, toLocalInput, typeLabel } from "../../hub";
 import { Skeleton, Thumb } from "./ui";
 
 type Options = {
-  inspection: { id: number; title: string; reference: string };
+  inspection: {
+    id: number; title: string; reference: string; validated: boolean;
+    buildings: BuildingRef[]; apartments: ApartmentRef[]; clients: { id: number; name: string }[]; types: string[];
+  };
   anomalies: (Photo & { types: string[]; already_in: string | null; client_count: number })[];
   technicians: { id: number; name: string; specialty: string }[];
 };
@@ -35,7 +38,12 @@ export function InterventionWizard({ inspectionId, onClose, onCreated }: {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api<Options>(`/hub/inspections/${inspectionId}/intervention-options`).then(setOptions).catch((e: Error) => setError(e.message));
+    api<Options>(`/hub/inspections/${inspectionId}/intervention-options`).then((o) => {
+      setOptions(o);
+      // Prefill: every confirmed anomaly not yet handled, when they all belong to one building.
+      const free = o.anomalies.filter((a) => !a.already_in);
+      if (free.length && new Set(free.map((a) => a.building_id)).size === 1) setPhotos(free.map((a) => a.id));
+    }).catch((e: Error) => setError(e.message));
   }, [inspectionId]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -48,7 +56,7 @@ export function InterventionWizard({ inspectionId, onClose, onCreated }: {
   const apartments = [...new Set(chosen.filter((a) => a.apartment_code).map((a) => `${a.building_code}·${a.apartment_code}`))];
   const clients = chosen.reduce((n, a) => n + a.client_count, 0);
   const valid = [
-    photos.length > 0 && buildings.size === 1,
+    !!options?.inspection.validated && photos.length > 0 && buildings.size === 1,
     techs.length > 0,
     !!start && (mode === "duration" ? duration >= 15 : !!end && new Date(end) > new Date(start)) && new Date(start) > new Date(),
     true,
@@ -96,6 +104,14 @@ export function InterventionWizard({ inspectionId, onClose, onCreated }: {
             <>
               {step === 0 && (
                 <div>
+                  <dl className="hx-wizard-scope" aria-label="Inspection sélectionnée">
+                    <div><dt>Inspection</dt><dd>{options.inspection.title}</dd></div>
+                    <div><dt>Bâtiments concernés</dt><dd>{options.inspection.buildings.map((b) => b.code || b.name).join(", ") || "—"}</dd></div>
+                    <div><dt>Appartements concernés</dt><dd>{options.inspection.apartments.length ? apartmentList(options.inspection.apartments) : "Façade / parties communes"}</dd></div>
+                    <div><dt>Anomalies confirmées</dt><dd>{options.anomalies.length}{options.inspection.types.length ? ` · ${options.inspection.types.map(typeLabel).join(", ")}` : ""}</dd></div>
+                    <div><dt>Clients concernés</dt><dd>{options.inspection.clients.map((c) => c.name).join(", ") || "Aucun"}</dd></div>
+                  </dl>
+                  {!options.inspection.validated && <div className="hx-alert hx-alert-warning">Validez l’inspection avant de créer une intervention.</div>}
                   <p className="hx-help">Seules les anomalies confirmées par un administrateur sont proposées. Une intervention concerne un seul bâtiment.</p>
                   {!options.anomalies.length && <p className="hx-muted-line">Aucune anomalie confirmée dans cette inspection.</p>}
                   <div className="hx-pick-grid">
@@ -103,8 +119,8 @@ export function InterventionWizard({ inspectionId, onClose, onCreated }: {
                       const on = photos.includes(a.id);
                       const otherBuilding = photos.length > 0 && !on && !buildings.has(a.building_id);
                       return (
-                        <label key={a.id} className={`hx-pick ${on ? "is-on" : ""} ${otherBuilding ? "is-muted" : ""}`}>
-                          <input type="checkbox" checked={on} onChange={() => setPhotos((x) => (on ? x.filter((v) => v !== a.id) : [...x, a.id]))} />
+                        <label key={a.id} className={`hx-pick ${on ? "is-on" : ""} ${otherBuilding || a.already_in ? "is-muted" : ""}`}>
+                          <input type="checkbox" checked={on} disabled={!!a.already_in} aria-label={a.business_name} onChange={() => setPhotos((x) => (on ? x.filter((v) => v !== a.id) : [...x, a.id]))} />
                           <Thumb photoId={a.id} alt={a.business_name} />
                           <span>
                             <strong>{a.business_name}</strong>

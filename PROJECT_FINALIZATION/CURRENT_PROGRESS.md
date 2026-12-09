@@ -224,3 +224,6 @@ Copie de développement : `PROJECT_FINALIZATION/dev_iss45/`, appliquée au dép�
 - Déployé en production à environ 05:32 UTC (`FINAL_DEPLOYMENT_REPORT.md`). Retour arrière : images `:pre_20261204`.
 - SonarQube BLOQUÉ (jeton absent) : `sonar_scan.sh` est prêt.
 - Reprise : `HANDOVER_NEXT_SESSION.md`.
+
+## 09/12/2026 — Corrections finales
+Voir `FINAL_FIXES_20261209.md` : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.
