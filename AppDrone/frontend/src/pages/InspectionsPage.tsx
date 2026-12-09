@@ -1110,18 +1110,21 @@ export function InspectionsPage() {
                 </p>
               )}
               {plan && (
-                <div className="saada-plan-summary">
-                  <div className="saada-plan-count">
-                    <strong>{plan.inspection_points}</strong>
-                    <span>points photo</span>
-                  </div>
-                  <div className="saada-plan-count">
-                    <strong>{plan.transit_segments}</strong>
-                    <span>segments de transit</span>
-                  </div>
-                  <div className="saada-plan-count">
-                    <strong>{plan.building_count}</strong>
-                    <span>bâtiments</span>
+                <div className="saada-plan-summary" aria-labelledby="plan-summary-title">
+                  <h3 id="plan-summary-title" className="saada-plan-title">Résumé du plan d’inspection</h3>
+                  <div className="saada-plan-stats">
+                    <div className="saada-plan-count">
+                      <strong>{plan.inspection_points}</strong>
+                      <span>points photo</span>
+                    </div>
+                    <div className="saada-plan-count">
+                      <strong>{plan.transit_segments}</strong>
+                      <span>segments de transit</span>
+                    </div>
+                    <div className="saada-plan-count">
+                      <strong>{plan.building_count}</strong>
+                      <span>bâtiments</span>
+                    </div>
                   </div>
                   <div className="saada-plan-notes">
                     {plan.validation_limit && (
@@ -1160,7 +1163,7 @@ export function InspectionsPage() {
                       </p>
                     )}
                     {plan.shared_surfaces > 0 && (
-                      <p>
+                      <p className="saada-plan-info">
                         Certains points couvrent des surfaces communes ou
                         plusieurs appartements. Une anomalie restera «
                         Attribution à confirmer » si les métadonnées ne
@@ -1172,88 +1175,97 @@ export function InspectionsPage() {
                         {x.reference} · {x.reason}
                       </p>
                     ))}
-                    {(plan.apartment_targets?.length ?? 0) > 0 && (
-                      <div
-                        className="saada-apartment-scope"
-                        data-testid="apartment-plan-scope"
-                      >
-                        <strong>Surfaces planifiées par appartement</strong>
-                        <ul>
-                          {(plan.apartment_targets || []).map((t: any) => (
-                            <li key={t.reference}>
-                              <span>
-                                <b>{placeLabel(t.reference)}</b> · {t.points}{" "}
-                                point(s) ·{" "}
+                  </div>
+                  {(plan.apartment_targets?.length ?? 0) > 0 && (
+                    <div
+                      className="saada-apartment-scope"
+                      data-testid="apartment-plan-scope"
+                    >
+                      <h4>Surfaces planifiées par appartement</h4>
+                      <ul>
+                        {(plan.apartment_targets || []).map((t: any) => (
+                          <li key={t.reference}>
+                            <div className="saada-apt-head">
+                              <b>{placeLabel(t.reference)}</b>
+                              <span className="saada-apt-points">{t.points} point(s)</span>
+                              <span className="saada-apt-facades">
                                 {t.facades.length
                                   ? t.facades
                                       .map((f: string) => partLabel(f))
                                       .join(" + ")
                                   : "aucune façade accessible"}
                               </span>
-                              {t.surfaces.map((x: any) => (
-                                <small key={x.surface_id}>
-                                  {partLabel(x.facade_ref)} : {x.points}{" "}
-                                  point(s), secteur présumé couvert à{" "}
-                                  {Math.round(
-                                    (x.horizontal_coverage || 0) * 100,
-                                  )}{" "}
-                                  % en largeur ×{" "}
-                                  {Math.round((x.vertical_coverage || 0) * 100)}{" "}
-                                  % en hauteur
-                                  {x.horizontal_coverage < 0.99 ||
-                                  x.vertical_coverage < 0.99
-                                    ? " — couverture incomplète"
-                                    : ""}
-                                  {x.planned_associations?.includes(
-                                    "to_confirm",
-                                  )
-                                    ? " · image partagée avec un logement voisin : attribution à confirmer"
-                                    : x.planned_associations?.includes(
-                                          "primary",
-                                        )
-                                      ? " · image principalement dans le secteur"
-                                      : " · image entièrement dans le secteur"}
-                                  {x.unavailable
-                                    ? " · vue sûre indisponible"
-                                    : ""}
-                                </small>
-                              ))}
+                            </div>
+                            {t.surfaces.map((x: any) => {
+                              const width = Math.round((x.horizontal_coverage || 0) * 100);
+                              const height = Math.round((x.vertical_coverage || 0) * 100);
+                              const incomplete = x.horizontal_coverage < 0.99 || x.vertical_coverage < 0.99;
+                              return (
+                                <div key={x.surface_id} className="saada-surface">
+                                  <div className="saada-surface-name">
+                                    <strong>{partLabel(x.facade_ref)}</strong>
+                                    <small>{x.points} point(s)</small>
+                                  </div>
+                                  <div className="saada-coverage" aria-label={`Secteur présumé couvert à ${width} % en largeur et ${height} % en hauteur`}>
+                                    {([["Largeur", width], ["Hauteur", height]] as const).map(([label, value]) => (
+                                      <div key={label} className="saada-coverage-row">
+                                        <span>{label}</span>
+                                        <span className="saada-coverage-bar"><span style={{ width: `${value}%` }} className={value < 99 ? "is-partial" : ""} /></span>
+                                        <b>{value} %</b>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  <div className="saada-surface-tags">
+                                    {incomplete && <span className="saada-tag is-warn">couverture incomplète</span>}
+                                    <span className={`saada-tag ${x.planned_associations?.includes("to_confirm") ? "is-warn" : ""}`}>
+                                      {x.planned_associations?.includes("to_confirm")
+                                        ? "image partagée avec un logement voisin : attribution à confirmer"
+                                        : x.planned_associations?.includes("primary")
+                                          ? "image principalement dans le secteur"
+                                          : "image entièrement dans le secteur"}
+                                    </span>
+                                    {x.unavailable && <span className="saada-tag is-error">vue sûre indisponible</span>}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {plan.unavailable_views?.length > 0 && (
+                    <details className="saada-plan-unavailable">
+                      <summary>
+                        {plan.unavailable_views.length} vue(s) indisponible(s)
+                      </summary>
+                      <ul>
+                        {plan.unavailable_views
+                          .slice(0, 30)
+                          .map((v: any, i: number) => (
+                            <li key={i}>
+                              {v.building_id} · {v.facade_id} · {v.reason}
                             </li>
                           ))}
-                        </ul>
-                      </div>
-                    )}
-                    {plan.unavailable_views?.length > 0 && (
-                      <details>
-                        <summary>
-                          {plan.unavailable_views.length} vue(s) indisponible(s)
-                        </summary>
-                        <ul>
-                          {plan.unavailable_views
-                            .slice(0, 30)
-                            .map((v: any, i: number) => (
-                              <li key={i}>
-                                {v.building_id} · {v.facade_id} · {v.reason}
-                              </li>
-                            ))}
-                        </ul>
-                      </details>
-                    )}
+                      </ul>
+                    </details>
+                  )}
+                  <div className="saada-plan-actions">
+                    <button
+                      className="btn btn-primary"
+                      disabled={
+                        busy ||
+                        active ||
+                        executorOnline !== true ||
+                        plan.executor_busy ||
+                        plan.inspection_points === 0 ||
+                        plan.unavailable_targets?.length > 0
+                      }
+                      onClick={launch}
+                    >
+                      {busy ? "Envoi…" : "Lancer l’inspection"}
+                    </button>
                   </div>
-                  <button
-                    className="btn btn-primary"
-                    disabled={
-                      busy ||
-                      active ||
-                      executorOnline !== true ||
-                      plan.executor_busy ||
-                      plan.inspection_points === 0 ||
-                      plan.unavailable_targets?.length > 0
-                    }
-                    onClick={launch}
-                  >
-                    {busy ? "Envoi…" : "Lancer l’inspection"}
-                  </button>
                 </div>
               )}
             </section>

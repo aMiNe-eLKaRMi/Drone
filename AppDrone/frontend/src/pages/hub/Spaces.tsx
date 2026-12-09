@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Bell, BellRing, Building2, CalendarClock, CheckCheck, CheckCircle2, CircleSlash, Clock3, FileText, Home, Hourglass,
@@ -204,7 +204,12 @@ export function ClientApartmentsPanel({ clientId }: { clientId: number }) {
       {error && <div className="hx-alert hx-alert-error">{error}</div>}
       {!rows ? <Skeleton rows={2} height={110} /> : !rows.length ? (
         <p className="hx-muted-line">Aucun appartement associé.</p>
-      ) : <div className="hx-card-grid">{rows.map((p) => <PropertyCard key={p.id} p={p} />)}</div>}
+      ) : (
+        // Columns follow the number of apartments: 2 → two halves, 4 → 2 × 2, 3 or more → three columns.
+        <div className="hx-client-apts" data-odd={rows.length > 1 && rows.length % 2 === 1 ? "" : undefined} style={{ "--cols": rows.length === 4 ? 2 : Math.min(rows.length, 3) } as CSSProperties}>
+          {rows.map((p) => <PropertyCard key={p.id} p={p} />)}
+        </div>
+      )}
       {editing && rows && (
         <AssociationEditor clientId={clientId} current={rows} onClose={() => setEditing(false)}
           onSaved={(next, summary) => { setRows(next); setEditing(false); toast(summary); refresh(); }} />

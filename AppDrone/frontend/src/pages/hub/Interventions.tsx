@@ -96,7 +96,7 @@ export function InterventionsList() {
       )}
       {picking && <InspectionPicker onClose={() => setPicking(false)} onConfirm={(c) => { setPicking(false); setInspectionId(c.id); }} />}
       {inspectionId !== null && <InterventionWizard inspectionId={inspectionId} onClose={() => setInspectionId(null)}
-        onCreated={(id) => { setInspectionId(null); navigate(`/app/interventions/${id}`); }} />}
+        onCreated={(id) => { setInspectionId(null); void navigate(`/app/interventions/${id}`); }} />}
     </div>
   );
 }

@@ -46,3 +46,6 @@ trace.zip
 # Données de couverture Python générées par les tests
 .coverage
 .coverage.*
+
+# Captures de production contenant des données personnelles réelles : conservées localement
+PROJECT_FINALIZATION/evidence/**/*_prod/

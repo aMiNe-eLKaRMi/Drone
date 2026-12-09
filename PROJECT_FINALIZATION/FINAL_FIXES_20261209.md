@@ -62,3 +62,19 @@ Déployée : alembic `hh0109`. Vérification lecture seule : 6528 pièces jointe
   - Vitest 58/58 ;
   - Playwright `e2e/intervention-picker.spec.ts` 2/2, exécuté plusieurs fois : clic, filtres, sélection, préremplissage, techniciens, créneau, double clic, associations, 409 doublon, notifications technicien et client vues dans leur interface, permissions. L'intervention de test est annulée en fin de test (rien n'est supprimé).
 - Production : sauvegarde `residia_before_intervention_picker.dump`, images `*:before_intervention_picker` ; vérification en lecture seule, aucune écriture.
+
+## Complément — résumé du plan et détail client (frontend uniquement)
+- `/app/inspections` : le résumé du plan est réorganisé (`InspectionsPage.tsx`, `hub.css`) :
+  - titre « Résumé du plan d'inspection » ;
+  - 3 cartes égales (points photo, segments de transit, bâtiments), puis les messages ;
+  - surfaces par appartement en cartes (2 colonnes sur grand écran) : façades, points, barres de couverture largeur/hauteur avec %, étiquettes ;
+  - « Lancer l'inspection » en bas à droite.
+  - Logique de planification inchangée ; classes et textes utilisés par les tests conservés.
+- `/app/clients/{id}` (`Spaces.tsx`, `DetailPage.tsx`, `hub.css`) :
+  - grille des appartements selon leur nombre (1, 2, 2 × 2, 3 colonnes), cartes de même hauteur, padding 24 px, écart 20 px ;
+  - libellés alignés ; les libellés passent au-dessus des valeurs dans les cartes étroites ;
+  - « Informations générales » sur toute la largeur, 24 px au-dessus, grille 4/2/1 colonnes ;
+  - statut et bouton de réinitialisation alignés.
+- Vérification Playwright à 1920, 1440, 1024, 768 et 390 px, aucun débordement : `evidence/ui_plan_client_20261209/{avant,apres,avant_prod,apres_prod}`.
+- Tests : Vitest 58/58, TypeScript OK, ESLint 0 erreur, build OK ; Playwright accounts-apartments, application, ui-states, hub-workflow : 15 réussis, 2 ignorés.
+- Production : web redéployé (image précédente `residia-web:before_ui_plan_client`).

@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /home/amine/Project/Drone/AppDrone/frontend
+      Coverage enabled with v8
+
+Not implemented: navigation to another Document
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: navigation to another Document
+
+ Test Files  8 passed (8)
+      Tests  58 passed (58)
+   Start at  20:31:28
+   Duration  2.93s (transform 853ms, setup 0ms, import 1.68s, tests 2.47s, environment 952ms)
+

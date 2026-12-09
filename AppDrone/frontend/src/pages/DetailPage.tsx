@@ -612,7 +612,7 @@ export function DetailPage() {
           </button>
         </div>
       )}
-      <div className="detail-grid">
+      <div className={`detail-grid detail-grid-${kind}`}>
         <Panel title="Informations générales">
           <dl className="info-grid">
             {(infoFields[kind] || []).map((field) => (
