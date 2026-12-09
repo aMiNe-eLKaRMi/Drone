@@ -51,7 +51,7 @@ test("Reprendre la campagne Saada après contrôle du retour hors H", async ({ p
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
 
   await page.goto("/app/inspections");
   await expect(page.getByRole("heading", { name: "Mission en cours" })).toBeVisible({ timeout: 30_000 });

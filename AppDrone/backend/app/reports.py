@@ -70,9 +70,7 @@ def build_pdf(db, report, viewer):
         p(ins["title"], "Title"),
         p(f"Référence : {ins['reference']}"),
         p(f"Résidence : {ins['residence_name']}"),
-        p(
-            f"Bâtiment : {ins['building_name']} — {ins.get('zone_name') or ins.get('location','')}"
-        ),
+        p(f"Bâtiment : {ins['building_name']}" + (f" — {ins['location']}" if ins.get("location") else "")),
         p(f"Date : {ins.get('completed_date') or ins.get('scheduled_date')}"),
         p(f"Responsable : {ins.get('responsible_name','')}"),
         p(f"Auteur de publication : {snap.get('author_name','')}"),

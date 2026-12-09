@@ -1,5 +1,17 @@
 # État final du projet drone — 8 décembre 2026
 
+> **Mise à jour du 8 déc. 2026, soir — refonte web.**
+> - L'application web a été refondue et déployée en local (8080/8000, migration `gg0108`). Voir `FINAL_WEB_REDESIGN_REPORT.md`.
+> - Ce qui change :
+>   - une inspection par mission, nommage métier des photos, filtres interdépendants ;
+>   - trois galeries de validation et un PDF provisoire puis versionné ;
+>   - flux d'intervention avec plusieurs techniciens, acceptation et report par le client ;
+>   - espaces client et technicien dédiés ; pages IA et Anomalies retirées ; « Zone » retirée.
+> - Tests : pytest 143, Vitest 50, Playwright 21 réussis et 6 ignorés avec motif, scénario 31/31, permissions 44/44.
+> - SonarQube AppDrone PASSED (bugs 30).
+> - Les sections ci-dessous décrivent l'état de 15 h ; leurs mentions des pages « Analyse intelligente » et « Anomalies » sont remplacées par cette refonte.
+
+
 Ce rapport est le rapport principal. Les détails sont dans les rapports cités : ils ne sont pas recopiés ici.
 
 ## 1. Résumé du projet

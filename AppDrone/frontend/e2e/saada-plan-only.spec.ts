@@ -18,7 +18,7 @@ test("Saada : galerie archivée et calcul du plan ciblé sans lancement", async 
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(adminPassword!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
 
   await page.goto("/app/saada");
   await expect(page.getByText("Disponible", { exact: true })).toBeVisible();

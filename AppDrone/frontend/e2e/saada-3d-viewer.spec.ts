@@ -15,7 +15,7 @@ test("Saada : modèle 3D, marqueurs et caméra indépendante sur grand et petit 
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(password!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
   const historyResponse = page.waitForResponse((response) =>
     response.url().endsWith("/api/saada/missions") && response.request().method() === "GET");
   await page.goto("/app/saada");

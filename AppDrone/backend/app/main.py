@@ -1,4 +1,5 @@
 import logging
+import threading
 import traceback
 from contextlib import asynccontextmanager
 from uuid import uuid4
@@ -14,6 +15,19 @@ from .config import settings
 from .database import SessionLocal
 from .ai import router as ai_router
 from .ai.service import engine as ai_engine, worker_enabled
+from .hub import inspections as hub_inspections, interventions as hub_interventions, people as hub_people
+
+
+def _hub_sync():
+    """Group new sorties into business inspections and name their photos (idempotent)."""
+    from .hub.sync import sync_all
+    try:
+        with SessionLocal() as db:
+            stats = sync_all(db)
+            db.commit()
+        logging.getLogger(__name__).info("hub_sync %s", stats)
+    except Exception:  # never blocks the API; the next start or import retries
+        logging.getLogger(__name__).exception("hub_sync_failed")
 
 
 @asynccontextmanager
@@ -23,6 +37,8 @@ async def lifespan(_app: FastAPI):
     worker = worker_enabled()
     if worker:
         ai_engine().start()
+    if settings.hub_sync_on_startup:
+        threading.Thread(target=_hub_sync, name="hub-sync", daemon=True).start()
     yield
     if worker:
         ai_engine().stop()
@@ -119,6 +135,9 @@ def health():
 app.include_router(auth.router, prefix="/api")
 # Before the generic /{kind}/{ident}/… routes of the other routers.
 app.include_router(ai_router.router, prefix="/api")
+app.include_router(hub_inspections.router, prefix="/api")
+app.include_router(hub_interventions.router, prefix="/api")
+app.include_router(hub_people.router, prefix="/api")
 app.include_router(files.router, prefix="/api")
 app.include_router(business.router, prefix="/api")
 app.include_router(simulator.router, prefix="/api")

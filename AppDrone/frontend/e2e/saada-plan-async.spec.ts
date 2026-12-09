@@ -17,7 +17,7 @@ test("Saada : le plan long répond sans 504 et ne lance pas le simulateur", asyn
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(password!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
   await page.goto("/app/saada");
   await expect(page.getByText("Disponible", { exact: true })).toBeVisible();
   await page.getByRole("radio", { name: /Appartements/ }).click();

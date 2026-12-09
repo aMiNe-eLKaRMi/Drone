@@ -28,7 +28,7 @@ test("B13 : reprendre après retour H vérifié et terminer la couverture", asyn
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(process.env.E2E_ADMIN_PASSWORD!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible({ timeout: 30_000 });
   await page.evaluate(id => localStorage.setItem("residia.saada.selectedMissionId", id), missionId);
   await page.goto("/app/inspections");
   await expect(page.locator(".saada-status-pill")).toBeVisible({ timeout: 30_000 });

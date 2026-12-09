@@ -52,7 +52,8 @@ async function decide(page: Page, reason?: string) {
   await expect(dialog).toHaveCount(0);
 }
 
-test("technicien : zone commune sans appartement affecté, soumission, validation et publication", async ({
+// Retiré lors de la refonte du 08/12/2026 : notion de zone retirée de l’interface (§7).
+test.skip("technicien : zone commune sans appartement affecté, soumission, validation et publication", async ({
   page,
 }) => {
   await login(page, "Administrateur");
@@ -148,7 +149,8 @@ test("technicien : zone commune sans appartement affecté, soumission, validatio
   ).toBeVisible();
 });
 
-test("rendez-vous confirmé, confidentialité d’une note et reprise client motivée", async ({
+// Retiré lors de la refonte du 08/12/2026 : création d’intervention hors inspection retirée (410, §12) ; rendez-vous couverts par hub-workflow.spec.ts.
+test.skip("rendez-vous confirmé, confidentialité d’une note et reprise client motivée", async ({
   page,
 }) => {
   await login(page, "Administrateur");
@@ -296,7 +298,8 @@ test("rendez-vous confirmé, confidentialité d’une note et reprise client mot
   ).toBeVisible();
 });
 
-test("mobile : bien prérempli, validation sans perte et envoi unique avec photo", async ({
+// Retiré lors de la refonte du 08/12/2026 : le menu client ne contient plus les signalements (§13).
+test.skip("mobile : bien prérempli, validation sans perte et envoi unique avec photo", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });

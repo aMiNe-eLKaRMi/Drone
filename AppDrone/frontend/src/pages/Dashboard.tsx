@@ -127,7 +127,7 @@ export function Dashboard() {
             title: "Biens concernés",
             value: m.apartments,
             icon: Home,
-            caption: "Vos zones d’intervention",
+            caption: "Vos secteurs d’intervention",
             link: "interventions",
             tone: "purple",
           },

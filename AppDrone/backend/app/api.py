@@ -985,7 +985,12 @@ def intervention_create(
     actor: User = Depends(administrator),
     db: Session = Depends(get_db),
 ):
-    return save_intervention(db, actor, payload)
+    # gg0108: an intervention is always created from a validated inspection
+    # (POST /api/hub/interventions), never on its own.
+    raise HTTPException(
+        410,
+        "Une intervention se crée depuis une inspection validée (action « Créer une intervention »).",
+    )
 
 
 @router.patch("/interventions/{record_id}")

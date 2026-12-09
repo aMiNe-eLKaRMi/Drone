@@ -234,6 +234,10 @@ class Inspection(CaseTracking, Record, Base):
     source: Mapped[str] = mapped_column(String(40), default="manual")
     external_reference: Mapped[str | None] = mapped_column(String(200))
     source_metadata: Mapped[dict] = mapped_column(JSON, default=dict)
+    # One business inspection per drone mission (gg0108); the former
+    # per-sortie/per-building rows point to it and are hidden from lists.
+    mission_key: Mapped[str | None] = mapped_column(String(120))
+    merged_into_id: Mapped[int | None] = mapped_column(ForeignKey("inspections.id"), index=True)
     apartments: Mapped[list[Apartment]] = relationship(secondary=inspection_apartments)
     building: Mapped[Building] = relationship()
     responsible: Mapped[User] = relationship(foreign_keys=[responsible_id])
@@ -298,7 +302,7 @@ class Intervention(CaseTracking, Record, Base):
     __tablename__ = "interventions"
     __table_args__ = (
         CheckConstraint(
-            "status in ('to_schedule','planned','in_progress','on_hold','completed','closed','cancelled')",
+            "status in ('to_schedule','pending_confirmation','postpone_requested','planned','in_progress','on_hold','completed','closed','cancelled')",
             name="intervention_status",
         ),
         CheckConstraint(
@@ -339,6 +343,8 @@ class Intervention(CaseTracking, Record, Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime)
     status: Mapped[str] = mapped_column(String(20), default="to_schedule", index=True)
     completion_report: Mapped[str] = mapped_column(Text, default="")
+    inspection_id: Mapped[int | None] = mapped_column(ForeignKey("inspections.id"), index=True)
+    lock_version: Mapped[int] = mapped_column(Integer, default=0)
     technician: Mapped[User | None] = relationship(foreign_keys=[technician_id])
     apartment: Mapped[Apartment | None] = relationship()
     building: Mapped[Building] = relationship()
@@ -358,6 +364,7 @@ class StatusChange(Record, Base):
     actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     previous_status: Mapped[str | None] = mapped_column(String(20))
     new_status: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(Text, default="")
     actor: Mapped[User] = relationship()
 
 
@@ -420,6 +427,7 @@ class Report(Record, Base):
     __tablename__ = "reports"
     __table_args__ = (
         UniqueConstraint("inspection_id", "version", name="uq_report_version"),
+        CheckConstraint("status in ('generated','published')", name="report_status"),
     )
     inspection_id: Mapped[int] = mapped_column(ForeignKey("inspections.id"), index=True)
     generated_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
@@ -427,6 +435,11 @@ class Report(Record, Base):
     inspection: Mapped[Inspection] = relationship()
     version: Mapped[int] = mapped_column(Integer, default=1)
     snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    # generated: produced automatically when the inspection is validated, not yet
+    # visible to clients; published: released to the clients concerned.
+    status: Mapped[str] = mapped_column(String(20), default="published", server_default="published")
+    generated_at: Mapped[datetime | None] = mapped_column(DateTime, default=now)
+    published_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     recipients: Mapped[list["ReportRecipient"]] = relationship(
         cascade="all, delete-orphan"
     )
@@ -462,6 +475,8 @@ class Notification(Record, Base):
     apartment_id: Mapped[int | None] = mapped_column(ForeignKey("apartments.id"))
     building_id: Mapped[int | None] = mapped_column(ForeignKey("buildings.id"))
     read_at: Mapped[datetime | None] = mapped_column(DateTime)
+    category: Mapped[str] = mapped_column(String(40), default="")
+    link: Mapped[str] = mapped_column(String(300), default="")
 
 
 class AuditLog(Record, Base):
@@ -678,3 +693,117 @@ class AiProviderUsage(Base):
     blocked_until: Mapped[datetime | None] = mapped_column(DateTime)
     last_rate: Mapped[dict] = mapped_column(JSON, default=dict)
     paused_reason: Mapped[str] = mapped_column(String(200), default="")
+
+
+# ---------------------------------------------------------------------------
+# Business inspections (gg0108): photos with a business name, the classification
+# proposed by the reference and the one decided by an administrator, kept apart.
+# ---------------------------------------------------------------------------
+class InspectionPhoto(Base):
+    __tablename__ = "inspection_photos"
+    __table_args__ = (
+        UniqueConstraint("inspection_id", "business_name", name="uq_inspection_photo_name"),
+        CheckConstraint("proposed_status in ('defect','no_defect','to_review')", name="photo_proposed_status"),
+        CheckConstraint("final_status IS NULL OR final_status in ('defect','no_defect','to_review')",
+                        name="photo_final_status"),
+        CheckConstraint("validation_status in ('not_validated','validated')", name="photo_validation_status"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    inspection_id: Mapped[int] = mapped_column(ForeignKey("inspections.id"), index=True)
+    attachment_id: Mapped[int] = mapped_column(ForeignKey("attachments.id"), unique=True)
+    run_id: Mapped[str] = mapped_column(String(80), default="")
+    sortie_index: Mapped[int] = mapped_column(Integer, default=1)
+    capture_order: Mapped[int] = mapped_column(Integer, default=0)
+    business_name: Mapped[str] = mapped_column(String(60))
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), index=True)
+    apartment_id: Mapped[int | None] = mapped_column(ForeignKey("apartments.id"), index=True)
+    facade_ref: Mapped[str | None] = mapped_column(String(120))
+    floor_ref: Mapped[str | None] = mapped_column(String(120))
+    facade_code: Mapped[str | None] = mapped_column(String(8))
+    floor_code: Mapped[str | None] = mapped_column(String(8))
+    association_status: Mapped[str] = mapped_column(String(20), default="uncertain")
+    apartment_candidates: Mapped[list] = mapped_column(JSON, default=list)
+    proposed_status: Mapped[str] = mapped_column(String(20), default="to_review")
+    proposed_types: Mapped[list] = mapped_column(JSON, default=list)
+    proposed_source: Mapped[str] = mapped_column(String(40), default="reference")
+    proposed_detail: Mapped[dict] = mapped_column(JSON, default=dict)
+    final_status: Mapped[str | None] = mapped_column(String(20))
+    final_types: Mapped[list] = mapped_column(JSON, default=list)
+    validation_status: Mapped[str] = mapped_column(String(20), default="not_validated", index=True)
+    validated_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    validated_at: Mapped[datetime | None] = mapped_column(DateTime)
+    note: Mapped[str] = mapped_column(Text, default="")
+    image_sha256: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, onupdate=now)
+    attachment: Mapped[Attachment] = relationship()
+    building: Mapped[Building] = relationship()
+    apartment: Mapped[Apartment | None] = relationship()
+    validated_by: Mapped[User | None] = relationship()
+
+    @property
+    def effective_status(self) -> str:
+        return self.final_status or self.proposed_status
+
+    @property
+    def effective_types(self) -> list:
+        return list(self.final_types or []) if self.final_status else list(self.proposed_types or [])
+
+
+class PhotoClassificationEvent(Base):
+    __tablename__ = "photo_classification_events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    photo_id: Mapped[int] = mapped_column(ForeignKey("inspection_photos.id", ondelete="CASCADE"), index=True)
+    actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    action: Mapped[str] = mapped_column(String(40))
+    previous: Mapped[dict] = mapped_column(JSON, default=dict)
+    new: Mapped[dict] = mapped_column(JSON, default=dict)
+    note: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    actor: Mapped[User | None] = relationship()
+
+
+intervention_technicians = Table(
+    "intervention_technicians",
+    Base.metadata,
+    Column("intervention_id", ForeignKey("interventions.id", ondelete="CASCADE"), primary_key=True),
+    Column("technician_id", ForeignKey("users.id"), primary_key=True, index=True),
+)
+intervention_photos = Table(
+    "intervention_photos",
+    Base.metadata,
+    Column("intervention_id", ForeignKey("interventions.id", ondelete="CASCADE"), primary_key=True),
+    Column("photo_id", ForeignKey("inspection_photos.id"), primary_key=True),
+)
+
+
+class AppointmentSlot(Base):
+    __tablename__ = "appointment_slots"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    intervention_id: Mapped[int] = mapped_column(ForeignKey("interventions.id", ondelete="CASCADE"), index=True)
+    start_at: Mapped[datetime] = mapped_column(DateTime)
+    end_at: Mapped[datetime] = mapped_column(DateTime)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    reason: Mapped[str] = mapped_column(Text, default="")
+    created_by_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime)
+    responses: Mapped[list["AppointmentResponse"]] = relationship(order_by="AppointmentResponse.id")
+
+
+class AppointmentResponse(Base):
+    __tablename__ = "appointment_responses"
+    __table_args__ = (
+        UniqueConstraint("slot_id", "client_id", name="uq_appointment_response_client"),
+        CheckConstraint("response in ('pending','accepted','postpone_requested')", name="appointment_response"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slot_id: Mapped[int] = mapped_column(ForeignKey("appointment_slots.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    apartment_ids: Mapped[list] = mapped_column(JSON, default=list)
+    response: Mapped[str] = mapped_column(String(20), default="pending")
+    reason: Mapped[str] = mapped_column(Text, default="")
+    proposed_start: Mapped[datetime | None] = mapped_column(DateTime)
+    proposed_end: Mapped[datetime | None] = mapped_column(DateTime)
+    responded_at: Mapped[datetime | None] = mapped_column(DateTime)
+    client: Mapped[User] = relationship()

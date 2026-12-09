@@ -5,6 +5,7 @@ from PIL import Image
 from pypdf import PdfReader
 from sqlalchemy import func, select
 from app.database import SessionLocal, engine
+from tests.conftest import create_legacy_intervention
 from app.models import ActionToken, Purchase, User, now
 
 
@@ -303,23 +304,16 @@ def test_ticket_assignment_technician_completion_and_admin_closure(client, auth,
         ).status_code
         == 404
     )
-    intervention = assert_ok(
-        client.post(
-            "/api/interventions",
-            headers=auth["admin"],
-            json={
-                "title": "Réparer le robinet",
-                "building_id": ids["building"],
-                "apartment_id": ids["apt"]["A-101"],
-                "ticket_id": ticket["id"],
-                "technician_id": ids["user"]["amine"],
-                "description": "Réparer et vérifier le raccord de plomberie.",
-                "scheduled_date": str(date.today()),
-                "priority": "high",
-            },
-        ),
-        201,
-    )
+    intervention = create_legacy_intervention({
+            "title": "Réparer le robinet",
+            "building_id": ids["building"],
+            "apartment_id": ids["apt"]["A-101"],
+            "ticket_id": ticket["id"],
+            "technician_id": ids["user"]["amine"],
+            "description": "Réparer et vérifier le raccord de plomberie.",
+            "scheduled_date": str(date.today()),
+            "priority": "high",
+        })
     iid = intervention["id"]
     assert intervention["status"] == "planned"
     assert (
@@ -740,23 +734,16 @@ def test_development_links_are_absent_in_production(client, auth, monkeypatch):
 def test_ticket_resolved_only_after_all_associated_interventions_closed(
     client, auth, ids
 ):
-    extra = assert_ok(
-        client.post(
-            "/api/interventions",
-            headers=auth["admin"],
-            json={
-                "title": "Deuxième visite de contrôle",
-                "building_id": ids["building"],
-                "apartment_id": ids["apt"]["A-101"],
-                "ticket_id": ids["ticket"],
-                "technician_id": ids["user"]["amine"],
-                "description": "Vérifier la seconde zone concernée.",
-                "scheduled_date": str(date.today()),
-                "priority": "medium",
-            },
-        ),
-        201,
-    )
+    extra = create_legacy_intervention({
+            "title": "Deuxième visite de contrôle",
+            "building_id": ids["building"],
+            "apartment_id": ids["apt"]["A-101"],
+            "ticket_id": ids["ticket"],
+            "technician_id": ids["user"]["amine"],
+            "description": "Vérifier la seconde zone concernée.",
+            "scheduled_date": str(date.today()),
+            "priority": "medium",
+        })
     first = ids["intervention"]["INT-2026-0002"]
     for iid in (first, extra["id"]):
         assert_ok(

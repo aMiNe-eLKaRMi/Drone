@@ -1,5 +1,17 @@
 # CURRENT PROGRESS — point de reprise
 
+## 8 déc. 2026, soir — REFONTE WEB terminée et déployée
+
+- Toutes les sections §1 à §22 de la mission « refonte fonctionnelle et visuelle » ont été traitées. Rapport : `FINAL_WEB_REDESIGN_REPORT.md` ; matrice : `FINAL_VALIDATION_MATRIX.md` (lignes W1 à W24).
+- Production 8080/8000 en révision Alembic `gg0108`, avec les correctifs finaux SonarQube et interface.
+- Tests :
+  - pytest 143 + 1 ignoré ; Vitest 50/50 ; tsc et ESLint à 0 erreur ; build OK ;
+  - Playwright : 21 réussis, 6 ignorés avec motif ;
+  - scénario obligatoire 31/31 (deux fois) ; permissions et annulation 44/44 ; persistance OK.
+- SonarQube : AppDrone PASSED. Simulateur ERROR sur la seule couverture du code nouveau (WR-04).
+- Aucun commit ni push.
+
+
 ## 8 déc. 2026, 15 h — MASTER FINAL MISSION terminée
 Toutes les sections ont été traitées. Statuts et preuves : `MASTER_TASKS.md` (tableau « Phase finale ») et `FINAL_VALIDATION_MATRIX.md`. Reprise : `HANDOVER_NEXT_SESSION.md`.
 
@@ -212,3 +224,6 @@ Copie de développement : `PROJECT_FINALIZATION/dev_iss45/`, appliquée au dép�
 - Déployé en production à environ 05:32 UTC (`FINAL_DEPLOYMENT_REPORT.md`). Retour arrière : images `:pre_20261204`.
 - SonarQube BLOQUÉ (jeton absent) : `sonar_scan.sh` est prêt.
 - Reprise : `HANDOVER_NEXT_SESSION.md`.
+
+## 09/12/2026 — Corrections finales
+Voir `FINAL_FIXES_20261209.md` : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.

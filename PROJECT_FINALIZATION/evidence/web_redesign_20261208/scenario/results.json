@@ -1,0 +1,157 @@
+[
+ [
+  "PASS",
+  "photo renamed after association",
+  "BL_A13_I001.jpg"
+ ],
+ [
+  "PASS",
+  "multi-type anomaly",
+  "crack,leakage"
+ ],
+ [
+  "PASS",
+  "anomaly → normal",
+  ""
+ ],
+ [
+  "PASS",
+  "normal → anomaly",
+  ""
+ ],
+ [
+  "PASS",
+  "all photos validated",
+  "3/3"
+ ],
+ [
+  "PASS",
+  "history kept (author + date)",
+  "4 events"
+ ],
+ [
+  "PASS",
+  "PDF preview generated",
+  "227459 bytes"
+ ],
+ [
+  "PASS",
+  "report published",
+  "V1"
+ ],
+ [
+  "PASS",
+  "client notified of report",
+  ""
+ ],
+ [
+  "PASS",
+  "client sees published inspection",
+  ""
+ ],
+ [
+  "PASS",
+  "client sees only validated photos of own unit",
+  "BL_A13_I001.jpg"
+ ],
+ [
+  "PASS",
+  "client downloads report",
+  ""
+ ],
+ [
+  "PASS",
+  "other client denied",
+  "404"
+ ],
+ [
+  "PASS",
+  "other client denied report",
+  "404"
+ ],
+ [
+  "PASS",
+  "intervention created from inspection",
+  "pending_confirmation"
+ ],
+ [
+  "PASS",
+  "two technicians assigned",
+  "Amine Idrissi,Nora Mansouri"
+ ],
+ [
+  "PASS",
+  "client notified once",
+  "1"
+ ],
+ [
+  "PASS",
+  "non-concerned client not notified",
+  ""
+ ],
+ [
+  "PASS",
+  "both technicians notified",
+  ""
+ ],
+ [
+  "PASS",
+  "postpone requested; appointment unchanged",
+  "postpone_requested"
+ ],
+ [
+  "PASS",
+  "admin notified of postponement",
+  ""
+ ],
+ [
+  "PASS",
+  "new slot; old responses kept in history",
+  "pending_confirmation"
+ ],
+ [
+  "PASS",
+  "client notified of new slot",
+  ""
+ ],
+ [
+  "PASS",
+  "technicians notified of new slot",
+  ""
+ ],
+ [
+  "PASS",
+  "planned after acceptance",
+  "planned"
+ ],
+ [
+  "PASS",
+  "technician sees the other technician",
+  ""
+ ],
+ [
+  "PASS",
+  "intervention completed",
+  "completed"
+ ],
+ [
+  "PASS",
+  "dashboard refreshed",
+  "1→2"
+ ],
+ [
+  "PASS",
+  "client notified of completion",
+  ""
+ ],
+ [
+  "PASS",
+  "no transition from completed",
+  "409"
+ ],
+ [
+  "PASS",
+  "technician cannot change appointment",
+  "403"
+ ]
+]

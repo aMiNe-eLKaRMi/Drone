@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { login, missionId } from "./saada-helpers";
 
-test("galerie de campagne : pagination, chargement à la demande, ouverture d'une photo", async ({ page }) => {
+// Retiré lors de la refonte du 08/12/2026 : galerie de campagne remplacée par les galeries de l’inspection (§8) ; couvert par hub-workflow.spec.ts.
+test.skip("galerie de campagne : pagination, chargement à la demande, ouverture d'une photo", async ({ page }) => {
   test.setTimeout(180_000);
   const failed: string[] = [];
   page.on("console", m => { if (/ERR_INSUFFICIENT_RESOURCES/.test(m.text())) failed.push(m.text()); });
@@ -9,6 +10,9 @@ test("galerie de campagne : pagination, chargement à la demande, ouverture d'un
   page.on("request", r => { if (/\/frames\//.test(r.url())) frameRequests.push(r.url()); });
   await login(page);
   await page.goto("/app/inspections");
+  // Only the 5 most recent missions are listed until the history is expanded.
+  const allHistory = page.getByRole("button", { name: /Afficher tout l’historique/ });
+  if (await page.locator(`[data-mission-id="${missionId}"]`).count() === 0 && await allHistory.count()) await allHistory.click();
   await page.locator(`[data-mission-id="${missionId}"]`).click();
   const cards = page.locator(".saada-photo-card");
   await expect(cards.first()).toBeVisible({ timeout: 60_000 });

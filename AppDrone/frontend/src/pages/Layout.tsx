@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 import {
   Activity,
-  BrainCircuit,
   Bell,
   Building2,
   CalendarCheck2,
@@ -38,7 +37,6 @@ export const pageTitles: Record<string, string> = {
   technicians: "Techniciens",
   residences: "Résidences",
   buildings: "Bâtiments",
-  zones: "Zones communes",
   reopens: "Demandes de reprise",
   "email-deliveries": "Envois email",
   apartments: "Appartements",
@@ -52,7 +50,6 @@ export const pageTitles: Record<string, string> = {
   notifications: "Notifications",
   audit: "Journal d’activité",
   profil: "Mon profil",
-  "analyse-ia": "Analyse intelligente",
 };
 const iconMap: Record<string, typeof Building2> = {
   clients: Users,
@@ -68,7 +65,7 @@ const iconMap: Record<string, typeof Building2> = {
   // and crashed (React #130) right after login.
   reopens: CalendarCheck2,
   "inspections-terrain": CalendarCheck2,
-  "analyse-ia": BrainCircuit,
+  notifications: Bell,
 };
 
 export function Layout() {
@@ -94,24 +91,16 @@ export function Layout() {
     const timer = setInterval(load, 30000);
     return () => clearInterval(timer);
   }, [version]);
+  // Role-specific menus (gg0108): clients and technicians only see what they use.
   const groups = admin
     ? [
         { title: "RÉSIDENCE", items: ["saada"] },
-        { title: "INSPECTIONS & RÉSULTATS", items: ["inspections", "inspections-terrain", "analyse-ia", "anomalies", "reports"] },
-        { title: "CLIENTS & INTERVENTIONS", items: ["clients", "technicians", "interventions"] },
+        { title: "INSPECTIONS & RÉSULTATS", items: ["inspections", "inspections-terrain", "reports"] },
+        { title: "CLIENTS & INTERVENTIONS", items: ["clients", "technicians", "interventions", "notifications"] },
       ]
     : tech
-      ? [{ title: "MON ACTIVITÉ", items: ["interventions", "inspections"] }]
-      : [
-          {
-            title: "SUIVI DE MON LOGEMENT",
-            items: ["apartments", "inspections", "reports"],
-          },
-          {
-            title: "MES DEMANDES",
-            items: ["tickets", "interventions", "reopens"],
-          },
-        ];
+      ? [{ title: "MON ACTIVITÉ", items: ["interventions", "notifications"] }]
+      : [{ title: "MON LOGEMENT", items: ["inspections", "interventions", "notifications"] }];
   function navTitle(kind: string) {
     if (!admin && kind === "apartments") return "Mes biens";
     if (!admin && kind === "tickets") return "Mes signalements";
@@ -154,8 +143,8 @@ export function Layout() {
             to="/app"
             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
           >
-            <LayoutDashboard size={18} />
-            <span>Tableau de bord</span>
+            {admin || tech ? <LayoutDashboard size={18} /> : <Home size={18} />}
+            <span>{admin || tech ? "Tableau de bord" : "Mes biens"}</span>
           </NavLink>
           {groups.map((group) => (
             <div className="nav-group" key={group.title}>
@@ -172,6 +161,9 @@ export function Layout() {
                   >
                     <Icon size={18} />
                     <span>{navTitle(kind)}</span>
+                    {kind === "notifications" && unread > 0 && (
+                      <span className="nav-count" aria-label={`${unread} non lues`}>{unread > 99 ? "99+" : unread}</span>
+                    )}
                   </NavLink>
                 );
               })}
@@ -249,7 +241,7 @@ export function Layout() {
                   : "Espace client"}
             </span>
             <span className="breadcrumb-separator">/</span>
-            <strong>{pageTitles[current] || "Tableau de bord"}</strong>
+            <strong>{pageTitles[current] || (admin || tech ? "Tableau de bord" : "Mes biens")}</strong>
           </div>
           <div className="topbar-actions">
             <form
@@ -281,7 +273,7 @@ export function Layout() {
               aria-label={`${unread} notifications non lues`}
             >
               <Bell size={20} />
-              {unread > 0 && <span />}
+              {unread > 0 && <span className="topbar-count">{unread > 99 ? "99+" : unread}</span>}
             </Link>
             <span className="topbar-divider" />
             <Link to="/app/profil" className="avatar topbar-avatar">

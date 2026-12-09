@@ -1,3 +1,4 @@
+import { ClientApartmentsPanel } from "./hub/Spaces";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -61,7 +62,7 @@ const fieldNames: Record<string, string> = {
   client_name: "Client",
   purchase_date: "Date d’achat",
   ended_at: "Fin de propriété",
-  target_type: "Zone inspectée",
+  target_type: "Cible inspectée",
   location: "Localisation",
   responsible_name: "Responsable",
   scheduled_date: "Date prévue",
@@ -81,8 +82,7 @@ const fieldNames: Record<string, string> = {
   status: "État",
   postal_code: "Code postal",
   region: "Région",
-  zone_name: "Zone",
-  kind: "Type de zone",
+  kind: "Type",
   due_at: "Échéance de traitement",
   updated_at: "Dernière mise à jour",
   latitude: "Latitude WGS84",
@@ -138,7 +138,6 @@ const infoFields: Record<string, string[]> = {
     "residence_name",
     "building_name",
     "target_type",
-    "zone_name",
     "location",
     "responsible_name",
     "scheduled_date",
@@ -149,7 +148,6 @@ const infoFields: Record<string, string[]> = {
     "building_name",
     "category",
     "severity",
-    "zone_name",
     "location",
   ],
   tickets: [
@@ -165,7 +163,6 @@ const infoFields: Record<string, string[]> = {
     "residence_name",
     "apartment_reference",
     "location",
-    "zone_name",
     "due_at",
     "technician_name",
     "priority",
@@ -540,7 +537,7 @@ export function DetailPage() {
           </button>
         )}
       </PageHeader>
-      {admin && kind === "clients" && <ClientApartmentAssociations clientId={Number(id)} />}
+      {admin && kind === "clients" && <ClientApartmentsPanel clientId={Number(id)} />}
       {kind === "inspections" && (
         <InspectionWorkflow
           data={data}
@@ -1151,33 +1148,3 @@ export function DetailPage() {
   );
 }
 
-function ClientApartmentAssociations({ clientId }: { clientId: number }) {
-  const [tree, setTree] = useState<any>(null);
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-  async function load() {
-    try { setTree(await api<any>("/saada/tree")); setError(""); }
-    catch (e) { setError((e as Error).message); }
-  }
-  useEffect(() => { void load(); }, [clientId]);
-  async function change(apartmentId: number, associated: boolean) {
-    setSaving(true);
-    try {
-      await api(`/saada/clients/${clientId}/apartments/${apartmentId}`, { method: associated ? "POST" : "DELETE" });
-      await load();
-    } catch (e) { setError((e as Error).message); }
-    finally { setSaving(false); }
-  }
-  return <Panel title="Appartements Saada associés">
-    <p className="muted">Un client peut avoir plusieurs appartements. Cette association contrôle aussi l’accès à ses rapports et inspections.</p>
-    {error && <p className="saada-inline-error" role="alert">{error}</p>}
-    {!tree ? <p>Chargement des associations…</p> : !tree.imported ? <p>L’inventaire Saada doit être chargé avant d’associer des appartements.</p> : <div className="saada-client-apartment-list">
-      {tree.buildings.map((building: any) => <details key={building.reference}><summary title={building.reference}>{building.label || building.reference} · {building.apartments.length} appartements</summary>
-        {building.apartments.map((apartment: any) => <label className="checkbox-label" key={apartment.id}>
-          <input type="checkbox" checked={(apartment.client_ids || []).includes(clientId)} disabled={saving} onChange={(event) => void change(apartment.id, event.target.checked)} />
-          <span title={apartment.reference}>{apartment.code || apartment.reference}</span> · étage {apartment.floor}
-        </label>)}
-      </details>)}
-    </div>}
-  </Panel>;
-}

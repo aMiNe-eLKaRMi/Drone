@@ -56,6 +56,14 @@ test("dashboard overview per role", async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     await login(page, email);
+    // Since the 08/12/2026 redesign, clients land on « Mes biens » and technicians on their dashboard.
+    if (!email.startsWith("admin")) {
+      if (email.startsWith("yasmine")) await expect(page.getByRole("heading", { name: "Mes biens", exact: true })).toBeVisible();
+      else await expect(page.getByRole("img", { name: /Répartition de \d+ interventions par statut/ })).toBeVisible();
+      await page.screenshot({ path: `${OUT}/tableau-de-bord-${email.split("@")[0]}.png`, fullPage: true });
+      await context.close();
+      continue;
+    }
     const strip = page.getByRole("region", { name: "Vue d’ensemble" });
     await expect(strip.locator(".overview-item")).toHaveCount(7);
     const token = await page.evaluate(() => sessionStorage.getItem("residia.session"));

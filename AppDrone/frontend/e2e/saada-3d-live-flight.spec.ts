@@ -15,7 +15,7 @@ test("Saada : télémétrie réelle dans la vue 3D puis retour coopératif au H"
   await page.getByLabel("Adresse email").fill("admin@residia.demo");
   await page.getByLabel("Mot de passe", { exact: true }).fill(password!);
   await page.getByRole("button", { name: "Se connecter", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Bonjour,/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bonjour,|^Mes biens$/ })).toBeVisible();
 
   await page.goto("/app/saada");
   await expect(page.getByText("Disponible", { exact: true })).toBeVisible({ timeout: 30_000 });
