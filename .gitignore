@@ -42,3 +42,7 @@ trace.zip
 *.db
 *.db3
 *.dump
+
+# Données de couverture Python générées par les tests
+.coverage
+.coverage.*
