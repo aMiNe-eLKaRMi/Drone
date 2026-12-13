@@ -1,0 +1,17 @@
+# Service systemd UTILISATEUR (WSL) : ~/.config/systemd/user/cloudflared-residia.service
+# Tunnel « residia-pc » : route publique  app.<domaine>  ->  http://localhost:8080
+# (le site local Résidia ; Nginx relaie déjà /api vers l'API). Aucun port ouvert.
+[Unit]
+Description=Résidia : tunnel Cloudflare vers le site local (127.0.0.1:8080)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/home/amine/Project/Drone_fichiers_locaux/secrets/cloudflared-pc.env
+ExecStart=/home/amine/.local/bin/cloudflared tunnel --no-autoupdate run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -56,6 +56,7 @@ Drone/
 ├── Autonomous-Drone-Inspection/  Simulateur et pile de vol (ROS 2, PX4, Gazebo, navigation, exécuteur)
 │   └── docs/                     Architecture, installation, commandes, exécuteur, Résidence Saada
 ├── ai_evaluation/                Vérité terrain Blender et évaluation du modèle sur images réelles
+├── DEPLOIEMENT_CLOUDFLARE/       Mise en ligne par Cloudflare Tunnel (guide et service cloudflared)
 └── PROJECT_FINALIZATION/         Guide de démonstration et preuves de validation (captures, journaux, mesures)
 ```
 
@@ -102,7 +103,9 @@ L'application est publiée sur **https://elkarmi.com** depuis le PC, sans port e
 - Nginx applique une politique CSP stricte ;
 - l'API, la base, l'exécuteur et la simulation restent locaux.
 
-Le site n'est joignable que lorsque le PC, WSL et Docker Desktop sont démarrés.
+Le site n'est joignable que lorsque le PC, WSL et Docker Desktop sont démarrés. Cloudflare Access n'est pas activé : le site est public et la pile tourne en configuration de démonstration (données fictives).
+
+Guide d'installation et état de la configuration : [DEPLOIEMENT_CLOUDFLARE/README.md](DEPLOIEMENT_CLOUDFLARE/README.md).
 
 ## Résultats mesurés
 
