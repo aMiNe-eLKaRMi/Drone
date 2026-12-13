@@ -119,7 +119,7 @@ Astuce : pour qu'un client voie une photo, elle doit être validée **et** ratta
 - Simulation uniquement ; aucune donnée de drone réel.
 - La base de référence ne couvre que les points de la grille de la campagne (pas des missions appartement), et une seule version de l'environnement ; tout changement de décor rend les points « à examiner ».
 - Aucune corrosion n'a été observée dans la campagne : la classe est prise en charge techniquement (tests avec fixtures), sans cas positif réel.
-- Rendu Gazebo logiciel (llvmpipe) : le chemin GPU de WSL fuit environ 1,4 Mo par image (voir FINAL_PROJECT_STATUS.md).
+- Rendu Gazebo logiciel (llvmpipe) : le chemin GPU de WSL fuit environ 1,4 Mo par image (voir [FINAL_PROJECT_STATUS.md](https://github.com/aMiNe-eLKaRMi/Drone/blob/863ad36/PROJECT_FINALIZATION/FINAL_PROJECT_STATUS.md), archivé hors du dépôt le 13 déc. 2026).
 
 ## 12. Arrêter proprement
 
@@ -131,4 +131,4 @@ cd ~/Project/Drone/AppDrone && docker compose stop    # garde les données (jama
 ```
 
 ## 09/12/2026 — Corrections finales
-Voir `FINAL_FIXES_20261209.md` : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.
+Voir [`FINAL_FIXES_20261209.md`](https://github.com/aMiNe-eLKaRMi/Drone/blob/863ad36/PROJECT_FINALIZATION/FINAL_FIXES_20261209.md) (archivé hors du dépôt le 13 déc. 2026) : validation groupée, validation d'inspection avec rapport PDF automatique versionné, page Rapports, Saada/Inspections corrigés, migration hh0109 déployée en production.

@@ -101,7 +101,8 @@ Before running the master script, you must place the trained weights and the cus
     `src/uas_earthen_inspection/config/inspection_params.yaml`
     (since 30 Nov 2026: `models/yolo/yolo_saada_ft1.pt`, measured mAP50 0.690 on
     held-out buildings B11-B16; the former `yolo_earthen_v11.pt`, kept, measured 0.0021;
-    see the project finalisation report 04_AI_EVALUATION.md).
+    see the finalisation report [04_AI_EVALUATION.md](https://github.com/aMiNe-eLKaRMi/Drone/blob/863ad36/PROJECT_FINALIZATION/04_AI_EVALUATION.md),
+    archived out of the repository on 13 Dec 2026 and kept in the Git history).
     *(The YOLO detection node will automatically lazy-load this file into the AI container's VRAM).*
 
 *   **Custom Houses GLB Map:**

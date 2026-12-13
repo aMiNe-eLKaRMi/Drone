@@ -210,7 +210,7 @@ python3 scripts/appdrone_executor.py \
   --secret-file /home/amine/Project/AppDrone/data/simulator_executor.secret
 ```
 
-Le lancement normal en CLI reste `bash scripts/run_full_inspection.sh`; il sélectionne Saada par défaut (`scripts/run_full_inspection.sh:8-25,50-63`). L’interface visible est le comportement par défaut, sous réserve de WSLg/display (`:107`). Ces commandes viennent de la note `AppDrone/docs/validation/PAUSE_SAADA.md`; elles sont reproduites à titre documentaire et n’ont pas été lancées ici.
+Le lancement normal en CLI reste `bash scripts/run_full_inspection.sh`; il sélectionne Saada par défaut (`scripts/run_full_inspection.sh:8-25,50-63`). L’interface visible est le comportement par défaut, sous réserve de WSLg/display (`:107`). Ces commandes viennent de la note [`PAUSE_SAADA.md`](https://github.com/aMiNe-eLKaRMi/Drone/blob/863ad36/AppDrone/docs/validation/PAUSE_SAADA.md) (archivée hors du dépôt le 13 déc. 2026, conservée dans l’historique Git); elles sont reproduites à titre documentaire et n’ont pas été lancées ici.
 
 ### Vérification des conteneurs au moment de cet audit
 
