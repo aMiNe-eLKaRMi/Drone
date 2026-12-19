@@ -157,6 +157,7 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
             for x in db.scalars(
                 scoped_query("inspections", user)
                 .where(Inspection.status.in_({"planned", "in_progress"}))
+                .options(*CATALOG_EAGER["inspections"]())
                 .order_by(Inspection.scheduled_date)
                 .limit(5)
             )
@@ -172,6 +173,7 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
         serialize(db, "interventions", x, user)
         for x in db.scalars(
             iq.where(Intervention.status != "closed")
+            .options(*CATALOG_EAGER["interventions"]())
             .order_by(
                 Intervention.scheduled_date.asc().nulls_last(),
                 Intervention.created_at.desc(),
@@ -216,6 +218,9 @@ CATALOG_EAGER = {
     "anomalies": lambda: (joinedload(Anomaly.inspection).joinedload(Inspection.building).joinedload(Building.residence),
                           joinedload(Anomaly.zone), selectinload(Anomaly.apartments),
                           selectinload(Anomaly.recipients)),
+    "interventions": lambda: (joinedload(Intervention.building).joinedload(Building.residence),
+                              joinedload(Intervention.technician), joinedload(Intervention.apartment),
+                              selectinload(Intervention.recipients)),
 }
 
 
