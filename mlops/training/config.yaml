@@ -33,7 +33,7 @@ modes:
 # mAP50-95 0.483, recall 0.696. Floors sit about 10 % below that reference, because
 # the test split only holds 146 boxes.
 gate:
-  floors: {f1: 0.67, map50: 0.65, map50_95: 0.43, recall: 0.62}
+  floors: {f1: 0.99, map50: 0.65, map50_95: 0.43, recall: 0.62}
   # A candidate must be at least as good as the champion on both metrics...
   not_below_champion: [map50, f1]
   # ...and must not sacrifice one defect class for the average.
