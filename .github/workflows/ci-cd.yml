@@ -115,9 +115,12 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Pytest - backend (SQLite)
         run: |
-          python -m pytest -q -p no:warnings --cov=app \
+          python -m pytest -q -p no:warnings --cov \
             --cov-report=xml:../coverage-reports/backend-coverage.xml \
             --junitxml=../coverage-reports/backend-tests.xml
+          # SonarQube runs on another machine: make the paths relative to AppDrone/.
+          sed -i 's#<source>.*/AppDrone/\(.*\)</source>#<source>\1</source>#' ../coverage-reports/backend-coverage.xml
+          grep '<source>backend</source>' ../coverage-reports/backend-coverage.xml
       - if: always()
         uses: actions/upload-artifact@v7
         with:
