@@ -11,7 +11,7 @@
 | Runner local : autre utilisateur, autre dépôt ou pull request | refusés par un contrôle installé hors du dépôt |
 | File du Simulator Executor | jamais deux simulations à la fois (test) |
 | MLflow, Prometheus, Grafana, SonarQube, exporteur | utilisés en local, non publiés sur Internet |
-| Azure | OIDC, aucune clé stockée, rôle limité à une application (préparé, non exécuté) |
+| Azure | OIDC, aucune clé stockée, rôle limité à une application, HTTPS obligatoire, FTP fermé (vérifié en ligne) |
 
 Les secrets sont dans `~/.config/residia-mlops/` (droits privés), jamais dans Git. JMeter les lit dans un fichier temporaire.
 

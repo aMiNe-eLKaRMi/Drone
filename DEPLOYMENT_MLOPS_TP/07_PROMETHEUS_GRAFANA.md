@@ -8,7 +8,7 @@ Démarrage : `monitoring/scripts/start.sh`. Prometheus : <http://localhost:9090>
 | `residia-api` | requêtes, durées, erreurs de l'API de validation |
 | `residia-exporter` | CPU, RAM, GPU, conteneurs, missions, batterie, exécuteur, MLflow |
 | `residia-probe` | site public, API publique et inférence vus de l'extérieur |
-| `residia-inference-azure` | prête ; la cible est ajoutée à la création de l'App Service |
+| `residia-inference-azure` | service sur Azure, interrogé toutes les 60 s en HTTPS avec jeton |
 
 `/metrics` exige un jeton et n'est pas relayé par Nginx. Aucune étiquette ne contient d'identifiant, de nom ou d'adresse e-mail.
 
@@ -20,7 +20,7 @@ Générés par `grafana/build.py`, chargés automatiquement au démarrage : [vue
 
 Dix règles : cible, inférence, site public ou exécuteur indisponible ; P95 > 500 ms (inférence, API) ; erreurs > 1 % ; RAM > 90 % ; échec de mission ; batterie faible.
 
-Expérience réelle du 19 décembre ([journal](evidence/grafana/alert_experiment.log), [capture](evidence/grafana/alert_firing.png)) :
+Expérience réelle du 19 décembre ([journal](evidence/grafana/alert_experiment.log)) :
 
 | Moment | Événement |
 |---|---|
@@ -30,6 +30,8 @@ Expérience réelle du 19 décembre ([journal](evidence/grafana/alert_experiment
 | 14:16:31 | alerte « Cible indisponible » déclenchée |
 | 14:16:44 | service redémarré |
 | 14:17:20 | plus aucune alerte |
+
+Même expérience sur **Azure**, en arrêtant l'App Service ([journal](evidence/grafana/alert_azure.log), [capture](evidence/grafana/alert_firing.png)) : arrêt à 17:14:05, `up = 0` à 17:14:25, alerte à 17:15:55, redémarrage à 17:16:07, plus aucune alerte à 17:17:31.
 
 Limites : les alertes s'affichent dans Grafana, aucun envoi par e-mail n'est configuré. L'API de **production** n'envoie pas ses métriques : la redéployer était exclu, seule sa disponibilité est suivie.
 

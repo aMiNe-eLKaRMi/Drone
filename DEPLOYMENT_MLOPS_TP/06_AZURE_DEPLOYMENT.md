@@ -1,6 +1,17 @@
 # 06 – Azure
 
-> **État : préparé, non exécuté.** Aucune ressource n'existe : la connexion au compte Azure for Students demande l'étudiant.
+> **État : en service.** <https://residia-yolo-inference.azurewebsites.net>, région Spain Central, plan gratuit F1.
+
+| Contrôle du 19 décembre | Résultat |
+|---|---|
+| `/`, `/docs`, `/health`, `/model` | 200 ([relevé](evidence/azure/api_en_ligne.txt)) |
+| `/predict` avec clé | fissure détectée, 0,8 à 1,0 s vu du PC |
+| `/predict` et `/metrics` sans identifiants | 401 ; HTTP redirigé vers HTTPS |
+| Métriques dans Prometheus | cible `up` ([capture](evidence/prometheus/targets.png)) |
+| P95 mesuré par le service | **environ 650 ms, au-dessus de 500 ms** : un seul cœur partagé sur le plan gratuit |
+| Coût | [plan F1, tarif 0,00 $](evidence/azure/prix_f1.txt), limite de dépense activée ([relevé](evidence/azure/cout.txt)) |
+
+L'exigence JMeter (P95 ≤ 500 ms) est vérifiée sur l'environnement de validation avant le déploiement, comme dans le pipeline du TP. Sur Azure, l'alerte de latence de Grafana se déclenche réellement sous une série de prédictions : c'est une limite du plan gratuit, pas masquée.
 
 ## Architecture hybride
 
@@ -40,7 +51,7 @@ Azure for Students inclut aussi 750 heures par mois de PostgreSQL B1MS avec 32 G
 
 60 minutes de CPU par jour, 1 Go de RAM, 1 Go de disque. Au-delà du quota, l'application répond 403 jusqu'au lendemain. Les tests JMeter restent donc locaux et Prometheus interroge Azure toutes les 60 s au plus. Répétition locale du paquet avec Python 3.11, 1 CPU et 1 Go de RAM : smoke tests réussis, 244 Mo de RAM et 536 Mo de disque.
 
-Les abonnements étudiants n'autorisent souvent que cinq régions, différentes selon le compte : France Central peut être refusée. `setup.sh --regions` les affiche.
+Incident réel : avant le premier déploiement, l'application vide redémarrait à chaque contrôle de Prometheus et a épuisé un quota gratuit. Azure l'a suspendue jusqu'à l'heure suivante, sans frais. La commande de démarrage est maintenant posée par le déploiement.
 
 ## Liaison sécurisée
 
@@ -48,14 +59,11 @@ Les abonnements étudiants n'autorisent souvent que cinq régions, différentes 
 - **Simulateur → Azure** : `mlops/bridge/send_photos.py`. Connexion sortante seulement, HTTPS obligatoire, clé d'API, 4 essais en cas de panne, empreinte SHA-256 de chaque photo. C'est un outil de démonstration lancé à la main : **les inspections de Résidia n'utilisent ni YOLO ni ce service**, et leurs résultats ne changent pas. Essai réel sur le service local : 60 photos d'un vol, 14 détections, 3 s.
 - **Vidéos** : elles restent locales, l'inférence n'en a pas besoin et le disque gratuit est trop petit.
 
-## Actions manuelles
+## Création des ressources
 
-1. Se connecter avec le compte étudiant :
-   `! ~/.local/share/residia-mlops/azure-env/bin/az login --use-device-code`
-2. Voir les régions autorisées : `scripts/azure/setup.sh --regions`
-3. Créer les ressources gratuites (une confirmation est demandée) : `scripts/azure/setup.sh <nom unique> <région>`
+Faite le 19 décembre, après vérification du tarif. Pour la refaire : `az login --use-device-code`, `scripts/azure/setup.sh --regions`, puis `scripts/azure/setup.sh <nom> <région>`.
 
-Le script refuse tout plan autre que F1. Il crée le groupe, l'application, l'identité OIDC limitée à cette seule application (rôle Website Contributor), puis les secrets et variables GitHub. La création de l'identité peut être refusée par l'établissement : dans ce cas, garder l'erreur exacte pour le professeur.
+Le script refuse tout plan autre que F1. Il crée le groupe `rg-residia-mlops`, l'application, une identité OIDC limitée à cette seule application (rôle Website Contributor), puis les secrets et variables GitHub. L'abonnement n'autorise que Spain Central, North Central US, Germany West Central, Belgium Central et Austria East.
 
 ## Retour arrière
 
