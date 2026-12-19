@@ -173,18 +173,18 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: [quality, frontend, tests, tests-backend, integration, simulator]
     runs-on: [self-hosted, residia-local] # the server listens on localhost only
+    permissions: {contents: read, actions: read}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with: {fetch-depth: 0}
-      - uses: actions/download-artifact@v8
-        with: {name: coverage-mlops, path: coverage-reports}
-      - uses: actions/download-artifact@v8
-        with: {name: coverage-backend, path: AppDrone/coverage-reports}
-      - uses: actions/download-artifact@v8
-        with: {name: coverage-frontend, path: AppDrone/coverage-reports/frontend}
-      - uses: actions/download-artifact@v8
-        with: {name: coverage-simulator, path: Autonomous-Drone-Inspection/coverage-reports}
+      - name: Coverage reports of this run
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          scripts/ci/download_artifact.sh coverage-mlops coverage-reports
+          scripts/ci/download_artifact.sh coverage-backend AppDrone/coverage-reports
+          scripts/ci/download_artifact.sh coverage-frontend AppDrone/coverage-reports/frontend
+          scripts/ci/download_artifact.sh coverage-simulator Autonomous-Drone-Inspection/coverage-reports
       - name: Analysis and Quality Gate - CI/CD/CT/CM code
         run: scripts/ci/sonar.sh .
       - name: Analysis and Quality Gate - AppDrone
@@ -206,9 +206,11 @@ jobs:
         id: decide
         env:
           REQUESTED: ${{ inputs.training || 'auto' }}
-          BEFORE: ${{ github.event.before || '' }}
         run: |
           mode=$REQUESTED
+          # Compared with the last commit really trained, not with the last push: a
+          # change whose run failed or was cancelled is trained by the next run.
+          BEFORE=$(cat "$HOME/.local/share/residia-mlops/last_trained" 2> /dev/null || true)
           if [[ $mode == auto ]]; then
             needed=$(scripts/ci/training_needed.sh "${BEFORE:-none}" "$GITHUB_SHA")
             [[ $needed == true ]] && mode=quick || mode=none
@@ -218,7 +220,9 @@ jobs:
         if: steps.decide.outputs.mode != 'none'
         env:
           MODE: ${{ steps.decide.outputs.mode }}
-        run: scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
+        run: |
+          scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
+          [[ $GITHUB_REF == refs/heads/tp-exp/* ]] || echo "$GITHUB_SHA" > "$HOME/.local/share/residia-mlops/last_trained"
       - name: Export the validated model
         run: |
           scripts/ci/export_model.sh "$RUNNER_TEMP/model"

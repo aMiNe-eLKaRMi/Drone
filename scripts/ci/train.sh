@@ -9,6 +9,7 @@ simulator=${SIMULATOR_DATA:-$HOME/Project/Drone/Autonomous-Drone-Inspection}
 reference=$simulator/data/reference_defects
 export MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI:-http://127.0.0.1:5000} YOLO_CONFIG_DIR=$home
 python=$home/train-env/bin/python
+export PATH=$PATH:/usr/lib/wsl/lib # nvidia-smi, absent from the PATH of the runner
 cd "$repo/mlops"
 # One dataset folder per content: changing the annotations builds a new version.
 key=$(cat training/build_dataset.py ../ai_evaluation/blender/{defects_world,photos}.json \
