@@ -666,7 +666,8 @@ ALERTS = [
      'probe_success{service=~"public.*"}', "lt", 1, "2m", "critical", "Alerting"),
     ("inference-p95", "Latence élevée : P95 de /predict supérieur à 500 ms",
      # One value per environment: the local one must not hide a slow Azure.
-     quantile("residia-inference.*", PREDICT).replace("by (le)", "by (job, le)"), "gt", 0.5, "2m", "warning", "OK"),
+     quantile("residia-inference.*", PREDICT).replace("by (le)", "by (job, le)"),
+     "gt", 0.5, "2m", "warning", "OK"),
     ("api-p95", "Latence élevée : P95 de l'API supérieur à 500 ms",
      quantile("residia-api"), "gt", 0.5, "2m", "warning", "OK"),
     ("http-errors", "Erreurs serveur supérieures à 1 %",
