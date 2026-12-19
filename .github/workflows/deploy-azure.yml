@@ -1,0 +1,57 @@
+name: Deploy to Azure
+
+# Called by the pipeline after validation. Run by hand, it is the rollback: it
+# redeploys the package of an earlier run, which was validated at that time.
+on:
+  workflow_call:
+    inputs:
+      run_id: {type: string, required: true}
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run of "Residia CI-CD-CT" whose package must be deployed again
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  azure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: azure-validation
+      url: ${{ vars.AZURE_WEBAPP_URL }}
+    concurrency: {group: azure-validation, cancel-in-progress: false}
+    permissions: {id-token: write, contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the Azure configuration
+        env:
+          APP: ${{ vars.AZURE_WEBAPP_NAME }}
+          URL: ${{ vars.AZURE_WEBAPP_URL }}
+        run: |
+          [[ -n $APP && $URL == https://* ]] || { echo "::error::Azure is not configured: see DEPLOYMENT_MLOPS_TP/06_AZURE_DEPLOYMENT.md"; exit 1; }
+      - name: Download the validated package
+        uses: actions/download-artifact@v8
+        with:
+          name: application
+          path: release
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Azure login (OIDC, no stored password)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: release
+      - name: Smoke tests
+        env:
+          INFERENCE_API_KEY: ${{ secrets.INFERENCE_API_KEY }}
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          APP_URL: ${{ vars.AZURE_WEBAPP_URL }}
+        run: scripts/ci/smoke_test.sh "$APP_URL" release/model/model_info.json

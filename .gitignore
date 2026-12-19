@@ -63,3 +63,4 @@ jmeter-report/
 monitoring/targets/azure.json
 .ruff_cache/
 mlops/*.pt
+coverage-reports/

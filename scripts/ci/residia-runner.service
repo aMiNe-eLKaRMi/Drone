@@ -1,0 +1,18 @@
+[Unit]
+Description=GitHub Actions runner of Residia (owner only, see runner_guard.sh)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/share/residia-mlops/runner
+ExecStart=%h/.local/share/residia-mlops/runner/run.sh
+Restart=on-failure
+RestartSec=15
+KillSignal=SIGINT
+TimeoutStopSec=60
+# Leaves room for the public site and the simulator on the same machine.
+MemoryMax=10G
+CPUWeight=50
+Nice=5
+
+[Install]
+WantedBy=default.target

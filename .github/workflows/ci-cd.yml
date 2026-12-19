@@ -1,0 +1,267 @@
+name: Residia CI-CD-CT
+
+# quality, frontend, tests, integration -> sonarqube -> training -> performance -> deploy
+# A job only starts when every job it needs has succeeded: one failure blocks the deploy.
+on:
+  push:
+    branches: [main, "feat/**", "tp-exp/**"]
+    paths-ignore: ["**.md", "DEPLOYMENT_MLOPS_TP/**", "PROJECT_FINALIZATION/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      training:
+        description: Training mode (auto = only if the model, data or code changed)
+        type: choice
+        options: [auto, quick, full]
+        default: auto
+      deploy:
+        description: Deploy to Azure after validation (always on for main)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: residia-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  # ---------------------------------------------------------------- 1. Code quality
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{ env.PYTHON_VERSION }}"}
+      - name: Install tools
+        run: pip install "$(grep '^ruff' mlops/requirements-dev.txt)" "$(grep '^black' mlops/requirements-dev.txt)"
+      - name: Ruff
+        run: for folder in mlops monitoring performance; do ruff check "$folder"; done
+      - name: Black
+        run: for folder in mlops monitoring performance; do black --check "$folder"; done
+      - name: Ruff and Black on the files added to the backend
+        working-directory: AppDrone/backend
+        run: |
+          ruff check --config ../../mlops/pyproject.toml app/metrics.py tests/test_metrics.py
+          black --check --config ../../mlops/pyproject.toml app/metrics.py tests/test_metrics.py
+      # Legacy code: no mass reformatting, but errors that break at run time still block.
+      - name: Ruff on the legacy code (syntax, undefined names)
+        run: ruff check --isolated --select E9,F63,F7,F82 AppDrone/backend Autonomous-Drone-Inspection/scripts Autonomous-Drone-Inspection/src
+
+  # ---------------------------------------------------------------- 2. Frontend
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: {working-directory: AppDrone/frontend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: AppDrone/frontend/package-lock.json
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript and build
+        run: npm run build
+      - name: Vitest
+        run: npx vitest run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=../coverage-reports/frontend
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-frontend
+          path: AppDrone/coverage-reports/frontend/lcov.info
+
+  # ---------------------------------------------------------------- 3. Unit tests
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: mlops/requirements*.txt
+      - run: pip install -r mlops/requirements-dev.txt -r monitoring/exporter/requirements.txt
+      - name: Pytest - inference, training, monitoring, performance
+        run: scripts/ci/test_mlops.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-mlops
+          path: coverage-reports/*.xml
+
+  tests-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: {working-directory: AppDrone/backend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: AppDrone/backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Pytest - backend (SQLite)
+        run: |
+          python -m pytest -q -p no:warnings --cov=app \
+            --cov-report=xml:../coverage-reports/backend-coverage.xml \
+            --junitxml=../coverage-reports/backend-tests.xml
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-backend
+          path: AppDrone/coverage-reports/*.xml
+
+  # ---------------------------------------------------------------- 4. Integration tests
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_USER: residia, POSTGRES_PASSWORD: ci-only, POSTGRES_DB: residia_test}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U residia -d residia_test" --health-interval 5s --health-retries 10
+    defaults:
+      run: {working-directory: AppDrone/backend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: AppDrone/backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Pytest - migrations and workflows on PostgreSQL 17
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://residia:ci-only@127.0.0.1:5432/residia_test
+        run: python -m pytest -q -p no:warnings
+
+  # ---------------------------------------------------------------- Simulator
+  # Needs the ROS 2 image, which only exists on the local machine. No flight is started.
+  simulator:
+    if: github.event_name != 'pull_request'
+    needs: [quality]
+    runs-on: [self-hosted, residia-local]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pytest - navigation, simulation and Simulator Executor
+        run: scripts/ci/test_simulator.sh
+
+  # ---------------------------------------------------------------- 5-6. SonarQube
+  sonarqube:
+    if: github.event_name != 'pull_request'
+    needs: [quality, frontend, tests, tests-backend, integration, simulator]
+    runs-on: [self-hosted, residia-local] # the server listens on localhost only
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - uses: actions/download-artifact@v8
+        with: {name: coverage-mlops, path: coverage-reports}
+      - uses: actions/download-artifact@v8
+        with: {name: coverage-backend, path: AppDrone/coverage-reports}
+      - uses: actions/download-artifact@v8
+        with: {name: coverage-frontend, path: AppDrone/coverage-reports/frontend}
+      - name: Analysis and Quality Gate - CI/CD/CT/CM code
+        run: scripts/ci/sonar.sh .
+      - name: Analysis and Quality Gate - AppDrone
+        run: scripts/ci/sonar.sh AppDrone
+
+  # ---------------------------------------------------------------- 7-9. Training
+  training:
+    needs: [sonarqube]
+    runs-on: [self-hosted, residia-local, gpu]
+    timeout-minutes: 90
+    env:
+      MLFLOW_TRACKING_URI: http://127.0.0.1:5000
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - name: Is a training needed?
+        id: decide
+        env:
+          REQUESTED: ${{ inputs.training || 'auto' }}
+          BEFORE: ${{ github.event.before || '' }}
+        run: |
+          mode=$REQUESTED
+          if [[ $mode == auto ]]; then
+            needed=$(scripts/ci/training_needed.sh "${BEFORE:-none}" "$GITHUB_SHA")
+            [[ $needed == true ]] && mode=quick || mode=none
+          fi
+          echo "mode=$mode" | tee -a "$GITHUB_OUTPUT"
+      - name: Train, compare and validate the candidates
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          MODE: ${{ steps.decide.outputs.mode }}
+        run: scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
+      - name: Export the validated model
+        run: scripts/ci/export_model.sh "$RUNNER_TEMP/model"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: validated-model
+          path: ${{ runner.temp }}/model
+      - if: always() && steps.decide.outputs.mode != 'none'
+        uses: actions/upload-artifact@v7
+        with:
+          name: training-reports
+          path: |
+            ${{ runner.temp }}/training/decision.json
+            ${{ runner.temp }}/training/**/results.csv
+            ${{ runner.temp }}/training/**/*.png
+
+  # ---------------------------------------------------------------- 10-11. Performance
+  performance:
+    needs: [training]
+    runs-on: [self-hosted, residia-local]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: validated-model, path: mlops/model}
+      - name: Build the images and start the isolated environment
+        env: {IMAGE_TAG: "${{ github.sha }}"}
+        run: mlops/deploy/up.sh
+      - name: Smoke tests of the validation environment
+        run: scripts/ci/with_secrets.sh scripts/ci/smoke_test.sh http://127.0.0.1:8010 mlops/model/model_info.json
+      - name: JMeter - YOLO predictions
+        run: performance/run.sh inference 8010 "$RUNNER_TEMP/jmeter/inference"
+      - name: JMeter - API
+        run: performance/run.sh backend 8011 "$RUNNER_TEMP/jmeter/backend"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: performance-reports
+          path: ${{ runner.temp }}/jmeter
+      - name: Prepare the application package
+        run: |
+          mkdir mlops/release
+          cp -r mlops/app mlops/model mlops/requirements.txt mlops/release/
+          find mlops/release -name __pycache__ -prune -exec rm -r {} +
+      - uses: actions/upload-artifact@v7
+        with:
+          name: application
+          path: mlops/release
+          retention-days: 90 # also the source of a rollback
+
+  # ---------------------------------------------------------------- 12-14. Azure
+  deploy:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.deploy)
+    needs: [performance]
+    uses: ./.github/workflows/deploy-azure.yml
+    permissions: {id-token: write, contents: read, actions: read}
+    with: {run_id: "${{ github.run_id }}"}
+    secrets: inherit

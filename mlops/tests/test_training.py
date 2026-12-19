@@ -1,5 +1,6 @@
 """Rules of the dataset, the promotion gate and the registry."""
 
+import hashlib
 import json
 from types import SimpleNamespace
 
@@ -117,3 +118,103 @@ def test_defects_are_read_from_blender_export(tmp_path):
     (defect,) = dataset.load_defects(path)
     assert (defect["id"], defect["class_id"]) == (4, 0)
     assert len(defect["samples"]) == dataset.MAX_SAMPLES
+
+
+def write_glb(path, vertices, triangles, translation):
+    """Minimal binary glTF: one mesh, one translated node."""
+    points = np.asarray(vertices, "<f4").tobytes()
+    indices = np.asarray(triangles, "<u2").tobytes()
+    binary = points + indices + b"\0" * (-len(points + indices) % 4)
+    gltf = {
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"children": [1], "translation": translation}, {"mesh": 0}],
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+        "accessors": [
+            {
+                "bufferView": 0,
+                "componentType": 5126,
+                "count": len(vertices),
+                "type": "VEC3",
+            },
+            {
+                "bufferView": 1,
+                "componentType": 5123,
+                "count": 3 * len(triangles),
+                "type": "SCALAR",
+            },
+        ],
+        "bufferViews": [
+            {"byteLength": len(points)},
+            {"byteOffset": len(points), "byteLength": len(indices)},
+        ],
+    }
+    text = json.dumps(gltf).encode()
+    text += b" " * (-len(text) % 4)
+    total = 28 + len(text) + len(binary)
+    header = np.array([0x46546C67, 2, total, len(text), 0x4E4F534A], "<u4").tobytes()
+    chunk = np.array([len(binary), 0x004E4942], "<u4").tobytes()
+    path.write_bytes(header + text + chunk + binary)
+
+
+def test_glb_geometry_with_node_transforms(tmp_path):
+    path = tmp_path / "scene.glb"
+    triangle = [[0, 0, 0], [1, 0, 0], [0, 1, 0]]
+    write_glb(path, triangle, [[0, 1, 2]], [10, 0, 0])
+    vertices, faces = dataset.read_glb_geometry(path)
+    assert vertices.tolist() == [[10, 0, 0], [11, 0, 0], [10, 1, 0]]
+    assert faces.tolist() == [[0, 1, 2]]
+
+
+def test_node_matrix_is_column_major():
+    matrix = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 5, 6, 7, 1]
+    assert dataset.node_matrix({"matrix": matrix})[:3, 3].tolist() == [5, 6, 7]
+    assert dataset.node_matrix({"scale": [2, 2, 2]})[0, 0] == 2
+
+
+def test_build_writes_a_yolo_dataset(tmp_path, monkeypatch):
+    reference, truth = tmp_path / "reference", tmp_path / "truth"
+    (reference / "images").mkdir(parents=True)
+    truth.mkdir()
+    points = {}
+    for name in ("B01_x", "B09_x", "B11_x"):
+        photo = reference / "images" / f"{name}.jpg"
+        photo.write_bytes(name.encode())
+        points[name] = {
+            "building": name[:3],
+            "sha256": hashlib.sha256(name.encode()).hexdigest(),
+            "camera_world_position": [0, 0, 0],
+            "camera_world_orientation_xyzw": [0, 0, 0, 1],
+        }
+    (reference / "inventory.json").write_text(json.dumps({"points": points}))
+    camera = {"fx": 800, "fy": 800, "cx": 640, "cy": 360, "width": 1280, "height": 720}
+    (truth / "photos.json").write_text(json.dumps(camera))
+    square = [[-1, -1, 5], [1, -1, 5], [1, 1, 5], [-1, 1, 5]]
+    item = {"tris": [square], "materials": {"Rouille_preview": 1}}
+    (truth / "defects_world.json").write_text(json.dumps({"instances": {"1": item}}))
+
+    def cast(origins, direction, multiple_hits):
+        rays = np.arange(len(origins))
+        return origins + direction * 5, rays, rays
+
+    scene = SimpleNamespace(ray=SimpleNamespace(intersects_location=cast))
+    monkeypatch.setattr(dataset, "load_scene", lambda path: scene)
+    args = SimpleNamespace(
+        reference=reference,
+        ground_truth=truth,
+        scene=None,
+        output=tmp_path / "out",
+        every=1,
+    )
+    manifest = dataset.build(args)
+    assert {k: v["images"] for k, v in manifest["splits"].items()} == {
+        "train": 1,
+        "val": 1,
+        "test": 1,
+    }
+    label = (args.output / "labels/test/B11_x.txt").read_text()
+    assert label == "3 0.500000 0.500000 0.250000 0.444444\n"
+    assert "names:\n  0: crack" in (args.output / "data.yaml").read_text()
+    (reference / "images/B01_x.jpg").write_bytes(b"altered")
+    with pytest.raises(ValueError):
+        dataset.build(args)
