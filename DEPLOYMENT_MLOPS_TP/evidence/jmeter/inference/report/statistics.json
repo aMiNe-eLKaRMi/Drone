@@ -1,0 +1,34 @@
+{
+  "POST /predict" : {
+    "transaction" : "POST /predict",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 101.59500000000001,
+    "medianResTime" : 103.5,
+    "minResTime" : 43.0,
+    "maxResTime" : 170.0,
+    "pct1ResTime" : 123.9,
+    "pct2ResTime" : 132.89999999999998,
+    "pct3ResTime" : 154.97000000000003,
+    "throughput" : 36.218761318362915,
+    "receivedKBytesPerSec" : 11.810004300977907,
+    "sentKBytesPerSec" : 5234.8947604468485
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 101.59500000000001,
+    "medianResTime" : 103.5,
+    "minResTime" : 43.0,
+    "maxResTime" : 170.0,
+    "pct1ResTime" : 123.9,
+    "pct2ResTime" : 132.89999999999998,
+    "pct3ResTime" : 154.97000000000003,
+    "throughput" : 36.218761318362915,
+    "receivedKBytesPerSec" : 11.810004300977907,
+    "sentKBytesPerSec" : 5234.8947604468485
+  }
+}

@@ -1,0 +1,22 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50497515219
+Branche : tp-exp/6-jmeter-threshold (88f89a9), workflow_dispatch, 2026-12-19T14:13:54Z
+Conclusion : failure
+
+integration : success
+tests : success
+frontend : success
+quality : success
+tests-backend : success
+simulator : success
+sonarqube : success
+training : success
+performance : failure
+deploy : skipped
+
+Étape en échec : performance > JMeter - YOLO predictions
+
+Lignes du journal qui expliquent l'échec :
+Performance validation failed:
+  POST /predict: p95_ms 164 > 10
+POST /predict: 200 requests, 0.00% errors, mean 121.1 ms, P95 164 ms
+##[error]Process completed with exit code 1.

@@ -1,0 +1,47 @@
+{
+  "labels": {
+    "AUTH POST /api/auth/login": {
+      "requests": 4,
+      "error_rate": 0.0,
+      "mean_ms": 115.2,
+      "p95_ms": 162
+    },
+    "GET /api/buildings": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 122.0,
+      "p95_ms": 205
+    },
+    "GET /api/dashboard": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 275.1,
+      "p95_ms": 424
+    },
+    "GET /api/health": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 52.5,
+      "p95_ms": 118
+    },
+    "GET /api/inspections": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 203.9,
+      "p95_ms": 319
+    },
+    "GET /api/reports": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 93.9,
+      "p95_ms": 170
+    },
+    "SETUP login": {
+      "requests": 1,
+      "error_rate": 0.0,
+      "mean_ms": 81.0,
+      "p95_ms": 81
+    }
+  },
+  "failures": []
+}

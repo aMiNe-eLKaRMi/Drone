@@ -38,14 +38,14 @@ Azure for Students inclut aussi 750 heures par mois de PostgreSQL B1MS avec 32 G
 
 ## Limites du plan F1
 
-60 minutes de CPU par jour, 1 Go de RAM, 1 Go de disque. Au-delà du quota, l'application répond 403 jusqu'au lendemain. Les tests JMeter restent donc locaux et Prometheus interroge Azure toutes les 60 s au plus. Le service utilise environ 630 Mo dans la configuration locale à deux sessions ; Azure en utilise une seule.
+60 minutes de CPU par jour, 1 Go de RAM, 1 Go de disque. Au-delà du quota, l'application répond 403 jusqu'au lendemain. Les tests JMeter restent donc locaux et Prometheus interroge Azure toutes les 60 s au plus. Répétition locale du paquet avec Python 3.11, 1 CPU et 1 Go de RAM : smoke tests réussis, 40 photos traitées, 241 Mo de RAM et environ 425 Mo de disque.
 
 Les abonnements étudiants n'autorisent souvent que cinq régions, différentes selon le compte : France Central peut être refusée. `setup.sh --regions` les affiche.
 
 ## Liaison sécurisée
 
 - **Application ↔ simulateur** : signature HMAC-SHA256 existante (horodatage de 60 s, nonce à usage unique, empreinte du corps). L'exécuteur reste sur `127.0.0.1`.
-- **Simulateur → Azure** : `mlops/bridge/send_photos.py`. Connexion sortante seulement, HTTPS obligatoire, clé d'API, 4 essais en cas de panne, empreinte SHA-256 de chaque photo. Les inspections ne sont pas modifiées. Essai réel sur le service local : 60 photos d'un vol, 14 détections, 3 s.
+- **Simulateur → Azure** : `mlops/bridge/send_photos.py`. Connexion sortante seulement, HTTPS obligatoire, clé d'API, 4 essais en cas de panne, empreinte SHA-256 de chaque photo. C'est un outil de démonstration lancé à la main : **les inspections de Résidia n'utilisent ni YOLO ni ce service**, et leurs résultats ne changent pas. Essai réel sur le service local : 60 photos d'un vol, 14 détections, 3 s.
 - **Vidéos** : elles restent locales, l'inférence n'en a pas besoin et le disque gratuit est trop petit.
 
 ## Actions manuelles
