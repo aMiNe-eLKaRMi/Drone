@@ -1,0 +1,9 @@
+Contrôle du coût Azure, 19/12/2026 17:22:29
+Ressources de l'abonnement :
+plan-residia-free	Microsoft.Web/serverFarms
+residia-yolo-inference	Microsoft.Web/sites
+id-residia-github	Microsoft.ManagedIdentity/userAssignedIdentities
+Plan : F1 Free 
+Limite de dépense : On
+Coût depuis le début du mois (Cost Management) :
+L'API des coûts ne couvre pas l'offre Azure for Students (réponse 404 et 422) : le montant se lit sur https://www.microsoftazuresponsorships.com/Balance. Le tarif public du plan F1 est de 0,00 $ (prix_f1.txt).

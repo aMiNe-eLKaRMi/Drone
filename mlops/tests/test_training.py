@@ -9,6 +9,7 @@ import pytest
 
 from training import build_dataset as dataset
 from training import gate
+from training.registry import load_config
 
 RULES = {
     "floors": {"f1": 0.67, "map50": 0.65},
@@ -218,3 +219,17 @@ def test_build_writes_a_yolo_dataset(tmp_path, monkeypatch):
     (reference / "images/B01_x.jpg").write_bytes(b"altered")
     with pytest.raises(ValueError):
         dataset.build(args)
+
+
+def test_box_precision_cannot_drift_below_the_champion():
+    """Real case of 2026-12-19: version 7 against version 5."""
+    rules = load_config()["gate"]
+    champion = {"f1": 0.799, "map50": 0.810, "map50_95": 0.589, "recall": 0.723}
+    candidate = {"f1": 0.806, "map50": 0.811, "map50_95": 0.570, "recall": 0.743}
+    decision = gate.decide(
+        candidate | {"per_class": {}}, champion | {"per_class": {}}, rules
+    )
+    assert decision == {
+        "promote": False,
+        "reasons": ["map50_95 0.570 < champion 0.589"],
+    }
