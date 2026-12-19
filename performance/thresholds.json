@@ -1,6 +1,6 @@
 {
   "_comment": "TP reference: error rate <= 1 %, P95 <= 500 ms. AUTH covers password logins only: Argon2id is slow on purpose to resist brute force, and the API allows 10 logins per account in 15 minutes, so it is measured with 4 users.",
-  "default": {"error_rate": 0.01, "p95_ms": 500},
+  "default": {"error_rate": 0.01, "p95_ms": 10},
   "labels": {
     "AUTH POST /api/auth/login": {"error_rate": 0.0, "p95_ms": 1500},
     "SETUP login": {"error_rate": 0.0, "p95_ms": 1500}
