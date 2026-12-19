@@ -308,7 +308,11 @@
     "defaults": {
      "unit": "short",
      "noValue": "aucune erreur",
-     "decimals": 0
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     }
     },
     "overrides": []
    },

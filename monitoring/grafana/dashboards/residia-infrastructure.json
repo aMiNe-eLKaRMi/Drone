@@ -360,7 +360,11 @@
    "fieldConfig": {
     "defaults": {
      "unit": "bytes",
-     "noValue": "aucune donnée"
+     "noValue": "aucune donnée",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     }
     },
     "overrides": []
    },

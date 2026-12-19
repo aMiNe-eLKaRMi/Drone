@@ -19,9 +19,8 @@ jobs:
   azure:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: azure-validation
-      url: ${{ vars.AZURE_WEBAPP_URL }}
+    # No "environment:" here: GitHub only guarantees it on private repositories with a
+    # paid plan. The Azure identity trusts the branch instead (scripts/azure/setup.sh).
     concurrency: {group: azure-validation, cancel-in-progress: false}
     permissions: {id-token: write, contents: read, actions: read}
     steps:

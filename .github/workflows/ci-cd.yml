@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 22 # same as AppDrone/frontend/Dockerfile
           cache: npm
           cache-dependency-path: AppDrone/frontend/package-lock.json
       - run: npm ci
@@ -237,6 +237,13 @@ jobs:
         run: mlops/deploy/up.sh
       - name: Smoke tests of the validation environment
         run: scripts/ci/with_secrets.sh scripts/ci/smoke_test.sh http://127.0.0.1:8010 mlops/model/model_info.json
+      - name: Playwright - web application
+        working-directory: AppDrone/frontend
+        env: {E2E_BASE_URL: "http://localhost:8012"}
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+          npx playwright test application.spec.ts csp-headers.spec.ts
       - name: JMeter - YOLO predictions
         run: performance/run.sh inference 8010 "$RUNNER_TEMP/jmeter/inference"
       - name: JMeter - API

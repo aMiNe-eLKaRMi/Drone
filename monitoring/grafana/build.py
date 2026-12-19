@@ -69,6 +69,9 @@ def panel(title, kind, queries, width=12, height=8, unit="short", **extra):
             },
         }
     elif kind in ("stat", "gauge", "bargauge"):
+        if "thresholds" not in extra:
+            # Without this, Grafana paints plain values with its red default.
+            defaults["color"] = {"mode": "fixed", "fixedColor": SERIES[0]}
         options = {"reduceOptions": {"calcs": ["lastNotNull"]}}
         if kind == "stat":
             options |= {

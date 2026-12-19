@@ -3,8 +3,27 @@
 # network, no simulation started. Three groups run at the same time.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../Autonomous-Drone-Inspection"
+# The 3D models are too large for Git (or stored with LFS, whose free quota is small):
+# link the copies of this machine, after checking the one that is versioned.
+data=${SIMULATOR_DATA:-$HOME/Project/Drone/Autonomous-Drone-Inspection}
+worlds=gazebo_simulation/worlds
+if [[ ! $PWD -ef $data ]]; then
+  model=$worlds/environments/residence_saada.glb
+  expected=$(git show "HEAD:./$model" | sed -n 's/^oid sha256://p')
+  actual=$(sha256sum "$data/$model" | cut -d' ' -f1)
+  [[ $actual == "$expected" ]] || { echo "residence_saada.glb differs from the version in Git" >&2; exit 1; }
+  (cd "$data" && find "$worlds" -name '*.glb') | while read -r file; do
+    mkdir -p "$(dirname "$file")"
+    ln -f "$data/$file" "$file"
+  done
+fi
 logs=$(mktemp -d)
-trap 'rm -rf "$logs"' EXIT
+cleanup() {
+  rm -rf "$logs"
+  # Only the links of the checkout are removed, never the files of SIMULATOR_DATA.
+  [[ $PWD -ef $data ]] || find "$worlds" -name '*.glb' -links +1 -delete
+}
+trap cleanup EXIT
 group() {
   docker run --rm --network none --cpus 5 --memory 3g -v "$PWD:/src:ro" \
     --entrypoint bash uas/sim_stack:latest -c \

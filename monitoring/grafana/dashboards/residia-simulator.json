@@ -317,7 +317,11 @@
    "fieldConfig": {
     "defaults": {
      "unit": "short",
-     "noValue": "aucune donnée"
+     "noValue": "aucune donnée",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     }
     },
     "overrides": []
    },
@@ -364,7 +368,11 @@
      "unit": "percent",
      "noValue": "aucune donnée",
      "min": 0,
-     "max": 100
+     "max": 100,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     }
     },
     "overrides": []
    },
