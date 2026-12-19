@@ -12,7 +12,7 @@ export_size: [384, 640]
 modes:
   quick:
     every: 4          # one photo out of 4 for training
-    epochs: 3
+    epochs: 5
     patience: 3
     batch: 8
     candidates:
