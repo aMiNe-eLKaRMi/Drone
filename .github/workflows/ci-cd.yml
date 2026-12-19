@@ -4,7 +4,7 @@ name: Residia CI-CD-CT
 # A job only starts when every job it needs has succeeded: one failure blocks the deploy.
 on:
   push:
-    branches: [main, "feat/**", "tp-exp/**"]
+    branches: [main, "feat/**"] # tp-exp/** (failure experiments): started by hand, deploy=true
     paths-ignore: ["**.md", "DEPLOYMENT_MLOPS_TP/**", "PROJECT_FINALIZATION/**"]
   pull_request:
     branches: [main]
