@@ -1,5 +1,6 @@
 """Settings of the inference service, read from the environment."""
 
+import calendar
 from pathlib import Path
 
 from pydantic import SecretStr, model_validator
