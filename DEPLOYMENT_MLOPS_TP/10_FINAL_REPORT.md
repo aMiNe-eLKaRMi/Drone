@@ -4,6 +4,8 @@
 
 19 décembre 2026. Branche `feat/devops-mlops-tp`.
 
+> **Brouillon, à mettre à jour avant remise** : écrit avant le déploiement sur Azure. Les résultats à jour sont dans [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) et [la matrice](09_FINAL_VALIDATION_MATRIX.md).
+
 ## 1. Résumé
 
 Le TP propose une chaîne automatisée autour d'un classifieur Iris. Nous l'avons appliquée à un modèle YOLO11 qui détecte cinq types de défauts sur des photos de façades prises par un drone simulé.

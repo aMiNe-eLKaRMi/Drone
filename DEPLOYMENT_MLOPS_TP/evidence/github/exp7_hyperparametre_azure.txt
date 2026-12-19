@@ -20,3 +20,11 @@ EXP-7 : exécution 50509418564. Changement : mode quick, epochs 5 -> 6 (mlops/tr
 2026-12-19T16:20:41 [deploy / azure] Successfully deployed web package to App Service.
 2026-12-19T16:20:42 [deploy / azure] {"status":"UP","model_version":"6"}
 2026-12-19T16:20:43 [deploy / azure] ##[error]Process completed with exit code 1.
+
+Deuxième essai du seul job de déploiement (le premier contrôle était passé avant le démarrage de la nouvelle version) :
+2026-12-19T16:22:57 Azure CLI login succeeds by using OIDC.
+2026-12-19T16:23:47 Successfully deployed web package to App Service.
+2026-12-19T16:23:48 {"status":"UP","model_version":"7"}
+2026-12-19T16:23:49 model version 7 c009b4009a27
+2026-12-19T16:23:50 prediction: [('crack', 0.8157)]
+2026-12-19T16:23:51 Smoke tests passed
