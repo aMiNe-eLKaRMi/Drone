@@ -1,0 +1,22 @@
+EXP-7 : exécution 50509418564. Changement : mode quick, epochs 5 -> 6 (mlops/training/config.yaml)
+2026-12-19T16:15:41 [training] mode=quick
+2026-12-19T16:16:38 [training]   "promote": true,
+2026-12-19T16:16:38 [training]   "deployable": true
+2026-12-19T16:16:42 [training] Resources: GPU 72 C, VRAM 2769 MB, lowest free RAM 9177 MB
+2026-12-19T16:17:05 [training]     "found_by_onnx": 94,
+2026-12-19T16:18:00 [performance] {"status":"UP","model_version":"7"}
+2026-12-19T16:18:00 [performance] model version 7 c009b4009a27
+2026-12-19T16:18:00 [performance] prediction: [('crack', 0.8157)]
+2026-12-19T16:18:00 [performance] Smoke tests passed
+2026-12-19T16:18:27 [performance] POST /predict: 200 requests, 0.00% errors, mean 75.8 ms, P95 104 ms
+2026-12-19T16:18:45 [performance] AUTH POST /api/auth/login: 4 requests, 0.00% errors, mean 107.5 ms, P95 156 ms
+2026-12-19T16:18:45 [performance] GET /api/buildings: 200 requests, 0.00% errors, mean 117.6 ms, P95 202 ms
+2026-12-19T16:18:45 [performance] GET /api/dashboard: 200 requests, 0.00% errors, mean 136.6 ms, P95 229 ms
+2026-12-19T16:18:45 [performance] GET /api/health: 200 requests, 0.00% errors, mean 45.0 ms, P95 88 ms
+2026-12-19T16:18:45 [performance] GET /api/inspections: 200 requests, 0.00% errors, mean 198.6 ms, P95 337 ms
+2026-12-19T16:18:45 [performance] GET /api/reports: 200 requests, 0.00% errors, mean 92.2 ms, P95 178 ms
+2026-12-19T16:18:45 [performance] SETUP login: 1 requests, 0.00% errors, mean 85.0 ms, P95 85 ms
+2026-12-19T16:19:47 [deploy / azure] Azure CLI login succeeds by using OIDC.
+2026-12-19T16:20:41 [deploy / azure] Successfully deployed web package to App Service.
+2026-12-19T16:20:42 [deploy / azure] {"status":"UP","model_version":"6"}
+2026-12-19T16:20:43 [deploy / azure] ##[error]Process completed with exit code 1.
