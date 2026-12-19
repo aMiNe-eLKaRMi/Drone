@@ -59,6 +59,13 @@ def count(db, query):
     return db.scalar(select(func.count()).select_from(query.subquery()))
 
 
+def counts(db, queries):
+    """Several counters read in one round trip instead of one query each."""
+    columns = [select(func.count()).select_from(q.subquery()).scalar_subquery()
+               for q in queries.values()]
+    return dict(zip(queries, db.execute(select(*columns)).one(), strict=True))
+
+
 def _list_order(kind, model):
     """Places read in their natural order (Bâtiment A, B…; A1, A2…), the rest newest first."""
     if kind == "buildings":
@@ -78,57 +85,45 @@ QUIET_AUDIT_ACTIONS = ("Connexion", "Déconnexion", "Run Saada importé")
 def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db)):
     iq = scoped_query("interventions", user)
     active = {"to_schedule", "planned", "in_progress", "on_hold"}
-    metrics = {
-        "apartments": count(db, scoped_query("apartments", user)),
-        "interventions": count(db, iq.where(Intervention.status.in_(active))),
-        "overdue": count(
-            db,
-            iq.where(
-                Intervention.status.in_(active),
-                Intervention.due_at < now(),
-            ),
-        ),
-        "completed": count(
-            db, iq.where(Intervention.status.in_({"completed", "closed"}))
-        ),
+    metric_queries = {
+        "apartments": scoped_query("apartments", user),
+        "interventions": iq.where(Intervention.status.in_(active)),
+        "overdue": iq.where(Intervention.status.in_(active), Intervention.due_at < now()),
+        "completed": iq.where(Intervention.status.in_({"completed", "closed"})),
     }
     if user.role != "technician":
-        metrics.update(
-            inspections=count(
-                db,
-                scoped_query("inspections", user).where(
-                    Inspection.status.in_({"planned", "in_progress"})
-                ),
+        metric_queries.update(
+            inspections=scoped_query("inspections", user).where(
+                Inspection.status.in_({"planned", "in_progress"})
             ),
-            anomalies=count(
-                db, scoped_query("anomalies", user).where(Anomaly.status != "resolved")
-            ),
-            tickets=count(
-                db,
-                scoped_query("tickets", user).where(
-                    Ticket.status.in_({"new", "reviewed", "in_progress", "on_hold"})
-                ),
+            anomalies=scoped_query("anomalies", user).where(Anomaly.status != "resolved"),
+            tickets=scoped_query("tickets", user).where(
+                Ticket.status.in_({"new", "reviewed", "in_progress", "on_hold"})
             ),
         )
     if user.role == "admin":
-        metrics.update(
-            clients=count(db, select(User).where(User.role == "client")),
-            residences=count(db, select(Residence)),
-            technicians=count(db, select(User).where(User.role == "technician")),
-            awaiting_validation=count(db, iq.where(Intervention.status == "completed")),
+        metric_queries.update(
+            clients=select(User).where(User.role == "client"),
+            residences=select(Residence),
+            technicians=select(User).where(User.role == "technician"),
+            awaiting_validation=iq.where(Intervention.status == "completed"),
         )
     # Role-scoped overview: every count goes through scoped_query, so a client
     # only counts their own apartments, buildings and inspections.
     iq_all = scoped_query("inspections", user)
-    portfolio = {
-        "residences": count(db, scoped_query("residences", user)),
-        "buildings": count(db, scoped_query("buildings", user)),
-        "apartments": count(db, scoped_query("apartments", user)),
-        "inspections_active": count(db, iq_all.where(Inspection.status.in_({"planned", "in_progress"}))),
-        "inspections_completed": count(db, iq_all.where(Inspection.status == "completed")),
-        "inspections_failed": count(db, iq_all.where(Inspection.status == "cancelled")),
-        "anomalies": count(db, scoped_query("anomalies", user)),
+    portfolio_queries = {
+        "residences": scoped_query("residences", user),
+        "buildings": scoped_query("buildings", user),
+        "apartments": scoped_query("apartments", user),
+        "inspections_active": iq_all.where(Inspection.status.in_({"planned", "in_progress"})),
+        "inspections_completed": iq_all.where(Inspection.status == "completed"),
+        "inspections_failed": iq_all.where(Inspection.status == "cancelled"),
+        "anomalies": scoped_query("anomalies", user),
     }
+    values = counts(db, {("metrics", k): q for k, q in metric_queries.items()}
+                    | {("portfolio", k): q for k, q in portfolio_queries.items()})
+    metrics = {k: values["metrics", k] for k in metric_queries}
+    portfolio = {k: values["portfolio", k] for k in portfolio_queries}
     if user.role == "admin":
         mission_status = dict(db.execute(select(SimulatorMission.status, func.count()).group_by(SimulatorMission.status)).all())
         bucket = lambda names: sum(mission_status.get(n, 0) for n in names)

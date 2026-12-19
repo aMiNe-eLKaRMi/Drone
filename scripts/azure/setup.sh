@@ -29,8 +29,9 @@ az appservice plan create -g "$group" -n "$plan" --is-linux --sku F1 -l "$region
 sku=$(az appservice plan show -g "$group" -n "$plan" --query sku.name -o tsv)
 [[ $sku == F1 ]] || { echo "Unexpected plan $sku: stopping" >&2; exit 1; }
 az webapp create -g "$group" -p "$plan" -n "$app" --runtime "PYTHON:3.11" --https-only true -o none
-az webapp config set -g "$group" -n "$app" --min-tls-version 1.2 --ftps-state Disabled -o none \
-  --startup-file "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
+az webapp config set -g "$group" -n "$app" --min-tls-version 1.2 --ftps-state Disabled -o none
+# No startup command yet: without code it would restart in a loop and use up the
+# free quota. The deployment sets it, together with the code.
 settings=$(mktemp)
 trap 'rm -f "$settings"' EXIT
 # Through a private file: the values never appear in the process list.
@@ -73,5 +74,5 @@ gh secret set INFERENCE_API_KEY -R "$repository" < "$secrets/inference_api_key"
 gh secret set METRICS_TOKEN -R "$repository" < "$secrets/metrics_token"
 gh variable set AZURE_WEBAPP_NAME -R "$repository" --body "$app"
 gh variable set AZURE_WEBAPP_URL -R "$repository" --body "https://$host"
-"$(dirname "${BASH_SOURCE[0]}")/../../monitoring/scripts/set_azure_target.sh" "$host"
 echo "Ready: https://$host (empty until the first deployment)"
+echo "After the first deployment: monitoring/scripts/set_azure_target.sh $host"

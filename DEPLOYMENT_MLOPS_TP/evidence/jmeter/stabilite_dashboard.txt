@@ -1,0 +1,13 @@
+P95 de GET /api/dashboard (20 utilisateurs, 10 boucles, environnement isolé, base neuve)
+passage;moyenne ms;p95 ms;erreurs %
+apres1;127.0;208;0.0
+apres2;122.5;212;0.0
+apres3;144.8;251;0.0
+apres4;116.9;197;0.0
+apres5;127.1;214;0.0
+avant1;279.6;429;0.0
+avant2;274.3;430;0.0
+avant3;287.5;449;0.0
+
+Requêtes SQL par appel : administrateur 26 -> 9, client 22 -> 9, technicien 15 -> 5.
+Réponses de l'ancien et du nouveau code comparées pour les 7 utilisateurs : identiques.
