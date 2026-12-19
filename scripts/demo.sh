@@ -51,14 +51,14 @@ EOF
     ;;
   load) performance/run.sh inference 8010 "$(mktemp -d)/demo" ;;
   alert) # the application is always started again, even after Ctrl+C
-    trap 'az webapp start -g "$group" -n "$app" -o none 2> /dev/null; echo "$(date +%T) application redémarrée"' EXIT
+    trap '[[ -n ${DEMO_HOOK:-} ]] && bash -c "$DEMO_HOOK"; az webapp start -g "$group" -n "$app" -o none 2> /dev/null; echo "$(date +%T) application redémarrée"' EXIT
     az webapp stop -g "$group" -n "$app" -o none 2> /dev/null
     echo "$(date +%T) application Azure arrêtée"
     for _ in {1..30}; do
       sleep 10
       state=$(alerts)
       echo "$(date +%T) up=$(up) alertes : $state"
-      [[ $state != aucune ]] && break
+      [[ $state == *indisponible* ]] && break # not a latency alert of the free plan
     done
     ;;
   *) sed -n 2p "$0" && exit 2 ;;
