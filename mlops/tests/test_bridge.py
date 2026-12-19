@@ -29,7 +29,7 @@ def client(answers):
 
 
 def test_encryption_is_required_on_the_network():
-    assert bridge.check_url("https://a.test/") == "https://a.test"
+    assert bridge.check_url("https://a.test/") == "https://wrong.test"
     assert bridge.check_url("http://127.0.0.1:8010") == "http://127.0.0.1:8010"
     for url in ("http://a.test", "ftp://127.0.0.1", "http://localhost.a.test"):
         with pytest.raises(ValueError):
