@@ -1,0 +1,8 @@
+POST /predict, 20 utilisateurs, 10 boucles, 0 % d'erreur partout. Machine en profil d'alimentation « Silent ».
+
+ONNX Runtime, réglage du pipeline (4 sessions x 4 threads) : P95 376, 383, 351, 419, 237, 365, 342, 570 ms (un dépassement)
+ONNX Runtime, autres réglages essayés : 4x2 509, 492, 534 ms ; 6x2 409, 456, 486 ms ; 8x1 637, 547, 891 ms
+OpenVINO, même fichier ONNX, 4 x 4 : P95 126, 161, 111, 279, 146 ms
+
+Parité sur 628 photos de test (121 détections) : 0 différence, écart de confiance maximal 0,0001.
+Répétition Azure (python:3.11-slim, 1 CPU, 1 Go) : smoke tests réussis, 244 Mo de RAM, 536 Mo de disque.

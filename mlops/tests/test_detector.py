@@ -24,8 +24,8 @@ def test_boxes_return_to_image_pixels():
         [[50, 62, 100, 112, 0.8, 1], [0, 0, 640, 384, 0.6, 0], [0, 0, 9, 9, 0.1, 0]]
     )
     session = SimpleNamespace(
-        get_inputs=lambda: [SimpleNamespace(name="images")],
-        run=lambda _, feed: [rows[None]],
+        infer=lambda feed: None,
+        get_output_tensor=lambda index: SimpleNamespace(data=rows[None]),
     )
     detector = Detector.__new__(Detector)
     detector.classes, detector.size, detector.pool = (

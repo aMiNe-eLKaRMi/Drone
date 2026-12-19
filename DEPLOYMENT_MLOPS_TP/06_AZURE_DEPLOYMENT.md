@@ -38,7 +38,7 @@ Azure for Students inclut aussi 750 heures par mois de PostgreSQL B1MS avec 32 G
 
 ## Limites du plan F1
 
-60 minutes de CPU par jour, 1 Go de RAM, 1 Go de disque. Au-delà du quota, l'application répond 403 jusqu'au lendemain. Les tests JMeter restent donc locaux et Prometheus interroge Azure toutes les 60 s au plus. Répétition locale du paquet avec Python 3.11, 1 CPU et 1 Go de RAM : smoke tests réussis, 40 photos traitées, 241 Mo de RAM et environ 425 Mo de disque.
+60 minutes de CPU par jour, 1 Go de RAM, 1 Go de disque. Au-delà du quota, l'application répond 403 jusqu'au lendemain. Les tests JMeter restent donc locaux et Prometheus interroge Azure toutes les 60 s au plus. Répétition locale du paquet avec Python 3.11, 1 CPU et 1 Go de RAM : smoke tests réussis, 244 Mo de RAM et 536 Mo de disque.
 
 Les abonnements étudiants n'autorisent souvent que cinq régions, différentes selon le compte : France Central peut être refusée. `setup.sh --regions` les affiche.
 

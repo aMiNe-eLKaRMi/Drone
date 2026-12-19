@@ -37,8 +37,12 @@ Preuves : rapports HTML et JTL dans `evidence/jmeter/`.
 | Mesure | Cause | Correction | Après |
 |---|---|---|---|
 | `/predict` P95 628 ms | images carrées, 40 % de bords inutiles | export 384 × 640, parité des détections vérifiée | 131 à 322 ms |
+| puis P95 de 237 à 570 ms selon les passages, dont un dépassement | ONNX Runtime trop lent quand la machine est en profil « Silent » | même fichier ONNX exécuté par OpenVINO ; 628 photos comparées, détections identiques | **111 à 279 ms** |
 | `/api/dashboard` P95 731 ms | 50 requêtes SQL par appel | chargement groupé, 28 requêtes, réponses identiques | 409 à 482 ms |
+| puis P95 de 429 à 482 ms, trop proche de la limite | un aller-retour SQL par compteur | compteurs lus en une seule requête : 26 requêtes → 9 pour un administrateur | **197 à 251 ms** |
 
-La marge du tableau de bord est faible : une machine plus chargée pourrait dépasser 500 ms.
+[Relevé complet pour `/predict`](evidence/jmeter/stabilite_predict.txt).
+
+La correction du tableau de bord a été mesurée 5 fois sur une base neuve, contre 3 mesures valides avant ([relevé](evidence/jmeter/stabilite_dashboard.txt)). Deux autres mesures « avant » ont été écartées : la limite de connexions de l'API les avait bloquées. Les réponses de l'ancien et du nouveau code ont été comparées pour les 7 utilisateurs de démonstration : identiques.
 
 Source : [JMeter, mode ligne de commande et rapport HTML](https://jmeter.apache.org/usermanual/get-started.html).

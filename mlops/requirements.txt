@@ -5,7 +5,7 @@ opentelemetry-api==1.45.3
 uvicorn==0.54.0
 python-multipart==0.0.33
 pydantic-settings==2.16.2
-onnxruntime==1.32.0
+openvino==2026.5.1
 numpy==2.4.6
 Pillow==13.0.0
 opencv-python-headless==5.1.0.95

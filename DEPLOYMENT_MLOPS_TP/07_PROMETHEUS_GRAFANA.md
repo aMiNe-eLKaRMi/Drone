@@ -31,6 +31,10 @@ Expérience réelle du 19 décembre ([journal](evidence/grafana/alert_experiment
 | 14:16:44 | service redémarré |
 | 14:17:20 | plus aucune alerte |
 
-Limites : les alertes s'affichent dans Grafana, aucun envoi par e-mail n'est configuré. L'API de **production** n'expose pas encore ses métriques : il faut la redéployer avec `METRICS_TOKEN`, ce qui demande un accord.
+Limites : les alertes s'affichent dans Grafana, aucun envoi par e-mail n'est configuré. L'API de **production** n'envoie pas ses métriques : la redéployer était exclu, seule sa disponibilité est suivie.
+
+## Vérification des règles
+
+On ne provoque pas une batterie faible ou un échec de mission. `monitoring/scripts/test_alerts.sh` rejoue donc les 10 règles dans Prometheus avec des données fictives : 23 cas, chacun dans l'état attendu. Ce contrôle a révélé que l'alerte de latence oubliait Azure ; elle est corrigée.
 
 Sources : [Prometheus, étiquettes](https://prometheus.io/docs/practices/naming/), [alertes Grafana par fichiers](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/).
