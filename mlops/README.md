@@ -7,7 +7,7 @@ Service FastAPI **indépendant de Résidia** : les inspections de l'application 
 | `GET /` | public | accueil |
 | `GET /health` | public | service et modèle prêts |
 | `GET /docs` | public | Swagger |
-| `GET /model` | clé | version, classes, métriques |
+| `GET /model` | public | version, classes, métriques |
 | `POST /predict` | en-tête `X-API-Key` | défauts d'une photo |
 | `GET /metrics` | jeton Bearer | Prometheus |
 
