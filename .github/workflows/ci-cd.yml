@@ -94,6 +94,8 @@ jobs:
       - run: pip install -r mlops/requirements-dev.txt -r monitoring/exporter/requirements.txt
       - name: Pytest - inference, training, monitoring, performance
         run: scripts/ci/test_mlops.sh
+      - name: Alert rules, replayed by Prometheus on made-up series
+        run: monitoring/scripts/test_alerts.sh
       - if: always()
         uses: actions/upload-artifact@v7
         with:

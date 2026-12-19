@@ -114,12 +114,19 @@ def fixed_color(name, color):
     }
 
 
-def state(title, expression, legend="", width=4, up="UP", down="DOWN"):
-    """Status tile: text and colour, never colour alone."""
+def state(title, expression, legend="", width=4, up="UP", down="DOWN", fault=True):
+    """Status tile: text and colour, never colour alone.
+
+    fault=False: 0 is a normal state (no mission in progress), not a failure.
+    """
     mapping = {
         "type": "value",
         "options": {
-            "0": {"text": f"✖ {down}", "color": CRITICAL},
+            "0": (
+                {"text": f"✖ {down}", "color": CRITICAL}
+                if fault
+                else {"text": down, "color": "text"}
+            ),
             "1": {"text": f"✔ {up}", "color": GOOD},
         },
     }
@@ -450,7 +457,9 @@ def dashboards():
                 'residia_container_running{container="uas_sim"}',
                 width=6,
             ),
-            state("Mission en cours", "residia_mission_active", "", 6, "OUI", "NON"),
+            state(
+                "Mission en cours", "residia_mission_active", "", 6, "OUI", "NON", False
+            ),
             panel(
                 "Batterie (dernier vol)",
                 "stat",
@@ -656,7 +665,8 @@ ALERTS = [
     ("site-down", "Site public indisponible",
      'probe_success{service=~"public.*"}', "lt", 1, "2m", "critical", "Alerting"),
     ("inference-p95", "Latence élevée : P95 de /predict supérieur à 500 ms",
-     quantile("residia-inference", PREDICT), "gt", 0.5, "2m", "warning", "OK"),
+     # One value per environment: the local one must not hide a slow Azure.
+     quantile("residia-inference.*", PREDICT).replace("by (le)", "by (job, le)"), "gt", 0.5, "2m", "warning", "OK"),
     ("api-p95", "Latence élevée : P95 de l'API supérieur à 500 ms",
      quantile("residia-api"), "gt", 0.5, "2m", "warning", "OK"),
     ("http-errors", "Erreurs serveur supérieures à 1 %",

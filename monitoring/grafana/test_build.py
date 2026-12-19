@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import alert_cases
 import build
 
 HERE = Path(build.__file__).parent
@@ -39,3 +40,14 @@ def test_alerts_have_a_condition():
     rules = json.loads((HERE / "provisioning/alerting/residia.json").read_text())
     names = [rule["uid"] for rule in rules["groups"][0]["rules"]]
     assert len(names) == len(set(names)) == len(build.ALERTS)
+
+
+def test_every_alert_has_a_case_that_fires_and_one_that_does_not():
+    assert set(alert_cases.CASES) == {alert[0] for alert in build.ALERTS}
+    rules, tests = alert_cases.documents()
+    assert len(rules["groups"][0]["rules"]) == len(build.ALERTS)
+    expected = [
+        t["promql_expr_test"][0]["exp_samples"][0]["value"] for t in tests["tests"]
+    ]
+    assert expected.count(1) >= len(build.ALERTS)
+    assert expected.count(0) == len(build.ALERTS) + 1

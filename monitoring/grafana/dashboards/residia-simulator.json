@@ -191,8 +191,8 @@
        "type": "value",
        "options": {
         "0": {
-         "text": "✖ NON",
-         "color": "#dc3c3d"
+         "text": "NON",
+         "color": "text"
         },
         "1": {
          "text": "✔ OUI",

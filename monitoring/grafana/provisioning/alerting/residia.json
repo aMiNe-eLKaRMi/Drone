@@ -186,7 +186,7 @@
        "datasourceUid": "prometheus",
        "model": {
         "refId": "A",
-        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"residia-inference\",handler=\"/predict\"}[5m])))",
+        "expr": "histogram_quantile(0.95, sum by (job, le) (rate(http_request_duration_seconds_bucket{job=~\"residia-inference.*\",handler=\"/predict\"}[5m])))",
         "instant": true
        }
       },
