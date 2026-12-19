@@ -1,0 +1,29 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50492799643
+Branche : tp-exp/1-unused-import (12f701c), workflow_dispatch, 2026-12-19T13:24:58Z
+Conclusion : failure
+
+tests : success
+quality : failure
+integration : success
+tests-backend : success
+frontend : success
+simulator : skipped
+training : skipped
+deploy : skipped
+performance : skipped
+sonarqube : skipped
+
+Extrait du journal (quality) :
+3 | import calendar
+  |        ^^^^^^^^
+4 | from pathlib import Path
+  |
+help: Remove unused import: `calendar`
+  |
+2 |
+  - import calendar
+3 | from pathlib import Path
+  |
+Found 1 error.
+[*] 1 fixable with `--fix`.
+##[error]Process completed with exit code 1.

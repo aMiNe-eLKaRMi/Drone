@@ -7,7 +7,7 @@
 ```mermaid
 flowchart LR
   subgraph GitHub
-    A[Actions] -->|OIDC, sans mot de passe| B
+    A[Actions]
   end
   subgraph Azure F1
     B[App Service<br/>inférence YOLO]
@@ -18,6 +18,7 @@ flowchart LR
     P[(Application et PostgreSQL)]
     M[Prometheus, Grafana]
   end
+  A -->|OIDC, sans mot de passe| B
   A --> R
   E -->|photos, HTTPS sortant + clé| B
   P <-->|HMAC, local| E
