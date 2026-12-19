@@ -278,7 +278,9 @@ jobs:
         run: scripts/ci/with_secrets.sh scripts/ci/smoke_test.sh http://127.0.0.1:8010 mlops/model/model_info.json
       - name: Playwright - web application
         working-directory: AppDrone/frontend
-        env: {E2E_BASE_URL: "http://localhost:8012"}
+        env:
+          E2E_BASE_URL: http://localhost:8012
+          DEMO_PASSWORD: DemoResidia2026! # public default of the demo accounts, in-memory database
         run: |
           npm ci --no-audit --no-fund
           npx playwright install chromium
@@ -292,7 +294,9 @@ jobs:
         continue-on-error: true
         with:
           name: performance-reports
-          path: ${{ runner.temp }}/jmeter
+          path: |
+            ${{ runner.temp }}/jmeter
+            AppDrone/frontend/test-results/**/*.png
       - name: Prepare the application package
         run: |
           mkdir mlops/release

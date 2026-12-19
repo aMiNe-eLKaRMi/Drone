@@ -7,4 +7,5 @@ secrets=${RESIDIA_SECRETS:-$HOME/.config/residia-mlops}
 INFERENCE_API_KEY=$(<"$secrets/inference_api_key")
 METRICS_TOKEN=$(<"$secrets/metrics_token")
 export INFERENCE_API_KEY METRICS_TOKEN
-docker compose up -d --build --wait --wait-timeout 240 "$@"
+# Recreated each time: empty database, and Nginx resolves the address of the new API.
+docker compose up -d --build --force-recreate --wait --wait-timeout 240 "$@"
