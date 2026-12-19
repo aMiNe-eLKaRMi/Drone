@@ -242,6 +242,7 @@ jobs:
           name: training-reports
           path: |
             ${{ runner.temp }}/training/decision.json
+            ${{ runner.temp }}/training/resources.csv
             ${{ runner.temp }}/training/**/results.csv
             ${{ runner.temp }}/training/**/*.png
 

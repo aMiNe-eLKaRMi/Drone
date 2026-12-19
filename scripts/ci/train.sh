@@ -25,4 +25,22 @@ fi
 free_gpu=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits)
 [[ $mode == quick || $free_gpu -ge 5500 ]] || { echo "Only $free_gpu MB of GPU memory free" >&2; exit 1; }
 ln -sf "$home/yolo11n.pt" "$home/yolo11s.pt" . 2> /dev/null || true
-"$python" -m training.train --dataset "$dataset" --out "$out" --mode "$mode"
+mkdir -p "$(dirname "$out")"
+resources=$out.resources.csv # outside "$out", which the training empties first
+"$python" -m training.train --dataset "$dataset" --out "$out" --mode "$mode" &
+training=$!
+"$repo/scripts/ci/gpu_watch.sh" "$resources" "$training" &
+watch=$!
+status=0
+wait "$training" || status=$?
+wait "$watch" || true
+mkdir -p "$out" && mv "$resources" "$out/resources.csv"
+python3 - "$out/resources.csv" <<'PY'
+import csv, sys
+rows = list(csv.DictReader(open(sys.argv[1])))
+peak = lambda name: max(float(row[name]) for row in rows)
+if rows:
+    print(f"Resources: GPU {peak('temperature_c'):.0f} C, VRAM {peak('vram_used_mb'):.0f} MB,",
+          f"lowest free RAM {min(float(r['ram_available_mb']) for r in rows):.0f} MB")
+PY
+exit "$status"
