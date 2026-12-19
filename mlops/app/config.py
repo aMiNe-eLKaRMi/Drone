@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    environment: str = "development"
+    environment: str   =   "development"
     model_dir: Path = Path("model")
     # Shared by the Residia backend and the smoke tests, never by the browser.
     inference_api_key: SecretStr = SecretStr("")
