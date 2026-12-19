@@ -1,0 +1,24 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50495195124
+Branche : tp-exp/4-quality-gate (f8abc34), workflow_dispatch, 2026-12-19T13:50:13Z
+Conclusion : failure
+
+frontend : success
+tests : success
+tests-backend : success
+integration : success
+quality : success
+simulator : success
+sonarqube : failure
+training : skipped
+deploy : skipped
+performance : skipped
+
+Étape en échec : sonarqube > Analysis and Quality Gate - CI/CD/CT/CM code
+
+Lignes du journal qui expliquent l'échec :
+[ERROR] ScannerEngine: QUALITY GATE STATUS: FAILED - View details on http://localhost:9000/dashboard?id=residia-devops
+Quality Gate conditions of residia-devops:
+  OK new_coverage 87.1 LT 80
+  OK new_duplicated_lines_density 0.0 GT 3
+  ERROR new_violations 2 GT 0
+##[error]Process completed with exit code 1.

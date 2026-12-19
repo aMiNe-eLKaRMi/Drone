@@ -234,12 +234,15 @@ jobs:
           find "$handoff" -mindepth 1 -maxdepth 1 -name '[0-9]*' -mtime +2 -exec rm -r {} +
           cp -r "$RUNNER_TEMP/model" "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           (cd "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" && sha256sum ./* > ../"$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.sha256")
+      # Not a validation: the next job takes the model from this machine, with its checksum.
       - uses: actions/upload-artifact@v7
+        continue-on-error: true
         with:
           name: validated-model
           path: ${{ runner.temp }}/model
       - if: always() && steps.decide.outputs.mode != 'none'
         uses: actions/upload-artifact@v7
+        continue-on-error: true # a lost report must not hide or replace the decision
         with:
           name: training-reports
           path: |
@@ -286,6 +289,7 @@ jobs:
         run: performance/run.sh backend 8011 "$RUNNER_TEMP/jmeter/backend"
       - if: always()
         uses: actions/upload-artifact@v7
+        continue-on-error: true
         with:
           name: performance-reports
           path: ${{ runner.temp }}/jmeter
@@ -294,11 +298,17 @@ jobs:
           mkdir mlops/release
           cp -r mlops/app mlops/model mlops/requirements.txt mlops/release/
           find mlops/release -name __pycache__ -prune -exec rm -r {} +
-      - uses: actions/upload-artifact@v7
+      - id: upload
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
         with:
           name: application
           path: mlops/release
           retention-days: 90 # also the source of a rollback
+      # Second and last attempt after a network failure: without the package, the job fails.
+      - if: steps.upload.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with: {name: application, path: mlops/release, retention-days: 90, overwrite: true}
 
   # ---------------------------------------------------------------- 12-14. Azure
   deploy:

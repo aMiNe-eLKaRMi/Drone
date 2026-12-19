@@ -13,17 +13,12 @@ deploy : skipped
 performance : skipped
 sonarqube : skipped
 
-Extrait du journal (quality) :
+Étape en échec : quality > Ruff
+
+Lignes du journal qui expliquent l'échec :
+F401 [*] `calendar` imported but unused
 3 | import calendar
-  |        ^^^^^^^^
-4 | from pathlib import Path
-  |
 help: Remove unused import: `calendar`
-  |
-2 |
   - import calendar
-3 | from pathlib import Path
-  |
 Found 1 error.
-[*] 1 fixable with `--fix`.
 ##[error]Process completed with exit code 1.
