@@ -65,12 +65,12 @@ class SimulatorCollector:
         except OSError:
             return False
 
-    def rows(self) -> list[sqlite3.Row]:
+    def rows(self) -> list[dict]:
         uri = f"file:{self.database}?mode=ro"
         with closing(sqlite3.connect(uri, uri=True, timeout=2)) as connection:
             connection.row_factory = sqlite3.Row
             query = "SELECT state, updated, snapshot FROM missions ORDER BY updated"
-            return connection.execute(query).fetchall()
+            return [dict(row) for row in connection.execute(query)]
 
     def collect(self):
         yield gauge(
