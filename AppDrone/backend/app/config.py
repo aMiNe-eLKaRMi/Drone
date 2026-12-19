@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     secret_key: str = "local-development-change-this-key-before-production"
     demo_seed: bool = False
     demo_password: str = "DemoResidia2026!"
+    # Empty: /metrics answers 404. Set it to let Prometheus collect the metrics.
+    metrics_token: SecretStr = SecretStr("")
     session_hours: int = 12
     invitation_hours: int = 48
     max_upload_mb: int = 10

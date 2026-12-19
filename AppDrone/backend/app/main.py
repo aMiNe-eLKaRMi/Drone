@@ -13,6 +13,7 @@ from . import api, auth, files, business, simulator, run_map
 from . import nomenclature  # noqa: F401 — registers automatic code assignment
 from .config import settings
 from .database import SessionLocal
+from .metrics import setup_metrics
 from .ai import router as ai_router
 from .ai.service import engine as ai_engine, worker_enabled
 from .hub import inspections as hub_inspections, interventions as hub_interventions, people as hub_people
@@ -143,3 +144,4 @@ app.include_router(business.router, prefix="/api")
 app.include_router(simulator.router, prefix="/api")
 app.include_router(run_map.router, prefix="/api")
 app.include_router(api.router, prefix="/api")
+setup_metrics(app)

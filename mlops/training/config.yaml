@@ -1,0 +1,40 @@
+# Training configuration. A change here triggers a new training in the pipeline.
+experiment: residia-yolo11
+registered_model: residia-yolo11
+seed: 42
+imgsz: 640
+# Served shape (height, width). Photos are 16:9 and the validation already uses this
+# rectangular shape; a square input would spend 40 % of the time on padding.
+export_size: [384, 640]
+
+# "quick" proves that the pipeline works; its candidates are not expected to win.
+# "full" is the real training on the local GPU.
+modes:
+  quick:
+    every: 4          # one photo out of 4 for training
+    epochs: 3
+    patience: 3
+    batch: 8
+    candidates:
+      - {name: yolo11n-coco, weights: yolo11n.pt, lr0: 0.01}
+      - {name: yolo11s-champion, weights: champion, lr0: 0.001}
+  full:
+    every: 1
+    epochs: 100
+    patience: 20
+    batch: 16
+    candidates:
+      - {name: yolo11n-coco, weights: yolo11n.pt, lr0: 0.01}
+      - {name: yolo11s-coco, weights: yolo11s.pt, lr0: 0.01}
+      - {name: yolo11s-champion, weights: champion, lr0: 0.001}
+
+# The best candidate is chosen on B09-B10 (val) and judged on B11-B16 (test).
+# Reference measured on 2026-12-19, yolo_saada_ft1.pt, test: F1 0.751, mAP50 0.724,
+# mAP50-95 0.483, recall 0.696. Floors sit about 10 % below that reference, because
+# the test split only holds 146 boxes.
+gate:
+  floors: {f1: 0.67, map50: 0.65, map50_95: 0.43, recall: 0.62}
+  # A candidate must be at least as good as the champion on both metrics...
+  not_below_champion: [map50, f1]
+  # ...and must not sacrifice one defect class for the average.
+  max_class_map50_drop: 0.10

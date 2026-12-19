@@ -1,0 +1,4 @@
+# Exporter (installed on the host)
+psutil
+nvidia-ml-py
+prometheus-client==0.27.0

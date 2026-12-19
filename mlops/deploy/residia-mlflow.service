@@ -1,0 +1,13 @@
+[Unit]
+Description=Residia MLflow tracking server and model registry (loopback only)
+
+[Service]
+WorkingDirectory=%h/.local/share/residia-mlops/mlflow
+ExecStart=%h/.local/share/residia-mlops/train-env/bin/mlflow server --host 127.0.0.1 --port 5000 --workers 1 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./artifacts
+Restart=on-failure
+RestartSec=5
+Environment=MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false
+MemoryMax=3G
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,49 @@
+# Monitoring of Residia. Start with scripts/start.sh, which creates the secrets.
+name: residia-monitoring
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./targets:/etc/prometheus/targets:ro
+      - prometheus_data:/prometheus
+    secrets: [metrics_token]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 512m
+    restart: unless-stopped
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.30.0
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 64m
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/residia-overview.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    secrets: [grafana_password]
+    depends_on: [prometheus]
+    mem_limit: 768m
+    restart: unless-stopped
+
+secrets:
+  metrics_token: {file: "${RESIDIA_SECRETS:?use scripts/start.sh}/metrics_token"}
+  grafana_password: {file: "${RESIDIA_SECRETS}/grafana_password"}
+
+volumes:
+  prometheus_data:
+  grafana_data:

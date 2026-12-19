@@ -1,0 +1,12 @@
+[Unit]
+Description=Residia Prometheus exporter (simulator, containers, host, GPU)
+
+[Service]
+ExecStart=%h/.local/share/residia-mlops/app-env/bin/python %h/Project/Drone/monitoring/exporter/residia_exporter.py --simulator-root %h/Project/Drone/Autonomous-Drone-Inspection
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

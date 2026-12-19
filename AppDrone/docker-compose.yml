@@ -38,6 +38,8 @@ services:
       ENVIRONMENT: ${ENVIRONMENT:-development}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       DEMO_SEED: ${DEMO_SEED:-false}
+      # Optional: opens /metrics to Prometheus (never proxied by Nginx).
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoResidia2026!}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
