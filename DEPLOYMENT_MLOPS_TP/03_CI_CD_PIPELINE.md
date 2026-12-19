@@ -43,7 +43,7 @@ Une seule exécution par branche à la fois. Le paquet validé est gardé 90 jou
 | Gate du simulateur à 0 % : couverture jamais transmise | `pytest-cov` ajouté à côté de l'image, 7 tests sur la file des missions : 80,9 % |
 | Téléchargement du modèle de 33 Mo estimé à 15 minutes | transmission locale entre deux jobs, avec SHA-256 |
 | EXP-5 et EXP-6 bloquées pour une mauvaise raison : `nvidia-smi` introuvable par le runner | chemin ajouté ; les deux expériences ont été refaites |
-| Téléchargements coupés (ETIMEDOUT) | jusqu'à 5 essais ; les envois sans rôle de validation ne bloquent plus |
+| Échanges avec GitHub coupés (ETIMEDOUT) | jusqu'à 5 essais ; modèle et couverture du simulateur transmis sur la machine locale ; les envois sans rôle de validation ne bloquent plus |
 | Changement d'hyperparamètres perdu quand une exécution est annulée | comparaison avec le dernier commit réellement entraîné |
 | Application Azure vide en redémarrage permanent, quota gratuit épuisé | commande de démarrage posée par le déploiement, pas à la création |
 

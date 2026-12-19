@@ -165,7 +165,14 @@ jobs:
       - uses: actions/checkout@v7
       - name: Pytest - navigation, simulation and Simulator Executor
         run: scripts/ci/test_simulator.sh
+      # SonarQube runs on this machine too: no detour through GitHub.
+      - name: Keep the coverage for the SonarQube job
+        run: |
+          handoff=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-coverage
+          mkdir -p "$handoff"
+          cp Autonomous-Drone-Inspection/coverage-reports/coverage.xml "$handoff/"
       - uses: actions/upload-artifact@v7
+        continue-on-error: true # a copy to consult, not used by the next job
         with:
           name: coverage-simulator
           path: Autonomous-Drone-Inspection/coverage-reports/coverage.xml
@@ -186,7 +193,8 @@ jobs:
           scripts/ci/download_artifact.sh coverage-mlops coverage-reports
           scripts/ci/download_artifact.sh coverage-backend AppDrone/coverage-reports
           scripts/ci/download_artifact.sh coverage-frontend AppDrone/coverage-reports/frontend
-          scripts/ci/download_artifact.sh coverage-simulator Autonomous-Drone-Inspection/coverage-reports
+          mkdir -p Autonomous-Drone-Inspection/coverage-reports
+          cp "$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-coverage/coverage.xml" Autonomous-Drone-Inspection/coverage-reports/
       - name: Analysis and Quality Gate - CI/CD/CT/CM code
         run: scripts/ci/sonar.sh .
       - name: Analysis and Quality Gate - AppDrone
