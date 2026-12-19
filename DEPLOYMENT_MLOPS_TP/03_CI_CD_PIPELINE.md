@@ -45,6 +45,7 @@ Une seule exécution par branche à la fois. Le paquet validé est gardé 90 jou
 | EXP-5 et EXP-6 bloquées pour une mauvaise raison : `nvidia-smi` introuvable par le runner | chemin ajouté ; les deux expériences ont été refaites |
 | Échanges avec GitHub coupés (ETIMEDOUT) | jusqu'à 5 essais ; modèle et couverture du simulateur transmis sur la machine locale ; les envois sans rôle de validation ne bloquent plus |
 | Changement d'hyperparamètres perdu quand une exécution est annulée | comparaison avec le dernier commit réellement entraîné |
+| Contrôle lancé 1 s après le déploiement, Azure servait encore l'ancien modèle | attente de la version déployée, reconnue par l'empreinte du modèle et le commit ; échec si elle n'arrive pas en 5 min |
 | Application Azure vide en redémarrage permanent, quota gratuit épuisé | commande de démarrage posée par le déploiement, pas à la création |
 
 Aucune exclusion n'a été ajoutée aux projets AppDrone et simulateur. Pour le code du TP, quatre scripts qui exigent le GPU sont hors couverture, comme `train.py` dans le TP.

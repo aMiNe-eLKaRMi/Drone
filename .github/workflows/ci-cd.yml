@@ -310,6 +310,8 @@ jobs:
           mkdir mlops/release
           cp -r mlops/app mlops/model mlops/requirements.txt mlops/release/
           find mlops/release -name __pycache__ -prune -exec rm -r {} +
+          # Lets the smoke tests recognise this very release once deployed.
+          python3 -c 'import json, os; p = "mlops/release/model/model_info.json"; d = json.load(open(p)); d["release"] = os.environ["GITHUB_SHA"][:12]; json.dump(d, open(p, "w"))'
       - id: upload
         uses: actions/upload-artifact@v7
         continue-on-error: true

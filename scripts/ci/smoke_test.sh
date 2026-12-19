@@ -12,14 +12,22 @@ curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 10
   --max-time 60 "$url/health" | grep '"status":"UP"'
 curl --fail --silent --show-error --max-time 30 "$url/docs" > /dev/null
 if [[ -n $expected ]]; then
-  curl --fail --silent --show-error --max-time 30 "$url/model" > "$body"
-  python3 - "$body" "$expected" <<'PY'
+  # Azure keeps serving the previous release until the new one has started.
+  served=no
+  for _ in {1..30}; do
+    if curl --fail --silent --max-time 30 "$url/model" > "$body" && python3 - "$body" "$expected" <<'PY'; then
 import json, sys
 served, validated = (json.load(open(path)) for path in sys.argv[1:3])
-if served["onnx_sha256"] != validated["onnx_sha256"]:
-    sys.exit("The deployed model is not the validated model")
-print("model version", served["version"], served["onnx_sha256"][:12])
+if any(served.get(k) != validated.get(k) for k in ("onnx_sha256", "release")):
+    sys.exit(1)
+print("model version", served["version"], served["onnx_sha256"][:12], served.get("release", ""))
 PY
+      served=yes
+      break
+    fi
+    sleep 10
+  done
+  [[ $served == yes ]] || { echo "The validated release is not the one being served" >&2; exit 1; }
 fi
 curl --fail --silent --show-error --max-time 60 --config "$auth" \
   -F "file=@performance/data/facade.jpg" "$url/predict" > "$body"
