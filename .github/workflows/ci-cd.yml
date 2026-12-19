@@ -220,7 +220,14 @@ jobs:
           MODE: ${{ steps.decide.outputs.mode }}
         run: scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
       - name: Export the validated model
-        run: scripts/ci/export_model.sh "$RUNNER_TEMP/model"
+        run: |
+          scripts/ci/export_model.sh "$RUNNER_TEMP/model"
+          # The next job runs on this machine: downloading its own upload took 15 minutes.
+          handoff=$HOME/.local/share/residia-mlops/handoff
+          mkdir -p "$handoff"
+          find "$handoff" -mindepth 1 -maxdepth 1 -name '[0-9]*' -mtime +2 -exec rm -r {} +
+          cp -r "$RUNNER_TEMP/model" "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          (cd "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" && sha256sum ./* > ../"$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.sha256")
       - uses: actions/upload-artifact@v7
         with:
           name: validated-model
@@ -241,7 +248,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - name: Validated model of this run, from this machine
+        id: handoff
+        run: |
+          source=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          if [[ -d $source ]]; then
+            mkdir -p mlops/model
+            cp "$source"/* mlops/model/
+            (cd mlops/model && sha256sum -c "$source.sha256")
+            echo found=true >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.handoff.outputs.found != 'true'
+        uses: actions/download-artifact@v8
         with: {name: validated-model, path: mlops/model}
       - name: Build the images and start the isolated environment
         env: {IMAGE_TAG: "${{ github.sha }}"}
