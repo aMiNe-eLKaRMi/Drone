@@ -6,7 +6,7 @@ set -euo pipefail
 repository=aMiNe-eLKaRMi/Drone
 group=rg-residia-mlops plan=plan-residia-free identity=id-residia-github
 secrets=${RESIDIA_SECRETS:-$HOME/.config/residia-mlops}
-export PATH=$HOME/.local/share/residia-mlops/azure-env/bin:$PATH
+export PATH=$HOME/.local/share/residia-mlops/azure-env/bin:$PATH PYTHONWARNINGS=ignore
 
 az account show --query '{subscription:name, state:state}' -o table
 if [[ ${1:-} == --regions ]]; then
@@ -21,6 +21,9 @@ echo "To create: group $group, plan $plan (F1, free), app $app, identity $identi
 read -rp "Type yes to create these free resources: " answer
 [[ $answer == yes ]] || exit 1
 
+for provider in Microsoft.Web Microsoft.ManagedIdentity; do
+  az provider register -n "$provider" --wait -o none # free, once per subscription
+done
 az group create -n "$group" -l "$region" -o none
 az appservice plan create -g "$group" -n "$plan" --is-linux --sku F1 -l "$region" -o none
 sku=$(az appservice plan show -g "$group" -n "$plan" --query sku.name -o tsv)

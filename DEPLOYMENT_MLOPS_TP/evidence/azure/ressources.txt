@@ -1,0 +1,20 @@
+Nom                     Region        Sku
+----------------------  ------------  -----
+plan-residia-free       spaincentral  U13
+residia-yolo-inference  spaincentral
+id-residia-github       spaincentral
+{
+  "etat": "Running",
+  "https": true,
+  "plan": "/subscriptions/<id>/resourceGroups/rg-residia-mlops/providers/Microsoft.Web/serverfarms/plan-residia-free"
+}
+{
+  "demarrage": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+  "ftp": "Disabled",
+  "python": "PYTHON|3.11",
+  "tls": "1.2"
+}
+repo:aMiNe-eLKaRMi@129694682/Drone@1483751914:ref:refs/heads/main
+repo:aMiNe-eLKaRMi@129694682/Drone@1483751914:ref:refs/heads/feat/devops-mlops-tp
+Website Contributor	/subscriptions/<id>/resourceGroups/rg-residia-mlops/providers/Microsoft.Web/sites/residia-yolo-inference
+Vérifié le 19/12/2026 : sku F1, tier Free (nom interne U13). Limite de dépense de l'abonnement : activée.
