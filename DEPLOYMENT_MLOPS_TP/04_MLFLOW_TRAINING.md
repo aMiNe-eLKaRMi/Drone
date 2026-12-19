@@ -15,7 +15,39 @@ Contrôle indépendant avec les masques Blender : 417 boîtes sur 417 retrouvée
 
 > Ces mesures portent sur des photos de **simulation**. Elles ne disent rien de la performance sur de vraies façades.
 
-## Modèle de référence (champion, version 1)
+## Entraînement complet du 19 décembre
+
+[Exécution 50497518255](https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50497518255), [décision](evidence/mlflow/full/decision.json), [relevé de la machine](evidence/mlflow/full/resources.csv).
+
+| Candidat (entraînement complet) | Durée | F1 (validation) | mAP50-95 (validation) |
+|---|---|---|---|
+| YOLO11n, poids COCO | 10 min 43 s | 0,754 | 0,511 |
+| YOLO11s, poids COCO | 18 min 54 s | 0,772 | 0,551 |
+| **YOLO11s, à partir du champion** | 13 min 30 s | **0,781** | **0,606** |
+
+Le meilleur candidat est ensuite jugé sur les bâtiments de test :
+
+| Mesure (test) | Ancien champion (v1) | Nouveau champion (v5) |
+|---|---|---|
+| Précision | 0,815 | **0,894** |
+| Rappel | 0,696 | **0,723** |
+| F1 | 0,751 | **0,799** |
+| mAP50 | 0,724 | **0,810** |
+| mAP50-95 | 0,483 | **0,589** |
+
+| mAP50 par classe | v1 | v5 |
+|---|---|---|
+| Fissure | 0,931 | 0,931 |
+| Fuite | 0,966 | 0,939 |
+| Abscission | 0,845 | 0,942 |
+| Renflement | 0,616 | 0,649 |
+| Corrosion | 0,259 | 0,590 |
+
+La version 5 respecte toutes les règles et a été promue automatiquement ; la version 1 est conservée. Seule la fuite recule légèrement, dans la tolérance de 0,10. La corrosion reste le point faible : rappel de 0,179, donc 82 % des défauts manqués.
+
+Machine pendant l'entraînement : 79 °C au maximum, 4,9 Go de VRAM, au moins 8,7 Go de RAM libres.
+
+## Ancien champion (version 1), en détail
 
 Mesuré sur la partie test :
 
@@ -27,8 +59,6 @@ Mesuré sur la partie test :
 | Abscission | 0,887 | 0,783 | 0,832 | 0,845 | 0,616 |
 | Renflement | 0,915 | 0,594 | 0,720 | 0,616 | 0,308 |
 | Corrosion | 0,546 | 0,172 | 0,262 | 0,259 | 0,120 |
-
-Point faible : la corrosion, dont 83 % des défauts sont manqués.
 
 ## Règle de promotion
 
@@ -47,7 +77,7 @@ MLflow écoute sur `127.0.0.1:5000` seulement (service utilisateur `residia-mlfl
 | Mode | Contenu | Durée |
 |---|---|---|
 | `quick` | 1 photo sur 4, quelques époques, 2 candidats : prouve la chaîne | environ 1 min |
-| `full` | 100 époques au plus, 3 candidats, RTX 4060 | lancé à la main, **pas encore exécuté** |
+| `full` | 100 époques au plus, 3 candidats, RTX 4060 | 45 min environ, lancé à la main |
 
 L'entraînement ne démarre que si le code, la configuration ou les données changent (`training_needed.sh`).
 

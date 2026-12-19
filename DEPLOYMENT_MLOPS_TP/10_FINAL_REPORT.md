@@ -13,7 +13,7 @@ Le TP propose une chaîne automatisée autour d'un classifieur Iris. Nous l'avon
 | Pipeline | vert : 9 jobs de validation réussis, déploiement non demandé sur cette branche |
 | Blocages volontaires (Ruff, Black, Pytest, SonarQube, F1, JMeter) | 6 sur 6, chacun pour la bonne raison |
 | JMeter sur `/predict` | 200 requêtes, 0 % d'erreur, P95 de 131 ms |
-| Modèle servi | F1 0,751 et mAP50 0,724 sur des bâtiments jamais vus |
+| Modèle servi | F1 0,799 et mAP50 0,810 sur des bâtiments exclus de l'entraînement |
 | Supervision | 6 tableaux de bord, 10 alertes, panne réelle détectée |
 | **Azure** | **non déployé** : connexion au compte étudiant nécessaire |
 
@@ -80,22 +80,41 @@ Le code historique n'a pas été reformaté : seules ses erreurs graves bloquent
 
 Le jeu de données contient 1 628 photos simulées, annotées automatiquement par projection de la géométrie 3D des défauts. Les bâtiments sont séparés : 8 pour l'entraînement, 2 pour la validation, 6 pour le test.
 
-| Classe | Précision | Rappel | F1 | mAP50 |
-|---|---|---|---|---|
-| **Toutes** | **0,815** | **0,696** | **0,751** | **0,724** |
-| Fissure | 0,945 | 0,933 | 0,939 | 0,931 |
-| Fuite | 0,781 | 1,000 | 0,877 | 0,966 |
-| Abscission | 0,887 | 0,783 | 0,832 | 0,845 |
-| Renflement | 0,915 | 0,594 | 0,720 | 0,616 |
-| Corrosion | 0,546 | 0,172 | 0,262 | 0,259 |
-
 Un nouveau modèle doit respecter des planchers (F1 ≥ 0,67, mAP50 ≥ 0,65) **et** faire au moins aussi bien que le champion. Sinon le champion reste en service.
 
-**Adaptation à valider.** Le TP fixe F1 ≥ 0,90 pour Iris, un problème simple. Sur nos défauts, le meilleur modèle atteint 0,751. Garder 0,90 bloquerait tout déploiement.
+**Adaptation à valider.** Le TP fixe F1 ≥ 0,90 pour Iris, un problème simple. Sur nos défauts, le meilleur modèle atteint 0,799. Garder 0,90 bloquerait tout déploiement.
 
-@FULL@
+### Entraînement complet
 
-![Exécutions dans MLflow](evidence/mlflow/experiment_runs.png)
+| Candidat (entraînement complet) | Durée | F1 (validation) | mAP50-95 (validation) |
+|---|---|---|---|
+| YOLO11n, poids COCO | 10 min 43 s | 0,754 | 0,511 |
+| YOLO11s, poids COCO | 18 min 54 s | 0,772 | 0,551 |
+| **YOLO11s, à partir du champion** | 13 min 30 s | **0,781** | **0,606** |
+
+Le meilleur candidat est ensuite jugé sur les bâtiments de test :
+
+| Mesure (test) | Ancien champion (v1) | Nouveau champion (v5) |
+|---|---|---|
+| Précision | 0,815 | **0,894** |
+| Rappel | 0,696 | **0,723** |
+| F1 | 0,751 | **0,799** |
+| mAP50 | 0,724 | **0,810** |
+| mAP50-95 | 0,483 | **0,589** |
+
+| mAP50 par classe | v1 | v5 |
+|---|---|---|
+| Fissure | 0,931 | 0,931 |
+| Fuite | 0,966 | 0,939 |
+| Abscission | 0,845 | 0,942 |
+| Renflement | 0,616 | 0,649 |
+| Corrosion | 0,259 | 0,590 |
+
+La version 5 respecte toutes les règles et a été promue automatiquement ; la version 1 est conservée. Seule la fuite recule légèrement, dans la tolérance de 0,10. La corrosion reste le point faible : rappel de 0,179, donc 82 % des défauts manqués.
+
+Machine pendant l'entraînement : 79 °C au maximum, 4,9 Go de VRAM, au moins 8,7 Go de RAM libres.
+
+![Registre MLflow : la version 5 porte l’alias champion, la version 1 l’alias previous](evidence/mlflow/registry.png)
 
 ## 6. Performances
 
@@ -150,7 +169,7 @@ L'application complète et le simulateur restent hors d'Azure : ils dépassent l
 ## 10. Limites
 
 - Les photos sont simulées : les scores ne valent pas pour de vraies façades.
-- La corrosion est mal détectée : 83 % des défauts sont manqués.
+- La corrosion est mal détectée : 82 % des défauts sont manqués.
 - Le tableau de bord de l'application reste proche du seuil (424 ms pour 500 ms).
 - L'API en ligne n'envoie pas encore ses métriques : la redéployer était hors périmètre. Seule sa disponibilité est suivie.
 - Les alertes s'affichent dans Grafana, sans envoi d'e-mail.
