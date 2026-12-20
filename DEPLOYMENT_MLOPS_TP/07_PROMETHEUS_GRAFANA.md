@@ -31,12 +31,12 @@ Expérience réelle du 19 décembre ([journal](evidence/grafana/alert_experiment
 | 14:16:44 | service redémarré |
 | 14:17:20 | plus aucune alerte |
 
-Même expérience sur **Azure**, en arrêtant l'App Service ([journal](evidence/grafana/alert_azure.log), [capture](evidence/grafana/alert_firing.png)) : arrêt à 17:14:05, `up = 0` à 17:14:25, alerte à 17:15:55, redémarrage à 17:16:07, plus aucune alerte à 17:17:31.
+Même expérience sur **Azure**, en arrêtant l'App Service ([journal](evidence/grafana/alert_azure.log), [capture](evidence/grafana/alert_firing.png)) : arrêt à 17:14:05, `up = 0` à 17:14:25, alerte à 17:15:55, redémarrage à 17:16:07, plus aucune alerte à 17:17:31. Refaite le 20 décembre après le déploiement de la v5 ([journal](evidence/grafana/alert_azure_v5.log)) : arrêt à 04:43:05, alerte à 04:45:25, redémarrage à 04:45:34.
 
 Limites : les alertes s'affichent dans Grafana, aucun envoi par e-mail n'est configuré. L'API de **production** n'envoie pas ses métriques : la redéployer était exclu, seule sa disponibilité est suivie.
 
 ## Vérification des règles
 
-On ne provoque pas une batterie faible ou un échec de mission. `monitoring/scripts/test_alerts.sh` rejoue donc les 10 règles dans Prometheus avec des données fictives : 23 cas, chacun dans l'état attendu. Ce contrôle a révélé que l'alerte de latence oubliait Azure ; elle est corrigée.
+Aucune batterie faible ni aucun échec de mission n'a été provoqué. `monitoring/scripts/test_alerts.sh` rejoue donc les 10 règles dans Prometheus avec des données fictives : 23 cas, chacun dans l'état attendu. Ce contrôle a révélé que l'alerte de latence oubliait Azure ; elle est corrigée.
 
 Sources : [Prometheus, étiquettes](https://prometheus.io/docs/practices/naming/), [alertes Grafana par fichiers](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/).

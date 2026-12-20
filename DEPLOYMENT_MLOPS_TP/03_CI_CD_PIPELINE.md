@@ -46,7 +46,7 @@ Une seule exécution par branche à la fois. Le paquet validé est gardé 90 jou
 | Échanges avec GitHub coupés (ETIMEDOUT) | jusqu'à 5 essais ; modèle et couverture du simulateur transmis sur la machine locale ; les envois sans rôle de validation ne bloquent plus |
 | JMeter à 845 ms sur `main` : un rendu Blender d'un autre projet avait démarré sur le PC ([mesures](evidence/jmeter/charge_exterieure.txt)) | attente d'un processeur calme avant la mesure, 10 minutes au plus ; seuils inchangés |
 | Runner local incapable de télécharger `actions/checkout` pendant une coupure (exécution 50569729488, tentative 1) | cache local des actions, fonction officielle du runner (`ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE`) |
-| Envoi du modèle à chaque exécution : jusqu'à 45 min sur une connexion lente | export unique par version ; modèle envoyé une seule fois, retrouvé par son empreinte, vérifié avant le déploiement |
+| Envoi du modèle à chaque exécution : plus de 15 min sur une connexion lente, elkarmi.com ralenti pendant ce temps | export unique par version ; modèle envoyé une seule fois, retrouvé par son empreinte, vérifié avant le déploiement |
 | Changement d'hyperparamètres perdu quand une exécution est annulée | comparaison avec le dernier commit réellement entraîné |
 | Contrôle lancé 1 s après le déploiement, Azure servait encore l'ancien modèle | attente de la version déployée, reconnue par l'empreinte du modèle et le commit ; échec si elle n'arrive pas en 5 min |
 | Application Azure vide en redémarrage permanent, quota gratuit épuisé | commande de démarrage posée par le déploiement, pas à la création |

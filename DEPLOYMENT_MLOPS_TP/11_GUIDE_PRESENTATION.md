@@ -64,7 +64,7 @@ Après la présentation, `scripts/demo.sh stop` arrête les services du TP. Le s
 2. Montrer le graphe : cinq jobs en parallèle, puis SonarQube, l'entraînement, JMeter et Azure.
 3. Ouvrir `deploy / azure`, étape *Smoke tests* : prédiction réelle et « Smoke tests passed ».
 
-Pour lancer un pipeline en direct, prévoir 15 à 25 minutes selon la connexion :
+Pour lancer un pipeline en direct, prévoir 10 à 20 minutes, sans autre programme lourd sur le PC :
 
 ```
 gh workflow run ci-cd.yml -R aMiNe-eLKaRMi/Drone --ref main
@@ -133,7 +133,7 @@ Ne pas la répéter plusieurs fois de suite : le plan gratuit limite les redéma
 | Question | Réponse |
 |---|---|
 | Pourquoi YOLO et pas Iris ? | pour appliquer le TP à un vrai projet ; toutes les étapes du sujet sont conservées |
-| Pourquoi F1 ≥ 0,67 et pas 0,90 ? | 0,90 convient à Iris ; notre meilleur modèle atteint 0,81, et il doit aussi égaler le champion |
+| Pourquoi F1 ≥ 0,67 et pas 0,90 ? | 0,90 convient à Iris ; notre champion atteint 0,80, et il doit aussi égaler le champion |
 | Les inspections de Résidia utilisent-elles ce modèle ? | non, le service est indépendant |
 | Pourquoi un runner local ? | SonarQube et le GPU sont sur le PC ; le TP prévoit ce cas |
 | Combien coûte Azure ? | 0 $, plan Free F1 |

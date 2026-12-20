@@ -5,3 +5,5 @@ Même modèle, même code, rendu toujours en cours : P95 419 ms puis 334 ms (02:
 
 Tentative 2 (03:01 UTC), rendu toujours en cours : /predict 307 ms, réussi ; /api/inspections 532 ms > 500, échec ; déploiement ignoré.
 Sans rendu : /api/inspections 346 ms (50569729488) et 337 ms (50509418564).
+
+Exécution 50575193953 (03:27 à 03:36 UTC) : processeur à plus de 100 % par un programme extérieur ; l'étape d'attente a patienté 7 minutes, jusqu'à 13-18 %, puis /predict 267 ms et /api/inspections 360 ms : réussi.

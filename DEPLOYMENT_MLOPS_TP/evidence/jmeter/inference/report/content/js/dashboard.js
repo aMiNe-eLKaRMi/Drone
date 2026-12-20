@@ -187,7 +187,7 @@ $(document).ready(function() {
     }, [[0, 0]], 3);
 
     // Create statistics table
-    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 200, 0, 0.0, 101.59500000000001, 43, 170, 103.5, 123.9, 132.89999999999998, 154.97000000000003, 36.218761318362915, 11.810004300977907, 5234.8947604468485], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["POST /predict", 200, 0, 0.0, 101.59500000000001, 43, 170, 103.5, 123.9, 132.89999999999998, 154.97000000000003, 36.218761318362915, 11.810004300977907, 5234.8947604468485], "isController": false}]}, function(index, item){
+    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 200, 0, 0.0, 113.795, 48, 356, 67.0, 232.60000000000002, 268.9, 348.8700000000001, 29.205607476635514, 9.532179787894275, 4221.265561112734], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["POST /predict", 200, 0, 0.0, 113.795, 48, 356, 67.0, 232.60000000000002, 268.9, 348.8700000000001, 29.205607476635514, 9.532179787894275, 4221.265561112734], "isController": false}]}, function(index, item){
         switch(index){
             // Errors pct
             case 3:

@@ -2,13 +2,14 @@
 
 > **État : en service.** <https://residia-yolo-inference.azurewebsites.net>, région Spain Central, plan gratuit F1.
 
-| Contrôle du 19 décembre | Résultat |
+| Contrôle (19 et 20 décembre) | Résultat |
 |---|---|
 | `/`, `/docs`, `/health`, `/model` | 200 ([relevé](evidence/azure/api_en_ligne.txt)) |
 | `/predict` avec clé | fissure détectée, 0,8 à 1,0 s vu du PC |
 | `/predict` et `/metrics` sans identifiants | 401 ; HTTP redirigé vers HTTPS |
 | Métriques dans Prometheus | cible `up` ([capture](evidence/prometheus/targets.png)) |
-| P95 mesuré par le service | **environ 650 ms, au-dessus de 500 ms** : un seul cœur partagé sur le plan gratuit |
+| Modèle en ligne | v5, champion de MLflow, déployé par le push sur `main` ([exécution 50575193953](https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50575193953)) ; même SHA-256 dans l'export, l'artefact et `/model` |
+| P95 vu de GitHub | **658 et 1 019 ms, au-dessus de 500 ms** ; modèle seul 227 et 339 ms ([mesures et essais](evidence/azure/latence.txt)) |
 | Coût | [plan F1, tarif 0,00 $](evidence/azure/prix_f1.txt), limite de dépense activée ([relevé](evidence/azure/cout.txt)) |
 
 L'exigence JMeter (P95 ≤ 500 ms) est vérifiée sur l'environnement de validation avant le déploiement, comme dans le pipeline du TP. Sur Azure, l'alerte de latence de Grafana se déclenche réellement sous une série de prédictions : c'est une limite du plan gratuit, pas masquée.

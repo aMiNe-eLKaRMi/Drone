@@ -35,6 +35,14 @@ Le meilleur candidat est ensuite jugé sur les bâtiments de test :
 | mAP50 | 0,724 | **0,810** |
 | mAP50-95 | 0,483 | **0,589** |
 
+Versions suivantes, entraînements rapides du pipeline :
+
+| Version | F1 | mAP50 | mAP50-95 | Décision |
+|---|---|---|---|---|
+| v6 | 0,805 | 0,811 | 0,584 | promue par l'ancienne règle, puis v5 rétablie |
+| v7 | 0,806 | 0,811 | 0,570 | promue par l'ancienne règle, puis v5 rétablie |
+| v8, v9 | 0,805 | 0,811 | 0,584 | [refusées](evidence/mlflow/refus_v8.txt) par la règle renforcée : mAP50-95 inférieur à celui de v5 |
+
 | mAP50 par classe | v1 | v5 |
 |---|---|---|
 | Fissure | 0,931 | 0,931 |

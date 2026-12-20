@@ -1,0 +1,22 @@
+04:43:05 application Azure arrêtée
+04:43:15 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:43:25 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:43:35 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:43:45 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:43:55 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:05 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:15 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:25 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:35 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:45 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:44:55 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:45:05 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+04:45:15 up=0 alertes : aucune
+04:45:25 up=0 alertes : Cible indisponible
+04:45:34 application redémarrée
+04:47:14 alertes actives : aucune
+04:47:34 alertes actives : aucune
+04:47:54 alertes actives : aucune
+04:48:14 alertes actives : aucune
+04:48:34 alertes actives : aucune
+04:48:54 alertes actives : aucune

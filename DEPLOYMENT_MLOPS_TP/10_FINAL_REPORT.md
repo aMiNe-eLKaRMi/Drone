@@ -7,6 +7,7 @@ soustitre: CI/CD, entraînement continu et surveillance appliqués au projet Ré
 auteur: Elkarmi Amine
 liens: API déployée : https://residia-yolo-inference.azurewebsites.net | Application Résidia : https://elkarmi.com
 annee: Année universitaire 2026–2027
+sauts: non
 entete: TP intégrateur MLOps – Projet Résidia
 ---
 
@@ -19,13 +20,13 @@ Nous avons choisi d'appliquer ce TP à un projet réel, Résidia, plutôt qu'à 
 <!-- tableau: Résultats principaux -->
 | Point vérifié | Résultat |
 |---|---|
-| Pipeline sur `main` | @MAIN_RES@ |
+| Pipeline sur `main` | 10 jobs sur 10 réussis, déclenchés par un push |
 | Expérimentations de la page 39 du TP | 9 sur 9 validées |
 | Modèle déployé | YOLO11s version 5 : F1 de 0,799 et mAP50 de 0,810 sur des photos simulées |
-| Performance avant déploiement (JMeter) | P95 de @P95_PREDICT@ ms, 0 % d'erreur |
+| Performance avant déploiement (JMeter) | P95 de 267 ms, 0 % d'erreur |
 | Service sur Azure | en ligne, plan gratuit F1, coût de 0 $ |
 | Surveillance | 6 tableaux de bord, 10 alertes, arrêt réel détecté |
-| Conformité | @CONF@ |
+| Conformité | 30 exigences sur 30 satisfaites, dont 10 après correction |
 
 Deux adaptations du sujet restent à faire valider par le professeur ; elles sont présentées au chapitre 11.
 
@@ -114,9 +115,20 @@ flowchart TB
 <!-- tableau: Contenu des jobs et durée mesurée sur main -->
 | Job | Contenu | Machine | Durée |
 |---|---|---|---|
-@JOBS@
+| `quality` | Ruff et Black | GitHub | 25 s |
+| `tests` | Pytest : inférence, entraînement, surveillance | GitHub | 1 min 04 s |
+| `tests-backend` | Pytest : API de Résidia | GitHub | 2 min 14 s |
+| `frontend` | ESLint, TypeScript, Vitest, Playwright | GitHub | 1 min 04 s |
+| `integration` | API avec PostgreSQL 17 | GitHub | 2 min 34 s |
+| `simulator` | tests du simulateur et de l'exécuteur | locale | 1 min 27 s |
+| `sonarqube` | trois analyses, trois Quality Gates | locale | 1 min 37 s |
+| `training` | décision, entraînement si besoin, export | locale | 41 s |
+| `performance` | environnement isolé, Playwright, JMeter | locale | 9 min 27 s |
+| `deploy` | Azure, smoke tests, latence | GitHub | 3 min 23 s |
 
-L'exécution complète a duré @DUREE@. L'envoi du paquet dépend de la connexion de la machine locale. @MAIN_PHRASE@
+L'exécution complète a duré 18 minutes. Le job `performance` a attendu 7 minutes qu'un autre programme libère le processeur. Aucun entraînement n'était nécessaire lors de cette exécution.
+
+![Exécution du pipeline sur main, d'après les données de GitHub](evidence/github/pipeline_main.png)
 
 L'entraînement n'est pas relancé à chaque modification. Le pipeline compare le code, les données et la configuration avec le dernier commit réellement entraîné ; si rien n'a changé, il réutilise le champion. Un simple changement de documentation ne consomme donc pas de GPU.
 
@@ -129,12 +141,12 @@ Ruff signale les erreurs et les imports inutiles ; Black vérifie le formatage. 
 <!-- tableau: Tests exécutés par le pipeline -->
 | Suite | Résultat |
 |---|---|
-| Inférence, entraînement, surveillance et performance | @T_MLOPS@ |
-| API de Résidia (SQLite) | @T_BACK@ |
-| API de Résidia (PostgreSQL 17) | @T_INT@ |
+| Inférence, entraînement, surveillance et performance | 70 réussis |
+| API de Résidia (SQLite) | 171 réussis, 1 ignoré |
+| API de Résidia (PostgreSQL 17) | 172 réussis |
 | Interface web (Vitest) | 58 réussis |
 | Parcours dans un navigateur (Playwright) | 3 réussis, 2 ignorés |
-| Simulateur, sans vol | @T_SIM@ |
+| Simulateur, sans vol | 557 réussis, 2 ignorés |
 
 ## 4.3 SonarQube
 
@@ -143,7 +155,9 @@ Trois projets sont analysés, chacun avec son Quality Gate. Celui du TP demande 
 <!-- tableau: Quality Gates de la dernière analyse -->
 | Projet | Couverture du nouveau code | Duplication | Nouvelles anomalies | Résultat |
 |---|---|---|---|---|
-@GATES@
+| Service MLOps et surveillance | 88,1 % | 0 % | 0 | réussi |
+| Application Résidia | 80,7 % | 0 % | 0 | réussi |
+| Simulateur | 80,9 % | 0 % | 0 | réussi |
 
 ![Projets dans SonarQube après le pipeline](evidence/sonarqube/projets.png)
 
@@ -182,7 +196,7 @@ L'entraînement complet a comparé trois candidats sur une carte RTX 4060. Il a 
 | **v5** | **entraînement complet, champion** | **0,894** | **0,723** | **0,799** | **0,810** | **0,589** |
 | v6 | entraînement rapide | 0,881 | 0,741 | 0,805 | 0,811 | 0,584 |
 | v7 | entraînement rapide | 0,881 | 0,743 | 0,806 | 0,811 | 0,570 |
-@V8@
+| v8, v9 | entraînement rapide, refusées | 0,881 | 0,741 | 0,805 | 0,811 | 0,584 |
 
 <!-- tableau: mAP50 par type de défaut, sur la partie test -->
 | Défaut | v1 | v5 |
@@ -203,7 +217,7 @@ Un modèle devient champion seulement s'il remplit trois conditions :
 2. faire au moins aussi bien que le champion en F1, mAP50 et mAP50-95 ;
 3. ne pas perdre plus de 0,10 de mAP50 sur un type de défaut.
 
-La deuxième condition a été renforcée pendant le TP. Au départ, elle ne comparait pas le mAP50-95. Les versions 6 et 7 ont ainsi été promues pour un gain de F1 inférieur à 0,01, alors que la précision de leurs boîtes reculait. Nous avons corrigé la règle, ajouté un test qui reproduit ce cas, puis rendu son rôle à la version 5. @CT4@
+La deuxième condition a été renforcée pendant le TP. Au départ, elle ne comparait pas le mAP50-95. Les versions 6 et 7 ont ainsi été promues pour un gain de F1 inférieur à 0,01, alors que la précision de leurs boîtes reculait. Nous avons corrigé la règle, ajouté un test qui reproduit ce cas, puis rendu son rôle à la version 5. La nouvelle règle a été vérifiée dans le pipeline : les versions 8 et 9 ont été refusées, avec un mAP50-95 de 0,584 contre 0,589.
 
 Toutes les versions restent dans le registre. L'empreinte SHA-256 du modèle est comparée entre l'export de MLflow, le paquet du pipeline et le service en ligne : le modèle déployé est exactement celui qui a été validé.
 
@@ -236,7 +250,12 @@ JMeter applique les paramètres du TP : 20 utilisateurs, montée en charge de 5 
 <!-- tableau: Mesures JMeter du pipeline sur main -->
 | Requête | Nombre | Erreurs | Moyenne | P95 |
 |---|---|---|---|---|
-@JMETER@
+| `POST /predict` | 200 | 0 % | 114 ms | 267 ms |
+| `GET /api/inspections` | 200 | 0 % | 217 ms | 360 ms |
+| `GET /api/dashboard` | 200 | 0 % | 151 ms | 257 ms |
+| `GET /api/buildings` | 200 | 0 % | 129 ms | 224 ms |
+| `GET /api/reports` | 200 | 0 % | 100 ms | 187 ms |
+| `GET /api/health` | 200 | 0 % | 52 ms | 103 ms |
 
 Les premières mesures ne respectaient pas toujours la limite. Les seuils n'ont pas été modifiés ; c'est le code qui a été amélioré.
 
@@ -275,23 +294,28 @@ Nous avons vérifié le tarif avant toute création. France Central, proposée p
 Le job de déploiement télécharge le paquet validé, se connecte à Azure, publie l'application, puis lance les smoke tests sur le service en ligne : santé, documentation, version du modèle, prédiction réelle sur une photo fissurée, métriques, et refus des accès sans identifiants.
 
 ```text
-@SMOKE@
+model version 5 47f5a70c5b87 d530f29dc9e1
+prediction: [('crack', 0.7793)]
+residia_predictions_total 1.0
+Smoke tests passed
 ```
 
 Les smoke tests attendent la version qui vient d'être publiée, reconnue par l'empreinte du modèle et par le numéro de commit. Cette attente a été ajoutée après un cas réel : Azure servait encore l'ancienne version une seconde après le déploiement.
 
-Le TP ne demande pas de retour arrière automatique. Nous avons ajouté un retour arrière manuel : le paquet de toute exécution réussie reste disponible 90 jours et peut être redéployé.
+Le TP ne demande pas de retour arrière automatique. Nous avons ajouté un retour arrière manuel : le paquet de toute exécution réussie reste disponible 90 jours et peut être redéployé. Nous l'avons vérifié en redéployant le paquet de l'exécution principale ; le retour à une version plus ancienne n'a pas été essayé.
 
 ## 8.3 Temps de réponse en ligne
 
 <!-- tableau: Latence de l'API Azure, une requête à la fois -->
 | Mesure | Moyenne | P95 |
 |---|---|---|
-| Modèle seul | @AZ_MODEL@ |
-| Requête complète depuis le réseau de GitHub | @AZ_GH@ |
+| Modèle seul, première série | 201 ms | 227 ms |
+| Modèle seul, seconde série | 266 ms | 339 ms |
+| Requête complète depuis GitHub, première série | 1 107 ms | 658 ms |
+| Requête complète depuis GitHub, seconde série | 657 ms | 1 019 ms |
 | Requête complète depuis le PC, connexion lente | 2 383 ms | 2 906 ms |
 
-@AZ_PHRASE@
+**Le seuil de 500 ms n'est donc pas tenu en ligne.** Il l'est dans le pipeline, où le TP le demande. Le modèle prend 227 à 339 ms ; le reste vient surtout du trajet de la photo, et l'écart entre les deux séries montre que le plan gratuit n'est pas régulier. La moyenne de la première série est faussée par une seule attente d'environ 24 secondes, survenue avant l'arrivée de la requête dans l'application : côté serveur, la moyenne était de 305 ms et aucune des 44 requêtes n'a dépassé 750 ms.
 
 Nous avons cherché à améliorer ces temps sans quitter le plan gratuit. Deux fils de calcul n'apportent rien, car le plan n'a qu'un cœur. Réduire les photos avant l'envoi diviserait leur poids par deux, mais 4 à 6 % des détections seraient perdues : cette piste a été rejetée. Le modèle est maintenant échauffé au démarrage, car sa première exécution prenait 823 ms.
 
@@ -326,11 +350,15 @@ Nous avons réellement arrêté l'App Service pour vérifier la détection.
 
 ![Alertes actives pendant l'arrêt de l'App Service](evidence/grafana/alert_firing.png)
 
-Une batterie faible ou un échec de mission ne se provoquent pas. Ces règles ont donc été rejouées par Prometheus avec des données fictives : 23 cas pour les 10 règles, tous conformes.
+L'essai a été refait le 20 décembre, après le déploiement de la version 5 : l'alerte s'est déclenchée en 2 min 20 s, puis a disparu après le redémarrage.
+
+Nous n'avons pas provoqué de batterie faible ni d'échec de mission. Ces règles ont été rejouées par Prometheus avec des données fictives : 23 cas pour les 10 règles, tous conformes.
 
 ## 9.2 Redémarrage de la machine
 
-Le PC a été éteint puis rallumé pendant le projet. Prometheus, Grafana, MLflow, SonarQube, le runner et le site elkarmi.com sont revenus sans intervention. L'environnement de validation, lui, est resté arrêté ; nous avons corrigé sa configuration pour qu'il redémarre aussi.
+Le PC a été éteint puis rallumé pendant le projet. Prometheus, Grafana, MLflow, SonarQube, le runner et le site elkarmi.com sont revenus sans intervention. L'environnement de validation, lui, est resté arrêté ; nous avons corrigé sa configuration. Elle a été vérifiée en arrêtant volontairement un conteneur, qui est reparti seul ; une nouvelle extinction du PC n'a pas été testée.
+
+<!-- page -->
 
 # 10. Expérimentations
 
@@ -362,7 +390,8 @@ Pour l'hyperparamètre, le nombre d'époques du mode rapide est passé de 5 à 6
 |---|---|
 | Tests du simulateur en échec sur un clone : maquettes 3D absentes de Git | fichiers locaux liés, empreinte vérifiée |
 | Couverture insuffisante dans SonarQube : 38 % puis 78,7 % | chemins corrigés, puis 26 nouveaux tests |
-| Connexion lente ou coupée entre le runner et GitHub | nouveaux essais, échanges locaux entre jobs |
+| Envoi du modèle (33 Mo) à chaque exécution, plus de 15 minutes ; le site en ligne en était ralenti | modèle envoyé une seule fois, puis retrouvé par son empreinte |
+| P95 de 845 ms sur `main` : un autre programme occupait le processeur | attente d'un processeur calme, seuils inchangés |
 | Application Azure vide en redémarrage permanent, quota épuisé | démarrage réglé par le déploiement |
 | Promotion d'un modèle aux boîtes moins précises | mAP50-95 ajouté à la règle |
 | Alerte de latence qui oubliait Azure | règle corrigée, test ajouté |
@@ -372,6 +401,8 @@ Pour l'hyperparamètre, le nombre d'époques du mode rapide est passé de 5 à 6
 - **Données simulées.** Les scores ne disent rien de la qualité du modèle sur de vraies façades.
 - **Corrosion.** La version 5 n'en retrouve que 18 %. Il faudrait davantage d'exemples.
 - **Jeu de test réutilisé.** Il sert à chaque décision de promotion et ne contient que 146 défauts : de très petits écarts entre versions ne sont pas significatifs.
+- **Temps de réponse en ligne.** Le P95 mesuré sur Azure, de 658 à 1 019 ms, dépasse la limite de 500 ms.
+- **Machine locale.** Les jobs locaux et les mesures de performance dépendent du PC, qui doit être allumé et peu chargé.
 - **Plan gratuit.** Un seul cœur et 60 minutes de processeur par jour : le service convient à une démonstration, pas à 20 utilisateurs simultanés.
 - **Alertes.** Elles s'affichent dans Grafana ; aucun e-mail n'est envoyé.
 - **Branche `main`.** GitHub ne permet pas de la protéger sur un dépôt privé gratuit. Le pipeline bloque le déploiement, pas un push direct.
@@ -382,7 +413,7 @@ Pour l'hyperparamètre, le nombre d'époques du mode rapide est passé de 5 à 6
 <!-- tableau: Écarts assumés par rapport au sujet -->
 | Sujet du TP | Réalisation | Raison |
 |---|---|---|
-| F1 ≥ 0,90 sur Iris | F1 ≥ 0,67, et au moins égal au champion | détecter des défauts est plus difficile que classer Iris ; notre meilleur modèle atteint 0,81 |
+| F1 ≥ 0,90 sur Iris | F1 ≥ 0,67, et au moins égal au champion | détecter des défauts est plus difficile que classer Iris ; notre champion atteint 0,80 |
 | Système complet sur Azure | seule l'API d'inférence | application et simulateur trop lourds pour le plan gratuit |
 
 ## 11.4 Matrice de conformité
@@ -390,13 +421,44 @@ Pour l'hyperparamètre, le nombre d'époques du mode rapide est passé de 5 à 6
 PASS : exigence vérifiée. FIXED : problème trouvé, corrigé et retesté avec succès.
 
 <!-- tableau: Conformité aux 30 exigences -->
-@MATRIX@
+| N° | Exigence | Statut | Preuve |
+|---|---|---|---|
+| CI-1 | Ruff | PASS | réussi sur main ; bloque l'import inutilisé |
+| CI-2 | Black | PASS | réussi sur main ; bloque un mauvais formatage (nouveau code seulement) |
+| CI-3 | Pytest et couverture | PASS | 70 tests MLOps et 171 tests de l'API réussis |
+| CI-4 | ESLint, TypeScript, Vitest, Playwright | PASS | 58 tests Vitest, 3 parcours dans un navigateur |
+| CI-5 | Intégration PostgreSQL 17 | PASS | 172 tests réussis |
+| CI-6 | Simulateur et exécuteur | FIXED | tests en échec sur un clone, corrigés ; 557 réussis, 2 ignorés |
+| CI-7 | SonarQube, trois Quality Gates | FIXED | couverture de 38 % portée au-dessus de 80 % par de vrais tests |
+| CT-1 | Suivi MLflow | PASS | paramètres, métriques et modèles enregistrés |
+| CT-2 | Comparaison automatique | PASS | trois candidats comparés, le meilleur retenu |
+| CT-3 | Seuil bloquant | PASS | F1 de 0,732 refusé face à 0,99 ; plancher de 0,67 à valider |
+| CT-4 | Champion protégé | FIXED | règle renforcée ; v8 et v9 refusées, v5 conservée |
+| API-1 | API FastAPI indépendante | PASS | `/health`, `/docs`, `/predict`, `/metrics` vérifiés |
+| PERF-1 | JMeter 20 / 5 s / 10 | PASS | 200 requêtes par route, rapport HTML |
+| PERF-2 | Erreurs ≤ 1 %, P95 ≤ 500 ms | FIXED | /predict à 267 ms, route la plus lente à 360 ms, 0 % d'erreur |
+| CD-1 | Azure App Service F1 | FIXED | quota épuisé par une application vide, corrigé ; plan à 0 $ |
+| CD-2 | Connexion OIDC | PASS | aucun mot de passe Azure enregistré |
+| CD-3 | Déploiement automatique | FIXED | push sur main, dix jobs, v7 remplacée par v5 |
+| CD-4 | Smoke tests | FIXED | attente de la version publiée ajoutée ; réussis sur Azure |
+| CM-1 | Prometheus | PASS | toutes les cibles lues, Azure comprise |
+| CM-2 | Tableaux de bord Grafana | PASS | six tableaux, huit visualisations demandées |
+| CM-3 | Alertes | FIXED | la règle de latence oubliait Azure ; dix règles testées |
+| EXP-1 | Import inutilisé | PASS | déploiement bloqué par Ruff |
+| EXP-2 | Formatage | PASS | déploiement bloqué par Black |
+| EXP-3 | Assertion incorrecte | PASS | déploiement bloqué par Pytest |
+| EXP-4 | Quality Gate | PASS | déploiement bloqué par SonarQube |
+| EXP-5 | Seuil F1 impossible | FIXED | premier essai non valable, refait ; modèle refusé |
+| EXP-6 | Seuil JMeter trop bas | FIXED | premier essai non valable, refait ; 164 ms > 10 ms |
+| EXP-7 | Nouvel hyperparamètre | PASS | entraînement et déploiement automatiques |
+| EXP-8 | Arrêt de l'App Service | PASS | alerte en 1 min 50 s, puis retour à la normale |
+| EXP-9 | Prédictions visibles | PASS | compteur de 4 à 34 dans Grafana |
 
-@MATRIX_PHRASE@
+Au total, 20 exigences sont PASS et 10 sont FIXED : les 30 sont satisfaites, sous réserve de l'accord du professeur sur les deux adaptations ci-dessus. Le détail des preuves se trouve dans le dépôt, document `09_FINAL_VALIDATION_MATRIX.md`.
 
 # Conclusion
 
-Le TP demandait une chaîne capable de transformer une modification du code en service déployé et surveillé. Elle fonctionne sur un projet réel : @CONCL@
+Le TP demandait une chaîne capable de transformer une modification du code en service déployé et surveillé. Elle fonctionne sur un projet réel : un push sur `main` passe par dix jobs, remplace le modèle en ligne par le champion, puis le surveille. La première exécution sur `main` a été bloquée, car un autre programme ralentissait la machine pendant le test de charge ; la suivante a réussi.
 
 Les contrôles ont servi. Ils ont révélé des requêtes trop lentes, une règle de promotion incomplète, une alerte qui ignorait Azure et un contrôle de déploiement trop rapide. Aucun seuil n'a été abaissé pour obtenir un pipeline vert.
 

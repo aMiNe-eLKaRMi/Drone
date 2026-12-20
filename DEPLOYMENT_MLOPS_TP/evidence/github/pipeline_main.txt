@@ -1,0 +1,54 @@
+Exécution https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50575193953
+Déclenchée automatiquement par le push du commit d530f29 sur main, tentative 1.
+
+Résultat : success, événement push, branche main, 2026-12-20T03:21:58Z à 2026-12-20T03:40:11Z
+  integration : success (03:22:05 à 03:24:39)
+  tests-backend : success (03:22:05 à 03:24:19)
+  quality : success (03:22:05 à 03:22:30)
+  frontend : success (03:22:07 à 03:23:11)
+  tests : success (03:22:06 à 03:23:10)
+  simulator : success (03:22:39 à 03:24:06)
+  sonarqube : success (03:24:44 à 03:26:21)
+  training : success (03:26:24 à 03:27:05)
+  performance : success (03:27:12 à 03:36:39)
+  deploy / azure : success (03:36:47 à 03:40:10)
+
+Lignes du journal :
+integration  172 passed in 92.49s (0:01:32)
+tests-backend  171 passed, 1 skipped in 86.96s (0:01:26)
+frontend  ^[[2m Test Files ^[[22m ^[[1m^[[32m8 passed^[[39m^[[22m^[[90m (8)^[[39m
+frontend  ^[[2m      Tests ^[[22m ^[[1m^[[32m58 passed^[[39m^[[22m^[[90m (58)^[[39m
+tests  51 passed, 1 warning in 2.02s
+tests  9 passed in 0.17s
+tests  10 passed in 0.06s
+simulator  79 passed in 15.99s
+simulator  127 passed, 2 skipped in 58.12s
+simulator  104 passed in 1.30s
+simulator  93 passed in 13.24s
+simulator  154 passed in 7.78s
+sonarqube  [INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://localhost:9000/dashboard?id=residia-devops
+sonarqube  [INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://localhost:9000/dashboard?id=AppDrone
+sonarqube  [INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://localhost:9000/dashboard?id=Autonomous-Drone-Inspection
+training  mode=none
+performance  {"status":"UP","model_version":"5"}
+performance  model version 5 47f5a70c5b87 
+performance  prediction: [('crack', 0.7793)]
+performance  residia_predictions_total 1.0
+performance  Smoke tests passed
+performance    3 passed (5.7s)
+performance  POST /predict: 200 requests, 0.00% errors, mean 113.8 ms, P95 267 ms
+performance  Performance validation passed
+performance  AUTH POST /api/auth/login: 4 requests, 0.00% errors, mean 116.5 ms, P95 135 ms
+performance  GET /api/buildings: 200 requests, 0.00% errors, mean 128.7 ms, P95 224 ms
+performance  GET /api/dashboard: 200 requests, 0.00% errors, mean 150.6 ms, P95 257 ms
+performance  GET /api/health: 200 requests, 0.00% errors, mean 51.8 ms, P95 103 ms
+performance  GET /api/inspections: 200 requests, 0.00% errors, mean 217.0 ms, P95 360 ms
+performance  GET /api/reports: 200 requests, 0.00% errors, mean 99.6 ms, P95 187 ms
+performance  SETUP login: 1 requests, 0.00% errors, mean 88.0 ms, P95 88 ms
+performance  Performance validation passed
+deploy / azure  {"status":"UP","model_version":"7"}
+deploy / azure  model version 5 47f5a70c5b87 d530f29dc9e1
+deploy / azure  prediction: [('crack', 0.7793)]
+deploy / azure  residia_predictions_total 1.0
+deploy / azure  Smoke tests passed
+deploy / azure  {"requests": 40, "request": {"mean_ms": 1107.4, "p95_ms": 657.7}, "model": {"mean_ms": 200.5, "p95_ms": 226.9}}

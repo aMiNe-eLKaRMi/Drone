@@ -1,17 +1,11 @@
-Non-régression, 20/12/2026 03:20
-Fichiers modifiés par rapport à main dans app/ai et app/hub : 0
-Fichiers modifiés hors ajouts du TP :
-  .gitignore
-  AppDrone/backend/app/api.py
-  AppDrone/backend/app/config.py
-  AppDrone/backend/app/main.py
-  AppDrone/backend/requirements.txt
-  AppDrone/docker-compose.yml
+Non-régression finale, 20/12/2026 04:54, comparée au main d'avant le TP (b3faa0b)
+Fichiers modifiés dans app/ai et app/hub : 0
+Fichiers existants modifiés : .gitignore AppDrone/backend/app/api.py AppDrone/backend/app/config.py AppDrone/backend/app/main.py AppDrone/backend/requirements.txt AppDrone/docker-compose.yml 
 Fichiers supprimés : 0
-Appels au service YOLO depuis l'application : 0
 Fournisseur des inspections en production : reference
-https://elkarmi.com/ 200 1.102988s
-https://elkarmi.com/api/health 200 0.801763s
-/residia-api-1 image sha256:8b65dfea3c34a484bf8e4b28ad4fd43f
-/residia-web-1 image sha256:9854a2448e95b368eb69183fbaf357e9
-Executor : active
+https://elkarmi.com/ 200
+https://elkarmi.com/api/health 200
+/residia-api-1 démarré 2026-12-20T01:30:42.126788925Z redémarrages 0
+/residia-web-1 démarré 2026-12-20T01:30:24.138272075Z redémarrages 0
+/residia-db-1 démarré 2026-12-20T01:30:24.555875797Z redémarrages 0
+Exécuteur : active
