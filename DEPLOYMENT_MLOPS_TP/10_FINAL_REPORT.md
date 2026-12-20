@@ -297,7 +297,7 @@ Nous avons cherché à améliorer ces temps sans quitter le plan gratuit. Deux f
 
 # 9. Surveillance avec Prometheus et Grafana
 
-JMeter mesure le service avant le déploiement, sous une charge choisie. Prometheus l'observe ensuite en fonctionnement. Il interroge l'API Azure toutes les 60 secondes, au lieu de 15 dans le TP, pour économiser le quota gratuit ; les autres cibles restent à 15 secondes.
+JMeter mesure le service avant le déploiement, sous une charge choisie. Prometheus l'observe ensuite en fonctionnement. Il interroge l'API Azure toutes les 60 secondes, au lieu de 15 dans le TP, pour économiser le quota gratuit ; les autres cibles sont lues toutes les 15 à 30 secondes.
 
 ![Cibles surveillées par Prometheus, dont l'API Azure](evidence/prometheus/targets.png)
 

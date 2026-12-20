@@ -40,10 +40,34 @@ def check_parity(model, folder: Path, photos: Path, size: list[int]) -> dict:
     return result
 
 
-def export(out: Path, photos: Path) -> dict:
-    """Write model.onnx and model_info.json; return the metadata."""
+def write_onnx(weights: Path, out: Path, size: list[int], cache: Path | None):
+    """Export once per set of weights: a new export never has the same bytes."""
     from ultralytics import YOLO
 
+    model = YOLO(str(weights))
+    name = f"{sha256(weights)[:16]}-{'x'.join(map(str, size))}.onnx"
+    known = cache / name if cache else None
+    if known and known.exists():
+        shutil.copy(known, out)
+        return model
+    exported = model.export(
+        format="onnx",
+        imgsz=size,
+        nms=True,
+        conf=0.05,
+        iou=0.6,
+        device="cpu",
+        simplify=False,
+    )
+    shutil.move(exported, out)
+    if known:
+        cache.mkdir(parents=True, exist_ok=True)
+        shutil.copy(out, known)
+    return model
+
+
+def export(out: Path, photos: Path, cache: Path | None = None) -> dict:
+    """Write model.onnx and model_info.json; return the metadata."""
     config = load_config()
     client = MlflowClient()
     version = champion_version(client, config["registered_model"])
@@ -51,17 +75,7 @@ def export(out: Path, photos: Path) -> dict:
         raise SystemExit("No champion in the registry: nothing can be deployed")
     out.mkdir(parents=True, exist_ok=True)
     weights = fetch_weights(client, version, out / "weights")
-    model = YOLO(str(weights))
-    exported = model.export(
-        format="onnx",
-        imgsz=config["export_size"],
-        nms=True,
-        conf=0.05,
-        iou=0.6,
-        device="cpu",
-        simplify=False,
-    )
-    shutil.move(exported, out / "model.onnx")
+    model = write_onnx(weights, out / "model.onnx", config["export_size"], cache)
     metrics = client.get_run(version.run_id).data.metrics
     info = {
         "name": config["registered_model"],
@@ -90,8 +104,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--photos", type=Path, required=True)
+    parser.add_argument("--cache", type=Path)
     args = parser.parse_args()
-    print(json.dumps(export(args.out, args.photos), indent=2))
+    print(json.dumps(export(args.out, args.photos, args.cache), indent=2))
 
 
 if __name__ == "__main__":

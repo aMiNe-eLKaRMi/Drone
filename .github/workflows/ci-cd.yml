@@ -206,7 +206,8 @@ jobs:
   training:
     needs: [sonarqube]
     runs-on: [self-hosted, residia-local, gpu]
-    timeout-minutes: 90
+    permissions: {contents: read, actions: read}
+    timeout-minutes: 150 # full training, then a slow upload of the new model
     env:
       MLFLOW_TRACKING_URI: http://127.0.0.1:5000
     steps:
@@ -234,21 +235,30 @@ jobs:
           scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
           [[ $GITHUB_REF == refs/heads/tp-exp/* ]] || echo "$GITHUB_SHA" > "$HOME/.local/share/residia-mlops/last_trained"
       - name: Export the validated model
+        id: export
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           scripts/ci/export_model.sh "$RUNNER_TEMP/model"
-          # The next job runs on this machine: downloading its own upload took 15 minutes.
+          # The next job runs on this machine: it takes the model here, with its checksum.
           handoff=$HOME/.local/share/residia-mlops/handoff
           mkdir -p "$handoff"
           find "$handoff" -mindepth 1 -maxdepth 1 -name '[0-9]*' -mtime +2 -exec rm -r {} +
-          cp -r "$RUNNER_TEMP/model" "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          (cd "$handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" && sha256sum ./* > ../"$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.sha256")
-      # Not a validation: the next job takes the model from this machine, with its checksum.
-      - uses: actions/upload-artifact@v7
+          rm -rf "${handoff:?}/$GITHUB_RUN_ID-model"
+          cp -r "$RUNNER_TEMP/model" "$handoff/$GITHUB_RUN_ID-model"
+          (cd "$handoff/$GITHUB_RUN_ID-model" && sha256sum ./* > ../"$GITHUB_RUN_ID-model.sha256")
+          scripts/ci/model_artifact.sh find "$RUNNER_TEMP/model/model.onnx" | tee -a "$GITHUB_OUTPUT"
+      # Only a new model is sent: 33 MB take up to 45 minutes from this connection.
+      - id: send
+        if: steps.export.outputs.artifact == ''
+        uses: actions/upload-artifact@v7
         continue-on-error: true
-        timeout-minutes: 4 # on a slow connection, keep the time for the package
-        with:
-          name: validated-model
-          path: ${{ runner.temp }}/model
+        with: {name: trained-model, path: "${{ runner.temp }}/model", retention-days: 90}
+      - id: resend
+        if: steps.send.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with: {name: trained-model, path: "${{ runner.temp }}/model", retention-days: 90, overwrite: true}
+      - if: steps.export.outputs.artifact == ''
+        run: scripts/ci/model_artifact.sh record "$RUNNER_TEMP/model/model.onnx" "$GITHUB_RUN_ID" trained-model
       - if: always() && steps.decide.outputs.mode != 'none'
         uses: actions/upload-artifact@v7
         continue-on-error: true # a lost report must not hide or replace the decision
@@ -264,22 +274,16 @@ jobs:
   performance:
     needs: [training]
     runs-on: [self-hosted, residia-local]
-    timeout-minutes: 75 # the package took 20 minutes to send on a bad evening
+    permissions: {contents: read, actions: read}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Validated model of this run, from this machine
-        id: handoff
         run: |
-          source=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
-          if [[ -d $source ]]; then
-            mkdir -p mlops/model
-            cp "$source"/* mlops/model/
-            (cd mlops/model && sha256sum -c "$source.sha256")
-            echo found=true >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.handoff.outputs.found != 'true'
-        uses: actions/download-artifact@v8
-        with: {name: validated-model, path: mlops/model}
+          source=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-model
+          mkdir -p mlops/model
+          cp "$source"/* mlops/model/
+          (cd mlops/model && sha256sum -c "$source.sha256")
       - name: Build the images and start the isolated environment
         env: {IMAGE_TAG: "${{ github.sha }}"}
         run: mlops/deploy/up.sh
@@ -313,6 +317,13 @@ jobs:
           find mlops/release -name __pycache__ -prune -exec rm -r {} +
           # Lets the smoke tests recognise this very release once deployed.
           python3 -c 'import json, os; p = "mlops/release/model/model_info.json"; d = json.load(open(p)); d["release"] = os.environ["GITHUB_SHA"][:12]; json.dump(d, open(p, "w"))'
+      # The model is already on GitHub: the package says where, the deployment checks
+      # its SHA-256. Code and metadata only, so that a slow connection is enough.
+      - run: |
+          scripts/ci/model_artifact.sh find mlops/release/model/model.onnx | tee mlops/release/model_source.txt
+          grep -q '^artifact=.' mlops/release/model_source.txt
+          rm mlops/release/model/model.onnx
+        env: {GH_TOKEN: "${{ github.token }}"}
       - id: upload
         uses: actions/upload-artifact@v7
         continue-on-error: true

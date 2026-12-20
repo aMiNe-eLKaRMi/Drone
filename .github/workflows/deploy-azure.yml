@@ -38,6 +38,9 @@ jobs:
           path: release
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
+      - name: Add the validated model to the package
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: scripts/ci/model_artifact.sh fetch release
       - name: Azure login (OIDC, no stored password)
         uses: azure/login@v3
         with:
