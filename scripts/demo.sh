@@ -1,5 +1,5 @@
 #!/bin/bash
-# Short commands for the presentation. Usage: demo.sh <start|status|predict|load|alert>
+# Short commands for the presentation. Usage: demo.sh <start|status|predict|load|alert|stop>
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 azure=https://residia-yolo-inference.azurewebsites.net
@@ -48,6 +48,10 @@ EOF
         -F "file=@$photo" "$azure/predict"
       echo
     done
+    ;;
+  stop) # the TP services only: elkarmi.com, its database and SonarQube keep running
+    docker compose -p residia-mlops stop
+    docker compose -p residia-monitoring stop
     ;;
   load) performance/run.sh inference 8010 "$(mktemp -d)/demo" ;;
   alert) # the application is always started again, even after Ctrl+C
