@@ -1,0 +1,11 @@
+17:11:48 avant
+  total : valeur=4.0
+  par classe : crack=4.0, leakage=0.0, abscission=0.0, corrosion=0.0, bulge=0.0
+  P95 (s) : valeur=0.709
+  CPU utilisé depuis le démarrage (s) : valeur=3.15
+30 prédictions envoyées à Azure, réponses valides
+17:13:06 après
+  total : valeur=34.0
+  par classe : crack=34.0, leakage=0.0, abscission=0.0, corrosion=0.0, bulge=0.0
+  P95 (s) : valeur=0.649
+  CPU utilisé depuis le démarrage (s) : valeur=10.8

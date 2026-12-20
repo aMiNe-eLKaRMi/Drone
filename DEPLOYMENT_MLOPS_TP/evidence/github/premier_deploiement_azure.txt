@@ -1,0 +1,14 @@
+Premier déploiement Azure : exécution 50507951456 (branche feat/devops-mlops-tp)
+2026-12-19T16:06:28 [deploy / azure] Attempting Azure CLI login by using OIDC...
+2026-12-19T16:06:32 [deploy / azure] Azure CLI login succeeds by using OIDC.
+2026-12-19T16:06:34 [deploy / azure] Predeployment Step Started
+2026-12-19T16:06:36 [deploy / azure] Starting deployment for web app...
+2026-12-19T16:06:54 [deploy / azure] Package deployment using OneDeploy initiated.
+2026-12-19T16:08:20 [deploy / azure]   deployer: 'OneDeploy',
+2026-12-19T16:08:20 [deploy / azure]   message: 'OneDeploy',
+2026-12-19T16:08:20 [deploy / azure] Successfully deployed web package to App Service.
+2026-12-19T16:08:48 [deploy / azure] {"status":"UP","model_version":"6"}
+2026-12-19T16:08:49 [deploy / azure] model version 6 9ecd950dee15
+2026-12-19T16:08:50 [deploy / azure] prediction: [('crack', 0.8013)]
+2026-12-19T16:08:50 [deploy / azure] residia_predictions_total 1.0
+2026-12-19T16:08:50 [deploy / azure] Smoke tests passed

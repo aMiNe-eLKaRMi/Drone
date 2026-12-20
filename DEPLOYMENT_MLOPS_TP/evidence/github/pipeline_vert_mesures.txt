@@ -1,0 +1,46 @@
+172 passed in 100.70s (0:01:40)
+All checks passed!
+All checks passed!
+All checks passed!
+All checks passed!
+All checks passed!
+171 passed, 1 skipped in 101.47s (0:01:41)
+^[[2m Test Files ^[[22m ^[[1m^[[32m8 passed^[[39m^[[22m^[[90m (8)^[[39m
+^[[2m      Tests ^[[22m ^[[1m^[[32m58 passed^[[39m^[[22m^[[90m (58)^[[39m
+50 passed, 1 warning in 1.68s
+9 passed in 0.17s
+6 passed in 0.04s
+23 cases checked, 10 alerts
+79 passed in 15.17s
+127 passed, 2 skipped in 57.81s
+104 passed in 1.32s
+93 passed in 13.03s
+154 passed in 7.95s
+Quality Gate conditions of residia-devops:
+  OK new_coverage 87.9 LT 80
+  OK new_duplicated_lines_density 0.0 GT 3
+  OK new_violations 0 GT 0
+Quality Gate conditions of AppDrone:
+  OK new_coverage 80.5 LT 80
+  OK new_duplicated_lines_density 0.0 GT 3
+  OK new_violations 0 GT 0
+Quality Gate conditions of Autonomous-Drone-Inspection:
+  OK new_coverage 80.9 LT 80
+  OK new_duplicated_lines_density 0.0 GT 3
+  OK new_violations 0 GT 0
+mode=none
+./model.onnx: OK
+performance	Smoke tests of the validation environment	﻿2026-12-19T14:22:48.9700761Z ##[group]Run scripts/ci/with_secrets.sh scripts/ci/smoke_test.sh http://127.0.0.1:8010 mlops/model/model_info.json
+model version 1 fec35d568ca7
+Smoke tests passed
+  3 passed (5.2s)
+POST /predict: 200 requests, 0.00% errors, mean 101.6 ms, P95 131 ms
+Performance validation passed
+AUTH POST /api/auth/login: 4 requests, 0.00% errors, mean 115.2 ms, P95 162 ms
+GET /api/buildings: 200 requests, 0.00% errors, mean 122.0 ms, P95 205 ms
+GET /api/dashboard: 200 requests, 0.00% errors, mean 275.1 ms, P95 424 ms
+GET /api/health: 200 requests, 0.00% errors, mean 52.5 ms, P95 118 ms
+GET /api/inspections: 200 requests, 0.00% errors, mean 203.9 ms, P95 319 ms
+GET /api/reports: 200 requests, 0.00% errors, mean 93.9 ms, P95 170 ms
+SETUP login: 1 requests, 0.00% errors, mean 81.0 ms, P95 81 ms
+Performance validation passed

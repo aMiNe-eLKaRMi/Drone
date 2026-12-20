@@ -1,0 +1,16 @@
+# Ruff and Black apply to the code added for the CI/CD/CT/CM chain (see
+# DEPLOYMENT_MLOPS_TP/03_CI_CD_PIPELINE.md for the rule applied to legacy code).
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

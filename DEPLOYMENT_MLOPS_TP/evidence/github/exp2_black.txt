@@ -1,0 +1,21 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50492802440
+Branche : tp-exp/2-formatting (fa0be01), workflow_dispatch, 2026-12-19T13:25:00Z
+Conclusion : failure
+
+quality : failure
+tests : success
+frontend : success
+integration : success
+tests-backend : success
+simulator : skipped
+sonarqube : skipped
+training : skipped
+deploy : skipped
+performance : skipped
+
+Étape en échec : quality > Black
+
+Lignes du journal qui expliquent l'échec :
+would reformat /home/runner/work/Drone/Drone/mlops/app/config.py
+1 file would be reformatted, 19 files would be left unchanged.
+##[error]Process completed with exit code 1.

@@ -1,0 +1,20 @@
+Redémarrage réel du PC, 20 décembre 2026 : 2026-12-20 02:30:00
+residia-api-1 : Up 2 minutes (healthy)
+residia-mlops-web-1 : Exited (255) 2 minutes ago
+residia-mlops-api-1 : Exited (255) 2 minutes ago
+residia-mlops-db-1 : Exited (255) 2 minutes ago
+residia-mlops-inference-1 : Exited (255) 2 minutes ago
+residia-monitoring-grafana-1 : Up 2 minutes
+residia-monitoring-prometheus-1 : Up 2 minutes
+residia-monitoring-blackbox-1 : Up 2 minutes
+residia-web-1 : Up 2 minutes (healthy)
+residia-e2e-web-1 : Up 2 minutes (healthy)
+residia-e2e-api-1 : Up 2 minutes (healthy)
+residia-db-1 : Up 2 minutes (healthy)
+sonarqube-docker-sonarqube-1 : Up 2 minutes (healthy)
+sonarqube-docker-sonarqube-db-1 : Up 2 minutes (healthy)
+residia-e2e-db-1 : Up 2 minutes (healthy)
+Services :
+residia-mlflow active
+residia-exporter active
+residia-runner active

@@ -1,0 +1,8 @@
+-r requirements.txt
+httpx==0.28.1
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+black==26.12.0
+pyyaml
+mlflow-skinny==3.18.2 # registry rules only, the server runs elsewhere

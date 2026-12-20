@@ -1,0 +1,21 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50492808386
+Branche : tp-exp/3-wrong-assertion (26be972), workflow_dispatch, 2026-12-19T13:25:04Z
+Conclusion : failure
+
+integration : success
+frontend : success
+tests-backend : success
+tests : failure
+quality : success
+simulator : success
+sonarqube : skipped
+training : skipped
+deploy : skipped
+performance : skipped
+
+Étape en échec : tests > Pytest - inference, training, monitoring, performance
+
+Lignes du journal qui expliquent l'échec :
+FAILED mlops/tests/test_bridge.py::test_encryption_is_required_on_the_network - AssertionError: assert 'https://a.test' == 'https://wrong.test'
+1 failed, 49 passed, 1 warning in 1.90s
+##[error]Process completed with exit code 1.

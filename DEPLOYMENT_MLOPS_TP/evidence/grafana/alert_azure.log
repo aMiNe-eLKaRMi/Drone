@@ -1,0 +1,18 @@
+Arrêt réel de l'App Service (az webapp stop), 19 décembre 2026
+17:14:05 application Azure arrêtée
+17:14:15 up=1 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:14:25 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:14:35 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:14:45 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:14:55 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:05 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:15 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:25 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:35 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:45 up=0 alertes : Latence élevée : P95 de /predict supérieur à 500 ms
+17:15:55 up=0 alertes : Cible indisponible, Latence élevée : P95 de /predict supérieur à 500 ms
+17:16:07 application redémarrée
+17:16:33 /health 000, alertes : Cible indisponible, Latence élevée : P95 de /predict supérieur à 500 ms
+17:17:04 /health 200, alertes : Cible indisponible
+17:17:17 /health 200, alertes : Cible indisponible
+17:17:31 /health 200, alertes : aucune

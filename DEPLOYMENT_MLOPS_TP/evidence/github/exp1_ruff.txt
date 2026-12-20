@@ -1,0 +1,24 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50492799643
+Branche : tp-exp/1-unused-import (12f701c), workflow_dispatch, 2026-12-19T13:24:58Z
+Conclusion : failure
+
+tests : success
+quality : failure
+integration : success
+tests-backend : success
+frontend : success
+simulator : skipped
+training : skipped
+deploy : skipped
+performance : skipped
+sonarqube : skipped
+
+Étape en échec : quality > Ruff
+
+Lignes du journal qui expliquent l'échec :
+F401 [*] `calendar` imported but unused
+3 | import calendar
+help: Remove unused import: `calendar`
+  - import calendar
+Found 1 error.
+##[error]Process completed with exit code 1.

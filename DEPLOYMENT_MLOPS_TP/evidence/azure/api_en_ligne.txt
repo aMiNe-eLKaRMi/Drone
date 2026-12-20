@@ -1,0 +1,11 @@
+API Azure : https://residia-yolo-inference.azurewebsites.net — 19/12/2026 17:10:39
+GET / 200 0.958604s
+GET /docs 200 0.390832s
+GET /health 200 0.464520s
+GET /model 200 0.529529s
+{"status":"UP","model_version":"6"}
+{"name":"residia-yolo11","version":"6","run_id":"5c5cfbd1bc7847eab7402e0a2f138fed","dataset_version":"89c7ba372026","weights_sha256":"2965f4361521526c7d4666d4b1f7de262f3d9bcbcb9eb9838db8d5d7210d076d","onnx_sha256":"9ecd950dee1554b4fb2bd28c77954defaff700fee00d8ab5bdad5fc1ac9ab11c","input_size":[384,640],"classes":["crack","leakage","abscission","corrosion","bulge"],"test_metrics":{"precision":0.8811,"recall":0.7411,"f1":0.805,"map50":0.8112,"map50_95":0.5845},"scope":"Measured on simulated photos only (Saada, buildings B11-B16)","parity":{"pytorch_detections":91,"found_by_onnx":91,"extra":0}}
+Sans identifiants : /predict 401, /metrics 401, HTTP non chiffré 301
+{"model_name":"residia-yolo11","model_version":"6","image_width":1280,"image_height":720,"inference_ms":252.81,"detections":[{"class_id":0,"label":"crack","confidence":0.8013,"box":[572.1,264.9,619.6,438.3]}]} -> HTTP 200 en 1.025314s
+{"model_name":"residia-yolo11","model_version":"6","image_width":1280,"image_height":720,"inference_ms":257.98,"detections":[{"class_id":0,"label":"crack","confidence":0.8013,"box":[572.1,264.9,619.6,438.3]}]} -> HTTP 200 en 0.979066s
+{"model_name":"residia-yolo11","model_version":"6","image_width":1280,"image_height":720,"inference_ms":182.55,"detections":[{"class_id":0,"label":"crack","confidence":0.8013,"box":[572.1,264.9,619.6,438.3]}]} -> HTTP 200 en 0.819676s

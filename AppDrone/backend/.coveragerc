@@ -1,0 +1,6 @@
+# Migrations are measured too: the test suite applies them.
+[run]
+source = .
+omit =
+    tests/*
+    .venv/*

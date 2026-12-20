@@ -1,0 +1,346 @@
+name: Residia CI-CD-CT
+
+# quality, frontend, tests, integration -> sonarqube -> training -> performance -> deploy
+# A job only starts when every job it needs has succeeded: one failure blocks the deploy.
+on:
+  push:
+    branches: [main, "feat/**"] # tp-exp/** (failure experiments): started by hand, deploy=true
+    paths-ignore: ["**.md", "DEPLOYMENT_MLOPS_TP/**", "PROJECT_FINALIZATION/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      training:
+        description: Training mode (auto = only if the model, data or code changed)
+        type: choice
+        options: [auto, quick, full]
+        default: auto
+      deploy:
+        description: Deploy to Azure after validation (always on for main)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: residia-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  # ---------------------------------------------------------------- 1. Code quality
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{ env.PYTHON_VERSION }}"}
+      - name: Install tools
+        run: pip install "$(grep '^ruff' mlops/requirements-dev.txt)" "$(grep '^black' mlops/requirements-dev.txt)"
+      - name: Ruff
+        run: for folder in mlops monitoring performance; do ruff check "$folder"; done
+      - name: Black
+        run: for folder in mlops monitoring performance; do black --check "$folder"; done
+      - name: Ruff and Black on the files added to the backend
+        working-directory: AppDrone/backend
+        run: |
+          ruff check --config ../../mlops/pyproject.toml app/metrics.py tests/test_metrics.py
+          black --check --config ../../mlops/pyproject.toml app/metrics.py tests/test_metrics.py
+      # Legacy code: no mass reformatting, but errors that break at run time still block.
+      - name: Ruff on the legacy code (syntax, undefined names)
+        run: ruff check --isolated --select E9,F63,F7,F82 AppDrone/backend Autonomous-Drone-Inspection/scripts Autonomous-Drone-Inspection/src
+
+  # ---------------------------------------------------------------- 2. Frontend
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: {working-directory: AppDrone/frontend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # same as AppDrone/frontend/Dockerfile
+          cache: npm
+          cache-dependency-path: AppDrone/frontend/package-lock.json
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript and build
+        run: npm run build
+      - name: Vitest
+        run: npx vitest run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=../coverage-reports/frontend
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-frontend
+          path: AppDrone/coverage-reports/frontend/lcov.info
+
+  # ---------------------------------------------------------------- 3. Unit tests
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: mlops/requirements*.txt
+      - run: pip install -r mlops/requirements-dev.txt -r monitoring/exporter/requirements.txt
+      - name: Pytest - inference, training, monitoring, performance
+        run: scripts/ci/test_mlops.sh
+      - name: Alert rules, replayed by Prometheus on made-up series
+        run: monitoring/scripts/test_alerts.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-mlops
+          path: coverage-reports/*.xml
+
+  tests-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: {working-directory: AppDrone/backend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: AppDrone/backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Pytest - backend (SQLite)
+        run: |
+          python -m pytest -q -p no:warnings --cov \
+            --cov-report=xml:../coverage-reports/backend-coverage.xml \
+            --junitxml=../coverage-reports/backend-tests.xml
+          # SonarQube runs on another machine: make the paths relative to AppDrone/.
+          sed -i 's#<source>.*/AppDrone/\(.*\)</source>#<source>\1</source>#' ../coverage-reports/backend-coverage.xml
+          grep '<source>backend</source>' ../coverage-reports/backend-coverage.xml
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-backend
+          path: AppDrone/coverage-reports/*.xml
+
+  # ---------------------------------------------------------------- 4. Integration tests
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_USER: residia, POSTGRES_PASSWORD: ci-only, POSTGRES_DB: residia_test}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U residia -d residia_test" --health-interval 5s --health-retries 10
+    defaults:
+      run: {working-directory: AppDrone/backend}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: AppDrone/backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Pytest - migrations and workflows on PostgreSQL 17
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://residia:ci-only@127.0.0.1:5432/residia_test
+        run: python -m pytest -q -p no:warnings
+
+  # ---------------------------------------------------------------- Simulator
+  # Needs the ROS 2 image, which only exists on the local machine. No flight is started.
+  simulator:
+    if: github.event_name != 'pull_request'
+    needs: [quality]
+    runs-on: [self-hosted, residia-local]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pytest - navigation, simulation and Simulator Executor
+        run: scripts/ci/test_simulator.sh
+      # SonarQube runs on this machine too: no detour through GitHub.
+      - name: Keep the coverage for the SonarQube job
+        run: |
+          handoff=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-coverage
+          mkdir -p "$handoff"
+          cp Autonomous-Drone-Inspection/coverage-reports/coverage.xml "$handoff/"
+      - uses: actions/upload-artifact@v7
+        continue-on-error: true # a copy to consult, not used by the next job
+        with:
+          name: coverage-simulator
+          path: Autonomous-Drone-Inspection/coverage-reports/coverage.xml
+
+  # ---------------------------------------------------------------- 5-6. SonarQube
+  sonarqube:
+    if: github.event_name != 'pull_request'
+    needs: [quality, frontend, tests, tests-backend, integration, simulator]
+    runs-on: [self-hosted, residia-local] # the server listens on localhost only
+    permissions: {contents: read, actions: read}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - name: Coverage reports of this run
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          scripts/ci/download_artifact.sh coverage-mlops coverage-reports
+          scripts/ci/download_artifact.sh coverage-backend AppDrone/coverage-reports
+          scripts/ci/download_artifact.sh coverage-frontend AppDrone/coverage-reports/frontend
+          mkdir -p Autonomous-Drone-Inspection/coverage-reports
+          cp "$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-coverage/coverage.xml" Autonomous-Drone-Inspection/coverage-reports/
+      - name: Analysis and Quality Gate - CI/CD/CT/CM code
+        run: scripts/ci/sonar.sh .
+      - name: Analysis and Quality Gate - AppDrone
+        run: scripts/ci/sonar.sh AppDrone
+      - name: Analysis and Quality Gate - simulator
+        run: scripts/ci/sonar.sh Autonomous-Drone-Inspection
+
+  # ---------------------------------------------------------------- 7-9. Training
+  training:
+    needs: [sonarqube]
+    runs-on: [self-hosted, residia-local, gpu]
+    permissions: {contents: read, actions: read}
+    timeout-minutes: 150 # full training, then a slow upload of the new model
+    env:
+      MLFLOW_TRACKING_URI: http://127.0.0.1:5000
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - name: Is a training needed?
+        id: decide
+        env:
+          REQUESTED: ${{ inputs.training || 'auto' }}
+        run: |
+          mode=$REQUESTED
+          # Compared with the last commit really trained, not with the last push: a
+          # change whose run failed or was cancelled is trained by the next run.
+          BEFORE=$(cat "$HOME/.local/share/residia-mlops/last_trained" 2> /dev/null || true)
+          if [[ $mode == auto ]]; then
+            needed=$(scripts/ci/training_needed.sh "${BEFORE:-none}" "$GITHUB_SHA")
+            [[ $needed == true ]] && mode=quick || mode=none
+          fi
+          echo "mode=$mode" | tee -a "$GITHUB_OUTPUT"
+      - name: Train, compare and validate the candidates
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          MODE: ${{ steps.decide.outputs.mode }}
+        run: |
+          scripts/ci/train.sh "$MODE" "$RUNNER_TEMP/training"
+          [[ $GITHUB_REF == refs/heads/tp-exp/* ]] || echo "$GITHUB_SHA" > "$HOME/.local/share/residia-mlops/last_trained"
+      - name: Export the validated model
+        id: export
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          scripts/ci/export_model.sh "$RUNNER_TEMP/model"
+          # The next job runs on this machine: it takes the model here, with its checksum.
+          handoff=$HOME/.local/share/residia-mlops/handoff
+          mkdir -p "$handoff"
+          find "$handoff" -mindepth 1 -maxdepth 1 -name '[0-9]*' -mtime +2 -exec rm -r {} +
+          rm -rf "${handoff:?}/$GITHUB_RUN_ID-model"
+          cp -r "$RUNNER_TEMP/model" "$handoff/$GITHUB_RUN_ID-model"
+          (cd "$handoff/$GITHUB_RUN_ID-model" && sha256sum ./* > ../"$GITHUB_RUN_ID-model.sha256")
+          scripts/ci/model_artifact.sh find "$RUNNER_TEMP/model/model.onnx" | tee -a "$GITHUB_OUTPUT"
+      # Only a new model is sent: 33 MB take up to 45 minutes from this connection.
+      - id: send
+        if: steps.export.outputs.artifact == ''
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with: {name: trained-model, path: "${{ runner.temp }}/model", retention-days: 90}
+      - id: resend
+        if: steps.send.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with: {name: trained-model, path: "${{ runner.temp }}/model", retention-days: 90, overwrite: true}
+      - if: steps.export.outputs.artifact == ''
+        run: scripts/ci/model_artifact.sh record "$RUNNER_TEMP/model/model.onnx" "$GITHUB_RUN_ID" trained-model
+      - if: always() && steps.decide.outputs.mode != 'none'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true # a lost report must not hide or replace the decision
+        with:
+          name: training-reports
+          path: |
+            ${{ runner.temp }}/training/decision.json
+            ${{ runner.temp }}/training/resources.csv
+            ${{ runner.temp }}/training/**/results.csv
+            ${{ runner.temp }}/training/**/*.png
+
+  # ---------------------------------------------------------------- 10-11. Performance
+  performance:
+    needs: [training]
+    runs-on: [self-hosted, residia-local]
+    permissions: {contents: read, actions: read}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validated model of this run, from this machine
+        run: |
+          source=$HOME/.local/share/residia-mlops/handoff/$GITHUB_RUN_ID-model
+          mkdir -p mlops/model
+          cp "$source"/* mlops/model/
+          (cd mlops/model && sha256sum -c "$source.sha256")
+      - name: Build the images and start the isolated environment
+        env: {IMAGE_TAG: "${{ github.sha }}"}
+        run: mlops/deploy/up.sh
+      - name: Smoke tests of the validation environment
+        run: scripts/ci/with_secrets.sh scripts/ci/smoke_test.sh http://127.0.0.1:8010 mlops/model/model_info.json
+      - name: Playwright - web application
+        working-directory: AppDrone/frontend
+        env:
+          E2E_BASE_URL: http://localhost:8012
+          DEMO_PASSWORD: DemoResidia2026! # public default of the demo accounts, in-memory database
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+          npx playwright test application.spec.ts csp-headers.spec.ts
+      - name: JMeter - YOLO predictions
+        run: performance/run.sh inference 8010 "$RUNNER_TEMP/jmeter/inference"
+      - name: JMeter - API
+        run: performance/run.sh backend 8011 "$RUNNER_TEMP/jmeter/backend"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: performance-reports
+          path: |
+            ${{ runner.temp }}/jmeter
+            AppDrone/frontend/test-results/**/*.png
+      - name: Prepare the application package
+        run: |
+          mkdir mlops/release
+          cp -r mlops/app mlops/model mlops/requirements.txt mlops/release/
+          find mlops/release -name __pycache__ -prune -exec rm -r {} +
+          # Lets the smoke tests recognise this very release once deployed.
+          python3 -c 'import json, os; p = "mlops/release/model/model_info.json"; d = json.load(open(p)); d["release"] = os.environ["GITHUB_SHA"][:12]; json.dump(d, open(p, "w"))'
+      # The model is already on GitHub: the package says where, the deployment checks
+      # its SHA-256. Code and metadata only, so that a slow connection is enough.
+      - run: |
+          scripts/ci/model_artifact.sh find mlops/release/model/model.onnx | tee mlops/release/model_source.txt
+          grep -q '^artifact=.' mlops/release/model_source.txt
+          rm mlops/release/model/model.onnx
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - id: upload
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: application
+          path: mlops/release
+          retention-days: 90 # also the source of a rollback
+      # Second and last attempt after a network failure: without the package, the job fails.
+      - if: steps.upload.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with: {name: application, path: mlops/release, retention-days: 90, overwrite: true}
+
+  # ---------------------------------------------------------------- 12-14. Azure
+  deploy:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.deploy)
+    needs: [performance]
+    uses: ./.github/workflows/deploy-azure.yml
+    permissions: {id-token: write, contents: read, actions: read}
+    with: {run_id: "${{ github.run_id }}"}
+    secrets: inherit

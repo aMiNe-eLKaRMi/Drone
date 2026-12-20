@@ -1,0 +1,11 @@
+{
+  "labels": {
+    "POST /predict": {
+      "requests": 200,
+      "error_rate": 0.0,
+      "mean_ms": 101.6,
+      "p95_ms": 131
+    }
+  },
+  "failures": []
+}

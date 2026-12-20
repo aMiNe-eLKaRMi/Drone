@@ -1,0 +1,60 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Inference service deployed on Azure. The host is written by
+  # scripts/set_azure_target.sh once the App Service exists (no target before that).
+  - job_name: residia-inference-azure
+    scheme: https
+    metrics_path: /metrics
+    scrape_interval: 60s # the Free plan only offers 60 CPU minutes a day
+    scrape_timeout: 30s
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    file_sd_configs:
+      - files: [/etc/prometheus/targets/azure.json]
+
+  # Validation environment on this machine (mlops/deploy/docker-compose.yml).
+  - job_name: residia-inference
+    metrics_path: /metrics
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: ["host.docker.internal:8010"]
+
+  - job_name: residia-api
+    metrics_path: /metrics
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: ["host.docker.internal:8011"]
+        labels: {environment: validation}
+
+  # Simulator, containers, host and GPU (read-only, see exporter/).
+  - job_name: residia-exporter
+    scrape_interval: 30s
+    scrape_timeout: 25s
+    static_configs:
+      - targets: ["host.docker.internal:9108"]
+
+  # Seen from outside: what a visitor gets, without touching production.
+  - job_name: residia-probe
+    metrics_path: /probe
+    params: {module: [http_2xx]}
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["https://elkarmi.com/"]
+        labels: {service: public-site}
+      - targets: ["https://elkarmi.com/api/health"]
+        labels: {service: public-api}
+      - targets: ["http://host.docker.internal:8010/health"]
+        labels: {service: inference}
+      - targets: ["http://host.docker.internal:5000/health"]
+        labels: {service: mlflow}
+      - targets: ["http://host.docker.internal:9000/api/system/status"]
+        labels: {service: sonarqube}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox:9115"}

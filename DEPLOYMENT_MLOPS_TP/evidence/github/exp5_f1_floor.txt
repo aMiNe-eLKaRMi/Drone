@@ -1,0 +1,31 @@
+URL : https://github.com/aMiNe-eLKaRMi/Drone/actions/runs/50495216566
+Branche : tp-exp/5-impossible-f1 (d10d8f6), workflow_dispatch, 2026-12-19T13:50:26Z
+Conclusion : failure
+
+integration : success
+frontend : success
+quality : success
+tests-backend : success
+tests : success
+simulator : success
+sonarqube : success
+training : failure
+performance : skipped
+deploy : skipped
+
+Étape en échec : training > Train, compare and validate the candidates
+Étape en échec : training > Run actions/upload-artifact@v7
+
+Lignes du journal qui expliquent l'échec :
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Ultralytics 8.4.249 🚀 Python-3.11.18 torch-2.16.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+Model validation failed: no model satisfies the criteria
+    "f1 0.732 < floor 0.990",
+    "map50 0.716 < champion 0.724",
+    "f1 0.732 < champion 0.751"
+##[error]Process completed with exit code 1.

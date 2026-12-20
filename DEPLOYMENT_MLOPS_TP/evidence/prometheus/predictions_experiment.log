@@ -1,0 +1,11 @@
+15:25:19 avant
+  total des prédictions : valeur=207.0
+  prédictions/s (5 min) : valeur=1.453
+  défauts par classe : crack=207.0, leakage=0.0, abscission=0.0, corrosion=0.0, bulge=0.0
+  P95 /predict (s) : valeur=0.192
+60 photos, 14 detections, model 1
+15:25:54 après
+  total des prédictions : valeur=267.0
+  prédictions/s (5 min) : valeur=1.663
+  défauts par classe : crack=209.0, leakage=10.0, abscission=0.0, corrosion=0.0, bulge=2.0
+  P95 /predict (s) : valeur=0.191

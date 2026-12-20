@@ -1,0 +1,13 @@
+14:14:45 avant : aucune alerte
+14:14:46 service d'inférence arrêté
+14:15:01 up="0"] aucune alerte
+14:15:16 up="0"] Service d'inférence indisponible=pending
+14:15:31 up="0"] Cible indisponible=pending, Service d'inférence indisponible=pending
+14:15:46 up="0"] Cible indisponible=pending, Service d'inférence indisponible=pending
+14:16:01 up="0"] Cible indisponible=pending, Service d'inférence indisponible=pending
+14:16:16 up="0"] Cible indisponible=pending, Service d'inférence indisponible=firing
+14:16:31 up="0"] Cible indisponible=firing, Service d'inférence indisponible=firing
+14:16:44 service redémarré
+14:16:56 Cible indisponible=firing, Service d'inférence indisponible=firing
+14:17:08 Cible indisponible=firing, Service d'inférence indisponible=firing
+14:17:20 aucune alerte
