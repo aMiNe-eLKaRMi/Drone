@@ -298,6 +298,8 @@ jobs:
           npm ci --no-audit --no-fund
           npx playwright install chromium
           npx playwright test application.spec.ts csp-headers.spec.ts
+      - name: Wait until no other program uses the processor
+        run: performance/wait_for_idle_cpu.sh
       - name: JMeter - YOLO predictions
         run: performance/run.sh inference 8010 "$RUNNER_TEMP/jmeter/inference"
       - name: JMeter - API

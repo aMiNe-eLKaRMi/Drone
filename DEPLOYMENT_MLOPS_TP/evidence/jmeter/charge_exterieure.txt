@@ -1,0 +1,7 @@
+Exécution 50571998257 sur main, tentative 1 (20 décembre 2026, 02:55 UTC)
+POST /predict: 200 requests, 0.00% errors, mean 564.8 ms, P95 845 ms -> Performance validation failed, déploiement ignoré
+Cause : un rendu Blender d'un autre projet a démarré sur le PC à 02:55:23 UTC, pendant le test.
+Même modèle, même code, rendu toujours en cours : P95 419 ms puis 334 ms (02:59 UTC). Sans rendu, exécution 50569729488 : 83 ms.
+
+Tentative 2 (03:01 UTC), rendu toujours en cours : /predict 307 ms, réussi ; /api/inspections 532 ms > 500, échec ; déploiement ignoré.
+Sans rendu : /api/inspections 346 ms (50569729488) et 337 ms (50509418564).

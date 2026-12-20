@@ -18,3 +18,7 @@ Services :
 residia-mlflow active
 residia-exporter active
 residia-runner active
+
+Politique de redémarrage de l'environnement de validation, 20/12 04:03 : processus principal arrêté volontairement
+/residia-mlops-inference-1 politique=unless-stopped redémarrages=1 état=running
+Même politique que residia-api-1, revenu seul après l'extinction du PC : unless-stopped
