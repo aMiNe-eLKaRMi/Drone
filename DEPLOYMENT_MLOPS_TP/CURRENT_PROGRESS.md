@@ -1,6 +1,16 @@
-# Point d'arrêt : 19 décembre 2026, 17 h 30
+# Progression : 20 décembre 2026
 
-Travail en pause à la demande de l'étudiant. Branche `feat/devops-mlops-tp`, [pull request 2](https://github.com/aMiNe-eLKaRMi/Drone/pull/2) ouverte, **non fusionnée**. Aucun pipeline, entraînement ou déploiement en cours.
+Travail repris le 20 décembre. La fusion dans `main` est autorisée si toutes les validations réussissent.
+
+- [x] Reprise après l'extinction du PC : services revenus seuls, sauf l'environnement de validation (corrigé)
+- [x] CT-4 prouvé : la v8 a été refusée par le pipeline, mAP50-95 de 0,584 contre 0,589 (exécution 50566035412)
+- [x] Envoi unique de chaque modèle vers GitHub, cache local des actions du runner
+- [ ] Pipeline de la branche entièrement vert (50569729488)
+- [ ] Fusion de la pull request 2, déploiement automatique depuis `main`
+- [ ] Contrôle d'Azure et de la surveillance après le déploiement
+- [ ] Rapport PDF et Word, guide
+
+Ce qui suit décrit l'état au 19 décembre, 17 h 30.
 
 ## État des 30 exigences
 

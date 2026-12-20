@@ -1,0 +1,12 @@
+Exécution 50566035412 : un modèle moins précis ne remplace pas le champion (règle renforcée)
+2026-12-20T01:43:49 [training] mode=quick
+2026-12-20T01:45:08 [training]   "promote": false,
+2026-12-20T01:45:08 [training]     "map50_95 0.584 < champion 0.589"
+2026-12-20T01:45:08 [training]   "deployable": true
+2026-12-20T01:45:10 [training] Resources: GPU 69 C, VRAM 3168 MB, lowest free RAM 12018 MB
+2026-12-20T01:45:35 [training]   "version": "5",
+2026-12-20T01:50:47 [performance] Smoke tests passed
+2026-12-20T01:51:15 [performance] POST /predict: 200 requests, 0.00% errors, mean 57.9 ms, P95 72 ms
+2026-12-20T01:51:15 [performance] Performance validation passed
+2026-12-20T01:51:34 [performance] GET /api/dashboard: 200 requests, 0.00% errors, mean 131.6 ms, P95 208 ms
+2026-12-20T01:51:34 [performance] Performance validation passed

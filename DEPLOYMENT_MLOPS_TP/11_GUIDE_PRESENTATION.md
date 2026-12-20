@@ -7,6 +7,7 @@ soustitre: Adresses, commandes et déroulé de la démonstration
 auteur: Elkarmi Amine
 liens: API déployée : https://residia-yolo-inference.azurewebsites.net
 annee: Année universitaire 2026–2027
+sauts: non
 entete: Guide de démonstration – TP intégrateur MLOps
 ---
 
