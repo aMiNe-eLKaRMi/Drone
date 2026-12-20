@@ -245,6 +245,7 @@ jobs:
       # Not a validation: the next job takes the model from this machine, with its checksum.
       - uses: actions/upload-artifact@v7
         continue-on-error: true
+        timeout-minutes: 4 # on a slow connection, keep the time for the package
         with:
           name: validated-model
           path: ${{ runner.temp }}/model
@@ -263,7 +264,7 @@ jobs:
   performance:
     needs: [training]
     runs-on: [self-hosted, residia-local]
-    timeout-minutes: 30
+    timeout-minutes: 75 # the package took 20 minutes to send on a bad evening
     steps:
       - uses: actions/checkout@v7
       - name: Validated model of this run, from this machine

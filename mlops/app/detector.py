@@ -62,8 +62,12 @@ class Detector:
             },
         )
         self.pool: Queue = Queue()
+        blank = np.zeros((1, 3, *self.size), dtype=np.float32)
         for _ in range(sessions):
-            self.pool.put(compiled.create_infer_request())
+            request = compiled.create_infer_request()
+            # The first run is four times slower: done here, not on a user request.
+            request.infer({0: blank})
+            self.pool.put(request)
 
     def predict(self, image: Image.Image, confidence: float):
         """Return the detections (pixels of the input image) and the model time."""

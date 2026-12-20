@@ -1,8 +1,13 @@
 # Isolated validation environment: its own database (in memory), ports and images.
 # It never touches the residia and residia-e2e projects. Start with deploy/up.sh.
 name: residia-mlops
+# Comes back after a restart of the computer, like the monitoring.
+x-restart: &restart
+  restart: unless-stopped
+
 services:
   inference:
+    <<: *restart
     build: ..
     image: residia-inference:${IMAGE_TAG:-local}
     environment:
@@ -15,6 +20,7 @@ services:
     mem_limit: 2g
 
   db:
+    <<: *restart
     image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     environment:
       POSTGRES_DB: residia_perf
@@ -27,6 +33,7 @@ services:
       retries: 20
 
   api:
+    <<: *restart
     build: ../../AppDrone/backend
     image: residia-api:mlops
     environment:
@@ -50,6 +57,7 @@ services:
     mem_limit: 1g
 
   web:
+    <<: *restart
     build: ../../AppDrone/frontend
     image: residia-web:mlops
     ports: ["127.0.0.1:8012:80"]

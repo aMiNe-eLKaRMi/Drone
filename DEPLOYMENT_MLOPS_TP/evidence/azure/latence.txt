@@ -1,0 +1,9 @@
+Latence de l'API Azure, 20 décembre 2026, 02 h 40 à 03 h. Photo de 147 Ko, un client, requêtes l'une après l'autre.
+
+Depuis le PC (40 requêtes) : requête complète moyenne 2 383 ms, P95 2 906 ms ; modèle moyenne 199 ms, P95 235 ms ; CPU 224 ms par requête.
+Débit montant du PC au même moment : 22 à 29 Ko/s vers Azure, 26 Ko/s vers un autre service. La requête passe donc l'essentiel du temps à envoyer la photo.
+
+Optimisations essayées :
+- 2 fils de calcul au lieu d'un : modèle 205 ms en moyenne, aucun gain (un seul cœur) ; réglage remis à 1.
+- Photos réduites avant l'envoi, 628 photos de test : 640 px (45 Ko au lieu de 103) retrouve 116 détections sur 121 ; 960 px (58 Ko) en retrouve 114. Rejeté : le modèle perdrait 4 à 6 % de ses détections.
+- Premier appel après démarrage : 823 ms ; le modèle est maintenant échauffé au démarrage.

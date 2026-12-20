@@ -55,3 +55,9 @@ jobs:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
           APP_URL: ${{ vars.AZURE_WEBAPP_URL }}
         run: scripts/ci/smoke_test.sh "$APP_URL" release/model/model_info.json
+      # Measured from a data centre: the result does not depend on a home connection.
+      - name: Latency of the deployed service
+        env:
+          INFERENCE_API_KEY: ${{ secrets.INFERENCE_API_KEY }}
+          APP_URL: ${{ vars.AZURE_WEBAPP_URL }}
+        run: python3 performance/measure_latency.py "$APP_URL" 40
