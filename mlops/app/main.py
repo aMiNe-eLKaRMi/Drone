@@ -169,6 +169,8 @@ def predict(
         image_height=image.height,
         inference_ms=round(elapsed * 1000, 2),
         detections=[DetectionOut(**vars(d)) for d in detections],
+
+        #test
     )
 
 
